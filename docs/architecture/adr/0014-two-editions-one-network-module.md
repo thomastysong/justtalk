@@ -10,7 +10,7 @@ Model downloads and your-key engines need the internet. Some people want proof t
 
 ## Decision
 
-1. One code base builds two Google Play listings: the main one, and an offline edition (M3) without internet permission.
+1. One code base builds two Google Play listings: the main edition, and the offline edition (M3), which has no internet permission.
 2. One module, `:core:net`, holds the only HTTP client. It checks "offline only" and the destination, and counts what is sent. Google Play's libraries, for models and purchases, are the one door beside it.
 3. The offline edition is built without that module, your-key engines, the phone's recogniser, webhooks and team pack addresses.
 4. Its models come from store asset packs or a file. It is free, and leaves out the Pro tools if a purchase cannot work without the permission.

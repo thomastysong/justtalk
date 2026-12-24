@@ -149,7 +149,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | JT-REL-01 to -11 | Health and reliability | All, including Bank mode and the idle budget. | — |
 | JT-ACC, JT-QUIET | Accessibility; quiet by default | All. | — |
 | JT-SUP | Support | The same for everyone, with one published reply target. Pro does not buy faster support. | — |
-| JT-TEAM | Work and teams | Work-profile support. Subscribing to a team pack. Obeying managed configuration. | Publishing a team pack, as part of authoring packs (§8.7). |
+| JT-TEAM | Work and teams | Work-profile support. Subscribing to a team pack. Obeying managed configuration; under "Notes off", existing notes can still be exported, and a Mode that sends to Notes ends *Kept*. | Publishing a team pack, as part of authoring packs (§8.7). |
 
 ### 3.6 Customisation and automation (brief §11)
 
@@ -178,7 +178,7 @@ This is the complete list. If an item is not here, it is Free. The last column i
 | 3 | Authoring packs | JT-STU-09 | made | M3 | None; item export and all import are free |
 | 4 | Scheduled backup | JT-SYNC-04 | running | M3 | None; Android backup, transfer and one-file export are free |
 | 5 | Stats trends | JT-STAT | running | M3 | None; basic Stats are free |
-| 6 | Stats CSV export | JT-STAT | running | M3 (read with item 5; §16 does not name it) | None |
+| 6 | Stats CSV export | JT-STAT | running | M3 | None |
 | 7 | Read text grant | JT-AUTO | running | M3 | C-13 → Control grant, every trigger, the whole bindings table |
 | 8 | Change settings grant | JT-AUTO | running | M3 | As 7 |
 | 9 | Transform hook | JT-AUTO | running | M3 | As 7 |
@@ -240,7 +240,7 @@ A Pro price, a Buy button or an invitation to get Pro may appear on these surfac
 | ID | Surface | Behaviour |
 |---|---|---|
 | JT-PKG-20 | **Pro label** | `pro.tag` beside each Pro item (TalkBack: "Pro feature"). Pro items are never hidden. When Pro is unlocked the label stays, in a neutral style. |
-| JT-PKG-21 | **Pro sheet** | Opens only when the user taps a Pro item that has no sample, or tries to keep something made in one (JT-PKG-24): `pro.locked`, one sentence on what it does, price, Buy, "I rely on voice input", Not now, a link to the Pro page. No reminder after Not now. |
+| JT-PKG-21 | **Pro sheet** | Opens only when the user tries to keep something made in a sample (JT-PKG-24): `pro.locked`, one sentence on what it does, price, Buy, "I rely on voice input", Not now, a link to the Pro page. No reminder after Not now. |
 | JT-PKG-22 | **Pro page** | The top of Settings › **Pro and about**, two taps from Home (brief §5.1). In order: what stays free, with a link to the full table; the Pro list for the installed build, from the tier map; "One purchase. No subscription." with price and Buy; the "I rely on voice input" switch; Restore purchase; refund terms; purchase state; any notice under JT-PKG-14. How long a purchase covers updates is not printed until D2 is decided. Licences follow below, then the official links, package id and signing fingerprint (brief §10.5). |
 | — | Store listing | What is free, what Pro adds, the price. Each claim needs a passing test behind it and states its limit in the same sentence (brief §14). |
 
@@ -248,7 +248,7 @@ The Pro list is collapsed and expands on tap, so that Buy and the switch fit in 
 
 JT-PKG-23, never: on the Bead, a strip or card, the Just Talk keyboard, the tile, a widget, a notification or a Live update; on Home; while a dictation is in progress or its Undo is showing; in first run; as a full-screen interruption; as a countdown, a "sale ends" timer or a badge count. The Pro page lists only features in the installed build; planned ones belong in the public changelog.
 
-JT-PKG-24, a sample before buying: until Pro is unlocked, a Pro tool opens on a sample, with `pro.sample` at the top. Everything in it can be tried; nothing can be saved, exported or run on the user's own data. An item with nothing to show, such as a grant or a longer audio file, opens the Pro sheet. There is no timed trial.
+JT-PKG-24, a sample before buying: until Pro is unlocked, a Pro tool opens on a sample, with `pro.sample` at the top. Everything in it can be tried; nothing can be saved, exported or run on the user's own data. An item with nothing to show, such as an automation grant or a longer audio file, opens the Pro page. There is no timed trial.
 
 ## 6. Billing, restore and refunds through Google Play
 
@@ -282,7 +282,7 @@ stateDiagram-v2
 - **JT-PKG-31, decided on the phone.** The app checks Google Play's answer locally. No Just Talk server takes part. *To prove: B2, B4.*
 - **JT-PKG-32, Pro works offline, indefinitely.** The last known state is kept in app-private storage, does not expire, and is used whenever Play cannot answer: phone offline, "offline only" on, or Play services missing. *To prove: B3.*
 - **JT-PKG-33, Free never waits for billing.** `Unknown` and `Pending` behave as Free, and no billing call delays or blocks anything in Free.
-- **The app checks Google Play for purchases at three moments only:** when the Pro page opens, after buying, and when the user chooses Restore purchase. A launch never checks. A purchase under way is noted on the phone; until it is complete, tapping any Pro item opens the Pro page, which checks it. While "offline only" is on, no billing call is made and Buy explains why.
+- **The app checks Google Play for purchases only** when the Pro page opens, after buying, when the user chooses Restore purchase and, while a purchase is unfinished (interrupted, or paid later), each time the app opens until it is complete. An unfinished purchase is noted on the phone. While "offline only" is on, no billing call is made and Buy explains why.
 - A local check can be bypassed on a modified phone or build. That leak is accepted; nothing that could lock out a paying user is added to reduce it.
 
 ### 6.3 Buying (JT-PKG-34)
@@ -290,7 +290,7 @@ stateDiagram-v2
 1. The user taps Buy. The price shown is the string Google Play returns for that user. The app never contains a hard-coded price.
 2. Google Play's purchase sheet takes the payment. Just Talk sees no payment details.
 3. On success the state becomes `Purchased` from the purchase result. Pro items unlock without a restart, within 1 second of the result, with no further network call.
-4. Any completion step Google Play requires is done on the phone (*to prove: B4*). If the app is killed between payment and completion, the Pro page finishes it when it next opens (§6.2).
+4. Any completion step Google Play requires is done on the phone (*to prove: B4*). If the app is killed between payment and completion, it finishes the purchase when it next opens (§6.2).
 5. A payment that Google Play reports as pending shows "Payment pending with Google Play" on the Pro page. Pro stays locked until Play confirms. *To prove: B5.*
 
 The failure to avoid: Wispr Flow's help pages say an upgrade can take several minutes to register (research 01 §13.3, excerpts), and 84 reviews across platforms fall under "Paid, and still asked to pay" (research 03 §2.7).
@@ -392,7 +392,7 @@ Replace any input and the conclusions move.
 | H7 | Share of would-be buyers who use the switch instead (`leak`) | 0 · 25% · 50% | Cannot be measured (§4.2). Placeholder. |
 | H8 | Share of new installs that would buy Pro if the switch did not exist (`conv`) | 1% · 3% · 5% | Placeholders with no basis in the research. Expect the low end (§8.4). |
 | H9 | Yearly cost to cover (`C`) | $50,000 · $150,000 · $400,000 | Scale markers, not estimates (§8.5). |
-| H10 | Model download per new install | 0.22–0.67 GB for the first better model | Research 09 §6.5 candidates: 224–416 MB (English, 4–6 GB phones) or about 670 MB (multilingual, 6 GB or more). A 78 MB starter ships in the app. An on-device Rewrite model would add 0.33–2.59 GB (research 15 §3.3); none is chosen. |
+| H10 | Model download per new install | 220–670 MB for the first better model | Research 09 §6.5 candidates: 224–416 MB (English, 4–6 GB phones) or about 670 MB (multilingual, 6 GB or more). A 78 MB starter ships in the app. An on-device Rewrite model would add about 330–2,590 MB (research 15 §3.3); none is chosen. |
 | H11 | Cost of delivering 1 GB (`egress`) | 0 for what Google Play delivers; not established for the public mirror | JT-ENG-03; §8.5. |
 | H12 | Relay model cost per 1,000 words | $0.0016–0.008 | Research 09 §6.4: inference from December 2026 list prices, seen as excerpts. |
 | H13 | Just Talk's own refund window | 30 days | Proposal (PD11). |
@@ -409,7 +409,7 @@ Replace any input and the conclusions move.
 net_sale        = P_us × mix × (1 − fee) × (1 − refund) × (1 − tax)
 buyers_per_year = C ÷ net_sale
 installs_needed = buyers_per_year ÷ (conv × (1 − leak))
-delivery_cost   = new_installs × GB_per_install × egress      (zero for what Google Play delivers)
+delivery_cost   = new_installs × MB_per_install ÷ 1,000 × egress      (zero for what Google Play delivers)
 ```
 
 Net revenue per Pro sale, US dollars:
@@ -453,7 +453,7 @@ No line has been costed.
 
 | Line | Driver | Created by | Known from research |
 |---|---|---|---|
-| **Model hosting and delivery** | New installs × download size, plus model updates | JT-ENG-03, JT-ONB-01 | Sizes: H10. Free users cost the same as buyers. In the store edition, model files come from Google Play's asset delivery, with a hash-pinned public mirror as second source. The pre-flight checks Play's size limits; one open-source app ships a 486 MB model as a Play asset pack (research 06 §B.4, read at source). |
+| **Model hosting and delivery** | New installs × download size, plus model updates | JT-ENG-03, JT-ONB-01 | Sizes: H10. Free users cost the same as buyers. In the main edition, model files come from Google Play's asset delivery, with a hash-pinned public mirror as second source. The pre-flight checks Play's size limits; one open-source app ships a 486 MB model as a Play asset pack (research 06 §B.4, read at source). |
 | **Support** | Active users; the reply target (proposed: a person within three working days, D11) sets a staffing floor | JT-SUP | Unanswered support and billing disputes dominate Wispr's Trustpilot reviews (research 03 §2.7; small, self-selected sample). |
 | **Maintenance per release** | Releases per year × (compatibility pack, changelogs, published tables); feature releases per year × scorecard | §2.1, JT-INS-04, JT-ENG-05, JT-LANG-02, §14 | — |
 | **Maintenance per Android version and phone maker** | Yearly platform release; maker updates | JT-REL-08, §16 Spikes | Maker background-killing: research 08 §7.2. |
@@ -463,11 +463,11 @@ No line has been costed.
 | **Second listing** | Duplicate declarations and testing for the offline edition | D9 | — |
 | **Hosted relay**, only if built | Model fees, hosting, on-call, abuse handling, Play fee | D4 | §8.6 |
 
-Model delivery, illustrated: 10,000 new installs at 0.22–0.67 GB is about 2,200–6,700 GB, times `egress`. Only the part the mirror serves costs anything.
+Model delivery, illustrated: 10,000 new installs at 220–670 MB is about 2,200–6,700 GB, times `egress`. Only the part the mirror serves costs anything.
 
 ### 8.6 Hosted relay and prepaid credit without an account
 
-**Scope (brief §7.2, D4).** A text-only, no-retention relay for Rewrite, built only if the Tidy spike shows that Tidy plus on-device Rewrite misses the bar on mid-range phones, and never before the M2 scorecard. It serves Rewrite only at first: not Custom, Translate, Edit by voice or Ask. Reported times per dictation for small clean-up models are about 0.45–0.93 s on a Snapdragon 8 Gen 3, 2–3 s on two mid-range chips and 4.5–8 s on a budget phone, with some damage to clean text (research 15 §1; other developers' figures; to prove in the spike). All but the first are over the 1.5 s limit for Rewrite on the phone (JT-ENG-02), after which the Tidy text goes in.
+**Scope (brief §7.2, D4).** A text-only, no-retention relay for Rewrite, built only if the Tidy spike shows that Tidy plus on-device Rewrite misses the bar on mid-range phones, and never before the M2 scorecard. It serves Rewrite only at first: not Custom, Translate, Edit by voice or Ask. Reported times per dictation for small clean-up models are about 0.45–0.93 s on a Snapdragon 8 Gen 3, 2–3 s on two mid-range chips and 4.5–8 s on a budget phone, with some damage to clean text (research 15 §1; other developers' figures; to prove in the spike). All but the first are over the default 1.5 s limit for Rewrite on the phone (JT-ENG-02), after which the Tidy text goes in.
 
 **What it costs Just Talk per word** (research 09 §6.4; assumptions there: 150 words per minute of speech, four clean-up calls per minute, about 600 input and 50 output tokens per call):
 
@@ -488,14 +488,14 @@ Model delivery, illustrated: 10,000 new installs at 0.22–0.67 GB is about 2,20
 | JT-PKG-51 | **Unit: words sent to the relay.** A pack is a published number of words, which never goes down for a pack already bought. The Hosted engine page shows price per 1,000 words, destination and retention. |
 | JT-PKG-52 | **Credit key.** The phone generates a random secret at the first purchase and stores it encrypted with a Keystore-held key. The relay knows a balance only by the secret's hash, and only the secret can spend it. |
 | JT-PKG-53 | **Redeeming.** The phone sends the purchase token and credit key to the relay, which checks the token with Google Play, credits it once, and answers with the balance. Only then does the phone mark the purchase used, so a crash in between loses nothing. *To prove: B9.* |
-| JT-PKG-54 | **Charging.** Words are charged only when the result reaches the phone within the 3 s limit for Rewrite, the same limit as with the user's own key (JT-ENG-02). A Rewrite that misses it, an error or a refusal is not charged. Takes that skip the language model (brief §7.3) are never sent or charged. |
+| JT-PKG-54 | **Charging.** Words are charged only when the result reaches the phone within the user's limit for Rewrite: 3 s unless they change it, the same limit as with their own key (JT-ENG-02). A Rewrite that arrives after that limit, an error or a refusal is not charged. Takes that skip the language model (brief §7.3) are never sent or charged. |
 | JT-PKG-55 | **The meter is always visible:** words left on the Hosted engine page; words charged and words left on every relayed Receipt. |
 | JT-PKG-56 | **Empty credit never blocks.** At zero, Tidy on the phone carries on. The Receipt says why, and one line waits in History behind the dot. No pop-up, no prompt. |
 | JT-PKG-57 | **Moving phones.** The credit key travels in Android backup only if that backup is shown to be end-to-end encrypted, and in the one-file export only with a passphrase (`architecture/data-privacy-security.md` §10). The Hosted engine page also offers "Move credit" by QR code. If the key is lost, so is the balance, unless B10 shows that Play can list past purchases again. The purchase screen says so: "Credit lives on this phone. With no account, we cannot look it up for you." |
 | JT-PKG-58 | **Packs stay small** so that a lost key or a closed relay costs little. A balance cap may be set and published. |
 | JT-PKG-59 | **What the relay's ledger holds:** the credit key's hash, words left, and per purchase the token's hash, the pack, the day and a refund flag. No text, no audio, no device identifier. Google knows the buyer and sees no text; the relay sees text in transit and should not learn the buyer. *To prove: B11.* |
 | JT-PKG-60 | **Expiry and withdrawal.** Credit does not expire while the relay runs. Withdrawal needs notice in the app and the changelog, a published number of months ahead, and unspent packs are refunded through Google Play where Play allows it. *Not established: B6, B14.* D4 accepts this standing obligation. |
-| JT-PKG-61 | **Boundaries.** The relay is absent from the offline edition, off while "offline only" is on, and a red switch, so no preset or import can turn it on. "I rely on voice input" does not grant credit. |
+| JT-PKG-61 | **Boundaries.** The relay is absent from the offline edition, off while "offline only" is on, and a red switch, so no preset can turn it on, and no import unless the user ticks it. "I rely on voice input" does not grant credit. |
 
 ```mermaid
 sequenceDiagram
@@ -605,9 +605,9 @@ Re-read every figure here on the vendor's live page before it appears in a publi
 | AC-PKG-05 | Check C4 passes on the shipped tier map, and fails a seeded `pro` entry taken from each of its three lists. | C4 |
 | AC-PKG-06 | Check C5 passes. Each Pro gate returns the same answer for On this phone, Your keys and Hosted. | C5, JT-PKG-03 |
 | AC-PKG-07 | From press until Undo is no longer offered, in every look, no view with a price, a Buy action or the Pro sheet is on screen. An automated walk of every surface in JT-PKG-23 finds none. | JT-PKG-10, -23 |
-| AC-PKG-08 | After a successful test purchase, Pro items unlock without a restart within 1 second of the purchase result, and stay unlocked after the process is killed. | JT-PKG-34 |
+| AC-PKG-08 | After a successful test purchase, Pro items unlock without a restart within 1 second of the purchase result, and stay unlocked after the process is killed. A purchase that was interrupted, or paid later, unlocks them the next time the app opens once Google Play confirms it. | JT-PKG-34, §6.2 |
 | AC-PKG-09 | After reinstalling on a phone signed in to the buying account, Pro is unlocked when the Pro page first opens, with no further action, when Play can answer. Restore purchase gives one of the three messages in §6.4. | JT-PKG-35 |
-| AC-PKG-10 | With Pro purchased and the phone offline for 30 days, every Pro item that needs no network still works. With "offline only" on, no billing call is made. A launch makes none in any state. | JT-PKG-32, §6.2 |
+| AC-PKG-10 | With Pro purchased and the phone offline for 30 days, every Pro item that needs no network still works. Opening the app makes a billing call only while a purchase is unfinished. With "offline only" on, none is made. | JT-PKG-32, §6.2 |
 | AC-PKG-11 | With entitlement `Unknown` or `Pending`, or with Play services removed, every Free feature works with no added delay. | JT-PKG-33 |
 | AC-PKG-12 | After a refunded test purchase, Pro locks at the next successful check. Nothing the user made is deleted. Made things still work. Each running thing stops and says why. No dictation is lost. | JT-PKG-11, §6.6 |
 | AC-PKG-13 | "I rely on voice input" unlocks every Pro item with the network disabled, and a network capture shows no request caused by it. Its state is absent from every place §4.2 lists. | JT-PKG-06 |
@@ -617,9 +617,9 @@ Re-read every figure here on the vendor's live page before it appears in a publi
 | AC-PKG-17 | A feature with a beta unlock shows the Pro label and the unlock sentence with a version. A production build with any `beta_unlock_until` set fails CI. | JT-PKG-44 |
 | AC-PKG-18 | Every price on screen is the string Google Play returned. A search of the code and resources finds no hard-coded price. | JT-PKG-34 |
 | AC-PKG-19 | Relay, zero balance: a dictation in a relay Mode ends Inserted, Check it or Kept, never Problem; the Receipt names the fallback; no prompt appears. | JT-PKG-56 |
-| AC-PKG-20 | Relay: killing the app after payment and before redeeming leaves the balance correct once the Pro page next opens, and redeeming one purchase twice credits once. | JT-PKG-53 |
-| AC-PKG-21 | Relay: every relayed Receipt shows words charged and words left, and a call that fails or misses the 3 s limit shows zero charged. | JT-PKG-54, -55 |
-| AC-PKG-22 | With entitlement Free, every Pro tool in the build opens on a sample. Nothing in it can be saved, exported or run on the user's own data, and moving the phone's clock forward changes nothing. | JT-PKG-24 |
+| AC-PKG-20 | Relay: killing the app after payment and before redeeming leaves the balance correct once the app next opens, and redeeming one purchase twice credits once. | JT-PKG-53 |
+| AC-PKG-21 | Relay: every relayed Receipt shows words charged and words left, and a call that fails or arrives after the user's limit shows zero charged. | JT-PKG-54, -55 |
+| AC-PKG-22 | With entitlement Free, every Pro tool in the build opens on a sample, and every Pro item with nothing to show opens the Pro page. Nothing in a sample can be saved, exported or run on the user's own data, and moving the phone's clock forward changes nothing. | JT-PKG-24 |
 | AC-PKG-23 | For every change to a price or a published limit, `pro.notice` was on the Pro page of a released build, and the same notice in the changelog, at least 30 days before the change. It names what changes, the new value and the date. | JT-PKG-14 |
 
 ## 12. Open questions for the brief

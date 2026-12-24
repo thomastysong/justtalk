@@ -13,7 +13,7 @@ Search, reset, "changed from default", presets, files and automation must cover 
 1. Every setting is declared once: id, type, range, default, depth, allowed levels, whether it is a red switch, whether it exports. The schema is in [Modes and customisation](../../product/modes-and-customization.md) §9.
 2. Screens, search, "changed from default", reset, export files, import checks and the automation "set" action are generated from the declarations.
 3. One resolver applies the order: this dictation → App Rule → Mode → global. Permission-like settings need every level to allow.
-4. Red switches never change through a preset or an import, and always confirm when switched on.
+4. Red switches never change through a preset, or through an import unless you tick them yourself, and always confirm when switched on.
 5. The database holds the values and is the source of truth. The config folder is a mirror. DataStore holds operational facts only, never a setting.
 
 It ships in M1a, before there are many settings to convert.

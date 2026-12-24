@@ -10,18 +10,18 @@ This is engineering triage from public files, not legal advice.
 
 ## 1. The rule
 
-1. **Not verified at source means not shippable.** "At source" means a named person read it at the exact version we ship. For code, fonts and data, *it* is the publisher's own licence file. For a model, it is the publisher's own model card at a fixed revision, archived, plus the licence file if there is one. If a model has no card, the publisher's documentation in the repository that holds the weights stands in. A converter's restatement is never proof.
+1. **Not verified at source means not shippable.** "At source" means a named person read it at the exact version we ship. For code, fonts and data, *it* is the publisher's own licence file. For a model, it is the publisher's own model card at a fixed revision, archived, plus the licence file if there is one. If a model has no card, the publisher's documentation beside the file stands in, archived the same way. A converter's restatement is never proof.
 2. **Anything that reaches someone outside the team needs a row:** in the app package, downloaded by the app, or uploaded to any Google Play track, asset packs included. That covers the S1 skeleton. Models still *to verify* may be tested on the team's own phones and go no further.
 3. **Excluded:** source-available and non-commercial components, and any licence that limits who may use the thing, for what, or how much they may earn.
 4. **Components under GPL, AGPL, LGPL or MPL stay out** until decision D1 settles the client's own licence (brief §14). D1's answer then changes the allowed list in check LR-C4.
-5. **Google's client libraries are the one exception to open licences:** a short list of named libraries, in the two store editions only ([§3.6](#36-android-libraries)).
+5. **Google's client libraries are the one exception to open licences:** a short list of named libraries, in the main edition and the offline edition only ([§3.6](#36-android-libraries)).
 6. **A code licence covers model weights only if it says so, or if the weights sit in that repository.** Otherwise the weights need their own proof.
 7. **Converted, quantised or fine-tuned files carry every licence in the chain:** original model, fine-tune, converter.
 8. **Reading MIT or Apache projects to learn is fine. Copying a file from one needs a row first** (D10), and that file's own header checked, because single files can carry other terms (research 06 §C.7). Prompts are never copied (brief §14).
 
 | Status | Meaning |
 |---|---|
-| **Cleared** | The research read the licence file, the terms are allowed, and it covers this component. Before it ships it must be read again at the pinned version, its model card archived if it is a model, and the row signed (§5). |
+| **Cleared** | The research read the licence file, the terms are allowed, and it covers this component. Before it ships it must be read again at the pinned version, its proof archived (rule 1) and the row signed (§5). |
 | **To verify** | Not shippable. The licence is unread, seen second-hand, disputed or unknown. |
 | **Excluded** | Not used. §4 gives the reason and what would reopen it. |
 
@@ -45,7 +45,7 @@ The register tables name a licence; this table says what that costs us. It is th
 | **OpenMDW-1.1** | Not established: terms not read | — | — | — |
 | **Google client terms** (named exceptions) | Not established: terms not read | Licences and credits, marked "Google's terms, not an open licence" | — | — |
 
-**We distribute models by more than one route.** The starter is in the app package (JT-ONB-01). The store edition gets the others from Google Play's asset delivery, with a hash-pinned public mirror as second source (JT-ENG-03). The offline edition gets them from store asset packs or by file import (D9). Every asset pack and every mirror folder holds the licence text, the credit and the change note beside the weights. The mirror is open to anyone, so its duties do not depend on the app being installed.
+**We distribute models by more than one route.** The starter is in the app package (JT-ONB-01). The main edition gets the others from Google Play's asset delivery, with a hash-pinned public mirror as second source (JT-ENG-03). The offline edition (M3) gets them from store asset packs or by file import (D9). Every asset pack and every mirror folder holds the licence text, the credit and the change note beside the weights. The mirror is open to anyone, so its duties do not depend on the app being installed.
 
 ## 3. The register
 
@@ -68,18 +68,18 @@ LR-12 to LR-15 are cleared for their own code only. Whichever is adopted needs s
 
 ### 3.2 Speech models
 
-Roles are owned by [`speech-pipeline.md`](speech-pipeline.md) §4.3. Sizes are from research 09 §2.2; figures it gives in MiB are converted to MB.
+Roles are owned by [`speech-pipeline.md`](speech-pipeline.md) §4.3. Sizes are from research 09 §2.2; figures it gives in MiB or GB are converted to MB.
 
 | Row | Component and artefact | Used for | Licence as reported | Standing | Status | First used |
 |---|---|---|---|---|---|---|
-| LR-20 | **Moonshine v2 Tiny streaming**, one file set per language (inferred, `speech-pipeline.md` §4.3): English, Spanish, German, Arabic, Japanese, Mandarin, Tagalog, Vietnamese. 78 MB. No file from before 30 July 2026 | Starter; live engine on High phones | MIT | File read; it covers the models (research 06 log 40; 09 §2.2 notes) | **Cleared**, these languages only | M1a (English) |
+| LR-20 | **Moonshine v2 Tiny streaming**, one file set per language (inferred, `speech-pipeline.md` §4.3): English, Spanish, German, Arabic, Japanese, Mandarin, Tagalog, Vietnamese. 78 MB. No file from before 30 July 2026 | Starter; live engine on High phones | MIT | File read; it covers the models (research 06 log 40; 09 §2.2 notes) | **Cleared**, these languages only | M1a: English, and any other of these languages that has passed S5 |
 | LR-21 | **Moonshine v2 Small streaming**: English 224 MB, Spanish 122 MB, German, Japanese | Default on Low phones, from M2 | MIT | Same | **Cleared** | M2; M1a if S5 picks it as the main engine |
 | LR-22 | **Moonshine v2 Medium streaming**: English, 416 MB | English alternative | MIT | Same | **Cleared** | M1a, if S5 picks it |
-| LR-23 | **Parakeet TDT 0.6b v3**, int8 ONNX: encoder, decoder, joiner and tokens, 671 MB. Only an export made after the 14 December 2026 fix | Default on Mid and High phones | CC BY 4.0. One NVIDIA page, for the hosted version, names the "NVIDIA open model licence agreement" instead | Search extract of the card and NVIDIA's catalogue; restated in three repositories (research 06 §C.2 notes, log 11; 09 log 42) | **To verify** | M1a, if S5 picks it |
+| LR-23 | **Parakeet TDT 0.6b v3**, int8 ONNX: encoder, decoder, joiner and tokens, about 670 MB on disk. Only an export made after the 14 December 2026 fix | Default on Mid and High phones | CC BY 4.0. One NVIDIA page, for the hosted version, names the "NVIDIA open model licence agreement" instead | Search extract of the card and NVIDIA's catalogue; restated in three repositories (research 06 §C.2 notes, log 11; 09 log 42) | **To verify** | M1a, if S5 picks it |
 | LR-24 | **Whisper base and small**, int8 ONNX, 153–161 and 358–375 MB | Last resort for languages nothing else covers | MIT | Repository statement. The licence file read was whisper.cpp's, not OpenAI's for the weights | **To verify** | M2 |
 | LR-25 | **SenseVoiceSmall**, int8, 237 MB | Candidate for Cantonese, Korean, Japanese, Mandarin | None captured | Not verified (research 09 §8 item 5) | **To verify** | M2 |
 | LR-26 | **Nemotron 3.5 ASR Streaming 0.6b**, 475 or 627 MB (sources differ) | Experimental: Hindi, Turkish, Korean, Arabic | OpenMDW-1.1 | Repository statement; terms not read (research 06 §C.2) | **To verify** | M2 |
-| LR-27 | **Qwen3-ASR 0.6B**, about 1 GB | Optional, not planned | Apache-2.0 | Repository statement: §2.2 cites the licence file, but log 41 re-read only the README. Whether it covers the weights is not established (research 09) | **To verify** | None planned |
+| LR-27 | **Qwen3-ASR 0.6B**, about 1,000 MB | Optional, not planned | Apache-2.0 | Repository statement: §2.2 cites the licence file, but log 41 re-read only the README. Whether it covers the weights is not established (research 09) | **To verify** | None planned |
 
 **If Parakeet does not clear:** M1a can still ship English on Moonshine alone. From M2 the loss is large. Parakeet is the planned engine for 25 European languages, its fallback, Whisper, is not cleared either, and Moonshine covers neither French nor Portuguese. If no engine on the phone is cleared for those two, France and Brazil join at M2 only with first run saying that the language needs the user's own key or the phone's recogniser (D23).
 
@@ -99,7 +99,7 @@ Roles are owned by [`speech-pipeline.md`](speech-pipeline.md) §4.3. Sizes are f
 
 | Row | Component and artefact | Used for | Licence as reported | Standing | Status | First used |
 |---|---|---|---|---|---|---|
-| LR-30 | **Silero VAD**, ONNX, about 2 MB. Newest seen: v6.3 | Trimming, segments, ending hands-free sessions | MIT | File read; the model sits in that repository (research 06 log 17, 41; 09 §5.1) | **Cleared** | M1a |
+| LR-30 | **Silero VAD**, ONNX, about 2 MB. Newest seen: v6.3 | Trimming, segments, ending hands-free sessions | MIT | File read; the model sits in that repository (research 06 log 17, 41; 09 §5.1). It has no model card, so the documentation there is the proof (rule 1) | **Cleared** | M1a |
 | LR-31 | **Smart Turn v3.2**, int8, 8 MB | May lengthen the wait after an unfinished sentence | BSD-2-Clause | File read; cover for the weights not established (research 06 log 18) | **To verify** | Later |
 | LR-32 | **GTCRN** or **DPDFNet**, as packaged for sherpa-onnx | *Noisy place* | GTCRN: MIT. DPDFNet: none captured | GTCRN: file read (research 06 log 41), packaged weights unchecked. DPDFNet: not verified | **To verify** | M3 |
 | LR-33 | **VoxLock** | *Only my voice* (D14) | Apache-2.0 | Repository statement (research 09 §5.4) | **To verify** | Later |
@@ -119,7 +119,7 @@ No model has been chosen and none is cleared.
 | LR-41 | **SpeakoFlow Mini 0.8B**, a fine-tune of Qwen3.5-0.8B, 542 MB | None captured | Not verified | **To verify** |
 | LR-42 | **localflow-clean**, a fine-tune of Qwen3.5 0.8B, 351 MB | None captured | Not verified | **To verify** |
 | LR-43 | **Qwen3 0.6B** (343 MB) and **1.7B** (977 MB), LiteRT-LM files | "Typically Apache-2.0" | Not verified (research 06 §C.4) | **To verify** |
-| LR-44 | **Gemma 4 E2B**, LiteRT-LM file, 2.59 GB. The published files were replaced on 14 December 2026, so pin a revision | Reports disagree. Research 09 §2.2: Gemma terms. The red-team review: Apache-2.0, to be confirmed on the card | Not verified | **To verify**. Excluded if the card shows Google's own terms |
+| LR-44 | **Gemma 4 E2B**, LiteRT-LM file, 2,590 MB. The published files were replaced on 14 December 2026, so pin a revision | Reports disagree. Research 09 §2.2: Gemma terms. The red-team review: Apache-2.0, to be confirmed on the card | Not verified | **To verify**. Excluded if the card shows Google's own terms |
 
 Smaller general models such as SmolLM2 have no row: research 15 §4 advises against using any language model under 500M parameters for clean-up.
 
@@ -148,7 +148,7 @@ The research states no licence for any of these, so every row is **to verify**. 
 | LR-63 | **Google Play Billing** client | Pro | Named exception (below). Its terms are not in the research | S1 (billing pre-flight), then M1a |
 | LR-64 | **HTTP client** in `:core:net` | Model downloads from the mirror; remote engines | None chosen. Provider kits are not used: remote engines are plain HTTPS calls | M1a |
 | LR-65 | **Linear-time pattern matcher** | *Pattern* entries in Words | None chosen ([`text-pipeline.md`](text-pipeline.md) §16.4) | M2 |
-| LR-66 | **Passphrase key derivation** for encrypted exports | JT-SYNC-02 | None chosen ([`data-privacy-security.md`](data-privacy-security.md) §14) | M2 |
+| LR-66 | **Passphrase key derivation** for encrypted exports | Full export (JT-SYNC-02); a team pack publisher's signing key (JT-TEAM) | None chosen ([`data-privacy-security.md`](data-privacy-security.md) §14) | M2; signing key M3 |
 | LR-67 | **Glance** (1.2.0 stable), QR code library, Tasker plug-in library | Widget; sharing; automation | One sub-row each. Only Glance is named in the research | Widget and automation M3; QR M2 |
 | LR-68 | **Google Play asset delivery** client | Model delivery (JT-ENG-03, D9) | Named exception (below). Whether delivery needs a client library, and its terms, are not established | M1a, only if needed |
 | LR-69 | **Ed25519 signature** library | Signed team packs (JT-TEAM) | None chosen. Whether Android's own cryptography is enough is not established ([`data-privacy-security.md`](data-privacy-security.md) §14) | M3, only if needed |
@@ -156,7 +156,7 @@ The research states no licence for any of these, so every row is **to verify**. 
 **The Google exception list** is LR-63 and LR-68, and nothing else. A library is on it only if all of these hold:
 
 - The brief requires the Google service it reaches (D11 for billing, JT-ENG-03 and D9 for delivery) and there is no openly licensed way to use that service.
-- It is in the two store editions only, `play` and `offline`. If D1 opens the source, that source must also build without it.
+- It is in the main edition and the offline edition only. If D1 opens the source, that source must also build without it.
 - Its terms were read, archived and signed like any other row, and do not limit what a user may do with Just Talk.
 - It is listed on the licences screen as "Google's terms, not an open licence".
 
@@ -169,11 +169,11 @@ Android's own interfaces need no row, because we do not distribute them. The sam
 | Row | Component | Used for | What the row must hold | Status | First used |
 |---|---|---|---|---|---|
 | LR-70 | **Self-test and speed-test clips**, shipped in the app | JT-ENG-03 | Speaker's written consent to public distribution | **To verify**: not recorded yet | M1a |
-| LR-71 | **S5 clip set**, not shipped | JT-QA-01 | Speaker consent; the licence of any public recordings mixed in | **To verify** | Spikes |
-| LR-72 | **Text tables**: number and locale tables, common words, emoji names, script conversion, language identification, word segmentation | Formatter, Words, languages | Source and licence of each table; none chosen | **To verify** | M1a (English numbers); rest M2 |
-| LR-73 | **Number grammars**: WeTextProcessing, NeMo-text-processing | Optional, for more languages | Both reported Apache-2.0: repository statement (research 15 §3.8) | **To verify** | None planned |
+| LR-71 | **S5 clip set**, not shipped | JT-QA-01 | Speaker consent; the licence of any public recordings mixed in, and of the music clips, with and without singing | **To verify** | Spikes |
+| LR-72 | **Text tables**: number, unit and locale tables, common words, emoji names, script conversion, language identification, word segmentation | Formatter, Words, languages | Source and licence of each table; none chosen | **To verify** | M1a (English numbers and units); rest M2 |
+| LR-73 | **Number grammars**: WeTextProcessing, NeMo-text-processing | Optional, for Formatter languages after English | Both reported Apache-2.0: repository statement (research 15 §3.8) | **To verify** | None planned |
 | LR-74 | **Icons, silhouettes, sounds, haptic patterns** | Look and feel | Author, and assignment of rights to the publisher. Anything taken from a library gets its own row | **To verify** | M1a |
-| LR-75 | **Our own lists**: compatibility pack, kinds of app, meeting apps, finance apps known to refuse accessibility services | Insertion, App Rules, first run | Author and rights as LR-74, and where each fact came from. No list is copied from another project | **To verify** | M1b |
+| LR-75 | **Our own lists**: compatibility pack; kinds of app, among them banking, payment and password-manager apps; meeting apps; finance apps known to refuse accessibility services | Insertion, hiding the Bead, App Rules, first run | Author and rights as LR-74, and where each fact came from. No list is copied from another project | **To verify** | M1b |
 
 ## 4. Excluded
 
@@ -215,7 +215,7 @@ The register the build reads is one file, `licences/register.json`, with proofs 
   "component": "Parakeet TDT 0.6b v3",
   "kind": "model",
   "delivery": ["asset-pack", "mirror"],
-  "editions": ["play"],
+  "editions": ["play", "offline"],
   "artefacts": [{ "name": "encoder", "bytes": 0, "sha256": "‹hash›" }],
   "source": "‹publisher address at a fixed revision›",
   "licence": "CC-BY-4.0",
@@ -227,7 +227,7 @@ The register the build reads is one file, `licences/register.json`, with proofs 
 }
 ```
 
-- `kind`: `library` · `model` · `font` · `data` · `artwork`. `delivery`, one or more of: `in-app` · `asset-pack` · `mirror`. `editions`: `play` · `offline`.
+- `kind`: `library` · `model` · `font` · `data` · `artwork`. `delivery`, one or more of: `in-app` · `asset-pack` · `mirror`. `editions`: `play` (main edition) · `offline` (offline edition).
 - Row ids are permanent and never reused. Sub-rows are `LR-11.1`, `LR-11.2` and so on.
 - **The proof is a stored copy, not a link.** Pages change, and upstream model files have been replaced without notice (research 15 §3.4).
 - **Withdrawal.** If a shipped component turns out not to be allowed, the mirror stops serving it that day and an update without it goes to every Play track that carries it. The update removes it from the manifest, names the replacement engine and says so in the changelog (JT-ENG-05). How fast an asset pack already on Google Play can be withdrawn is not established.
@@ -250,9 +250,9 @@ Pull requests report failures. **Any build uploaded to a Play track stops on the
 | LR-C8 | A name or hash on the excluded list appears anywhere in the package or manifest | Add a TEN VAD file |
 | LR-C9 | The rows on the generated screen are not exactly the rows used by this edition | Hide one row |
 
-**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the `play` and `offline` editions; `own-work` for our own recordings, lists and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
+**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the main edition and the offline edition; `own-work` for our own recordings, lists and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
 
-The two editions differ: the `offline` build has no rows for components it does not contain. It contains the Billing client only if a purchase works without the internet permission (D9).
+The two editions differ: the offline edition has no rows for components it does not contain. It contains the Billing client only if a purchase works without the internet permission (D9).
 
 ### 6.1 The "Licences and credits" screen
 
@@ -285,13 +285,13 @@ This is the work of S13(c). Each step ends in signed rows. Model cards must be o
 | # | Rows | Do | Done when |
 |---|---|---|---|
 | 1 | LR-23 | Open the publisher's card at the revision of the chosen file. Settle CC BY 4.0 against the "NVIDIA open model licence agreement". Copy the requested credit and the 25 languages. Establish who made the export and that it postdates the fix | One licence, one credit line, one change note. If unsettled when S5 reports, M1a ships on Moonshine |
-| 2 | LR-20 to LR-22 | Read the licence again at the pinned version and archive the publisher's model card or page. Match each file to the MIT list, not the Community License list. Find out who made the sherpa-onnx packages | Every file in the manifest is on the MIT side |
+| 2 | LR-20 to LR-22 | Read the licence again at the pinned version and archive the publisher's model card (rule 1). Match each file to the MIT list, not the Community License list. Find out who made the sherpa-onnx packages | Every file in the manifest is on the MIT side |
 | 3 | LR-10, LR-11; LR-12 or LR-13 if S5 needs one | Pick the tag and build speech only. List every linked library from the build itself, not from documentation. Read each licence and any NOTICE | LR-C5 passes and every sub-row is signed |
-| 4 | LR-30 | Pin the version; read the licence and archive the publisher's model page at that version | Signed |
+| 4 | LR-30 | Pin the version; read the licence and archive the publisher's documentation beside the file at that version | Signed |
 | 5 | LR-60 | Choose the encryption approach with the owner of `data-privacy-security.md`; read its licence and those of what it links to. The fallback named there, encrypting the text columns ourselves, needs no row if it uses only Android's own cryptography | Signed, or no component needed |
 | 6 | LR-50 to LR-53 | Read each family's licence file; record its version, copyright lines and reserved names; decide whether to subset | Four signed rows |
 | 7 | LR-61 to LR-64, LR-68 | Generate the dependency list from the release build, including indirect ones. Read the Billing terms first, because S1 uploads that library. Establish whether asset delivery needs a client library | LR-C1 passes; the exceptions meet the four conditions in §3.6 |
-| 8 | LR-70, LR-72, LR-74 | Consent forms for shipped clips; a source for the English number tables; authorship records for icons and sounds | Signed |
+| 8 | LR-70, LR-72, LR-74 | Consent forms for shipped clips; a source for the English number and unit tables; authorship records for icons and sounds | Signed |
 | 9 | LR-34 | Only if S5 chooses an engine that writes no punctuation | Signed or dropped |
 | 10 | All | Build the nine checks and the generated screen | Each planted fault fails the build |
 

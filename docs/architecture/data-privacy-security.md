@@ -50,7 +50,7 @@ Everything is in app-private storage. "App" means code running as Just Talk; "yo
 | Audio being recorded | Journal folder, one per session | Yes, one key per session | Until the session closes; the file then becomes the History audio | App |
 | History audio | Files; one row per stretch | Yes, one key per recording | 7 days, inside a 1,000 MB † budget (100–20,000 †); a week at half an hour a day is about 400 MB raw | App, you ‡ |
 | Original, result, edits, doubtful words | Database | Yes | Until deleted | App, you ‡ |
-| Cancelled sessions; the audio of a take with sound but no words (*No words found*); deleted dictations and notes (*Recently deleted*, §11) | As above | Yes | 24 hours | App, you ‡ |
+| Cancelled sessions; the audio of a take in which no words were found; deleted dictations and notes (*Recently deleted*, §11) | As above | Yes | 24 hours († for a take without words) | App, you ‡ |
 | Receipts and exact text requests | Database | Yes | With their dictation | App, you ‡ |
 | Access log, egress ledger (no words) | Database | Yes | 30 days (7–90 †) | App, you ‡ |
 | Notes | Database | Yes | Until deleted. The managed key *Notes off* (M3) hides them and keeps them for export | App, you ‡ |
@@ -235,7 +235,7 @@ The source for the in-app disclosure, the store listing, the Play declaration an
 | U8 | Use names or text near the box to spell and to choose a Mode; tell a language model on this phone the kind of app | Context, on this phone | Node read | Off; offered once (M2) | `disc.names` |
 | U9 | Send Context with a dictation | Context | Node or caret read | Off, per app (M2) | `disc.share` |
 | U10 | Edit by voice, Ask, or a Mode, on a selection | Context: the selection | Read, then commit on Apply | At your command (M2) | The card names the destination |
-| U11 | Website rules | Context: host | Node read in browsers you tick | Off (M2) | `disc.web` |
+| U11 | Website rules | Context: the page address, host only | Node read in browsers you tick | Off (M2) | `disc.web` |
 | U12 | Learn from corrections | Learning window | Caret callbacks, one read | Off (M2) | `disc.learn` |
 | U13 | Live typing | Landing check | Read, delete, commit | Off (M2) | On switching on |
 | U14 | Press send | Nothing | Editor action | Off, per app and Mode (M2) | `disc.send` |

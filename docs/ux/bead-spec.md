@@ -13,7 +13,7 @@ The Bead needs Android 13 or later. Everything here ships in M1b unless marked M
 | **[source]** | Verified at source: the research read the platform code. |
 | **[vendor]** | Vendor documentation. |
 | **[spike]** | To prove in a spike (§20 says which). |
-| **†** | A value chosen here because the brief gives none. Tune it in testing. |
+| **†** | A value to tune in testing: the brief marks it so, or gives none and it was chosen here. |
 
 No mark: from the brief. Nothing was tested on a device. Sizes are in dp. "Dock side" is the screen edge the Bead rests on; "centre side" is the other way.
 
@@ -36,6 +36,7 @@ Owned elsewhere: build geometry, edges, springs and haptic constants in [`design
 | Resting Bead (every look except Listening) | 56 default, 28–96 | 8 from the edge, or further in where the back gesture starts (§11). |
 | Listening Bead | 76 (1.36 × resting size, and at least 12 larger) | 6 from the edge. Grows away from the nearest obstacle in §11. |
 | Touch box | Visible size, never under 48 × 48 | Shifts to the centre side if the edge would clip it. |
+| Ready, shrunk by *When idle* (§10) | 28 | Its touch box does not change. |
 | Tab | 16 × 56, centre-side corners radius 10, with a 3 × 20 bar | Touch box 48 × 56. |
 | Mode chip (M2) | 32 high in a 48 touch box | 8 above the Bead's touch box, flush with its dock side. Its own touch box extends upward. |
 | More button, Accessible set-up only | 48 | Beside the Ready Bead, 8 from its touch box on the centre side. It opens More without opening the microphone. It stays on screen while Working, so that "Start the next one" is in reach (M2). |
@@ -162,12 +163,14 @@ stateDiagram-v2
     Needs --> Rest: answered or folded
 ```
 
-The table is complete; the diagram shows the main paths. "Session" is the text box's editing session, "dictation" is ours. "Rest" is Ready, Tab or Hidden, whichever §10 gives. "Any Listening" includes Still there? Transitions are numbered B1 to B61 so that they are not confused with the brief's tests T1 to T13. The numbers are fixed names, not an order.
+The table is complete; the diagram shows the main paths. "Session" is the text box's editing session, "dictation" is ours. "Rest" is Ready, Tab or Hidden, whichever §10 gives. "Any Listening" includes Still there? Transitions are numbered B1 to B63 so that they are not confused with the brief's tests T1 to T13. The numbers are fixed names, not an order.
 
 | # | From | Event and guard | To | Side effects | Signal (§13) |
 |---|---|---|---|---|---|
 | B1 | Hidden | §10 gives Ready or Tab | Ready, Tab | The starter model loads, and the default one in apps where you dictated recently (JT-CAP-01) | — |
 | B2 | Rest | §10 changes | Rest | Gone within 150 ms of the session ending | — |
+| B62 | Ready | *When idle* is Shrink or Tab, and 4 s† pass without a touch | Ready, Tab | Shrink: Ready is drawn at 28. Tab: it folds to the edge | — |
+| B63 | Ready or Tab, after B62 | Touch on the Bead, or a dictation started another way | Touched · Starting | The full shape comes back | — |
 | B3 | Rest, Done, Cancelled | Touch down | Touched | Open strip closes; its actions stay in More | — |
 | B4 | Touched | Leaves slop before 100 ms | Dragging | Hide… target opens | `grab` |
 | B5 | Touched | Lifts inside slop before 100 ms | Starting | As B6, at the lift | `tick` |
@@ -183,7 +186,7 @@ The table is complete; the diagram shows the main paths. "Session" is the text b
 | B13 | Listening (hold) | Released on Keep listening | Listening (hands-free) | As B12 | `two ticks` |
 | B14 | Listening (hold) | Released on Cancel | Cancelled, or Cancel it? after 1 min | As B21, B22 | `close` |
 | B15 | Listening (hold) | Released anywhere else | Working | Recorder stops | `close` |
-| B16 | Listening (hands-free) | Done, "stop listening" (or the phrase set for that language), auto-finish, the start key or the tile | Working | Recorder stops | `close` |
+| B16 | Listening (hands-free) | Done, "stop listening" (or the phrase set for that language) where an engine on the phone covers the language, auto-finish, the start key or the tile | Working | Recorder stops | `close` |
 | B17 | Listening (hands-free) | 8 s with no speech since the start | Still there? | 3 s† countdown on the second row | `tick` each second |
 | B18 | Still there? | Speech, or a touch on the pill | Listening (hands-free) | Countdown goes | — |
 | B19 | Still there? | Countdown ends | Cancelled | As B21 | `close` |
@@ -204,8 +207,8 @@ The table is complete; the diagram shows the main paths. "Session" is the text b
 | B57 | Working | Held to *T* on the Bead, or "Start the next one" in the accessibility actions or, in the Accessible set-up, under More; no other dictation waiting (M2) | Starting | As B6, but only at *T*, because a shorter touch is a cancel. The last dictation goes on behind the new one (below) | `tick` |
 | B33 | Working | 2 s on a remote engine, on-device text ready | Working | Strip: "Use the on-device result now". It inserts the phone's own text at Tidy, whatever the Mode | — |
 | B34 | Working | Remote engine fails, or Rewrite passes its time limit (JT-ENG-02) | Working | The on-device result or the Tidy text is used; the Undo strip says so. A late Rewrite waits in History | — |
-| B35 | Working | No words found: there was no sound · there was sound | Rest · Rest, strip open | Ends silently · Strip: "No words found". The audio is kept in History | — |
-| B60 | Rest, after "No words found" | Try again | Working | The kept audio is recognised again† | `tick` |
+| B35 | Working | No words, and nobody spoke · no words, but sound was heard | Rest · Rest, strip open | Ends silently · Strip: "No words found". The audio is kept 24 h†. The session has no outcome and counts in no figure | — |
+| B60 | Rest, after "No words found" | Try again | Working | The kept audio is recognised once more | `tick` |
 | B36 | Working | Text ready, and review is on, or a Mode or rule presses send (M2) | Review | "Ready to insert" card; nothing written yet | — |
 | B58 | Review, Needs you: Kept | Keep talking | Starting | New audio joins the same dictation | — |
 | B37 | Review | Insert, or its time runs out · Cancel | Working · as B21, B22 | Then B38. Send is pressed only after *Inserted* | `tick` |
@@ -232,7 +235,7 @@ The table is complete; the diagram shows the main paths. "Session" is the text b
 - **Blocked before speaking.** If the microphone or model is known to be unavailable when a text box gains focus, the Bead shows Needs you without a card. A tap opens it.
 - **A card or sheet the user opened** (More, Fix, Mode and language, Hide, Move) closes on Close or an outside touch and changes no state.
 - **When the session ends,** a Done or Cancelled strip goes with it. An unfinished dictation and an unanswered *Kept* card stay. If the Bead must hide while Working (§10 rows 1–3), the work goes on, the text is *Kept*, and the card opens when the Bead may show again.
-- **Two dictations at once** (M2, B57). One waits at most. Results go in in order, each to the text box it started in. The Bead shows the newer dictation, and a tap cancels that one†. While the microphone is open the older one opens nothing and gives no signal; if it ended as anything but *Inserted*, its strip or card opens when the microphone closes†. Undo and More act on the latest one that finished. Earlier ones are in History.
+- **Two dictations at once** (M2, B57). Waiting for Done does the same as the hold, so there is no visible control for this outside the Accessible set-up. One dictation waits at most. Results go in in order, each to the text box it started in. The Bead shows the newer dictation, and a tap cancels that one†. While the microphone is open the older one opens nothing and gives no signal; if it ended as anything but *Inserted*, its strip or card opens when the microphone closes†. Undo and More act on the latest one that finished. Earlier ones are in History.
 
 ## 7. The hold callout
 
@@ -292,7 +295,7 @@ Strips and cards are two sizes of one component (brief §6.5). Every card and ha
 2. A card ends 8 above the caret line and the text it is about; if it does not fit there, it starts 8 below them, over the keyboard.
 3. If it fits nowhere, it cuts the user's text to 4 lines, then 2, and "Show all" opens a half-sheet.
 4. A **half-sheet** holds what the user types into, scrolls, browses or picks from a longer list. One that is only tapped or scrolled, such as Mode and language, Hide or a long answer, is an overlay like the rest: it never takes focus from the text box, and closes with Close or a tap outside, not with Back. One that is typed in, such as Notes, or History with its search, takes focus and also closes with Back; the dictation stays bound to the text box it started in.
-5. One panel or sheet at a time. A strip or card has the Bead visible beside it.
+5. One panel or sheet at a time. A strip or card has the Bead visible beside it, except "Is this your own screen?", which opens while the Bead is hidden.
 
 | Panel | Size | Opens | Content, in order | Milestone |
 |---|---|---|---|---|
@@ -308,14 +311,14 @@ Strips and cards are two sizes of one component (brief §6.5). Every card and ha
 | **Insert here?** | Card | B42 | The Kept card, with the question as its title | M1b |
 | **Needs you** | Card | B10, B27, B43 | What is wrong · one sentence, which says whether anything was recorded · one main button · at most one text button. Causes: copy.md §4.10 | M1b |
 | **Dictate here?** | Card | First tap where §10 row 11 applies | "‹App› asks keyboards not to learn from this text box" · "Dictations here stay out of History" · Dictate here · Not in this app | M1b |
-| **Is this your own screen?** | Card | After another display is connected (§10 row 3): at once† if that paused a dictation, else at the next text box† | Yes · No. Yes shows the Bead there and carries on a dictation the display had paused. Without a Yes the Bead stays hidden and the words are kept. The answer is remembered for that display if Android lets Just Talk recognise it again **[spike]**; if not, the question comes each time | M1b |
+| **Is this your own screen?** | Card | By itself, the one exception in brief §6.5, after another display is connected (§10 row 3): at once† if that paused a dictation, else at the next text box† | Yes · No. Yes shows the Bead there and carries on a dictation the display had paused. No, or no answer: the Bead stays hidden there and the words are kept. While the question is open, a new start from the tile, a key or automation asks it first. The answer is remembered for that display if Android lets Just Talk recognise it again **[spike]**; if not, the question comes each time | M1b |
 | **Ready to insert** | Card | B36 | The app's name · the text, with a switch between original and tidied · Insert, or "Insert and press send" where a Mode or rule presses send · Keep talking · Cancel · a countdown (setting: 0.5–5 s or none; at least 2 s† where send is pressed). It waits for the user if a screen reader is running†. Off by default | M2 |
-| **More, after a result** | Card | More on the Undo strip | The text with removed words struck through, tap to restore · Original · Copy. From M2 it is the full **Fix** card, which adds: Try another Mode or language (naming Clear if a correction was left unresolved, brief §7.3); doubtful words underlined, where the phone or engine chain can mark them; tapping one offers hear it, alternatives, say it again, spell it, "Always write it this way" (JT-FIX) | M1b, M2 |
+| **More, after a result** | Card | More on the Undo strip | The text with removed words struck through, tap to restore · Original · Copy · from M2, Try another Mode or language (naming Clear if a correction was left unresolved, brief §7.3). From M2 it is the full **Fix** card, with doubtful words underlined where the phone or engine chain can mark them; tapping one offers hear it, alternatives, say it again, spell it, "Always write it this way" (JT-FIX) | M1b, M2 |
 | **Edit** | Card | Edit by voice, after the spoken change (JT-EDIT) | Before · After · Apply · Try again · Cancel · "Always do this". Before an engine's first use it names where the selection goes (JT-EDIT-04) | M2 |
 | **Ask** | Card, or a half-sheet for a long answer | Ask, after the spoken question | The answer · Insert · Copy · Dismiss. Names the destination as Edit does | M2 |
 | **Mode and language** | Half-sheet | Mode chip, More | Up to five pinned Modes, remote ones marked with the pip · up to three languages and Auto · This once, While I'm here, Always here | M2 |
 | **More** | Card | More on the pill, the More button beside Ready, accessibility action | First, the last result's actions: Undo, Original, Try another Mode, Copy, Recover (a dictation dropped by opening More does not clear them) · Start the next one, while Working, in the Accessible set-up (M2) · Mode and language · Insert last · Edit by voice · Ask · Notes · History · Hide… · Move… · Settings for this app. Items not yet shipped are absent | M1b |
-| **Hide** | Half-sheet | Hide… target, More | For an hour · In this app (hidden there until the user brings it back) · Until I turn it back on · ways to bring it back · "Other lengths in Settings". Acts on the first tap, or when a paused dictation ends. From M2, after three temporary hides in one app: "Always hide here?" (JT-MODE-08) | M1b |
+| **Hide** | Half-sheet | Hide… target, More | For an hour · In this app (hidden there until the user brings it back) · Until I turn it back on · ways to bring it back · "Other lengths in Settings". Acts on the first tap, or when a paused dictation ends. From M2, after three temporary hides in one app: "Always hide here?" (JT-MODE-08); a yes writes an App Rule | M1b |
 | **Move** | Card | More, accessibility action | Left edge · Right edge · Up · Down (steps: accessibility.md §3.3). From M2: Keep it here in this app | M1b |
 | **Keep the Bead here?** | Strip | Third drag from the same spot in one app (JT-MODE-08) | "Keep the Bead here in this app?" · Yes · Not now · Never ask. No answer counts as Not now | M2 |
 
@@ -338,28 +341,29 @@ The first match from the top wins, and is the reason Health and the tile report 
 | 2 | Masked password or one-time-code text box | Hidden, nothing saved | No |
 | 3 | Another display is connected, and the user has not said it is their own screen ("Presenting") | Hidden; asks (§9) | Yes |
 | 4 | A dictation is unfinished (recording, paused, Working or in Review), or a Kept card is unanswered | Stays as it is | — |
-| 5 | The user hid it, for a time or until turned back on, or paused Just Talk (JT-PRIV-08) | Hidden | Ways back: brief §6.2 |
-| 6 | A rule hides it here (In this app; "Presenting" in a meeting app; for privacy, any banking, payment or password-manager app, where nothing is read and History keeps nothing; from M2 "use the Just Talk keyboard here"), or the Just Talk keyboard is the current keyboard† | Hidden | Yes; the privacy rule from M2 |
-| 7 | "Only in apps I choose", and this is not one | Hidden | Yes |
+| 5 | The user hid it, for a time or until turned back on, or paused Just Talk (JT-PRIV-08) | Hidden | Ways back: brief §6.2, and from M2 a shake (below) |
+| 6 | "In this app" was chosen on the Hide sheet; a rule hides it here ("Presenting" in a meeting app; for privacy, any banking, payment or password-manager app, where the accessibility service reads nothing and History keeps nothing; from M2 "Always hide here" and "use the Just Talk keyboard here"); or the Just Talk keyboard is the current keyboard† | Hidden | Yes; the privacy rule from M2 |
+| 7 | "Only in apps I choose" (a plain list; App Rules take it over in M2), and this is not one | Hidden | Yes |
 | 8 | "Only when I call it", and nobody has | Hidden | Yes |
 | 9 | No editing session | Hidden | — |
 | 10 | Full-screen video, camera, game, or the notification shade without a focused reply | Hidden, best effort **[spike]** | From M2 |
 | 11 | The text box asks keyboards not to learn, and this app has not been answered yet | Tab; the first tap asks once instead of recording (§9). A yes moves on to the rows below, and stays out of History by default | Yes |
 | 12 | Session active, keyboard dismissed, no hardware keyboard in use | Tab | Yes |
 | 13 | Search, address, number or phone text box | Tab | From M2 |
-| 14 | "Rest as a tab" is on (off by default) | Tab, until touched or until a dictation starts | Yes |
+| 14 | *When idle* is Shrink or Tab (default: Stay), and the Bead has been idle for 4 s† (B62) | Shrink: Ready at its smallest size. Tab: the tab | Yes |
 | 15 | Anything else, inline notification replies included | Ready | Yes |
 
 - **Signals.** The session comes from the input-method callbacks given to accessibility services on Android 13 and later **[source]**, backed up by focus events; the keyboard from the window list **[vendor]** (research 08 §1.1–1.2). How to recognise a one-time-code box, a box that asks keyboards not to learn, or a hardware keyboard in use is not established **[spike]**.
 - **Timing.** Shown within 200 ms†. A gap of up to 100 ms† between two text boxes does not hide it. Removal, fade included, ends within 150 ms.
-- **"Presenting"** (rows 3 and 6) is one switch in M1b, with a shipped list of meeting apps; editing it comes with Modes (M2). It covers any other display until the user answers, with no exception for tablets, desktop modes or monitors. Just Talk cannot detect a screen share.
+- **"Presenting"** (rows 3 and 6) is one switch in M1b, with a shipped list of meeting apps; editing it comes with Modes (M2). It covers any other display until the user answers. Desktop modes and monitors count as another display; a tablet's own screen does not. Just Talk cannot detect a screen share.
 - **Calling it** (row 8) with Bring back, from the tile's panel, a notification or the app shortcut, shows Ready until the session ends. A tap on the tile starts a dictation at once.
+- **Shake to bring back** (M2, off by default, only on phones with the sensor) does what Bring back does.
 - **Out of reach.** Text boxes inside a keyboard's own window have no session (research 14 §2.3), so no Bead. Hiding the Bead does not satisfy a banking app; Bank mode is what the product offers there (JT-REL-09).
 - ***Bead is off*** is not a state: with the service off, by Bank mode or by the phone, nothing can be drawn (brief §10.2).
 
 ## 11. Where it sits (JT-BEAD-04)
 
-**Stored position:** side, plus height as a fraction of the safe area, for each display, posture and orientation. A plain drag writes it. A per-app position (M2) exists only after "Keep it here in this app" and is listed in that app's rule.
+**Stored position:** side, plus height as a fraction of the safe area, for each display and orientation, and from M3 for each fold posture. A plain drag writes it. A per-app position (M2) exists only after "Keep it here in this app" and is listed in that app's rule.
 
 **Never dragged:** the trailing edge of the interface language, 8 above the text box if that rests on the keyboard, else 8 above the keyboard, else half way up.
 
@@ -420,7 +424,7 @@ Haptics are on by default. The four sounds are off by default and come on by the
 
 | Moment | Shape and glyph | Signal | Spoken, with a screen reader |
 |---|---|---|---|
-| Appears, hides or becomes a tab by itself | Ready, tab | none | "Just Talk ready" the first three times the Bead appears; after that, nothing |
+| Appears, hides, shrinks or becomes a tab by itself | Ready, tab | none | "Just Talk ready" the first three times the Bead appears; after that, nothing |
 | Press accepted | Bead presses in to 94% | `tick` | nothing |
 | Start refused | No change, Refused strip | `refuse` | "Still writing the last one" or "You are in a call" |
 | Microphone opens | Scallop, larger, hue | none | nothing |
@@ -474,7 +478,7 @@ Springs are Material's expressive set **[source]** (research 10 §B.3), named as
 
 | Movement | Spring: damping / stiffness | About | Reduced motion |
 |---|---|---|---|
-| Appear; size step; change of look; Ready ↔ tab; pill opens | `spatial.fast` 0.6 / 800 | 210 ms | Size: cut. Shape: cross-fade, at most 100 ms |
+| Appear; size step; change of look; Ready ↔ tab or its smallest size; pill opens | `spatial.fast` 0.6 / 800 | 210 ms | Size: cut. Shape: cross-fade, at most 100 ms |
 | Strip or card opens; drop to the edge; avoidance glide | `spatial.default` 0.8 / 380 | 190 ms | Fade in at the new place |
 | Half-sheet opens | `spatial.slow` 0.8 / 200 | 270 ms | Fade in place |
 | Neutral colours and opacity | `effects.default` 1.0 / 1600 | 150 ms | Same |
@@ -506,7 +510,7 @@ Springs are Material's expressive set **[source]** (research 10 §B.3), named as
 
 | May change | May not change |
 |---|---|
-| Size 28–96, idle opacity 20–100%, side, dock style, Rest as a tab | The 48 touch box; the 3:1 edge |
+| Size 28–96, idle opacity 20–100%, side, dock style, *When idle* | The 48 touch box; the 3:1 edge |
 | Skin: colours, silhouettes, glyphs, meter style, order of Pause, More and chip | Five looks and their meaning; one microphone hue, used for nothing else |
 | *T*, forgiving press, no-speech, silence, auto-finish and review times | The 100 ms press rule; 500 ms before a second press; targets act only on release; review before a press of send |
 | What tap, hold and the optional gestures do | Drag to move; Cancel and Done and their places; one way to start |
@@ -536,6 +540,7 @@ The brief's T3, T6 and T9 are also measured on this control.
 | JT-BEAD-03/A1 | Each row of §10, alone and with every later row true, gives its own result and reason. |
 | JT-BEAD-03/A2 | Gone within 150 ms of the session ending; no flicker when focus moves between two text boxes within 100 ms. |
 | JT-BEAD-03/A3 | In a dictation started from the Bead, the recorder never runs with neither Bead nor pill on screen. |
+| JT-BEAD-03/A4 | With *When idle* on Shrink or Tab, the Bead takes that form 4 s† after the last touch; on Stay it never does. The shrunk Bead's touch box is as large as before. One tap on either form brings the full shape back and starts a dictation. |
 | JT-BEAD-04/A1 | In the 50 test apps, where positions are exposed, the resting Bead never overlaps the caret line, the keyboard, the send button or the back-gesture zone, by S16's pass lines. |
 | JT-BEAD-04/A2 | Avoidance never changes sides or moves the Bead under a finger, and always returns it. |
 | JT-BEAD-04/A3 | At sizes 28, 56 and 96, on both sides, the Bead's box lies inside Done's touch box, and on a screen 320 wide no part of the callout is clipped or covers another. |

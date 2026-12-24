@@ -1,4 +1,4 @@
-# 0008. Tidy is rules, and cannot add a word
+# 0008. Tidy is rules, and cannot write a word you did not say
 
 - **Status:** Proposed (draft for review); the owner decides D19
 - **Owner document:** [design brief](../../00-design-brief.md) §7.3 (JT-TXT), T10
@@ -27,8 +27,8 @@ Those rules had none for corrections; what Tidy's adds is unmeasured. On phones,
 
 ## Consequences
 
-- "Tidy cannot write a word" becomes testable.
-- Free-form changes of mind stay as spoken; *Try another Mode › Clear* is offered. Copy never says Tidy "fixes your corrections".
+- "Tidy cannot write a word you did not say" becomes testable (T10).
+- Free-form changes of mind stay as spoken; *Try another Mode › Clear* is offered from M2. Copy never says Tidy "fixes your corrections".
 - Each language needs its own rules: English from M1a, five more with M2 (brief §9).
 
 ## Revisit when

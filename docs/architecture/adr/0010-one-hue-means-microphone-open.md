@@ -21,7 +21,7 @@ Rules and numbers: [design language](../../design/design-language.md) and [Modes
 ## Consequences
 
 - Hue on a live screen means the microphone is open, which a frame-capture test can check against the recorder.
-- Done, *Check it* and problems need their own outlines and glyphs on the Bead, since colour cannot tell them apart. Mint and Raspberry stay inside the app.
+- Done and problems need their own outlines on the Bead, and *Check it* its own glyph, since colour cannot tell them apart. Mint and Raspberry stay inside the app.
 - Beacon has only 2.9:1 contrast on Porcelain `#F7F7F5`, below the 3:1 required, so the Bead always wears a two-tone edge.
 - Skins that follow the wallpaper may not take the microphone colour from it.
 

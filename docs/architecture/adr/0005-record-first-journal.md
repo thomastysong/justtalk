@@ -6,7 +6,7 @@
 
 ## Context
 
-A dictation can lose its engine, its network, its text box or its whole process halfway. Android 17 limits app memory **[vendor]** (research 08 §7.3), and a force stop ends everything at once, including accessibility access **[source]** (research 08 §7.1). Without a recording, everything must be said again.
+A dictation can lose its engine, its network, its microphone, its text box or its whole process halfway. Android 17 limits app memory **[vendor]** (research 08 §7.3), and a force stop ends everything at once, including accessibility access **[source]** (research 08 §7.1). Without a recording, everything must be said again.
 
 ## Decision
 
@@ -20,7 +20,7 @@ Format, encryption and flush interval (0.5 s, a starting value): [speech pipelin
 
 ## Consequences
 
-- One mechanism serves crash recovery, engine restart, provider failure and re-running with another engine.
+- One mechanism serves crash recovery, engine restart, provider failure, re-running with another engine, and *Try again* after "No words found" (audio kept 24 hours, a starting value).
 - No session length limit is needed. Capture stops, and keeps what it has, when storage runs low (JT-CAP-04).
 - Audio touches storage even with "keep nothing" on. The privacy copy must say so.
 - The battery and latency cost of continuous sealing and flushing is not established.

@@ -13,14 +13,14 @@ A Bead press happens while no Just Talk screen is visible. From Android 14 an or
 1. At the press, the accessibility service promotes itself to a foreground service of type `microphone`. It stays one until the outcome, pauses included. The recorder is open only while listening.
 2. A separate, short service captures for the Just Talk keyboard and for dictation inside the app.
 3. Neither is in the foreground between dictations.
-4. If a phone refuses the start, the Bead opens a small capture screen and Health names the phone. Where S3 clears one, a transparent start replaces it.
+4. If a phone refuses the start, the Bead opens a small capture screen straight away, the first time too, and Health names the phone. Where S3 clears one, a transparent start replaces it.
 
 Start paths: [Android integration](../android-integration.md) §6.
 
 ## Consequences
 
 - The capture screen takes focus, so that dictation may end in "Insert here?".
-- Each session shows a notification, silent and minimal.
+- Each session shows a notification, silent and minimal. No standing notification starts a dictation.
 - Google Play wants a declaration and a video for the microphone type **[vendor]** (research 08 §6.3).
 
 ## Revisit when

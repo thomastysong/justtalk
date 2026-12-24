@@ -24,7 +24,7 @@ One ladder; the Bead starts at rung 2. Detail: [insertion engine](../insertion-e
 
 - Fetch the connection again for every write and test it for null. A stale one gives "works for the first message only".
 - Read off the main thread; a read can block for 2 seconds **[source]** (research 14 §2.2).
-- On the Bead path, a box marked accessibility-sensitive gets no write in banking and payment apps; elsewhere one, ending *Check it* (JT-INS-01).
+- On the Bead path, a box marked accessibility-sensitive gets no write in banking, payment and password-manager apps; elsewhere one, ending *Check it* (JT-INS-01). The Just Talk keyboard cannot see the mark.
 - Moving down a rung follows [0004](0004-three-insertion-outcomes.md).
 
 ## Consequences

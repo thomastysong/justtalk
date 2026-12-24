@@ -32,7 +32,7 @@ Two processes. [Overview](../overview.md) §2 and §6 own the interface.
 
 - **S5**, on S4's phones: killing the engine process disturbs the overlay or keyboard on any main maker.
 - **S5** on Android 17: the memory limiter counts both processes together, so the split does not protect the Bead. How it counts is not established.
-- **S5:** Android kills the engine process first during a session, or hand-over breaks T4 (under 0.6 s from release to text at p50).
+- **S5:** Android kills the engine process first during a session, or hand-over breaks T4 (under 0.6 s from release to text at p50, with the model loaded).
 
 ## Alternatives considered
 

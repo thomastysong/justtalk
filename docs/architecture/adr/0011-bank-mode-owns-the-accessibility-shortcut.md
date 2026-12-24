@@ -13,7 +13,7 @@ Some banking apps reportedly refuse to run while any accessibility service is on
 1. The shortcut turns Just Talk on and off. It is not a dictation trigger, nor in the bindings list.
 2. The manifest never sets `flagRequestAccessibilityButton`, and the target API level is never below 30. The build checks both.
 3. Bank mode calls `disableSelf()` in one tap, from the tile's panel, an app shortcut, Health or the App Rule card. *Open ‹your bank› without Just Talk* opens the bank once the service is off.
-4. Just Talk offers the shortcut when Bank mode is first used, in the "Bead is off" guide and in Health, not in first run (JT-ONB-05). Without it, a guided path in Settings leads back.
+4. Just Talk offers the shortcut when Bank mode is first used, in the "Bead is off" guide and in Health, not in first run (JT-ONB-05). Without it, a tap on the tile or a guided path in Settings leads back.
 5. First run names any finance app known to refuse such services, states the limits below, and recommends the keyboard.
 
 Sequence: [Android integration](../android-integration.md) §3.4.

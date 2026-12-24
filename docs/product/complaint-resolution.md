@@ -25,7 +25,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | [C-07](#c-07--a-surprise-word-limit-and-a-price-many-find-too-high) | A surprise word limit, and a price many find too high | Dictation on the phone is free and unmetered, and what ships free stays free. A price or a limit changes only after 30 days' notice in the app. The price itself is undecided | **Reduced** | M1a, purchases M3 |
 | [C-08](#c-08--wrong-language-mixed-speech-weak-regional-languages) | Wrong language, mixed speech, weak regional languages | You choose the languages it may detect, switch from the Bead, and see which engine handles each | **Reduced** | M2 |
 | [C-09](#c-09--banking-and-payment-apps-refuse-to-run) | Banking and payment apps refuse to run | Bank mode: one tap switches Just Talk's service off, and a shortcut you set up once is meant to bring it back | **Reduced** | M1b |
-| [C-10](#c-10--the-bubble-is-in-the-way-and-cannot-be-limited-to-chosen-apps) | The bubble is in the way and cannot be limited to chosen apps | It stays where you put it, slides off the caret where the app says where that is, hides for as long as you say, and from M2 follows a rule per app | **Reduced** | M1b, M2 per app |
+| [C-10](#c-10--the-bubble-is-in-the-way-and-cannot-be-limited-to-chosen-apps) | The bubble is in the way and cannot be limited to chosen apps | It stays where you put it, slides off the caret where the app says where that is, and hides for as long as you say. You can limit it to the apps you pick, and from M2 each app can have its own rule | **Reduced** | M1b, M2 per app |
 | [C-11](#c-11--one-trigger-no-keyboard) | One trigger, no keyboard | A voice keyboard first, then the Bead, a tile, and keys on an external keyboard | **Reduced** | M1a keyboard, M1b rest |
 | [C-12](#c-12--online-only-weak-signal-outages-and-slowness-stop-it) | Online only: weak signal, outages and slowness stop it | Built to work in aeroplane mode. If a remote engine you added is slow, the phone's own result is used | **Reduced** | M1a, M2 for remote engines |
 | [C-13](#c-13--android-gets-less-and-little-can-be-adjusted) | Android gets less, and little can be adjusted | Built for Android only, everything made and edited on the phone, every switch separate | **Reduced** | M2 |
@@ -33,13 +33,13 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | [C-15](#c-15--notifications-that-never-go-away) | Notifications that never go away | None while idle, unless you hid or paused the Bead. One silent one while the microphone is open | **Solved by design** | M1b |
 | [C-16](#c-16--it-rewrites-what-was-said-and-android-has-no-off-switch) | It rewrites what was said, and Android has no off switch | Tidy cannot write a word you did not say. Word for word is a choice. Your original is always kept, one tap away after a rewrite | **Solved by design** | M1a, M2 per app |
 | [C-17](#c-17--advertising-billing-and-support) | Advertising, billing and support | Google Play billing only, no timed trial, and a public record of known faults | **Reduced** | M1a, M1b, M3 |
-| [C-18](#c-18--devices-left-out) | Devices left out | Android 10 to 12 get the keyboard and app. Tablets and foldables are planned for M3 | **Reduced** | M1a, M3 |
+| [C-18](#c-18--devices-left-out) | Devices left out | Android 10 to 12 get the keyboard and app. Tablets, foldables, Chromebooks and DeX are tested for M3, and claimed only if they pass | **Reduced** | M1a, M3 |
 | [C-19](#c-19--microphone-bluetooth-and-other-sound) | Microphone, Bluetooth and other sound | The phone's own microphone unless you choose another, and “Starting…” until sound arrives | **Reduced** | M1a, M1b, M2 |
 | [C-20](#c-20--work-profiles) | Work profiles | To be detected before set-up. The keyboard and tile are offered there; the Bead cannot work | **Reduced** | M1b |
 | [C-21](#c-21--conflicts-with-assistive-technology) | Conflicts with assistive technology | One labelled button with its state, tested with TalkBack, Switch Access and Voice Access | **Reduced** | M1b |
 | [C-22](#c-22--look-alike-apps) | Look-alike apps | Our own name is cleared before launch, and one official page lists the genuine links and the signing fingerprint. Copies cannot be stopped | **Reduced** | M1b |
 
-**Verdicts:** 3 solved by design, 19 reduced. **Requirements:** 109 of 138 covered, 19 waiting on a spike, 7 accepted as they are, 3 partly.
+**Verdicts:** 3 solved by design, 19 reduced. **Requirements:** 107 of 138 covered, 19 waiting on a spike, 10 accepted as they are, 2 partly.
 
 ## 2. How to read this
 
@@ -71,7 +71,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | You speak, it finishes, and the text is not in the text box, or a long dictation is gone. |
 |---|---|
 | **Evidence** | **Strong on size, weaker on cause.** 512 Android reviews by label (that label was right only half the time), 134 found by hand to say that nothing came back or it was not pasted; 2.39★. The stale-connection cause is an inference. |
-| **What you experience** | Your words are on the phone from the first moment. A check means the app itself showed the text. *Check it* means it was sent and the app gave no sign. *Kept* holds the text on screen with Insert here, Copy and Retry. In an app known to refuse text, a badge says so before you speak. If there was sound but no words were found, one line says so and the audio is kept. |
+| **What you experience** | Your words are on the phone from the first moment. A check means the app itself showed the text. *Check it* means it was sent and the app gave no sign. *Kept* holds the text on screen with Insert here, Copy and Retry. In an app known to refuse text, a badge says so before you speak. If sound was heard but no words were found, one line says “No words found · Try again”, and the audio is kept for 24 hours † so that it can be recognised once more. |
 | **Screens** | BeadDone · BeadCheckIt · BeadKept · BeadWillKeep · History |
 | **Proof** | T2, T3, T5 |
 | **Milestone** | M1a keyboard, M1b Bead |
@@ -80,10 +80,10 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-01.R1 | At most the last second is lost; the dictation is in History | JT-CAP-03 AC1 · JT-REL-05 AC1 · T2 | M1a | Covered |
-| C-01.R2 | One visible outcome every time, never silence | JT-INS-01 AC1 · JT-BEAD-01 AC5 (only a session with no sound at all ends silently) · T3 | M1a, M1b | Covered |
+| C-01.R2 | One visible outcome every time, never silence | JT-INS-01 AC1 · JT-BEAD-01 AC5 (only a session in which nobody spoke ends silently, and a screen reader is told even then) · T3 | M1a, M1b | Covered |
 | C-01.R3 | “Landed” only when the app shows it; no false ones | JT-INS-01 AC2, AC7 · insertion engine §13.2, gate 2 | M1b | Covered |
 | C-01.R4 | Never writes twice | JT-INS-09 AC1, AC2, AC5 · T3 | M1a, M1b | Covered |
-| C-01.R5 | The 2nd, 10th and 50th message in one chat land like the first | JT-INS-01 (connection fetched again for every write, brief §7.4) · T3, 50 messages in one open chat | M1b | Covered |
+| C-01.R5 | The 2nd, 10th and 50th message in one chat land like the first | JT-INS-01 (connection fetched again for every write, brief §7.4) · T3, 50 messages in one open chat, in each of the six chat apps the ledger names | M1b | Covered |
 | C-01.R6 | Text that did not land stays, with Insert, Copy and Retry | JT-INS-01 AC4 · JT-HIST (b) AC1 | M1a, M1b | Covered |
 | C-01.R7 | A hint is never text; a draft is never replaced | JT-TXT (g) AC2 · JT-INS-03 AC1, AC2, AC3 | M1a, M1b | Covered |
 | C-01.R8 | No fixed length; 20 minutes goes in whole | JT-CAP-04 AC1 · JT-BEAD-02 AC1 · JT-INS-09 AC6 · T5, and T3 for landing | M1a, M1b | **Waits on S2** |
@@ -120,7 +120,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | **Evidence** | **Strong.** 116 Android reviews read by hand; 1.41★, the lowest of any large group. |
 | **What you experience** | You never see a sign-in screen, and set-up opens no browser. If you buy Pro one day, Google Play remembers it. |
 | **Screens** | Welcome · TryFirst · Settings |
-| **Proof** | JT-PRIV-01 AC1; T1 (no identifiers leave the phone) |
+| **Proof** | JT-PRIV-01 AC1; T1 (no identifiers leave Just Talk) |
 | **Milestone** | M1a |
 | **Verdict** | **Solved by design.** The cause is not in the product. |
 
@@ -148,7 +148,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-04.R1 | Measured on a fixed clip set against rivals, every release | JT-QA-01 AC2, AC3 · T8. Urgent fixes excepted (brief §2.1) | M1a | Covered |
 | C-04.R2 | First audio within 150 ms; “listening” never comes early | JT-CAP-02 AC1, AC3 · T6 | M1a, M1b | **Waits on S3** |
 | C-04.R3 | The last word is kept | JT-CAP-05 AC1 · speech pipeline §10, last-word clips | M1a | Covered |
-| C-04.R4 | Nothing written for silence, music or noise | JT-QA-01 AC2 · JT-QA-02 AC1 · JT-BEAD-01 AC5 | M1a, M1b | Covered |
+| C-04.R4 | Nothing written for silence, music or noise | Speech pipeline §10, silence and noise clips · JT-QA-01 AC2 (music, reported) · JT-BEAD-01 AC5 | M1a, M1b | **Accepted** |
 | C-04.R5 | Versions pinned and listed; you can go back | JT-ENG-05 AC1, AC2, AC3 | M1a, M2 | Covered |
 | C-04.R6 | A new word works in the next dictation, on the phone | JT-DICT-02 AC1 · JT-FIX-03 AC2 | M1a, M2 | **Waits on S7** |
 | C-04.R7 | Doubtful words marked and fixed in two taps | JT-FIX-01 AC1 · JT-FIX-03 AC2 · F-06 | M2 | **Accepted** |
@@ -179,7 +179,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | Accessibility access asks for more trust than some will give, audio goes to a cloud, and history is hard to clear. |
 |---|---|
 | **Evidence** | **Strong on feeling; no misuse found.** 147 Android reviews by label; 1.86★; 29 refused or removed the app before using it. |
-| **What you experience** | The Just Talk keyboard needs no accessibility access. Your words stay on the phone unless you choose an engine that sends them, and then a small mark shows on the Bead. Each dictation has a Receipt. The Access log lists every read of a text box. In banking, payment and password-manager apps the Bead hides, nothing is read and History keeps nothing, unless you change that. A dictation you delete waits 24 hours in Recently deleted, or goes at once with Delete now. |
+| **What you experience** | The Just Talk keyboard needs no accessibility access. Your words stay on the phone unless you choose an engine that sends them, and then a small mark shows on the Bead. Each dictation has a Receipt. The Access log lists every read of a text box. In banking, payment and password-manager apps the Bead hides and the accessibility service reads nothing. The Just Talk keyboard, if you choose it there, works as in any app. History keeps nothing from there. From M2 you can change this per app. Deleted dictations wait 24 hours in Recently deleted; “Delete now”, “Delete everything” and “keep nothing” skip the wait. |
 | **Screens** | Disclosure · Privacy · AccessLog · HistoryDetail · Keyboard |
 | **Proof** | T1 |
 | **Milestone** | M1a, M1b for proof on screen |
@@ -190,10 +190,10 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-06.R1 | Useful with no accessibility access | JT-SRF-02 AC1 · JT-ONB-01 AC1 | M1a | Covered |
 | C-06.R2 | One screen before the ask, matching a published table | JT-ONB-06 AC2 · JT-PRIV-12 AC2 | M1b | Covered |
 | C-06.R3 | No screenshots; reads only the text box in use; never passwords | JT-CTX (e) AC1 · JT-MODE-06 AC2 | M1b | **Accepted** |
-| C-06.R4 | A network capture shows nothing leaving | JT-PRIV-02 AC1 · T1 | M1a | Covered |
+| C-06.R4 | A network capture shows nothing leaving | JT-PRIV-02 AC1 · T1. Android's own backup and Google Play's traffic are named apart (JT-PRIV-11) | M1a | Covered |
 | C-06.R5 | No training, no setting for it, analytics off | JT-PRIV-07 AC1 · JT-PRIV-05 AC1 | M1a | Covered |
 | C-06.R6 | Shows what was read, which engine ran and where data went | JT-PRIV-03 AC1, AC2 | M1b | Covered |
-| C-06.R7 | Deletes one item or everything in three taps; “keep nothing” exists | JT-HIST (b) AC1, (c) AC3 · JT-PRIV-06 AC3 | M1a, M2 | **Partly** |
+| C-06.R7 | Deletes one item or everything in three taps; “keep nothing” exists | JT-HIST (b) AC4, (c) AC3 · JT-PRIV-06 AC3 | M1a, M2 | Covered |
 | C-06.R8 | One tap pauses everything it observes | JT-PRIV-08 AC1 | M1b | Covered |
 | C-06.R9 | A lock on History | JT-HIST (b) AC5 | M2 | Covered |
 
@@ -202,7 +202,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | A free product was capped at 1,000 words a week, and 32 reviewers say nothing warned them. |
 |---|---|
 | **Evidence** | **Strong.** 208 Android reviews; 2.39★. After the limit, 21% of reviews were about it, against 1.9% before. |
-| **What you experience** | On the phone there is no word limit and no time limit. As planned, nothing is on sale before M3. Paid tools are labelled before you touch them, and are one purchase. A change to a price or a limit is shown in the app at least 30 days before. |
+| **What you experience** | On the phone there is no word limit and no time limit. As planned, nothing is on sale before M3. Paid tools are labelled before you touch them, and are one purchase. A change to a price or a limit is shown in the app and the changelog at least 30 days before. |
 | **Screens** | Settings |
 | **Proof** | T5 for length; pricing check C2 and the soak test (PRD §3) for hidden limits |
 | **Milestone** | M1a, purchases M3 |
@@ -212,7 +212,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|---|---|---|
 | C-07.R1 | No word, speed or time limit on the phone | JT-CAP-04 AC1 · JT-PKG-03, JT-PKG-08 · T5 · pricing check C2 · soak test (PRD §3) | M1a | Covered |
 | C-07.R2 | Nothing that shipped free moves behind payment | JT-PKG-01 · JT-PKG-40 | M1a | Covered |
-| C-07.R3 | A change to a limit or price is announced in the app first | JT-PKG-14, JT-PKG-60 (brief §2) | M1a, M3 | Covered |
+| C-07.R3 | A change to a limit or price is announced in the app first | JT-PKG-14 · AC-PKG-23 (brief §2) | M1a, M3 | Covered |
 | C-07.R4 | A metered service shows what is left, and falls back to the phone at zero | D4 · JT-PKG-55, JT-PKG-56 (only if a relay is built) | Later | Covered |
 | C-07.R5 | No upgrade prompt around a dictation | JT-QUIET (d) AC3 · JT-PKG-10 | M1b | Covered |
 | C-07.R6 | Full price before buying; paid items labelled | JT-SUP (a) AC1, AC3 · JT-PKG-20, JT-PKG-22 | M1a, M3 | Covered |
@@ -257,7 +257,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-09.R2 | Opens the bank with the service off in one step | JT-REL-09 AC1 | M1b | **Waits on S10** |
 | C-09.R3 | Says that hiding or excluding does not help | JT-REL-09 AC5 · F-13.S6 | M1b | Covered |
 | C-09.R4 | Tells people with a strict bank app before they grant access | JT-ONB-03 AC5 (D21) | M1b | Covered |
-| C-09.R5 | Keyboard, tile and app keep working; nothing is lost on return | JT-REL-09 AC4 · F-13.S5 | M1b | Covered |
+| C-09.R5 | Keyboard, tile and app keep working; nothing is lost on return | JT-REL-09 AC4 · F-13.S2, F-13.S5 | M1b | **Accepted** |
 | C-09.R6 | Tested against each market's main banks, results published | JT-SUP (brief §10.5, compatibility page) · S10 | M1b | Covered |
 | C-09.R7 | Never requires uninstalling | JT-REL-09 AC1, AC5 | M1b | **Accepted** |
 
@@ -266,7 +266,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | It covers send buttons and text, drifts back, lingers, and is either everywhere or nowhere. |
 |---|---|
 | **Evidence** | **Moderate.** 54 of 264 reviews about the button, by hand; 2.69★. Ten ask for control per app. |
-| **What you experience** | Drag it once and it stays, in every app. It steps aside for the caret and the send button where the app reports them, waits as a slim tab in search boxes, and leaves when the text box does. “Rest as a tab” keeps it a tab until you touch it. Drag it to Hide… for an hour, in this app, or until you turn it back on. A quick drag never records; if your finger rests on it first, the microphone opens. |
+| **What you experience** | Drag it once and it stays, in every app. It steps aside for the caret and the send button where the app reports them, waits as a slim tab in search boxes, and leaves when the text box does. You choose what it does when idle: Stay (the default), Shrink or Tab. You can have it everywhere, only in apps you pick from a list, or only when you call it. Drag it to Hide… for an hour, in this app, or until you turn it back on. A quick drag never records; if your finger rests on it first, the microphone opens. |
 | **Screens** | BeadMove · BeadHide · BeadTab · BeadBehaviour · BeadLook |
 | **Proof** | JT-BEAD-04 AC2, in every app of the compatibility pack |
 | **Milestone** | M1b, M2 per app |
@@ -330,7 +330,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | **Screens** | Words · ModeEditor · BeadEdit · Notes · Settings |
 | **Proof** | The [parity matrix](parity-matrix.md), row by row; T13 |
 | **Milestone** | M2 |
-| **Verdict** | **Reduced.** Little is left that you cannot adjust, and nothing needs a computer. But some things people have on Android today come after M2: team packs, managed settings, tablets and a place per fold posture (M3), and live sync (Later). A few are not kept, each with its reason (D7). |
+| **Verdict** | **Reduced.** Little is left that you cannot adjust, and nothing needs a computer. But some things people have on Android today come after M2: team packs, managed settings, tablets, a place per fold posture and buying Pro tools (M3), and live sync (Later). A few are not kept, each with its reason (D7). |
 
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
@@ -394,9 +394,9 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
-| C-16.R1 | An exact level | JT-TXT-01 AC3. Spoken numbers still become digits, except in Word for word (brief §7.3) | M1a, M2 | Covered |
+| C-16.R1 | An exact level | JT-TXT-01 AC3. Numbers follow the habit of the language (“three coffees”, “24 people”); Word for word leaves them as spoken (brief §7.3) | M1a, M2 | Covered |
 | C-16.R2 | By default it cannot write a word you did not say | JT-TXT (d) AC1 · T10 | M1a | Covered |
-| C-16.R3 | Rejects a rewrite that changes a number, name, negation or pronoun | JT-TXT (f) AC1 | M2 | Covered |
+| C-16.R3 | Rejects a rewrite that changes a number, name, negation or pronoun | JT-TXT (f) AC1 | M2 | **Accepted** |
 | C-16.R4 | Original always kept, one tap away, changes shown | JT-TXT-02 AC1, AC2, AC3 · JT-BEAD (e) AC5 | M1a, M1b, M2 | **Accepted** |
 | C-16.R5 | Level set per app and for one dictation | JT-TXT-01 AC2 · JT-MODE-02 AC2 · T13 | M2 | Covered |
 | C-16.R6 | Never answers or obeys dictated text | JT-TXT-03 AC1 | M2 | Covered |
@@ -407,7 +407,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | Ads promised more, a trial began unasked, cancelling was hard to find, support was slow or automated. |
 |---|---|
 | **Evidence** | **Moderate; reviewers' accounts.** 73 Android reviews; 1.77★. The cause is not established. 17 others praise support. |
-| **What you experience** | Buying, restoring and refunds sit two taps from Home. A Pro tool opens on a sample first, and there is no timed trial. “Report a problem” shows you exactly what it sends; your words are in it only if you add one dictation by hand. An automated reply says that it is one, and how to reach a person. |
+| **What you experience** | Buying, restoring and refunds sit two taps from Home. A Pro tool opens on a sample first, and there is no timed trial. “Report a problem” shows you exactly what it sends. None of your words are in it unless you add one dictation by hand; you can attach a picture too. An automated reply says that it is one, and how to reach a person. |
 | **Screens** | Settings · Health |
 | **Proof** | JT-SUP (a), (b) and (d) |
 | **Milestone** | M1a, M1b, M3 |
@@ -418,7 +418,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-17.R1 | The listing claims only what a test shows, limits beside the claim | Brief §14 · copy §8.4 | M1b | Covered |
 | C-17.R2 | Buy, restore and refund through Google Play, two taps away | JT-SUP (a) AC1, AC4 · JT-PKG-22 | M3 | Covered |
 | C-17.R3 | No trial or payment without a screen showing the total | JT-SUP (a) AC1, AC3 · JT-PKG-21 | M3 | Covered |
-| C-17.R4 | Report a problem without an account; none of your words in it | JT-SUP (b) AC1, AC2; AC3 lets you add one dictation by hand | M1a | Covered |
+| C-17.R4 | Report a problem without an account; none of your words in it | JT-SUP (b) AC1, AC2; AC3 lets you add one dictation and a picture by hand | M1a | Covered |
 | C-17.R5 | Published reply target, known issues and changelog | JT-SUP (c) AC1, AC2 (D11) | M1b | **Partly** |
 | C-17.R6 | Automated replies are labelled | JT-SUP (c) AC2 (brief §10.5) | M1b | Covered |
 
@@ -431,7 +431,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | **Screens** | WaysIn · Tablet · Keyboard |
 | **Proof** | Spike L3 |
 | **Milestone** | M1a, M3 |
-| **Verdict** | **Reduced.** Older phones are served by another route. The Bead cannot exist below Android 13, and Chromebooks and DeX have no date. |
+| **Verdict** | **Reduced.** Older phones are served by another route. The Bead cannot exist below Android 13. Tablets, foldables, Chromebooks and DeX wait for their tests in M3. |
 
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
@@ -472,7 +472,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-20.R1 | Detects a work-profile install and explains | JT-ONB-05 AC4 · JT-TEAM (a) AC2 | M1b | **Waits on S4** |
-| C-20.R2 | Works there through its keyboard | JT-TEAM (a) AC1 · JT-REL-06 AC1 · tried in S4 | M1b | Covered |
+| C-20.R2 | Works there through its keyboard | JT-TEAM (a) AC1, keyboard and tile tried there in M1b · JT-REL-06 AC1 | M1b | Covered |
 | C-20.R3 | Never opens a settings screen that cannot succeed | JT-ONB-05 AC4 · JT-REL-06 AC2 · F-01.X6, F-01.X7, F-01.X8 | M1b | **Waits on S4** |
 
 ### C-21 · Conflicts with assistive technology
@@ -480,7 +480,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | Set-up left one person stuck in TalkBack; the button is reported not to appear with another screen reader's braille keyboard. |
 |---|---|
 | **Evidence** | **Thin, but severe.** One review and one developer's report. Against that, 53 Android reviews from people it helps. |
-| **What you experience** | TalkBack finds one button, “Just Talk, dictate”, and hears its state. You can start by voice, by switch or by key. Nothing disappears before you can reach it. If TalkBack came on during set-up, Just Talk says so and shows how to turn it off. These features are free for everyone. |
+| **What you experience** | TalkBack finds one button, “Just Talk, dictate”, and hears its state. You can start by voice, by switch or by key. Nothing disappears before you can reach it: the Just Talk keyboard, for one, stays open while an assistive service runs. If TalkBack came on during set-up, Just Talk says so and shows how to turn it off. These features are free for everyone. |
 | **Screens** | BeadMore · FindSwitch · Practice |
 | **Proof** | T9 (TalkBack: within 30 seconds); spike S8 |
 | **Milestone** | M1b |
@@ -492,7 +492,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-21.R2 | One labelled, clickable control with its state | JT-ACC (b) AC1 | M1b | Covered |
 | C-21.R3 | Works beside another screen reader or braille keyboard; keeps their speech out | JT-CAP-10 AC3 · accessibility §13 | M1b | **Waits on S8** |
 | C-21.R4 | Never leads into TalkBack, and shows the way out | JT-ONB-05 AC1, AC6 · accessibility §10 | M1b | Covered |
-| C-21.R5 | No control exists only for a limited time | JT-ACC (c) AC1 | M1b | Covered |
+| C-21.R5 | No control exists only for a limited time | JT-ACC (c) AC1 · JT-SRF-02 AC2 | M1b | Covered |
 | C-21.R6 | Hands-free, switch and key control are free | JT-PKG-05 (brief §15) | M1b | Covered |
 
 ### C-22 · Look-alike apps
@@ -522,19 +522,21 @@ The ledger's wording stays as it is. The design misses these targets on purpose.
 
 | Requirement | What is done instead | Why |
 |---|---|---|
+| C-04.R4 | Silence and background noise must give no text. Music, with and without singing, is measured and the result published, but it does not stop a release. | A detector that keeps whispers may also let singing through. |
 | C-04.R7 | Three taps fix a word: More, the word, the correction. A fourth keeps the fix. Marks appear only where S14 passes. | Two taps would need a second passing element after a dictation, and one is the limit (brief §10.4). |
 | C-06.R3 | The default set-up meets it. Two features you can switch on read more: names visible near the text box, and a website's address for website rules. | They spell names right and pick a Mode by site. Both are off by default, and every read is in the Access log. |
+| C-09.R5 | The keyboard, Notes and dictation inside the app go on working. In Bank mode a tap on the tile opens the way back instead of dictating. | With the Bead off, bringing it back is what the tile is most needed for. |
 | C-09.R7 | One South African bank is reported to look for the app being installed. Just Talk says so before the Bead is switched on. | Bank mode switches the service off. It cannot hide that the app is there. |
-| C-10.R3 | M1b offers “In this app” on the Hide sheet. From M2 the app's own page offers shown, tab or never. | The full choice needs App Rules. “Always” is not offered, because the Bead shows only beside a text box. |
+| C-10.R3 | M1b offers “In this app” on the Hide sheet, which lasts until you bring the Bead back there. From M2 the app's own page offers shown, tab or never. | The full choice needs App Rules. “Always” is not offered, because the Bead shows only beside a text box. |
 | C-10.R7 | A drag never records if the finger moves within about 100 ms. A finger that rests first opens the microphone. If nothing is said, the session cancels itself after 8 s and a 3 s † countdown. | Waiting longer would cost first words. The M1b test counts unwanted starts. |
 | C-11.R3 | The tile and a key start a dictation. No notification does. | It would have to stand in the status bar all day, which C-15.R2 forbids. |
+| C-16.R3 | Met in the six languages with word lists. In any other the Guard checks numbers, names and script only, and the language table says so. | Negations and pronouns need a word list for each language. Rewrite is still offered there with your key, and Original stays one tap away. |
 | C-16.R4 | One tap after a Rewrite or Custom Mode. After Tidy or Exact, two: More, then Original. Once the Just Talk keyboard has handed back, it is in History. | The strip stays small, and Tidy and Exact cannot write a word you did not say. |
 
 ### Partly covered
 
 | Requirement | What is missing | What would close it | Where |
 |---|---|---|---|
-| C-06.R7 | Deleting one, many or everything exists. No tap count is written or tested. | A criterion: “One item, or all of History, goes to Recently deleted in at most three taps from the History screen”. | JT-HIST (b) |
 | C-07.R7 | One purchase is planned. Its price and the regional prices are a hypothesis. | The owner decides D2. | D2 |
 | C-17.R5 | The tracker, known issues and changelog are written. The reply target, a person within three working days, is only proposed. | The owner confirms the number. | D11 |
 
@@ -556,7 +558,7 @@ Everything the Bead does also waits on S1, Google Play's answer on the accessibi
 | C-10.R2 | S16 | The Bead waits as a tab in that app. Where an app does not say where its parts are, nothing is promised. |
 | C-11.R1 | S9 | A “Back to ‹keyboard›” key instead of an automatic return. |
 | C-11.R4 | S2 | On that maker's phones the Bead hands over to the Just Talk keyboard, or set-up leads with the keyboard. |
-| C-11.R5 | S1, S8 | If Google Play objects, keys move to M2. If Voice Access cannot share the microphone, Health states the limit. |
+| C-11.R5 | S1, S8 | If a phone maker's consent screen describes the keys in alarming words, they move to M2. If Voice Access cannot share the microphone, Health states the limit. |
 | C-12.R3 | S5 | The owner accepts the measured time, or changes the default model for that class of phone. |
 | C-20.R1 | S4 | First run cannot tell, and can only list the work profile as a possible cause. How to detect one is not established. |
 | C-20.R3 | S4 | As C-20.R1: some people are sent to a switch that cannot be turned on. |
@@ -578,15 +580,15 @@ These limits belong to Android, phone makers, banks, Google Play, or speech reco
 | The Bead cannot put back what you had copied, if the clipboard had to be used. | It is announced. You can forbid it, and the text is then *Kept*. | Read in source |
 | The way the Bead types exists only from Android 13. | Keyboard, tile and app on Android 10 to 12. | Read in source |
 | No Bead in a work profile, where an administrator blocks it, or under Android 17's Advanced Protection. | Said before set-up; the keyboard instead. | Work profile: read in source. Advanced Protection: vendor extract; S4 |
-| Just Talk cannot detect that your screen is being shared. | A “Presenting” rule hides the Bead in meeting apps and when another display is connected. | Brief §6.4 |
+| Just Talk cannot detect that your screen is being shared. | A “Presenting” rule hides the Bead in meeting apps, and when another display is connected until you say it is your own. | Brief §6.4 |
 | Android gives an app no figure for its share of the battery. | Health shows minutes and processor time. | Brief §10.2 |
 
 ### Phone makers
 
 | The limit | What Just Talk does about it | Standing |
 |---|---|---|
-| Some battery managers stop apps, and on some phones a swipe from Recents may count as a force stop. | A card for your phone's settings after the first success: six makers have their own, any other gets Android's battery step. A maker that defeats it is named publicly (T11). | Reported; S4 |
-| A phone may refuse to start the microphone from the Bead. | A small capture screen opens instead, and Health names the phone. | Inferred from source; S3 |
+| Some battery managers stop apps, and on some phones a swipe from Recents may count as a force stop. | A card for your phone's settings after the first success: for Samsung, Xiaomi, Oppo and OnePlus in M1b, for vivo and Honor once tested on one, and Android's own battery step for any other. A maker that defeats it is named publicly (T11). | Reported; S4 |
+| A phone may refuse to start the microphone from the Bead. | A small capture screen opens straight away, the first time too, and Health names the phone. | Inferred from source; S3 |
 | Gboard and Samsung Keyboard do not hand over to another voice keyboard. | You switch keyboards; two taps is the target. | One secondary source; S9 |
 
 ### Bank apps' own rules

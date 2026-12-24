@@ -12,7 +12,7 @@ Open-source dictation for Android exists. The closest project (Apache-2.0) is a 
 
 1. The Bead, the Just Talk keyboard, the pipeline and the screens are our own code.
 2. MIT and Apache projects are read to learn. Copying a file first needs a signed row in the [licence register](../licence-register.md) and a check of its own header.
-3. GPL and AGPL projects give ideas only, until D1 is decided.
+3. GPL, AGPL, LGPL and MPL projects give ideas only, until D1 is decided.
 4. Prompts are never copied (brief §14).
 
 Libraries are a separate matter ([0013](0013-sherpa-onnx-speech-only-runtime.md)).

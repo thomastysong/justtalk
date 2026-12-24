@@ -19,7 +19,7 @@ All fifteen are **Proposed**. "First needed" is the milestone that builds on the
 | [0005](0005-record-first-journal.md) | Write the recording to a journal before anything else | §7.1 | S5, T2, T6 | M1a |
 | [0006](0006-engines-in-a-separate-process.md) | Run engines in a separate process | §7.2, §13 | S5 on S4's phones | M1a |
 | [0007](0007-on-device-by-default-with-user-keys.md) | On this phone by default; the user's own keys as the upgrade | §7.2, §10, D4, D9 | S5, S6 | M1a; keys M2 |
-| [0008](0008-tidy-is-rules-and-cannot-add-words.md) | Tidy is rules, and cannot add a word | §7.3, D19 | S6 | M1a |
+| [0008](0008-tidy-is-rules-and-cannot-add-words.md) | Tidy is rules, and cannot write a word you did not say | §7.3, D19 | S6 | M1a |
 | [0009](0009-settings-registry-as-single-source.md) | Declare every setting once, in one registry | §11.1 | No spike: M2 scope review, T13 | M1a |
 | [0010](0010-one-hue-means-microphone-open.md) | One hue, and it means the microphone is open | §6.1, §11.3, D5 | S3, S8, T9 | M1a |
 | [0011](0011-bank-mode-owns-the-accessibility-shortcut.md) | Android's accessibility shortcut turns Just Talk on and off, and never starts a dictation | §6.4, D20, D21 | S4, S8, S10 | M1b |

@@ -36,14 +36,14 @@ No skin, preset, import, App Rule, binding or automation call can go below these
 
 | ID | Floor | Test | Held by |
 |---|---|---|---|
-| JT-ACC-01 | **Target.** Every control takes touches over at least 48 × 48 dp: in the app, on every panel, and on the Bead at every visual size from 28 to 96 dp and as the tab. Targets never overlap. In the pill they may touch each other; everywhere else the 8 dp gap in design-language §10.1 applies. | Measure touch bounds and gaps on every screen and panel, and on the Bead at 28, 44, 56, 64 and 96 dp and as the tab. | Bead renderer; screen audit |
+| JT-ACC-01 | **Target.** Every control takes touches over at least 48 × 48 dp: in the app, on every panel, and on the Bead at every visual size from 28 to 96 dp, when it shrinks while idle, and as the tab. Targets never overlap. In the pill they may touch each other; everywhere else the 8 dp gap in design-language §10.1 applies. | Measure touch bounds and gaps on every screen and panel, and on the Bead at 28, 44, 56, 64 and 96 dp, shrunk, and as the tab. | Bead renderer; screen audit |
 | JT-ACC-02 | **Edge.** The permanent two-tone edge (§7.1) gives each look at least one closed contour that reaches 3:1 against any flat backdrop, at 20–100% opacity. | Check DL-02 in design-language §15.1. | Edge rule; skin validator |
 | JT-ACC-03 | **Text.** All text reaches 4.5:1, at every size. | Contrast check on every colour pair in every built-in skin. | Closed colour list; skin validator |
 | JT-ACC-04 | **No colour alone.** The five looks, all outcomes and all errors read in greyscale. | Check DL-06, at 28 dp: five of five people sort the looks correctly from greyscale images without words. | Skin validator |
 | JT-ACC-05 | **One node.** The Bead is one focusable, clickable node with a fixed label, a state and named actions (§3). | Read the node tree in every look. | Instrumented test |
 | JT-ACC-06 | **Nothing gesture-only.** Every action has a visible control or a menu item, and an accessibility action. | Do every shipped action in brief §11.2 without a hold, drag or flick. | Bindings validator |
-| JT-ACC-07 | **Nothing expires.** An action shown for a limited time stays available elsewhere until the next dictation. One exception: Undo on the Just Talk keyboard, which ends when the keyboard hands back (§3.4). | Leave each strip for 60 s, then reach each of its actions. | §3.4 |
-| JT-ACC-08 | **No motion needed.** Nothing requires moving the phone. | Run every task on a phone lying flat. | Shake (M3) is opt-in and only repeats what the tile does |
+| JT-ACC-07 | **Nothing expires.** An action shown for a limited time stays available elsewhere until the next dictation. On the Just Talk keyboard, "Stay" keeps Undo in reach (§3.4). | Leave each strip for 60 s, then reach each of its actions. Repeat on the Just Talk keyboard, once in the Accessible set-up and once with only a screen reader running. | §3.4 |
+| JT-ACC-08 | **No motion needed.** Nothing requires moving the phone. | Run every task on a phone lying flat. | Shake (M2) is opt-in and only repeats what the tile does |
 | JT-ACC-09 | **Silence.** Just Talk sends nothing to be spoken from the request to open the microphone until capture has stopped. | Log announcements over 50 dictations: zero in that window. | One announcer class that checks the recorder |
 | JT-ACC-10 | **A cue without sight.** Opening and closing the microphone each give a sound and a haptic, both on by default when a screen reader is running. Only the person can switch them off. A preset, import or rule that would do so is applied without that change, and says so †. | Start and finish with the screen covered; repeat with sound muted. With TalkBack on, apply the Quiet preset: both cues remain. | Settings registry |
 | JT-ACC-11 | **Text size.** At a system font size of 200% no label is cut off, overlapped or replaced by an icon. | Screenshot test at 100, 130 and 200%, on a 360 dp wide screen, with a 40% longer pseudo-language. | Layout rules in §7.4 |
@@ -89,6 +89,7 @@ Whether assistive services can reach and leave an accessibility overlay is **[sp
 
 - In the pill, **Done** is a button of its own at the Bead's old position. The Bead's node moves to the level and timer and keeps focus. Activating either finishes.
 - **A control's spoken name starts with the word the interface uses for it.** Otherwise "tap Done" fails in voice control. Done is therefore named "Done, finish and insert", or "Done, finish and keep the text" where text will be kept.
+- Under More after a result (M1b), each removed word is a node of its own, read in words ("um, removed"). Activating it puts the word back.
 - The meter, the ring and decorative shapes are hidden from assistive services.
 
 ### 3.3 Actions
@@ -101,23 +102,23 @@ The Bead always offers the brief's list when each applies: Cancel, Keep listenin
 
 | # | Rule |
 |---|---|
-| 1 | Just Talk never moves accessibility focus on its own. A card the person opened takes focus on its title; closing it returns focus to the Bead. One exception: where the phone does not let the Bead open the microphone, the capture screen opens straight away and takes focus (brief §13). |
+| 1 | Just Talk never moves accessibility focus on its own. A card the person opened takes focus on its title; closing it returns focus to the Bead. One exception: where the phone does not let the Bead open the microphone, the capture screen opens straight away, the first time too, and takes focus (brief §13). |
 | 2 | A card that opens because the words need a decision (*Kept*, *Needs you*, and *Ready to insert* where the review step is on, M2) is spoken, and its buttons are added to the Bead's actions. Focus stays where it was. |
 | 3 | Moving past the first or last node leaves the overlay for the app. No trap **[spike]**. Every card and half-sheet has a Close button. A card, or a sheet that is only tapped or scrolled, never takes input focus. It closes with Close or a tap outside, not with Back, which would go to the app (inference). A sheet the person types in, and a window of the app, also close with Back. |
-| 4 | When the editing session ends, the Bead goes within 150 ms (JT-BEAD-03). If it had focus, focus must land in the app, not nowhere **[spike]**. The same holds when a password box takes focus or any other display is connected: the dictation pauses, the pill hides, and the notification says that it is paused and safe. A display also brings the card "Is this your own screen?" (M1b). It is spoken as in rule 2, and its buttons are on the card, because the Bead is hidden. Yes carries the dictation on; without a Yes the words are kept. |
+| 4 | When the editing session ends, the Bead goes within 150 ms (JT-BEAD-03). If it had focus, focus must land in the app, not nowhere **[spike]**. The same holds when a password box takes focus or any other display is connected: the dictation pauses, the pill hides, and the notification says that it is paused and safe. A display also brings the card "Is this your own screen?" (M1b). It opens by itself because it protects the person, and is spoken as in rule 2. Its buttons are on the card, because the Bead is hidden. Yes carries the dictation on. After No, or with no answer, the words are kept and the Bead stays hidden there. While the question is open, a new start from the tile, a key or automation asks it first. |
 | 5 | **JT-ACC-15** Exploring by touch, stepping with a switch and moving focus do not count as a touch outside. They never fold a strip away or close a card. Telling them apart from a real touch is **[spike]**. |
 | 6 | A short or unusual keyboard counts as a visible keyboard. A braille keyboard about 144 px tall is reported to have made another product's bubble disappear (research 04 §2.18). Do not test keyboard height. |
 
 | Time limit | Default | What the person can do |
 |---|---|---|
-| Undo, *Check it*, *Cancelled* and "No words found" strips | 10 s | The system accessibility timeout lengthens it. The actions stay on the Bead and in More until the next dictation, meaning one that ends with an outcome †. A cancelled dictation stays in History for 24 h, unless "keep nothing" is on. |
-| The Just Talk keyboard after *Inserted* | 3 s †, with Undo showing; then it hands back | "Stay" keeps it open. After the hand-back the text is in History, but Undo is no longer offered. After *Check it* or *Kept* the keyboard stays until the person acts. |
+| Undo, *Check it*, *Cancelled* and "No words found" strips | 10 s | The system accessibility timeout lengthens it. The actions stay on the Bead and in More until the next dictation, meaning one that ends with an outcome †. A cancelled dictation stays in History for 24 h, and the audio behind "No words found" is kept for 24 h †, unless "keep nothing" is on. |
+| The Just Talk keyboard after *Inserted* | 3 s †, with Undo showing; then it hands back | The system accessibility timeout lengthens it. "Stay" keeps the keyboard open, and is on in the Accessible set-up and while an assistive service runs. Once the keyboard has handed back, the text is in History, but Undo is no longer offered. After *Check it* or *Kept* the keyboard stays until the person acts. |
 | Cards | None † | Closed only by the person: Close, or a tap outside |
 | No speech at the start | 8 s, then a short "Still there?" countdown | 5–60 s, or off. 30 s in the Accessible preset. |
 | Long silence after speech | 30 s, then paused | Adjustable, or off. Nothing is lost. |
 | A paused dictation left alone | 10 minutes, then filed in History as *Kept* | Insert it from History. It is never inserted by itself. |
 | Auto-finish after a pause | Off | 1–10 s |
-| A deleted dictation or note | 24 h in Recently deleted | Restore it there. "Delete now" and "Free up space" remove it at once, and say so first. |
+| A deleted dictation or note | 24 h in Recently deleted | Restore it there. "Delete now" and "Free up space" remove it at once, and say so first. "Keep nothing" and "Delete everything" skip Recently deleted. |
 
 ## 4. Sound, speech and the open microphone
 
@@ -149,18 +150,18 @@ There are four sounds: open, close, done, needs you (when each fires: bead-spec 
 
 ### 4.3 What is spoken, and when
 
-No node on the overlay is a live region. While the microphone is open, the timer and any line on the pill, such as the one that says recording has moved to the phone's microphone (JT-CAP-06), are read only when focused. Live text is hidden from assistive services while the microphone is open. Which mechanism delivers speech from an overlay is not established **[spike]**.
+No node on the overlay is a live region. While the microphone is open, the timer and any line on the pill, such as "No sound from the microphone" or the one that says recording has moved to the phone's microphone (JT-CAP-06), are read only when focused. Live text is hidden from assistive services while the microphone is open. Which mechanism delivers speech from an overlay is not established **[spike]**.
 
 | Moment | Spoken |
 |---|---|
 | The Bead appears, the first three times | "Just Talk ready" |
-| Ready, Hidden or tab, changing by itself after that | Nothing |
+| Ready, Hidden or tab, changing by itself after that, *When idle* included | Nothing |
 | Hidden, moved or Mode changed because the person asked | Yes, one short confirmation |
 | A start is refused | The reason: "Still writing the last one" or "You are in a call". The reject haptic plays with it. |
 | From the request to open until capture stops | Nothing. The "Still there?" countdown is one haptic tick a second. |
 | Outcome known | One utterance after the close sound: the outcome word, then the count or the reason ("Inserted, 14 words"; characters in languages written without spaces). It adds the clipboard notice when paste was used, which the brief always announces (§7.4). The verdict normally takes 0.3 s and never more than 1 s (JT-INS-09). |
-| Sound was heard, but no words were found | "No words found", and that Try again is available. The audio is kept. |
-| There was no sound at all | Nothing. The close sound and haptic mark the end. |
+| Sound was heard, but no words were found | "No words found", and that Try again is available. It recognises the kept audio once more. |
+| Nobody spoke | "Stopped. Nothing was heard." |
 | Paused | "Paused. The microphone is closed." |
 | Working for more than 4 s † | "Still working", once |
 | A remote engine is slow (M2) | The on-device offer, once |
@@ -180,7 +181,7 @@ If the app or the screen reader reads the inserted text aloud itself, Just Talk'
 | **One key or switch on an external keyboard** | Press | Press again, say "stop listening", or auto-finish | M1b |
 | Automation | Start action | Stop action | M3 |
 
-All four M1b routes are **[spike]**. "Stop listening" works in languages that have spoken commands (English from M1a; German, Spanish, French, Brazilian Portuguese and Hindi with M2) and needs a pause on at least one side. The phrase can be changed for each language, in case it clashes with a voice-control app. In other languages auto-finish is the hands-free way to finish.
+All four M1b routes are **[spike]**. "Stop listening" works where there is live text, shown or not, in a language that has spoken commands: English from M1a; German, Spanish, French and Brazilian Portuguese with M2. It needs a pause on at least one side. The phrase can be changed for each language, in case it clashes with a voice-control app. Hindi also gets spoken commands with M2, but has no live text until an engine on the phone covers it. There, and in every other language, auto-finish or a key ends the dictation.
 
 **The keys.** There can be up to three: start and finish, Cancel, Undo. The person records each one by pressing it. An accessibility service can see keys before apps do, only while the phone is awake **[source]** (research 08 §5). Key filtering is a red switch: no preset turns it on. With the *tap only* bindings a long press on the start key also counts as a tap †. Every service that filters keys receives every key **[source]** (research 08, log 22); if Switch Access works that way (not established), a switch it already uses would trigger both, so the set-up says so and asks for a different one.
 
@@ -197,7 +198,7 @@ Once a shortcut is set up, the silent "Just Talk is off" notice names it, whiche
 
 **Bank mode** switches off Just Talk only. It never touches another accessibility service.
 
-**When there is no Bead** (Android 10–12, Advanced Protection, work profile, Bank mode), the Just Talk keyboard is the route. Its keys follow every floor in §2, and it always offers tap to start and tap to finish beside hold.
+**When there is no Bead** (Android 10–12, Advanced Protection, work profile, Bank mode, and by default any banking, payment or password-manager app), the Just Talk keyboard is the route. Its keys follow every floor in §2, and it always offers tap to start and tap to finish beside hold.
 
 ## 6. Core tasks by Switch Access and Voice Access
 
@@ -216,11 +217,11 @@ These steps use visible controls only, because whether either service offers a n
 | **Text was kept** | 1. Select Insert here, Copy or Retry on the card. <br>2. Later: History, the item, Insert. | 1. "Tap Insert here", "tap Copy" or "tap Retry". <br>2. Later: the same in History. |
 | **Hide, bring back** | 1. More, Hide, then one of the three choices. <br>2. Back: the tile's panel, "Bring back" in the notification, the app shortcut, or Health. | 1. "Tap More", "tap Hide", then "tap" and the choice. <br>2. Back: the same four places. |
 | **Move** | 1. Select More, then Move. <br>2. Select an edge, or step up or down. | 1. "Tap More", "tap Move". <br>2. "Tap Left edge" or "tap Up". |
-| **Switch off for a bank, and back** | 1. Open the tile's panel or the app shortcut, select Bank mode. Both need a hold; without one, open Just Talk, then Health, and select Bank mode. <br>2. Back: the shortcut from JT-ACC-18, or the guided path from Home. | The same, by name. |
+| **Switch off for a bank, and back** | 1. Open the tile's panel or the app shortcut, select Bank mode. Both need a hold; without one, open Just Talk, then Health, and select Bank mode. <br>2. Back: the shortcut from JT-ACC-18. Without it, select the tile or open Home; both lead to the guided path. | The same, by name. |
 | **Reset** | 1. Open Just Talk, then Health. <br>2. Select the reset. | The same, by name. |
 
 - **Without the Accessible set-up, More from rest opens the microphone for a moment.** It takes two steps: the Bead, then More on the pill. Opening More closes the microphone again, and a session with nothing said leaves no trace (brief §6.3). By voice, the words "tap More" may themselves be captured; the session is then paused, not dropped, and needs "tap Cancel".
-- **Finish by voice with "stop listening", not "tap Done".** Just Talk removes its own command from the text, but would type the words "tap Done".
+- **Finish by voice with "stop listening" or auto-finish, not "tap Done".** Just Talk removes its own command from the text, but would type the words "tap Done".
 - **JT-ACC-19 Position without dragging.** The app's Bead screen has the side and height as buttons, with the same steps as Move. This route never opens the microphone, so it serves people who cannot drag and do not use the Accessible set-up.
 - **Voice Access is the least certain route** (§14). Whether it also acts on, or types, words meant for Just Talk is not established.
 - The Fix card, Edit by voice and Ask (all M2) follow §3.4.
@@ -281,7 +282,7 @@ Follows Android's "Remove animations", read as an animation scale of zero (resea
 | Movement | Reduced-motion equivalent |
 |---|---|
 | Morph between looks | A cross-fade of at most 100 ms, with no in-between shapes |
-| Growth into Listening | The larger size, at once |
+| Growth into Listening; shrinking when idle, and growing back | The new size, at once |
 | Edge following the voice | A still scallop with a ring in five steps, changing at most three times a second † |
 | Travelling edge while working | A still wavy edge, a centre dot that alternates once a second, and the word "Working" |
 | Panels growing from the Bead | A fade in place, 100 ms at most |
@@ -296,8 +297,8 @@ Nothing flashes more than three times a second, with or without reduced motion.
 |---|---|
 | **Size** | 48 dp target at every size; Bead up to 96 dp. Touches outside the target reach the app underneath, except on Live text, which takes and ignores them so that nobody types on keys they cannot see. |
 | **Slow or quick presses** | A quick lift is a tap, and so is a hold let go on the Bead within about 600 ms with no speech (JT-BEAD-01). |
-| **Hold threshold** | 150–1,000 ms; default 250 ms, or the phone's "touch and hold delay" if the person has changed it. The setting has a try-it area that shows "tap" or "hold" for each press †. |
-| **No holding** | In the Accessible preset a long press is a tap. Holding is never required. While the Bead is Working, Start the next one (M2) does what a hold does: as an accessibility action and, in the Accessible set-up, under More. |
+| **Hold threshold** | 150–1,000 ms; default 250 ms, or the phone's "touch and hold delay" if the person has changed it. On a Working Bead the microphone opens only once the hold is confirmed (M2). The setting has a try-it area that shows "tap" or "hold" for each press †. |
+| **No holding** | In the Accessible preset a long press is a tap. Holding is never required. While the Bead is Working, Start the next one (M2) does what a hold does: as an accessibility action and, in the Accessible set-up, under More. Waiting for Done does the same, so it needs no visible control elsewhere. |
 | **Double presses** (JT-ACC-20) | A second press within 500 ms of the last one, on the Bead or the same key, is ignored. Otherwise a tremor could start and stop a dictation, or cancel it while Working. If double-tap is on, it is read first. |
 | **Drift** (JT-ACC-21) | In the Accessible preset the finger may drift 24 dp † before a press becomes a drag. A drag of less than that puts the Bead back where it was. |
 | **Hold targets** | Act only on release, so sliding off is always safe. |
@@ -319,12 +320,12 @@ Nothing flashes more than three times a second, with or without reduced motion.
 | Moved it | Move again, or reset |
 | Accepted a learned rule (M2) | Undo it in the rule list |
 | Applied a preset, import or reset | "Undo last change"; the last ten states are kept |
-| Turned on Bank mode | The shortcut or the guided path (§5) |
-| Deleted a dictation or note, one or many | Restore, in Recently deleted (§3.4). "Delete everything" asks first. |
+| Turned on Bank mode | The shortcut (§5), or the guided path from the tile or Home (§6) |
+| Deleted a dictation or note, one or many | Restore, in Recently deleted (§3.4). "Delete everything" cannot be taken back, so it asks first. |
 
 ## 10. The Accessible and High-visibility presets
 
-**Accessible** changes how the Bead is *used*. **High-visibility** changes how it *looks*. Brief §11.1 gives Standard's size and opacity, and brief §10.3 says what Accessible contains. The other values are proposals from modes-and-customization §11.1, which wins if they drift.
+**Accessible** changes how the Bead is *used*. **High-visibility** changes how it *looks*. Brief §11.1 gives Standard's size and opacity, brief §10.3 says what Accessible contains, and brief §5 adds "Stay". The other values are proposals from modes-and-customization §11.1, which wins if they drift.
 
 | Setting | Standard | Accessible | High-visibility | Why |
 |---|---|---|---|---|
@@ -338,8 +339,9 @@ Nothing flashes more than three times a second, with or without reduced motion.
 | `bindings.active_set` | default | tap only | default | No hold, no slides |
 | `capture.no_speech_cancel_s` | 8 | 30 | 8 | Time to begin speaking |
 | `gesture.drift_allowance_dp` (JT-ACC-21) | system | 24 † | system | Room for a tremor |
+| `keyboard.after_insert` | return; stay while an assistive service runs | stay | as Standard | Undo stays in reach on the Just Talk keyboard |
 
-The same in all three: `bead.skin` Beacon; `bead.rest_as_tab` off; `bead.readouts` off; `bead.motion` follow system; `bead.haptics` full; and from M2 `bead.mode_chip.show` auto and `live_text.show` hands-free only.
+The same in all three: `bead.skin` Beacon; `bead.idle` stay; `bead.readouts` off; `bead.motion` follow system; `bead.haptics` full; and from M2 `bead.mode_chip.show` auto and `live_text.show` hands-free only.
 
 **JT-ACC-22 Offering it.** The Accessible set-up ships in M1b with these values; the other presets come in M2.
 
@@ -362,7 +364,7 @@ The same in all three: `bead.skin` Beacon; `bead.rest_as_tab` off; `bead.readout
 | **Modes, Words** (Modes M2) | Screen name; group names | Rules are read as a sentence: "In Messages, use Word for word". |
 | **Bead** | Presets; Look; Feel; Behaviour; Gestures | The preview is described in text ("64 dp, right edge, labels on") and updates when a value changes. |
 | **Settings** | Section names | Search first. "Changed from default" is in the text, not only a dot. |
-| **Health** | Working or not working, then one per check | Each row: name, state word, fix button. |
+| **Health** | Working or not working, then one per check | Each row: name, state word, fix button. The state of a prevention step is one of four: Detected, You marked this done, To do, Check again after the update. |
 | **Half-sheets** (Mode and language, Hide…, History, Notes, a long answer) | Sheet title | Title takes accessibility focus; closing (§3.4, rule 3) returns it to what opened it. |
 
 Rules for every screen:

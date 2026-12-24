@@ -27,7 +27,7 @@ On 10–12, first run never offers the Bead, and the Bead destination explains w
 
 - The keyboard must be a complete product by itself, which is why it ships first (M1a).
 - One insertion design serves the Bead, not one per Android generation.
-- At least a fifth of devices never see the main surface. The store listing must say so.
+- At least a fifth of devices never see the main surface. The store listing must say so in the same sentence as any claim about the Bead (brief §14).
 - The service should not be listed in Android's settings on 10–12. Whether a version-qualified resource can hide it is not established **[spike S1]**.
 - Android 17's input connection is assumed, not read or tested **[spike S2]**.
 
