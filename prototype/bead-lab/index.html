@@ -500,7 +500,7 @@ svg.instant * { transition: none !important; }
             <button type="button" id="checkCopy">Copy</button>
           </div>
           <div class="chip ov fl" id="cancelChip"><span class="ctext" id="cancelText">Cancelled</span><i class="div" id="cancelDiv"></i><button type="button" id="recoverBtn">Recover</button></div>
-          <div class="chip ov fl" id="wordsChip"><span class="ctext">No words found</span><i class="div"></i><button type="button" id="tryBtn">Try again</button></div>
+          <div class="chip ov fl" id="wordsChip"><span class="ctext" id="wordsText">No words found</span><i class="div"></i><button type="button" id="tryBtn">Try again</button></div>
           <div class="chip ov fl" id="offerChip">
             <button type="button" id="useLocalBtn">Use the on-device result now</button><i class="div"></i>
             <button type="button" id="workCancel" aria-label="Cancel"><span data-icon="close:20"></span></button>
@@ -708,7 +708,7 @@ const learn = { count: 0, holdTold: false, dragged: false };
 const st = {
   phase: 'ready',   // ready | press | hold | handsfree | paused | working | done | needs | dragging | hidden
   idle: 'full',     // full | shrunk | tab: the resting form of the Ready Bead
-  chip: '',         // cancelled | nowords: the strip beside a Ready Bead
+  chip: '',         // cancelled | nowords | nothing: the strip beside a Ready Bead
   note: '',
   panel: '',        // mode | more (the card) | move | last (more for the last dictation) | hide
   ask: false, offer: false, still: 0, hover: false, holdTip: false, again: false,
@@ -751,6 +751,7 @@ function write(tokens, modeKey, live) {
 }
 const said = tokens => !!write(tokens, settings.mode);      // "um" alone is not a dictation
 const rawText = tokens => tokens.map(tk => tk.text.replace(/[.,?]/g, '')).join(' ');
+const worded = (tokens, mode) => write(tokens, mode) || rawText(tokens);   // where tidying would leave nothing, the original
 const wordCount = text => text.trim().split(/\s+/).length;
 const joined = () => [field.before, field.last].filter(Boolean).join(' ');
 
@@ -768,7 +769,7 @@ function buildPlan(first, kind) {
   for (let s = 0; s < 30; s++) {
     for (const tk of SCRIPT[(first + s) % SCRIPT.length]) {
       const dur = tk.filler ? 280 : 60 + 150 * tk.syl;
-      plan.push({ text: tk.text, filler: tk.filler, end: tk.end, syl: tk.syl, t, v, dur });
+      plan.push({ text: tk.text, clear: tk.clear, filler: tk.filler, end: tk.end, syl: tk.syl, t, v, dur });
       t += dur + (tk.end ? 1500 : tk.filler ? 240 : /,$/.test(tk.text) ? 300 : 70);
       v += dur;
     }
@@ -1163,7 +1164,7 @@ function lookWords() {
     case 'dragging': return 'Ready, being moved';
     case 'hidden': return st.hiddenHow === 'hour' ? 'Hidden until ' + new Date(st.hiddenUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       : st.hiddenHow === 'app' ? 'Hidden in this app' : 'Hidden until you turn it back on';
-    default: return st.idle === 'tab' ? 'Ready, as a tab' : st.idle === 'shrunk' ? 'Ready, shrunk' : st.chip ? (st.chip === 'nowords' ? 'Ready, no words found' : 'Ready, after Cancelled') : 'Ready';
+    default: return st.idle === 'tab' ? 'Ready, as a tab' : st.idle === 'shrunk' ? 'Ready, shrunk' : st.chip ? ({ nowords: 'Ready, no words found', nothing: 'Ready, nothing left to insert' }[st.chip] || 'Ready, after Cancelled') : 'Ready';
   }
 }
 const NUB = '<svg class="nub" viewBox="0 0 8 16" aria-hidden="true"><path d="M0 0C1.2 4 4 5.6 6.6 7.1Q7.8 8 6.6 8.9C4 10.4 1.2 12 0 16"></path></svg>';   // the pointer on a label
@@ -1332,20 +1333,22 @@ function render() {
   // The Undo strip keeps room for the line under it: where the speech was handled.
   const strip = Math.min(g.by - 24, g.inputTop - 90), under = ph === 'done' && !st.ask;
   for (const [id, y] of [['undoPill', strip], ['whereFact', strip + 48 + 6]]) { near($(id), beside); $(id).style.top = y + 'px'; }
-  const onStrip = under && !!MODES[st.last.mode].rewrites;   // where the words were rewritten, Original stands on the strip itself
+  const tidy = st.last && write(st.last.tokens, st.last.mode), onStrip = under && tidy && !!MODES[st.last.mode].rewrites;   // where the words were rewritten, Original stands on the strip itself
   if (under) {
     $('origBtn').hidden = $('origDiv').hidden = !onStrip;
     $('origBtn').textContent = st.last.original ? 'Tidied' : 'Original';
     $('whereText').textContent = st.last.remote ? 'Sent to your provider' : 'On this phone';
     $('whereFact').firstElementChild.classList.toggle('sent', !!st.last.remote);
   }
-  if (st.panel === 'last') $('mOriginal').hidden = onStrip;
+  if (st.panel === 'last') $('mOriginal').hidden = onStrip || !tidy;
   show('undoPill', under);
   show('checkChip', ph === 'done' && st.ask);
   near($('checkFact'), beside); $('checkFact').style.top = g.by - 24 - 8 - 28 + 'px';
   show('checkFact', ph === 'done' && st.ask);
   show('cancelChip', ph === 'ready' && st.chip === 'cancelled');
-  show('wordsChip', ph === 'ready' && st.chip === 'nowords');
+  const line = { nowords: ['No words found', 'Try again'], nothing: ['Nothing left to insert', 'Use original'] }[st.chip];
+  if (line) [$('wordsText').textContent, $('tryBtn').textContent] = line;
+  show('wordsChip', ph === 'ready' && line);
   $('recoverBtn').hidden = $('cancelDiv').hidden = !st.cancelled.length;   // nothing was said, so there is nothing to recover
   $('cancelText').classList.toggle('solo', !st.cancelled.length);
   show('offerChip', ph === 'working' && st.offer);
@@ -1462,7 +1465,7 @@ function finish() {
   const tokens = heardTokens(), inPill = closeMic();
   st.session.paused = false;
   if (said(tokens)) work(tokens);
-  else if (voice.sound) work(tokens, false, true);         // there was sound, so look for words in it
+  else if (tokens.length || voice.sound) work(tokens, false, true);   // there was sound, so look for words in it
   else { toReady(); say('Stopped. Nothing was heard.'); }  // an empty transcript never inserts and never shows an error
   if (inPill) focusIf($('bead'));
 }
@@ -1491,11 +1494,11 @@ function work(tokens, again, wordless) {                   // Working: the micro
   if (remote) after('offer', 2000, () => { st.offer = true; render(); });
   render();
 }
-function noWords(tokens) {                                 // sound but no words: one line, one button, and nothing is typed in
-  const had = document.activeElement === $('bead');
-  Object.assign(st, { phase: 'ready', chip: 'nowords', idle: 'full', pending: tokens });
+function noWords(tokens) {                                 // sound but no words, or only "um": one line, one button, and nothing is typed in
+  const had = document.activeElement === $('bead'), left = tokens.length;
+  Object.assign(st, { phase: 'ready', chip: left ? 'nothing' : 'nowords', idle: 'full', pending: tokens });
   after('chip', PASSING, foldChip);
-  say('No words found. Try again is available.');
+  say(left ? 'Nothing left to insert. Use original is available.' : 'No words found. Try again is available.');
   render();
   if (had) focusIf($('tryBtn'));
 }
@@ -1504,7 +1507,7 @@ function land(tokens, again, local) {                      // local: the on-devi
   stop('work', 'offer');
   const hadFocus = $('offerChip').contains(document.activeElement);
   Object.assign(st, { offer: false, panel: '', chip: '' });
-  st.last = again || { tokens, mode: settings.mode, text: write(tokens, settings.mode), original: false, remote: settings.engine === 'remote' && !local };
+  st.last = again || { tokens, mode: settings.mode, text: worded(tokens, settings.mode), original: false, remote: settings.engine === 'remote' && !local };
   learn.count++;
   if (settings.outcome === 'refuse') {
     st.phase = 'needs';
@@ -1923,7 +1926,7 @@ function wire() {
   on('origBtn', swap);
   on('mMode', () => {                                      // for this dictation only: your own Mode does not change
     const mode = modeAfter(st.last.mode);
-    Object.assign(st.last, { mode, text: write(st.last.tokens, mode), original: false });
+    Object.assign(st.last, { mode, text: worded(st.last.tokens, mode), original: false });
     typeIn(st.last.text, false);
     say('Written as ' + MODES[mode].name + '.');
     render();
@@ -1958,7 +1961,11 @@ function wire() {
   on('mvKeep', () => { settings.keepHere = !settings.keepHere; render(); });
   for (const id of ['mvClose', 'mvDone']) on(id, () => { closePanel(); focusIf(home()); });
   on('recoverBtn', recover);
-  on('tryBtn', () => { if (st.chip === 'nowords') { work(st.pending, false, true); focusIf($('bead')); } });   // looks for words in the same sound once more
+  on('tryBtn', () => {
+    if (st.chip === 'nowords') work(st.pending, false, true);   // looks for words in the same sound once more
+    else if (st.chip === 'nothing') land(st.pending); else return;
+    focusIf($('bead'));
+  });
   on('useLocalBtn', () => { if (st.phase === 'working') land(st.pending, null, true); });
   on('workCancel', cancel);
   const again = () => { if (st.phase === 'needs') { work(st.last.tokens, true); focusIf($('bead')); } };
