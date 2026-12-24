@@ -163,6 +163,7 @@ abstract class Options extends Kit {
         LinearLayout p=panel(body);
         item(p,"apps","Allowed apps",db.allowedCount()==0?"Choose where the bubble appears":db.allowedCount()+" selected · style, language and privacy",()->show(5));
         divider(p);toggle(p,"Review before inserting","Compare the original and cleaned text","review",true);
+        toggle(p,"Offer Undo after inserting","Removes the text only while the cursor is still at its end","undo",true);
         section(body,"Appearance");
         LinearLayout look=panel(body);
         colors(look);

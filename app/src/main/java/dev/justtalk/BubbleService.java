@@ -38,7 +38,12 @@ public final class BubbleService extends AccessibilityService {
     private int dragStart,barY,selStart,selEnd;
     private String owner="",style="",raw="",answer="",language="";
     private String lastPartial="",cleaned="";
-    private boolean original,signalled;
+    private boolean original,signalled,closing,mixed;
+    private int silences;
+    private String lastOwner="",lastInsert="";
+    private int lastEnd=-1;
+    private View note;
+    private final Runnable unnote=this::closeNote;
     private Format format;
     private final Runnable shrink=()->{if(root!=null&&!active&&!down)idle(true);};
     private final Runnable wake=this::refreshNow;
@@ -64,11 +69,13 @@ public final class BubbleService extends AccessibilityService {
                 ticket.focusChanged();
                 if(active) recoverAndClose();
                 editor=e;selStart=e.initialSelStart;selEnd=e.initialSelEnd;
+                if(!restarting||selStart!=lastEnd)lastEnd=-1;
                 refreshNow();
             }
             @Override public void onUpdateSelection(int oldS,int oldE,int newS,int newE,int cs,int ce) {
                 if(active && (newS!=selStart || newE!=selEnd)) ticket.focusChanged();
                 selStart=newS;selEnd=newE;
+                if(newS!=lastEnd||newE!=lastEnd)lastEnd=-1;
             }
             @Override public void onFinishInput(){
                 ticket.focusChanged(); editor=null;
@@ -169,18 +176,20 @@ public final class BubbleService extends AccessibilityService {
                 if(!down)return true;
                 down=false;main.removeCallbacks(held);
                 if(drag) {
-                    dock(e);
+                    // The pause area is not a place to keep: leave the saved position alone.
                     if(e.getRawY()>height-d(52)) {
                         store.snooze(10);toast("Bubble paused for 10 minutes"); refreshNow();
-                    } else idle(false);
+                    } else {dock(e);idle(false);}
                 } else if(holding) {
                     holding=false;
                     if(voice!=null)voice.finish();
+                    else if(active&&!raw.isEmpty())controls(true);
                 } else v.performClick();
             }
             case MotionEvent.ACTION_CANCEL -> {
                 down=false;main.removeCallbacks(held);
-                if(holding||active)discard();else if(root!=null)idle(false);
+                // An interrupted hold carries on hands-free. The strip has Finish and Cancel.
+                if(holding)holding=false;else if(!active&&root!=null)idle(false);
             }
         }
         return true;
@@ -199,7 +208,7 @@ public final class BubbleService extends AccessibilityService {
         if(!eligible()||root==null||active)return;
         if(selStart>=0&&selEnd>=0&&selStart!=selEnd){toast("Place the cursor without selecting text.");idle(false);return;}
         main.removeCallbacks(shrink);
-        active=true;raw=answer=cleaned=lastPartial="";partial=false;original=false;
+        active=true;raw=answer=cleaned=lastPartial="";partial=false;original=false;mixed=false;elapsed=0;silences=0;
         owner=editor.packageName;style=store.style(owner);
         language=store.s("lang."+owner,store.lang());
         review=store.b("review."+owner,store.b("review",true));
@@ -209,7 +218,7 @@ public final class BubbleService extends AccessibilityService {
     }
     private void segment(){
         if(!eligible()||!active||voice!=null)return;
-        lastPartial="";signalled=false;
+        lastPartial="";signalled=false;closing=false;
         began=SystemClock.elapsedRealtime();
         controls(false);
         voice=new Voice(this,new Voice.Events(){
@@ -220,20 +229,31 @@ public final class BubbleService extends AccessibilityService {
                     if(store.b("haptics",true)&&root!=null)root.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
                 }
                 lastPartial=words;
-                String line=words.isEmpty()?status:words;
+                closing="Finishing…".equals(status);
+                String line=words.isEmpty()||closing?status:words;
                 if(!line.contentEquals(message.getText()))message.setText(line);
             }
-            @Override public void failure(String why){
-                voice=null;toast(why);
-                if(!raw.isEmpty()&&eligible())controls(true);else discard();
+            @Override public void failure(String why,boolean silence){
+                voice=null;
+                // A pause must not end a hold. Keep listening while the finger is down.
+                if(silence&&holding&&down&&active&&++silences<=12&&eligible()){segment();return;}
+                if(!raw.isEmpty()&&eligible()){if(!silence)toast(why);controls(true);}
+                else {toast(why);discard();}
             }
             @Override public void result(String words,long ms,boolean incomplete){
                 voice=null;
                 if(!active)return;
+                // Format the whole take again so a pause never becomes a full stop. A snippet stays one utterance.
+                boolean snippet=format.snippet(words)!=null&&!"Verbatim".equals(style);
+                if(snippet||mixed){
+                    cleaned=join(raw.isEmpty()?"":cleaned,format.render(words,style,language));mixed=true;
+                }
                 raw=join(raw,words);elapsed+=ms;partial|=incomplete;
-                cleaned=join(cleaned,format.render(words,style,language));
-                answer=original?raw:cleaned;lastPartial="";
+                if(!mixed)cleaned=format.render(raw,style,language);
+                answer=original?raw:cleaned;lastPartial="";silences=0;
                 if(!eligible()){recoverAndClose();return;}
+                store.pending(owner,raw,answer,style);
+                if(holding&&down&&!incomplete){segment();return;}
                 if(review||incomplete) controls(true);else commit();
             }
         });
@@ -250,13 +270,16 @@ public final class BubbleService extends AccessibilityService {
         LinearLayout bar=new LinearLayout(this);
         bar.setBackground(box(this,INK,26));bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(d(5),d(4),d(5),d(4));bar.setElevation(d(3));
+        // Finish sits on the docked side, under the thumb that started the dictation, in any language direction.
+        bar.setLayoutDirection(right?View.LAYOUT_DIRECTION_LTR:View.LAYOUT_DIRECTION_RTL);
         root.addView(bar,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
-        action(bar,"x","Cancel",false,this::discard);
+        action(bar,"x","Cancel",false,this::cancelled);
         LinearLayout mid=new LinearLayout(this);mid.setOrientation(LinearLayout.VERTICAL);
         mid.setGravity(Gravity.CENTER_VERTICAL);
         bar.addView(mid,new LinearLayout.LayoutParams(0,-1,1f));
         TextView caption=new TextView(this);caption.setTextColor(accent);caption.setTextSize(11);
         caption.setSingleLine();caption.setEllipsize(TextUtils.TruncateAt.END);
+        mid.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);mid.setPadding(d(6),0,d(6),0);
         mid.addView(caption);
         message=new TextView(this);message.setTextSize(14);message.setTextColor(Color.WHITE);
         message.setText("Starting…");message.setMaxLines(1);
@@ -266,6 +289,7 @@ public final class BubbleService extends AccessibilityService {
             Runnable clock=new Runnable(){
                 public void run(){
                     if(!active||voice==null||!caption.isAttachedToWindow())return;
+                    if(closing){caption.setText("Microphone closed  ·  "+style);return;}
                     long secs=(SystemClock.elapsedRealtime()-began)/1000;
                     caption.setText(String.format(Locale.ROOT,"%d:%02d  ·  %s",secs/60,secs%60,style));
                     caption.postDelayed(this,500);
@@ -303,11 +327,12 @@ public final class BubbleService extends AccessibilityService {
         };
         render.run();
         message.setOnClickListener(v->{
-            storeDraft("Draft");discard();toast("Draft available in Just Talk.");
+            storeDraft("Draft");store.pending(null,null,null,null);discard();toast("Draft available in Just Talk.");
         });
         LinearLayout buttons=new LinearLayout(this);buttons.setGravity(Gravity.CENTER_VERTICAL);
+        buttons.setLayoutDirection(right?View.LAYOUT_DIRECTION_LTR:View.LAYOUT_DIRECTION_RTL);
         all.addView(buttons,new LinearLayout.LayoutParams(-1,d(51)));
-        action(buttons,"x","Cancel",false,this::discard);
+        action(buttons,"x","Cancel",false,this::cancelled);
         action(buttons,"retry","Switch original and formatted text",false,()->{
             original=!original;answer=original?raw:cleaned;render.run();
         });
@@ -340,9 +365,13 @@ public final class BubbleService extends AccessibilityService {
         InputMethod.AccessibilityInputConnection connection=ime==null?null:ime.getCurrentInputConnection();
         boolean valid=target!=null&&target==editor&&eligible()&&selStart==selEnd;
         if(!ticket.take(target==null?null:target.packageName,valid,connection!=null)) {
-            storeDraft("Recovered");toast("The cursor changed. Draft kept in Just Talk.");discard();return;
+            storeDraft("Recovered");store.pending(null,null,null,null);
+            toast("The cursor changed. Draft kept in Just Talk.");discard();return;
         }
         String insert=answer;
+        // Back-to-back dictations: the cursor is where our last insertion ended, so nothing is read.
+        boolean adjoining=owner.equals(lastOwner)&&selStart>=0&&selStart==lastEnd&&!original&&!style.equals("Verbatim");
+        if(adjoining)insert=Format.continued(lastInsert,answer,language);
         if(store.b("spaces."+owner,false)&&selStart>=0&&!original&&!style.equals("Verbatim")){
             try {
                 android.view.inputmethod.SurroundingText nearby=connection.getSurroundingText(1,1,0);
@@ -350,23 +379,31 @@ public final class BubbleService extends AccessibilityService {
                     CharSequence t=nearby.getText();
                     int pos=nearby.getSelectionStart();
                     if(pos!=nearby.getSelectionEnd()){
-                        storeDraft("Recovered");toast("Selection changed. Draft kept in Just Talk.");discard();return;
+                        storeDraft("Recovered");store.pending(null,null,null,null);
+                        toast("Selection changed. Draft kept in Just Talk.");discard();return;
                     }
-                    if(t!=null&&pos>=0&&pos<=t.length()&&t.length()<=2)
+                    if(t!=null&&pos>=0&&pos<=t.length()&&t.length()<=2&&!adjoining)
                         insert=Format.spaced(answer,pos==0?-1:t.charAt(pos-1),pos==t.length()?-1:t.charAt(pos),language);
                 }
             } catch(RuntimeException unsupported) { /* Some editors do not provide context. */ }
         }
         // commitText has no success return. Never retry automatically or replace the clipboard.
         boolean saved=store.save(owner,raw,answer,style,elapsed,"Requested");
+        store.pending(null,null,null,null);
+        lastEnd=-1;
         try {
             connection.commitText(insert,1,null);
             if(!saved) Store.rescue=answer;
+            if(selStart>=0){lastOwner=owner;lastInsert=insert;lastEnd=selStart+insert.length();}
         } catch(RuntimeException ex) {
             if(!saved)Store.rescue=answer;
             toast("Insertion failed. Draft kept in Just Talk.");
         }
+        int end=lastEnd;
         discard();
+        // Editors report the new cursor after the commit. Keep our own mark until it arrives.
+        lastEnd=end;
+        if(end>=0&&store.b("undo",true))note("Inserted","Undo",this::undo,5000);
     }
     private void storeDraft(String state) {
         String val=join(answer,lastPartial);
@@ -374,9 +411,14 @@ public final class BubbleService extends AccessibilityService {
         if(!store.save(owner,join(raw,lastPartial),val,style,elapsed,state))Store.rescue=val;
     }
     private void recoverAndClose() {
-        if(active)storeDraft("Recovered");
+        if(active){
+            boolean words=!join(answer,lastPartial).isBlank();
+            storeDraft("Recovered");store.pending(null,null,null,null);
+            if(words)toast("Dictation stopped. Draft kept in Just Talk.");
+        }
         reset(); closeWindow();
     }
+    private void cancelled(){store.pending(null,null,null,null);discard();}
     private void reset() {
         ticket.cancel();active=holding=down=drag=false;
         if(voice!=null){voice.cancel();voice=null;}
@@ -390,14 +432,53 @@ public final class BubbleService extends AccessibilityService {
             root=null;
         }
     }
-    private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
+    /** Takes back the last insertion, only while the cursor still sits at its end. Reads nothing. */
+    private void undo(){
+        InputMethod ime=getInputMethod();
+        InputMethod.AccessibilityInputConnection connection=ime==null?null:ime.getCurrentInputConnection();
+        boolean same=connection!=null&&editor!=null&&lastOwner.equals(editor.packageName)&&lastEnd>=0
+            &&selStart==lastEnd&&selEnd==lastEnd&&!active&&eligible();
+        if(!same){toast("The text has changed, so nothing was removed.");return;}
+        int length=lastInsert.length();
+        lastEnd=-1;
+        try{connection.deleteSurroundingText(length,0);toast("Removed. The words are still in History.");}
+        catch(RuntimeException ex){toast("Could not undo here.");}
+    }
+    /** Our own overlay: Android can hide toasts from a background app, and always does when notifications are off. */
+    private void toast(String s){note(s,null,null,4000);}
+    private void note(String s,String label,Runnable task,long ms){
+        closeNote();
+        if(wm==null)return;
+        LinearLayout box=new LinearLayout(this);box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(box(this,INK,24));box.setPadding(d(18),0,d(task==null?18:6),0);box.setMinimumHeight(d(48));
+        TextView t=new TextView(this);t.setText(s);t.setTextSize(14);t.setTextColor(Color.WHITE);
+        t.setPadding(0,d(12),0,d(12));box.addView(t);
+        if(task!=null){
+            TextView go=new TextView(this);go.setText(label);go.setTextSize(14);go.setTypeface(Typeface.DEFAULT_BOLD);
+            go.setTextColor(PALETTE[store.i("accent",0)]);go.setGravity(Gravity.CENTER);go.setMinWidth(d(64));
+            go.setContentDescription(label+" last insertion");go.setBackground(press(this,0,22));
+            go.setOnClickListener(v->{closeNote();task.run();});
+            box.addView(go,new LinearLayout.LayoutParams(-2,d(48)));
+        }
+        WindowManager.LayoutParams at=new WindowManager.LayoutParams(-2,-2,WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|
+            (task==null?WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE:0)|
+            WindowManager.LayoutParams.FLAG_SECURE,PixelFormat.TRANSLUCENT);
+        at.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;at.y=d(56);at.setTitle("Just Talk message");
+        try{wm.addView(box,at);note=box;box.announceForAccessibility(s);main.postDelayed(unnote,ms);}
+        catch(RuntimeException blocked){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
+    }
+    private void closeNote(){
+        main.removeCallbacks(unnote);
+        if(note!=null){try{wm.removeViewImmediate(note);}catch(IllegalArgumentException ignored){}note=null;}
+    }
     public void onAccessibilityEvent(AccessibilityEvent ignored) {}
     public void onInterrupt(){recoverAndClose();}
     @Override public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);ticket.focusChanged();recoverAndClose();refreshNow();
     }
     @Override public void onDestroy(){
-        recoverAndClose();main.removeCallbacksAndMessages(null);
+        recoverAndClose();closeNote();main.removeCallbacksAndMessages(null);
         if(live==this)live=null;
         try{unregisterReceiver(screen);}catch(IllegalArgumentException ignored){}
         stopService(new Intent(this,Session.class));

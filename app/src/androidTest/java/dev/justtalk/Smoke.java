@@ -116,10 +116,11 @@ public final class Smoke extends Instrumentation {
         }
         throw new AssertionError("Timed out at "+stage);
     }
-    private View bubbleRoot(){
+    private View bubbleRoot(){return overlay("root");}
+    private View overlay(String name){
         try {
             java.lang.reflect.Field live=BubbleService.class.getDeclaredField("live");
-            java.lang.reflect.Field root=BubbleService.class.getDeclaredField("root");
+            java.lang.reflect.Field root=BubbleService.class.getDeclaredField(name);
             live.setAccessible(true);root.setAccessible(true);
             return live.get(null)==null?null:(View)root.get(live.get(null));
         }catch(Exception ex){throw new AssertionError(ex);}
@@ -138,9 +139,11 @@ public final class Smoke extends Instrumentation {
     private void exerciseBubble(){
         String pkg="dev.justtalk.fixture";
         AtomicInteger count=new AtomicInteger();AtomicBoolean correct=new AtomicBoolean();
+        java.util.concurrent.atomic.AtomicReference<String> text=new java.util.concurrent.atomic.AtomicReference<>("");
         BroadcastReceiver delivered=new BroadcastReceiver(){
             public void onReceive(Context ctx,Intent i){
                 count.incrementAndGet();correct.set(i.getBooleanExtra("correct",false));
+                text.set(i.getStringExtra("text"));
             }
         };
         ui.registerReceiver(delivered,new IntentFilter("dev.justtalk.fixture.DELIVERED"),Context.RECEIVER_EXPORTED);
@@ -170,6 +173,18 @@ public final class Smoke extends Instrumentation {
             until("delivery via accessibility input connection",()->count.get()>0);
             SystemClock.sleep(550);
             check(count.get()==1&&correct.get(),"Expected one cleaned delivery");
+            check(named(overlay("note"),"Undo last insertion")!=null,"Missing Undo after insertion");
+            // A second dictation straight after the first is separated by a space, without reading the editor.
+            until("bubble back after insertion",()->bubbleRoot()!=null&&named(bubbleRoot(),"Insert text")==null);
+            onUi(()->bubbleRoot().performClick());
+            until("second result in review strip",()->named(bubbleRoot(),"Insert text")!=null);
+            onUi(()->named(bubbleRoot(),"Insert text").performClick());
+            until("second delivery",()->"Meet at 3 pm. Meet at 3 pm.".equals(text.get()));
+            check(count.get()==2,"Expected exactly two deliveries");
+            until("Undo offered",()->named(overlay("note"),"Undo last insertion")!=null);
+            onUi(()->named(overlay("note"),"Undo last insertion").performClick());
+            until("Undo removes only the last insertion",()->"Meet at 3 pm.".equals(text.get()));
+            check(ui.db.history().length()==0,"History is off in this profile");
             onUi(()->{ui.db.put("allow."+pkg,false);BubbleService.refresh();});
             until("deny after app removal",()->bubbleRoot()==null);
             Bundle ok=new Bundle();ok.putString("stream","JUST_TALK_FIXTURE_OK\n");sendStatus(1,ok);

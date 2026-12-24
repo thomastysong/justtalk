@@ -31,6 +31,10 @@ final class Art {
         Glyph(Context ctx,String glyph,int color,float size) {
             super(ctx);this.glyph=glyph;this.color=color;this.glyphSize=size;
         }
+        /** Clickable icons are announced as buttons. */
+        @Override public CharSequence getAccessibilityClassName() {
+            return isClickable()?android.widget.Button.class.getName():super.getAccessibilityClassName();
+        }
         private void line(Canvas c,float... a) {
             Path path=new Path();path.moveTo(a[0],a[1]);
             for(int j=2;j<a.length;j+=2)path.lineTo(a[j],a[j+1]);

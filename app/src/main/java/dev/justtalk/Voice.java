@@ -12,7 +12,7 @@ final class Voice implements RecognitionListener {
     interface Events {
         void status(String status, String words, float level);
         void result(String words, long duration, boolean incomplete);
-        void failure(String why);
+        void failure(String why, boolean silence);
     }
     private final Context ctx;
     private final Events sink;
@@ -87,10 +87,11 @@ final class Voice implements RecognitionListener {
             sr=null;
         }
     }
-    private void fail(String why) {
+    private void fail(String why) {fail(why,false);}
+    private void fail(String why,boolean silence) {
         if(closed) return;
         if(!draft.isBlank()) {deliver(draft,true);return;}
-        cancel();sink.failure(why);
+        cancel();sink.failure(why,silence);
     }
     private void deliver(String text,boolean incomplete) {
         if(closed) return;
@@ -123,7 +124,7 @@ final class Voice implements RecognitionListener {
     public void onResults(Bundle b) {
         if(closed) return;
         String value=first(b);
-        if(value.isBlank()) fail("No words detected. Try a little closer to the mic.");
+        if(value.isBlank()) fail("No words detected. Try a little closer to the mic.",true);
         else deliver(value,false);
     }
     public void onError(int reason) {
@@ -136,7 +137,7 @@ final class Voice implements RecognitionListener {
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS, SpeechRecognizer.ERROR_AUDIO -> "Check microphone access and the system mic switch.";
             default -> "Speech recognition failed ("+reason+"). You can retry or change the engine.";
         };
-        fail(msg);
+        fail(msg,reason==SpeechRecognizer.ERROR_NO_MATCH||reason==SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
     }
     public void onBufferReceived(byte[] b) {}
     public void onEvent(int i,Bundle b) {}
