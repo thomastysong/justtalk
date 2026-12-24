@@ -36,7 +36,6 @@ abstract class Kit extends Activity {
         link=dark?accent:blend(accent,0xff180f08,.48f);
         tint=blend(card,accent,dark?.16f:.17f);
         getWindow().setBackgroundDrawable(new ColorDrawable(paper));
-        getWindow().getInsetsController().setSystemBarsAppearance(dark?0:24,24);
     }
     LinearLayout col(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
     LinearLayout row(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
@@ -211,5 +210,7 @@ abstract class Kit extends Activity {
             wide(wrap,bottom);
         }
         setContentView(viewport);
+        int lightBars=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        getWindow().getInsetsController().setSystemBarsAppearance(dark?0:lightBars,lightBars);
     }
 }

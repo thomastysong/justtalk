@@ -37,6 +37,13 @@ public final class Smoke extends Instrumentation {
             try(FileOutputStream f=new FileOutputStream(new File(reports,name+".png"))){
                 bmp.compress(Bitmap.CompressFormat.PNG,100,f);
             }catch(IOException ex){throw new AssertionError(ex);}
+            if(name.equals("home")||name.equals("bubble")){
+                Bitmap thumb=Bitmap.createScaledBitmap(bmp,360,Math.round(360f*bmp.getHeight()/bmp.getWidth()),true);
+                try(FileOutputStream f=new FileOutputStream(new File(reports,name+".jpg"))){
+                    thumb.compress(Bitmap.CompressFormat.JPEG,82,f);
+                }catch(IOException ex){throw new AssertionError(ex);}
+                thumb.recycle();
+            }
             bmp.recycle();
         });
     }

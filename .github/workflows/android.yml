@@ -30,11 +30,6 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk JustTalk-preview.apk
           sha256sum JustTalk-preview.apk
-      - uses: actions/upload-artifact@v5
-        with:
-          name: JustTalk-Android
-          path: JustTalk-preview.apk
-          if-no-files-found: error
       - name: Enable KVM on the disposable runner
         run: sudo setfacl -m "u:$(whoami):rw" /dev/kvm
       - name: Verify navigation and encrypted storage on Android 15
@@ -45,8 +40,13 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash checks/emulator.sh
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: JustTalk-Screens
           path: screens/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: JustTalk-Android
+          path: JustTalk-preview.apk
           if-no-files-found: error
