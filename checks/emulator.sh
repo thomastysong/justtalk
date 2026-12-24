@@ -8,6 +8,7 @@ adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 [[ "${GITHUB_ACTIONS:-}" = "true" && "${RUNNER_ENVIRONMENT:-}" = "github-hosted" ]] || exit 2
 adb install -t fixture/build/outputs/apk/debug/fixture-debug.apk
 adb shell pm grant dev.justtalk android.permission.RECORD_AUDIO
+adb shell pm grant dev.justtalk.fixture android.permission.RECORD_AUDIO
 adb shell pm grant dev.justtalk android.permission.POST_NOTIFICATIONS
 adb shell settings put secure voice_recognition_service dev.justtalk.fixture/dev.justtalk.fixture.CannedSpeech
 # Starting instrumentation force-stops the target. Wait until its Activity is alive.

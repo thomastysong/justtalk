@@ -156,6 +156,7 @@ public final class Smoke extends Instrumentation {
             until("microphone foreground session",()->Session.armed);
             onUi(()->ui.startActivity(new Intent().setClassName(pkg,pkg+".Editor")));
             until("bubble in an allowed text editor",()->bubbleRoot()!=null && bubbleRoot().isShown());
+            SystemClock.sleep(950); // Let the editor finish its first keyboard configuration change.
             onUi(()->bubbleRoot().performClick());
             until("speech result in review strip",()->named(bubbleRoot(),"Insert text")!=null);
             check(count.get()==0,"No insertion before approval");

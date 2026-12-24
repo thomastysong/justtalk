@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Android verifies microphone permission for a RecognitionService even for a text stub. -->
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
   <application android:allowBackup="false" android:label="Fixture Notes"
       android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name=".Editor" android:exported="true" android:windowSoftInputMode="stateAlwaysVisible|adjustResize">
