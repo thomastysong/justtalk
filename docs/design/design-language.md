@@ -118,13 +118,13 @@ Beacon may appear in these places and no others:
 
 Never on text, buttons, links, focus rings, selection, progress, badges, charts, warnings, the launcher icon, onboarding decoration or marketing colour. The word "Listening" is Ink or Porcelain.
 
-**Timing.** The hue is cut in with the first display frame after the microphone opens and cut out with the first after it closes. It never fades, because a fade would show it over a closed microphone. The size step starts with it. The timer, the open cue and the word "Listening" wait for the first audio frame; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed (brief §6.1). Pausing closes the microphone, so the pill stays but its scallop turns Porcelain and still. Android's own microphone indicator is required to be green **[vendor]** (research 10 §B.11); how closely the two can keep step is **[spike]**. Live updates cannot be colourised **[vendor]** (research 10 §B.8).
+**Timing.** The hue is cut in with the first display frame after the microphone opens and cut out with the first after it closes. It never fades, because a fade would show it over a closed microphone. The size step starts with it. The timer, the open cue and the word "Listening" wait for the first audio frame; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed (brief §6.1). Pausing closes the microphone: the pill's scallop turns Porcelain and still. Android's own microphone indicator is required to be green **[vendor]** (research 10 §B.11); how closely the two can keep step is **[spike]**. Live updates cannot be colourised **[vendor]** (research 10 §B.8).
 
 **Enforcement.** On the canvas, every element using the hue carries `data-mic-open`, and a lint fails any other use. In code, Beacon is not a Material colour role: it is one token read only by the listening renderer. Other skins follow the same rule. Each has one microphone-open colour value, the same in both themes; "too close" (brief §11.3) means ΔE under 25 from any other fill, a starting value to check on real displays. Beacon's nearest neighbour among fills, Raspberry, is 27.7 away **[computed]**.
 
 ### 3.5 Pass and fail stay in the app
 
-Mint marks a passed check. Raspberry marks a failed check or a destructive action. Both are allowed only in Just Talk's own windows and always with an icon and a word. They never appear on the Bead, its panels, Live text, the Just Talk keyboard, the tile, a widget or a notification, where Done and problems are Ink and Porcelain, told apart by silhouette, glyph and words. Mint Deep and Raspberry Deep are the same grey without colour (1.09:1 **[computed]**), which is why the icon and word are not optional. Mint needs a check that Just Talk made: a step Android cannot confirm reads "You marked this done", in neutral colours (JT-REL-08).
+Mint marks a passed check. Raspberry marks a failed check or a destructive action. Both are allowed only in Just Talk's own windows and always with an icon and a word. They never appear on the Bead, its panels, Live text, the Just Talk keyboard, the tile, a widget or a notification, where Done and problems are Ink and Porcelain, told apart by silhouette, glyph and words. Mint Deep and Raspberry Deep are the same grey without colour (1.09:1 **[computed]**), which is why the icon and word are not optional. Mint needs a check that Just Talk made. Of the four states of a prevention step (JT-REL-08), only "Detected" is Mint; "You marked this done", "To do" and "Check again after the update" are neutral.
 
 | Outcome tag | Fill, light / dark | Text and icon, light / dark | Icon |
 |---|---|---|---|
@@ -132,10 +132,10 @@ Mint marks a passed check. Raspberry marks a failed check or a destructive actio
 | Check it | Mist / Ink | Ink / Porcelain | `info` |
 | Kept for you | Mist / Ink | Ink / Porcelain | `tray` |
 | Cancelled | Mist / Ink | Slate / Slate Light | `close` |
-| Copied, Saved to Notes, Sent to ‹app› | Mist / Ink | Ink / Porcelain | `copy`, `note`, `share` |
+| Copied, Saved to Notes, Sent to ‹name› | Mist / Ink | Ink / Porcelain | `copy`, `note`, `share` |
 | Problem | Raspberry Tint / Raspberry Shade | Raspberry Deep / Raspberry | `alert` |
 
-*Kept*, *Check it* and text sent elsewhere by design are not failures and are not coloured. Raspberry Deep (Raspberry on dark) also marks validation messages and, with the `trash` icon and a verb, destructive text buttons. A diff is neither pass nor fail, so it is neutral (§10.3).
+*Kept*, *Check it*, text sent elsewhere by design and "No words found" are not failures and are not coloured. Raspberry Deep (Raspberry on dark) also marks validation messages and, with the `trash` icon and a verb, destructive text buttons. A diff is neither pass nor fail, so it is neutral (§10.3).
 
 ## 4. Typography
 
@@ -182,7 +182,7 @@ Sizes are `sp` and follow the system font size. At 200% containers grow in heigh
 - Text inserted into another app is drawn in that app's font.
 - The typeface is never the only cue, because it is lost in scripts it does not cover. Your words also sit in their own block; inside one of our sentences they take quotation marks.
 
-**Fallback.** For a script a family does not cover, the phone's own font draws the text at the same size and weight, with line height free to grow. Which scripts each family covers is not established; check it against the launch languages before M1a. How the variable width, optical-size and weight axes render in Compose at overlay sizes is **[spike]** (research 10 §10, item 13). If poorly, bundle fixed instances, once the licence rows allow it.
+**Fallback.** For a script a family does not cover, the phone's own font draws the text at the same size and weight, with line height free to grow. Which scripts each family covers is not established; check it before M1a against the languages in brief §9, Devanagari for Hindi included. How the variable width, optical-size and weight axes render in Compose at overlay sizes is **[spike]** (research 10 §10, item 13). If poorly, bundle fixed instances, once the licence rows allow it.
 
 ## 5. Shape
 
@@ -202,7 +202,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 
 **Two looks must differ in outline, not only in glyph.** Test: with both centred on the same 100-unit box and not rescaled, the area covered by only one of them is at least 10% of the area covered by either. In the table above the closest pair, Listening in silence against Working, differs by 10.8% **[computed]**. The canvas shapes are shallower and four of their pairs fail (Listening in silence against Done is 3.2%), so build from this table. The skin validator applies the same 10% (modes §13.4, S7).
 
-**The tab** is Ready out of the way: a 16 × 56 Ink bar at the screen edge, 10 dp corners on its inner side, a 3 × 20 Porcelain bar inside.
+**The tab** is Ready out of the way: a 16 × 56 Ink bar at the screen edge, 10 dp corners on its inner side, a 3 × 20 Porcelain bar inside. With "Rest as a tab" on (M1b, off by default), the Bead always waits in this form until it is touched or a dictation starts.
 
 ### 5.2 The shape is the meter
 
@@ -288,7 +288,7 @@ Position, size and shape spring. Colour and opacity fade and never bounce. The m
 | Touch-down | Scales to 94%, `spatial.fast` | — |
 | Drag starts | Grows by 8 dp, `spatial.fast` | — |
 | Ready → Listening | Soft square → scallop, 56 → 76 dp, `spatial.fast` | Hue cut in |
-| Ready or Listening → pill | Pill grows inward from the Bead's spot, `spatial.fast` | Hue cut in; buttons `effects.default` |
+| Ready, tab or Listening → pill | Pill grows inward from the Bead's spot, `spatial.fast` | Hue cut in; buttons `effects.default` |
 | Listening or pill → Working | Scallop → wavy ring, back to 56 dp, `spatial.fast` | Hue cut out |
 | Working | Waves travel once round in 1,600 ms, constant speed | — |
 | Working → Done | Waves flatten to a circle, `spatial.fast` | Check fades in, `effects.default` |
@@ -321,7 +321,7 @@ The palette. When each cue fires is in the bead specification §13.
 | Done | One short high note | `confirm` |
 | Needs you | One low note | `reject` |
 
-- Each lasts at most 200 ms. No voice, no melody, no fifth sound. *Check it* has a haptic only.
+- Each lasts at most 200 ms. No voice, no melody, no fifth sound. *Check it* and a refused start have a haptic only; for a refused start it is `reject`.
 - Haptics are on by default. Sounds are off by default and come on by themselves when a screen reader is running; the Accessible set-up turns them on too. Each can be switched off (brief §6.6, §10.3).
 - A sound is never the only cue. On Android 17, sound from an app with no visible screen is muted without an error unless a suitable foreground service is running **[vendor]** (research 10 §B.11). Whether ours is suitable is **[spike]**.
 - Open and Close mean the microphone and are used for nothing else.
@@ -398,18 +398,18 @@ Behaviour, placement and closing are in the bead specification.
 | Sending pip, *will be kept* badge | 18, icon 10 | Porcelain circle, 2 dp Ink edge, `leaves-phone` or `tray`; lower and upper corners on the side away from the screen edge |
 | Learning mark; waiting-word dot (JT-DICT-03) | 18, icon 10; dot 8 | Same circle with `words` while the learning window is open; a plain dot when a proposal waits in History. Upper corner on the screen-edge side. |
 | Mode chip | 32 high, target 48 | Ink pill, 14 icon, Tiny. Above Ready. |
-| More button, Accessible set-up only | 48 | Ink circle, `more` in Porcelain. Beside Ready, 8 from it. |
+| More button, Accessible set-up only | 48 | Ink circle, `more` in Porcelain. Beside Ready, 8 from it. It stays while Working, so that "Start the next one" (M2) can be reached. |
 | First-time label | 32 high | Ink pill, Small 600, 6 dp pointer |
 | Hold readout | 40 high | Ink pill: 24 scallop, timer, "Let go to insert" in Slate Light |
 | Hold targets | 48, labelled | **Keep listening:** Ink. **Cancel:** Porcelain, 2 dp Ink edge. |
 | Hands-free pill | 56 high, padding 6, gap 4 | Ink: Cancel 44, scallop 32, timer, More 44, Done 44 in Porcelain. Done is centred on the Bead's old centre. Pause and the Mode chip join when enabled. |
-| Strip: Undo, Check it, Cancelled, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers |
+| Strip: Undo, Check it, Cancelled, No words found, a refused start, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). |
 | Caption under a strip | 28 high, padding 10 | Porcelain in both themes, 1 dp Line, Small. One line: where the speech was handled, in Ink 600, or one offer in its place (brief §6.5). Readouts such as word count and time are Slate, and off by default. |
-| Card: Kept, Ready to insert, Needs you, Fix, Edit, More | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
+| Card: Kept, Ready to insert, Needs you, Fix, Edit, Ask, More | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
 | Live text | 8 from each side, padding 12 × 14 | Ink, 1 dp Ink Line. Settled words Porcelain, words still being heard Slate Light. Footer: where audio goes, Mode or timer. |
 | **Hide…** target | 72, labelled | Ink, `eye-off` |
 | Just Talk keyboard | 320 high, keys 56, padding 12 | Porcelain; keys Mist, new line Ink. The Bead rests at 96 in the centre and grows to 131 (1.36 ×) while listening; the timer takes the caption line above it. |
-| Half-sheet: Mode and language, Hide…, History, Notes, a long answer | Full width, radius 28 at the top, padding 20 | Porcelain, 36 × 4 handle, scrim behind |
+| Half-sheet: Mode and language, Hide…, History, Notes, a long answer | Full width, radius 28 at the top, padding 20 | Porcelain, 36 × 4 handle, `close` icon button, scrim behind |
 
 Strips and cards sit 8 dp from the Bead.
 
@@ -472,7 +472,7 @@ Skins dress the Bead and its panels. They do not recolour the app or change the 
 - **What no skin changes:** the five looks and their meanings, when the hue turns on and off, Cancel and Done, the 48 dp target, a glyph on every look, and the edge rule, drawn with the skin's own two tones (at least 9:1 apart).
 - **Secondary text on a panel** has no role in the skin file. In the other two skins it takes the glyph colour.
 - **Tally Light keeps its green, so in that skin a passed check is a neutral mark.** The green is ΔE 3.6 from Mint **[computed]**, and it must mean only "microphone open". The app draws the mark in neutral colours, in both themes, and keeps its icon and word. The same holds for any skin whose microphone-open colour is within ΔE 25 of a pass or fail colour.
-- **The Tally Light artboard does not pass the contract.** Its Ready, Done and Needs you share one rounded rectangle, and its meter is a ladder beside the Bead. Build from the table and redraw it; arch and gem still have to be drawn and pass DL-05. Blend keeps Beacon's silhouettes, as its artboard shows.
+- **Build both from this table, not from their artboards**, which do not match it yet (§15.3). Arch and gem still have to be drawn and pass DL-05.
 
 ## 14. For the Android implementer
 
@@ -486,7 +486,7 @@ Compose Material 3 1.5.0 is the base. API names and status are **[source]** (res
 6. **Stock or custom.** Stock, restyled: buttons, switch, slider, navigation, sheets; `ButtonGroup` with `ToggleButton` for segments; `LinearWavyProgressIndicator` for downloads, in Ink. Custom: everything in §10.4. Do not use `LoadingIndicator` (experimental, and a sixth shape).
 7. **Elevation.** Zero tonal and shadow elevation on every stock component in the app.
 8. **System surfaces.** The tile, notifications and live update are drawn by Android; supply monochrome icons and words. Widgets are vector and text only.
-9. **Order.** M1a needs the theme, §10.3 and the five looks, for the Just Talk keyboard and practice box. M1b adds §10.4 and the edge rule, except the parts whose features arrive in M2: Mode chip, sending pip, learning mark and dot, rule offers, Live text over other apps, the Mode and language sheet, the Ready to insert and Edit cards, and the doubtful words on the Fix card. M2 adds those, Tally Light and Blend.
+9. **Order.** M1a needs the theme in Light and Dark, §10.3 and the five looks, for the Just Talk keyboard and practice box. M1b adds §10.4 and the edge rule, except the parts whose features arrive in M2: Mode chip, sending pip, learning mark and dot, rule offers, Live text over other apps, the Mode and language sheet, the slow-engine strip, Original on the Undo strip, and the Ready to insert, Edit, Ask and full Fix cards. Until then, More on the Undo strip opens a card with the struck-through words, Original and Copy. M2 adds the rest, and Tally Light and Blend.
 
 ## 15. Checks and spikes
 
@@ -518,8 +518,8 @@ Those marked **[spike]** above, plus three: the drawing cost of the morph with t
 1. Quiet scallop, wavy ring and diamond need the deeper geometry of §5.1.
 2. Every look needs both edge tones on every host. The canvas mostly draws one, by host.
 3. Text and search fields need a Slate edge; destructive buttons need the `trash` icon.
-4. Tally Light needs redrawing. Blend's artboard needs the amber of §13 and a ring for its meter: it draws a darker amber and says the edge is the meter.
-5. Not drawn: the "Starting…" label, the More button beside Ready, the learning mark, the waiting-word dot, the reduced-motion ring, the Just Talk keyboard while listening, and every dark screen but Home.
+4. Tally Light needs redrawing: its Ready, Done and Needs you share one rounded rectangle, and its meter is a ladder beside the Bead. Blend rightly keeps Beacon's silhouettes, but needs the amber of §13 and a ring for its meter: it draws a darker amber and says the edge is the meter.
+5. Not drawn: the "Starting…" label, the Accessible set-up's More button, the No words found strip, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, the Just Talk keyboard while listening, and every dark screen but Home.
 
 ## 16. Open questions for the brief
 

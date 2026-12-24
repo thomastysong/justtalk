@@ -87,7 +87,7 @@ A flow never restates these. A branch that breaks one is a defect in the flow.
 | # | Rule | Brief |
 |---|---|---|
 | R1 | Audio and session state are in the journal before anything else happens to them. | JT-CAP-03 |
-| R2 | Every dictation ends in exactly one outcome and appears in History, from M1b with a Receipt. Exceptions: "keep nothing", apps and text boxes kept out of History, and a session in which no words were found (F-03 step 8). | P2, JT-PRIV-03 |
+| R2 | Every dictation ends in exactly one outcome and appears in History, from M1b with a Receipt. Exceptions: "keep nothing", apps and text boxes kept out of History, and a session in which no words were found, of which at most the audio is kept (F-03 step 8). | P2, JT-PRIV-03 |
 | R3 | At most one unconfirmed write per dictation. After it, only the user can insert again. | JT-INS-09 |
 | R4 | The microphone hue and the size step appear the moment the microphone opens and leave the moment it closes. The timer, the open cue and the word "Listening" wait until audio is really coming in; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed. | §6.1 |
 | R5 | While the microphone is open Just Talk never speaks. Open and close are a haptic, plus an earcon where sounds are on (off by default; on when a screen reader is running). A refused start plays the reject haptic. | §6.6 |
@@ -220,7 +220,7 @@ flowchart TD
 | X16 | A maker's setting cannot be detected as done | The user ticks it, and it reads "You marked this done" | Only the battery state is known to be readable (`reliability-health.md` §7) |
 | X17 | A listed finance app is installed | "You have ‹app› on this phone. It is known to refuse to open while any app has accessibility access, so we suggest the keyboard." Any limit known for that app follows (F-13). **Use the keyboard** · Set up the Bead anyway | Choosing the Bead goes on to the Disclosure; Bank mode is named as the way to open the app |
 | X18 | TalkBack came on by mistake during set-up | "TalkBack is on now", what it changes, and "If you did not mean to switch it on, turn it off in Settings › Accessibility › TalkBack." **Open TalkBack settings** | The step the user was on |
-| X19 | The language has no spoken commands, Tidy or Formatter yet (brief §9: all but English in M1a, all but six languages from M2) | On the first screen: "For now Just Talk writes ‹language› exactly as you say it." | Dictation works in Exact, and from M2 in Rewrite with the user's key |
+| X19 | The language has no spoken commands, Tidy or Formatter yet (brief §9: all but English in M1a, all but six languages from M2) | The first screen says that this language is not tidied yet and is written as spoken | Dictation works in Exact, and from M2 in Rewrite with the user's key |
 
 ### F-02 First run on Android 10–12
 
@@ -303,7 +303,7 @@ flowchart TD
 5. **Hold confirmed** at 250 ms, or at the phone's "touch and hold delay" if the user has changed it. The timer joins, and the callout opens beside the thumb with **Keep listening** and **Cancel** (positions in bead-spec §7). A target acts only when the finger is released on it, and both stay visible for the whole hold.
 6. **Release** off both targets closes the microphone (R4) and the look becomes Working. Voice-activity detection never discards audio from a hold.
 7. **Forgiving press.** A hold released on the Bead within about 600 ms with no speech continues as hands-free. A second press within 500 ms is ignored, unless double-tap is switched on.
-8. **Result.** An empty transcript inserts nothing. If sound was heard, one line says "No words found · Try again"; the audio is kept 24 hours †, so a missed whisper can be re-run (`speech-pipeline.md` §3). With no sound at all the session ends silently. Otherwise the text stages run and F-05 takes over.
+8. **Result.** An empty transcript inserts nothing. If sound was heard, one line says "No words found · Try again"; the audio stays in History for 24 hours †, so a missed whisper can be re-run (`speech-pipeline.md` §3). With no sound at all the session ends silently. Otherwise the text stages run and F-05 takes over.
 
 **Success criteria**
 
@@ -314,7 +314,7 @@ flowchart TD
 - **S5** T4 holds on the mid-range reference phone with the model loaded. The first dictation in an app rarely used is reported apart.
 - **S6** A hold released on the Bead after 400 ms of silence leaves the hands-free pill on screen and inserts nothing.
 - **S7** In aeroplane mode the whole flow completes on the default engine (T1).
-- **S8** Speech too faint to recognise, and music with or without singing, insert nothing and show "No words found · Try again". A take with no sound at all returns to Ready with nothing shown.
+- **S8** Speech too faint to recognise, and clips of music with and without singing, insert nothing. If sound was heard, "No words found · Try again" shows; a take with no sound at all returns to Ready with nothing shown.
 
 **Failure branches**
 
@@ -498,7 +498,7 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 | X14 | A new dictation starts while a strip shows | The strip goes; its actions move to History | — |
 | X15 | Line breaks in a terminal or other key-driven screen | They are held back unless a rule allows them, because a line break can run a command (JT-INS-10) | Text box, on one line |
 | X16 | Very long text goes in as several writes, and one is not confirmed | The rest is Kept, and the card says which part arrived | Part in the text box; all in History |
-| X17 | The app has marked the text box as sensitive to accessibility tools (Bead only: the keyboard cannot see the mark) | In banking and payment apps nothing is written: Kept. Elsewhere there is one write, which ends Check it | History; probably the text box too, outside banking and payment apps |
+| X17 | The app has marked the text box as sensitive to accessibility tools (Bead only: the keyboard cannot see the mark) | In banking and payment apps nothing is written: Kept. Elsewhere there is one write, which ends Check it | In banking and payment apps the card, and History only if the user allows it there (R13). Elsewhere History, and probably the text box |
 
 ### F-06 Fix a word and make it stick
 
@@ -557,7 +557,7 @@ flowchart TD
 | X8 | The dictation was Check it or Kept | The fix applies to the History text; Insert again and Insert here use it | — |
 | X9 | The engine can be biased with fewer words than Words holds | Words shows the number this engine uses; pinned terms go first | The entry still works as a replacement. Biasing on the default model: spike S7 |
 | X10 | Words already maps this differently | "Words already writes ‹x› as ‹y› in ‹scope›." **Replace it** · Keep both scopes | — |
-| X11 | The heard form is also a snippet cue | A warning on saving. Both can stay | Cues are matched against the words as heard, before replacements run |
+| X11 | The word is also a snippet cue | A warning on saving. Both can stay | Cues are matched against the words as heard, before replacements run |
 
 ### F-07 Cancel and recover
 
@@ -766,7 +766,7 @@ sequenceDiagram
 2. **No model?** The user is told before speaking, with the choices (X1).
 3. **Read the selection.** From the Bead this is a *Context* read. From the selection menu the app hands the text over and nothing is read. Choosing Edit, Ask or Apply a Mode on a selection is consent to send that selection, unless a rule, "offline only" or managed configuration forbids it; before an engine's first use the card names the destination (JT-EDIT-04).
 4. **Say the change,** or tap a Mode to apply it to the selection with no speech (JT-EDIT-05). Only Edit and Ask follow an instruction found in speech.
-5. **Diff card.** Before and after, with changed numbers, names, negations and pronouns highlighted: **Apply** · Try again · Cancel. It is a card and does not cover the selected text. Text too long for it opens in a half-sheet.
+5. **Diff card.** Before and after, with changed numbers, names and negations highlighted: **Apply** · Try again · Cancel. It is a card and does not cover the selected text. Text too long for it opens in a half-sheet.
 6. **Apply** replaces the selection through the verified insertion of F-05, or returns the text to the app from the selection menu. **Undo** restores the original while the text box is unchanged.
 7. **Make it stick** (JT-EDIT-06). "Always do this" shows the dictionary rule or Mode instruction it would save, and saves it only when confirmed.
 
@@ -1461,7 +1461,9 @@ Described in [`roadmap.md`](../product/roadmap.md). Here: which flows each decid
 |---|---|---|
 | **S1** Play pre-flight | F-01 steps 5–9; F-12 step 6 | M1b is not released. F-02 and F-11 are unaffected |
 | **S2** Input-connection matrix | F-05 rungs 2–4 and the Check it ceiling; F-06 step 4; F-10 step 6 | The app's profile ships as keep-only, or with the rule "use the Just Talk keyboard here" |
+| **S2** Touch: slop, the phone's own touch-and-hold delay, one touch followed across windows (PC-49) | F-03 steps 2 and 5 | The slop radius and the hold threshold are reset in the brief; the hold targets are drawn where the Bead's own window can follow the finger |
 | **S3** Microphone start | F-03 step 3 and T6; F-04 | The small capture screen; failing that, the notification or the Just Talk keyboard on that build |
+| **S3** Cues: haptics from an overlay (PC-50), and whether the recording picks up a cue (PC-51) | R5; F-03 step 4 | The cue changes. It never counts as speech |
 | **S3** Holding the tile (PC-46) | F-12; F-13 step 3 | The panel's controls are reached from Health and the app shortcuts |
 | **S4** Force stop, revocation, the shortcut | F-12; F-13 steps 4–6; F-15 step 2; KeepAwake | "You marked this done" in place of a detected tick; every kill treated as a force stop; back through Settings |
 | **S5** On-device benchmark | F-01 step 3, X3 and X4; T4 | Welcome says which tier covers the language and offers the best available |
@@ -1469,7 +1471,7 @@ Described in [`roadmap.md`](../product/roadmap.md). Here: which flows each decid
 | **S8** Assistive services on the overlay | §4.1; F-04; T9 | The Just Talk keyboard becomes the main way in for those users |
 | **S9** Keyboard hand-off | F-02; F-11 | F-11.X2: three taps in; D17 reopens |
 | **S10** Bank matrix | F-13; the list behind F-01.X17 | The app is listed as "use the keyboard" |
-| **S12** What a screen share shows, other displays | F-04.X4; §4.2 | The Bead hides on every other display until the user says it is their own screen |
+| **S12** What a screen share shows; recognising a display again (PC-48) | F-04.X4; §4.2 | "Is this your own screen?" is asked each time |
 | **S14** Doubtful-word marks | F-06 step 1 | Nothing is underlined where the marks are too often wrong, and Engines says so. Any word can still be tapped |
 | **S15** Idle cost | F-03 step 1 | Models load at the press |
 

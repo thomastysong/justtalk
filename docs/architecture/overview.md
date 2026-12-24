@@ -221,9 +221,10 @@ sealed interface SessionState {
 sealed interface Outcome {
     data class Attempted(val report: InsertionReport) : Outcome  // Inserted, Check it or Kept
     data class Delivered(val to: Destination) : Outcome          // sent elsewhere by design: "Copied",
-                                               // "Saved to Notes" or "Sent to ‹app›" (brief §3)
+                                               // "Saved to Notes" or "Sent to ‹name›" (brief §3)
     data object Cancelled : Outcome
-    data object NothingSaid : Outcome          // empty transcript: no insert, no message (JT-BEAD-01)
+    data class NothingSaid(val heardSound: Boolean) : Outcome    // empty transcript, never inserted.
+                                               // Sound but no words: "No words found" (JT-BEAD-01)
     data class Problem(val failure: Failure) : Outcome           // audio is in the journal
 }
 
@@ -317,7 +318,7 @@ Notes that the sketches cannot show:
 - **A start names no gesture.** At the press nobody knows yet whether it is a tap or a hold. `KeepListening` makes the session hands-free: on a tap, on that target, or when Android interrupts the press (JT-BEAD-01).
 - **The language model is not a stage.** In Rewrite and Custom the session calls it between clean-up and the Guard, so every stage stays pure and testable.
 - **The Joiner is a text stage that the inserter calls.** It needs to know what surrounds the caret at the moment of writing, first from where our own last insertion ended, then from a read. So it runs inside `insert`, once per attempt.
-- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done, Needs you or, for `NothingSaid`, straight back to Ready. In `Idle` the Bead itself decides between Ready, the tab and Hidden.
+- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done, Needs you or, for `NothingSaid`, straight back to Ready, with one line if sound was heard. In `Idle` the Bead itself decides between Ready, the tab and Hidden.
 - **A binding is an identity, not a handle.** `TargetBinding` holds display, window, box and an input-session count. The connection itself is fetched again for every write (brief §7.4).
 
 ## 5. The life of a dictation
@@ -425,16 +426,16 @@ Budgets are allocations † of the brief's targets, to be replaced by S2, S3 and
 
 | Path | Difference |
 |---|---|
-| **Just Talk keyboard** | `CaptureService` holds the microphone; partial text is true composing text; rung 1 only, proven by the editor's cursor report, so M1a has *Inserted* and Undo; hands back after the verdict. |
+| **Just Talk keyboard** | `CaptureService` holds the microphone; partial text is true composing text; rung 1 only, proven by the editor's cursor report, so M1a has *Inserted* and Undo. Hands back by itself 3 s † after *Inserted*; after *Check it* or *Kept* it stays until the user acts (brief §5). |
 | **Home's microphone, or the tile with the Bead off** | No target. Home makes a note, kept in History until Notes ship (M2). The tile's result goes to the clipboard and History, or Notes from M2 (brief §5). Ends as `Delivered`. |
-| **Remote engine in the chain** | Its connection opens at the press (JT-ENG-07). The on-device engine runs in parallel for live text and fallback. |
+| **Remote engine in the chain** | Its connection opens at the press (JT-ENG-07). Where an on-device engine covers the language, it runs in parallel for live text and fallback (JT-ENG-02). |
 | **Try another Mode** | A job, not a session: starts from History audio or the original, never opens the microphone, waits while a session is live. |
 | **Edit by voice, Ask** (M2) | The spoken request is recorded and recognised like a dictation, but has its own type, which cannot be inserted. The model's answer goes to a card; only Apply or Insert writes, through the same inserter ([`text-pipeline.md`](text-pipeline.md) §13). |
-| **Recovery** | Starts from an unfinished journal record; on-device engine only; never inserts by itself (JT-CAP-03). |
+| **Recovery** | Starts from an unfinished journal record. Recognised and tidied on the phone; nothing goes to a remote engine or language model until the user taps. Never inserts by itself (JT-CAP-03). |
 
 **One session at a time.** `start` returns `Busy` while another session is Starting, Listening, Paused or Working, whichever surface asks; while it is Working, people read "Still writing the last one". A tap on the working Bead is not a start: it sends `Cancel`, which is reversible and works until the text has been sent (brief §6.2).
 
-**One exception, from M2:** a *hold* on the working Bead starts the next session. Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
+**One exception, from M2:** a *hold* on the working Bead starts the next session, once the hold is confirmed, because a shorter touch there is a cancel. "Start the next one" does the same without a hold (brief §6.2). Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
 
 ## 6. Between processes
 
@@ -494,14 +495,14 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 | History text, Receipts, Notes | `:core:data` | Encrypted database | Yes | Opt-in |
 | Setting values at every level, the user's own Modes, App Rules, Words, skins, bindings | `:core:settings` through `:core:data` | Encrypted database, the source of truth | Yes | Yes (JT-SYNC-01), except "I rely on voice input" (D12) |
 | Restore points, Access log, egress records, learned-rule counters, insertion profiles, Stats, Health totals | `:core:data` | Encrypted database | Yes | No |
-| Operational facts: first-run stage, last service connect and disconnect, Bank mode on, installed models, self-test results | Their modules | DataStore | Yes | No |
+| Operational facts: first-run stage, last service connect and disconnect, Bead wanted or not, Bank mode on, installed models, self-test results | Their modules | DataStore | Yes | No |
 | Provider keys | `:core:secrets` | Encrypted value, key held by the Android Keystore | Yes | Never |
 | Speech and language models | `:engine:models` | App files, one folder per model and hash, not encrypted | Yes | No |
 | Built-in Modes, compatibility pack, licence register, kinds of app, strict finance apps | Read-only assets | In the app package | — | — |
 
 Rules:
 
-- **Database or DataStore.** If a person can change it in Settings, or it came from them, it is in the database. DataStore holds only facts the code records about itself, never user content, and can be read without opening the database, as the tile must to say why the Bead is off.
+- **Database or DataStore.** If a person can change it in Settings, or it came from them, it is in the database. DataStore holds only facts the code records about itself, never user content, and can be read without opening the database, as the tile must to say why the Bead is off. For the same reason it holds one answer from the user, "I don't need the Bead" ([`reliability-health.md`](reliability-health.md) §3.3).
 - **One writer.** Only the app process opens the database, DataStore and journal.
 - **The journal is a file, not a table,** so the press never waits for a database to open. At the end the History row is committed first, then the file is moved; the session id makes a repeat harmless.
 - **The "send issued" mark is written before the commit.** After a kill, a record with the mark becomes *Check it* and one without becomes *Kept*, so recovery never writes twice.
@@ -519,8 +520,9 @@ Rules:
 | Failure | Found by | What happens | Ends as |
 |---|---|---|---|
 | Microphone permission missing | Session start | Needs you with another way in (JT-CAP-08) | Problem |
-| Android refuses to start the microphone from the Bead | Session start | The Bead opens a small capture screen and Health names the phone (brief §13) | Normal, or "Insert here?", because focus left the text box |
+| Android refuses to start the microphone from the Bead | Session start | The Bead opens a small capture screen straight away and Health names the phone (brief §13) | Normal, or "Insert here?", because focus left the text box |
 | Microphone blocked or silenced | Recording callback **[vendor]** (research 08 §4.3) and signal level | "No sound from the microphone", reason named | Session continues or Problem |
+| The microphone in use disappears | Audio device change **[spike S3]** | Recording moves to the phone's microphone and the pill says so; nothing already said is lost (JT-CAP-06) | Session continues |
 | Storage low | Journal | Stop, keep, say so (JT-CAP-04) | Whatever the captured part produces |
 | No engine that may run covers the language | Registry | Needs you, opens Engines; audio kept, with Retry. A below-bar model on the phone runs only if the user allows it, and its text is marked (JT-ENG-02) | Problem |
 | Engine process lost or hung | Engine client | One replay, then stop (§6) | Normal, or Problem |
@@ -578,7 +580,7 @@ The records are in [`adr/`](adr/). "To write" means no record exists yet; it tak
 |---|---|---|
 | Kotlin, Compose with Material 3 Expressive, multi-module Gradle | Named in the brief. Expressive theming and components are stable in Compose Material 3 1.5.0; its shape library is still experimental and stays behind `:core:design` (research 10 §B.2) | To write |
 | Accessibility overlay, no "display over other apps" | One grant fewer, sits above the keyboard, not hidden by system dialogs **[source]** (research 08 §3.1) | [0001](adr/0001-accessibility-overlay-not-system-alert-window.md) |
-| Minimum 10, Bead 13 | D6. The target rule of §11 has no record | [0002](adr/0002-bead-requires-android-13.md) |
+| Minimum 10, Bead 13 | D6 | [0002](adr/0002-bead-requires-android-13.md) |
 | Commit through the accessibility connection | The channel keyboards use; no clipboard | [0003](adr/0003-insert-through-the-accessibility-input-connection.md) |
 | Three outcomes; one unconfirmed write | The commit reports nothing back | [0004](adr/0004-three-insertion-outcomes.md) |
 | Journal as an append-only encrypted file | The press must not wait for a database | [0005](adr/0005-record-first-journal.md) |
@@ -587,13 +589,13 @@ The records are in [`adr/`](adr/). "To write" means no record exists yet; it tak
 | Text stages over tokens and recorded edits; Tidy as typed operations; language models only behind the Guard | "Tidy cannot write a word" becomes checkable | [0008](adr/0008-tidy-is-rules-and-cannot-add-words.md) |
 | Settings declared once | Screens, search, reset, export and automation come from one list | [0009](adr/0009-settings-registry-as-single-source.md) |
 | One hue, driven by the recorder | The colour cannot disagree with the microphone | [0010](adr/0010-one-hue-means-microphone-open.md) |
-| Accessibility shortcut reserved for on and off | D20 | [0011](adr/0011-bank-mode-owns-the-accessibility-shortcut.md) |
-| Service promotes itself to a microphone foreground service | Honest notification; meets Android 17's audio rules as documented; one shipping precedent; S3 decides | To write |
-| sherpa-onnx, speech-only build, on the processor | One Apache-2.0 runtime for recognition, speech detection and punctuation (research 09 §2.1); no per-chip builds | To write |
+| Accessibility shortcut reserved for on and off; target API never below 30 | The way back from Bank mode (D20, §11) | [0011](adr/0011-bank-mode-owns-the-accessibility-shortcut.md) |
+| Service promotes itself to a microphone foreground service | Honest notification; meets Android 17's audio rules as documented; one shipping precedent; S3 decides | [0012](adr/0012-microphone-service-inside-the-accessibility-service.md) |
+| sherpa-onnx, speech-only build, on the processor | One Apache-2.0 runtime for recognition, speech detection and punctuation (research 09 §2.1); no per-chip builds | [0013](adr/0013-sherpa-onnx-speech-only-runtime.md) |
 | Room, encrypted, as the only source of truth; DataStore for operational facts | One place to back up, reset and export | To write |
 | AIDL with acknowledged frames; no shared memory | One mechanism for live speech, replay and files | To write |
-| One network module; two editions from one code base | The offline edition (D9) and the Receipt both depend on it | To write |
-| Written from scratch; Apache and MIT projects studied, not forked | D10 | To write |
+| One network module; two editions from one code base | The offline edition (D9) and the Receipt both depend on it | [0014](adr/0014-two-editions-one-network-module.md) |
+| Written from scratch; Apache and MIT projects studied, not forked | D10 | [0015](adr/0015-written-from-scratch-not-forked.md) |
 
 **Not chosen yet.** The encryption layer under Room (the research covers none: licence, cold-open time and support for 16 KB memory pages must be checked), and the on-device language runtime (S6 and the Rewrite beta). The default speech model is provisional until its licence is proven at the source (brief §14).
 
@@ -642,7 +644,7 @@ The design leans on these. Each has an owner; *(added)* marks a step the roadmap
 | ARC-7 | The offline package has no internet permission and no HTTP library | Static check of the artefact |
 | ARC-8 | An event storm with no field focused causes no node read and no database write | Event replay in a test |
 | ARC-9 | Each latency step of §5.2 is recorded without content and reported per release | `:tools:bench` |
-| ARC-10 | A second `start` during a session returns `Busy` from every surface, except the M2 hold of §5.3; with one result waiting, that hold returns `Busy` too | Coordinator test |
+| ARC-10 | A second `start` during a session returns `Busy` from every surface, except the M2 start of §5.3; with one result waiting, that returns `Busy` too | Coordinator test |
 
 ## 15. Open questions for the brief
 

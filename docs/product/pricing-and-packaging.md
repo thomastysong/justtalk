@@ -38,10 +38,10 @@ Each rule is a requirement, enforced without accounts.
 | JT-PKG-07 | **Nothing that was free in Wispr Flow on Android on 2026-12-23 is Pro here.** | §15, §18 | Check C4 |
 | JT-PKG-08 | **Every real limit is a published number, and published limits only go up.** On-device dictation is free and unmetered. | §2, §11.1 | Check C2 |
 | JT-PKG-09 | **No Just Talk account** for Free, Pro or credit. A purchase is recognised through Google Play alone. | JT-PRIV-01, §10.5 | §6 |
-| JT-PKG-10 | **No upgrade prompt during dictation.** A price or a Buy button appears only on a closed list of surfaces. | §10.4 | §5 |
+| JT-PKG-10 | **No upgrade prompt during dictation.** A Pro price or Buy button appears only on a closed list of surfaces. | §10.4 | §5 |
 | JT-PKG-11 | **Losing Pro never deletes or breaks anything the user made.** | §2 | §6.6 |
 | JT-PKG-12 | **One-time stays one-time.** A buyer keeps everything they bought. A later major version may sell new tools, never the old ones again. A feature sold inside the one-time purchase never moves to a recurring charge or to credit. | §15 | Check C1 |
-| JT-PKG-14 | **Thirty days' notice.** A change to a price or a published limit is shown in the app and the changelog at least 30 days before it takes effect. | §2 | Limits: check C2. Prices: §8.2 |
+| JT-PKG-14 | **Thirty days' notice.** A change to a price or a published limit is shown in the app, on the Pro page (`pro.notice`), and in the changelog at least 30 days before it takes effect. | §2 | Check C2 for limits; AC-PKG-23 |
 
 **Reading rule.** A feature is Pro only if brief §15 names it in the Pro column. Hosted relay credit (D4) sits outside the rule. The 15-minute limit on a shared audio file bounds one input; it is not an allowance that runs down.
 
@@ -66,7 +66,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | # | Check, run on every build that can leave the team | Fails the build when |
 |---|---|---|
 | C1 | Tier direction | An entry moves from `free` to another tier, or from `pro` to `credit` or `team`, compared with any ledger snapshot |
-| C2 | Limit direction | A `free_limit` decreases; a limit is added to an entry that shipped without one; or a limit changes with no changelog notice at least 30 days old |
+| C2 | Limit direction | A `free_limit` decreases; a limit is added to an entry that shipped without one; or a limit changes with no notice, in a released build and in the changelog, at least 30 days old |
 | C3 | Labels | With entitlement Free, an entry point of a `pro` entry renders without the Pro label; or a gated feature has no tier-map entry |
 | C4 | Protected features | A `pro` entry is the answer to a complaint in `product/complaint-resolution.md`, is matched in `product/parity-matrix.md` to a feature free in Wispr Flow on Android, or is listed as assistive in §4.1 |
 | C5 | Gate inputs | A gate reads the engine tier, a running count of use, or the date. `credit` gates read the relay balance and nothing else |
@@ -235,19 +235,18 @@ Android's accessibility shortcut turns Just Talk on and off and is not a way to 
 
 ## 5. How Pro is offered (JT-PKG-10)
 
-A price, a Buy button or an invitation to get Pro may appear on these surfaces and no others. `ux/copy.md` §4.22 owns the words.
+A Pro price, a Buy button or an invitation to get Pro may appear on these surfaces and no others. `ux/copy.md` §4.22 owns the words.
 
 | ID | Surface | Behaviour |
 |---|---|---|
 | JT-PKG-20 | **Pro label** | `pro.tag` beside each Pro item (TalkBack: "Pro feature"). Pro items are never hidden. When Pro is unlocked the label stays, in a neutral style. |
 | JT-PKG-21 | **Pro sheet** | Opens only when the user taps a Pro item that has no sample, or tries to keep something made in one (JT-PKG-24): `pro.locked`, one sentence on what it does, price, Buy, "I rely on voice input", Not now, a link to the Pro page. No reminder after Not now. |
 | JT-PKG-22 | **Pro page** | The top of Settings › **Pro and about**, two taps from Home (brief §5.1). In order: what stays free, with a link to the full table; the Pro list for the installed build, from the tier map; "One purchase. No subscription." with price and Buy; the "I rely on voice input" switch; Restore purchase; refund terms; purchase state; any notice under JT-PKG-14. How long a purchase covers updates is not printed until D2 is decided. Licences follow below, then the official links, package id and signing fingerprint (brief §10.5). |
-| JT-PKG-14 | **Notice of a change** | `pro.notice`: what changes, to what and from which date. On the Pro page, and once on Home. It has no Buy button. |
 | — | Store listing | What is free, what Pro adds, the price. Each claim needs a passing test behind it and states its limit in the same sentence (brief §14). |
 
 The Pro list is collapsed and expands on tap, so that Buy and the switch fit in the first screenful.
 
-JT-PKG-23, never: on the Bead, a strip or card, the Just Talk keyboard, the tile, a widget, a notification or a Live update; on Home, apart from the notice under JT-PKG-14; while a dictation is in progress or its Undo is showing; in first run; as a full-screen interruption; as a countdown, a "sale ends" timer or a badge count. The Pro page lists only features in the installed build; planned ones belong in the public changelog.
+JT-PKG-23, never: on the Bead, a strip or card, the Just Talk keyboard, the tile, a widget, a notification or a Live update; on Home; while a dictation is in progress or its Undo is showing; in first run; as a full-screen interruption; as a countdown, a "sale ends" timer or a badge count. The Pro page lists only features in the installed build; planned ones belong in the public changelog.
 
 JT-PKG-24, a sample before buying: until Pro is unlocked, a Pro tool opens on a sample, with `pro.sample` at the top. Everything in it can be tried; nothing can be saved, exported or run on the user's own data. An item with nothing to show, such as a grant or a longer audio file, opens the Pro sheet. There is no timed trial.
 
@@ -367,7 +366,7 @@ Wispr Flow launched on Android uncapped and added a weekly cap about seven month
 | ID | Rule |
 |---|---|
 | JT-PKG-40 | **Test builds count.** JT-PKG-01 and -02 apply to closed test, beta and production. A feature that reaches testers without a Pro label is free for good. |
-| JT-PKG-41 | **As planned, nothing in M1a, M1b or M2 is Pro** (PD16 could change M2). Until a build contains an item from §3.7, the Pro page shows no price and no switch, only: "There is nothing to buy yet. Everything in this build is free and stays free." |
+| JT-PKG-41 | **As planned, nothing in M1a, M1b or M2 is Pro** (PD16 could change M2). Until a build contains an item from §3.7, the Pro page shows no price, no Buy and no switch. In their place it says: "There is nothing to buy yet. Everything in this build is free and stays free." |
 | JT-PKG-42 | **The M1a billing boundary** is: the tier map and its checks; the states of §6.2; the Pro label, sheet, page and switch as components; and purchase, restore and refund exercised with test purchases. Pro is not on sale. |
 | JT-PKG-43 | **Default: locked in test builds exactly as in production.** Testers who need a Pro feature get a test purchase, or a Play promo code within the quota (B13). |
 | JT-PKG-44 | **Exception: a labelled beta unlock**, only with the owner's sign-off per feature. Its screen says: "Pro feature. Unlocked in this test build. Needs Pro from version ‹x›." The end is a version, never a date. It exists only in pre-release tracks and is recorded as `beta_unlock_until`. Things made during it follow §6.6. |
@@ -393,7 +392,7 @@ Replace any input and the conclusions move.
 | H7 | Share of would-be buyers who use the switch instead (`leak`) | 0 · 25% · 50% | Cannot be measured (§4.2). Placeholder. |
 | H8 | Share of new installs that would buy Pro if the switch did not exist (`conv`) | 1% · 3% · 5% | Placeholders with no basis in the research. Expect the low end (§8.4). |
 | H9 | Yearly cost to cover (`C`) | $50,000 · $150,000 · $400,000 | Scale markers, not estimates (§8.5). |
-| H10 | Model download per new install | 0.22–0.67 GB for the first better model | Research 09 §6.5 candidates: 224–416 MB (English, 4–6 GB phones) or 640 MiB (multilingual, 6 GB or more). A 78 MB starter ships in the app. An on-device Rewrite model would add 0.33–2.59 GB (research 15 §3.3); none is chosen. |
+| H10 | Model download per new install | 0.22–0.67 GB for the first better model | Research 09 §6.5 candidates: 224–416 MB (English, 4–6 GB phones) or about 670 MB (multilingual, 6 GB or more). A 78 MB starter ships in the app. An on-device Rewrite model would add 0.33–2.59 GB (research 15 §3.3); none is chosen. |
 | H11 | Cost of delivering 1 GB (`egress`) | 0 for what Google Play delivers; not established for the public mirror | JT-ENG-03; §8.5. |
 | H12 | Relay model cost per 1,000 words | $0.0016–0.008 | Research 09 §6.4: inference from December 2026 list prices, seen as excerpts. |
 | H13 | Just Talk's own refund window | 30 days | Proposal (PD11). |
@@ -605,7 +604,7 @@ Re-read every figure here on the vendor's live page before it appears in a publi
 | AC-PKG-04 | In every build type, with entitlement Free, every entry point of every `pro` entry shows the Pro label, and TalkBack reads "Pro feature". | C3, JT-PKG-20 |
 | AC-PKG-05 | Check C4 passes on the shipped tier map, and fails a seeded `pro` entry taken from each of its three lists. | C4 |
 | AC-PKG-06 | Check C5 passes. Each Pro gate returns the same answer for On this phone, Your keys and Hosted. | C5, JT-PKG-03 |
-| AC-PKG-07 | From press until Undo is no longer offered, in every look, no view with a price, a Buy action or the Pro sheet is on screen. An automated walk of every surface in JT-PKG-23 finds none, apart from the notice under JT-PKG-14. | JT-PKG-10, -23 |
+| AC-PKG-07 | From press until Undo is no longer offered, in every look, no view with a price, a Buy action or the Pro sheet is on screen. An automated walk of every surface in JT-PKG-23 finds none. | JT-PKG-10, -23 |
 | AC-PKG-08 | After a successful test purchase, Pro items unlock without a restart within 1 second of the purchase result, and stay unlocked after the process is killed. | JT-PKG-34 |
 | AC-PKG-09 | After reinstalling on a phone signed in to the buying account, Pro is unlocked when the Pro page first opens, with no further action, when Play can answer. Restore purchase gives one of the three messages in §6.4. | JT-PKG-35 |
 | AC-PKG-10 | With Pro purchased and the phone offline for 30 days, every Pro item that needs no network still works. With "offline only" on, no billing call is made. A launch makes none in any state. | JT-PKG-32, §6.2 |
@@ -621,6 +620,7 @@ Re-read every figure here on the vendor's live page before it appears in a publi
 | AC-PKG-20 | Relay: killing the app after payment and before redeeming leaves the balance correct once the Pro page next opens, and redeeming one purchase twice credits once. | JT-PKG-53 |
 | AC-PKG-21 | Relay: every relayed Receipt shows words charged and words left, and a call that fails or misses the 3 s limit shows zero charged. | JT-PKG-54, -55 |
 | AC-PKG-22 | With entitlement Free, every Pro tool in the build opens on a sample. Nothing in it can be saved, exported or run on the user's own data, and moving the phone's clock forward changes nothing. | JT-PKG-24 |
+| AC-PKG-23 | For every change to a price or a published limit, `pro.notice` was on the Pro page of a released build, and the same notice in the changelog, at least 30 days before the change. It names what changes, the new value and the date. | JT-PKG-14 |
 
 ## 12. Open questions for the brief
 

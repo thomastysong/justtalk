@@ -1,11 +1,11 @@
 # Parity matrix: every Wispr Flow feature, and what Just Talk does about it
 
-**Status:** draft; every row checked a second time. Checked against the [design brief](../00-design-brief.md), revision 4 (as edited at 01:34 UTC on 2026-12-24), and the [feature inventory](../research/00-wispr-flow-feature-inventory.md) (268 rows, state of 2026-12-23). The brief wins.  
+**Status:** draft for review. Checked row by row against the [design brief](../00-design-brief.md), revision 4, and the [feature inventory](../research/00-wispr-flow-feature-inventory.md) (268 rows, state of 2026-12-23). The brief wins.  
 **Read this if you are…** checking that nothing people rely on in Wispr Flow is lost; deciding what may be dropped; setting a tier or milestone; or writing a claim that compares the two.
 
-**Evidence.** Nothing here was tested on a phone. Only pages hosted on GitHub were read directly; everything else about Wispr Flow was seen as search-engine extracts. The Just Talk columns are what the brief promises, not what has been built or measured. Do not quote a row in public without checking both sides first.
+**Evidence.** Nothing here was tested on a phone. Only pages hosted on GitHub were read directly; everything else about Wispr Flow was seen as search-engine extracts. The Just Talk columns are what the brief promises, not what has been built or measured. Do not quote a row in public without checking both sides first. The store listing never names another product, and a claim in it needs a passing test and states its limit in the same sentence (§14).
 
-**In short.** Of 268 rows, 111 are better, 65 the same, 57 replaced by something different or matched only in part, 19 not kept and 16 are gaps the brief does not mention. Of the 126 features Wispr Flow has on Android today, 54 are better and 32 the same. Parity rule 2 passes, with one line to fix. Rule 1 does not, as written: section 2 lists the exceptions, and section 4 proposes an answer for each gap. "§" always means a section of the brief, unless another file is named.
+**In short.** Of 268 rows, 116 are better, 69 the same, 55 replaced by something different or matched only in part, and 28 not kept, each with a reason. No row is without an answer. Of the 126 features Wispr Flow has on Android today, 58 are better and 34 the same. Parity rule 2 passes. Rule 1 passes with the exceptions the brief names, except for one gesture (section 2). Better is a promise, not a result: section 5 says where a match is thin. "§" always means a section of the brief, unless another file is named.
 
 ## 1. Counts
 
@@ -15,89 +15,83 @@
 | **Same** | The brief promises an equivalent. Also used where it promises more but the extra rests on a spike, or something else is lost |
 | **Replaced by** | The need is met another way, only in part, or only as an experiment. The row says how it differs |
 | **Not kept** | Dropped on purpose, with the reason |
-| **Gap** | The brief says nothing. Not one of the brief's four statuses: each gap needs a decision, then takes one of them |
 
 **By area**
 
-| Area (as in the inventory) | Better | Same | Replaced by | Not kept | Gap | Rows |
-|---|---:|---:|---:|---:|---:|---:|
-| 1. Activation & triggers | 6 | 10 | 4 | – | – | 20 |
-| 2. Overlay (Flow Bar / Flow Bubble) behaviour & settings | 17 | 10 | 5 | – | 2 | 34 |
-| 3. Dictation engine & session limits | 10 | 4 | 5 | 1 | – | 20 |
-| 4. AI auto-edits / cleanup / Smart Formatting | 5 | 4 | 3 | – | – | 12 |
-| 5. Styles & tone | 5 | 1 | 4 | – | – | 10 |
-| 6. Command Mode & Transforms | 4 | 5 | 2 | – | 1 | 12 |
-| 7. Dictionary | 4 | 3 | 1 | – | 1 | 9 |
-| 8. Snippets | 3 | 3 | 1 | – | – | 7 |
-| 9. Scratchpad / Notes | 1 | 2 | 2 | – | 1 | 6 |
-| 10. Notetaker / meetings | – | – | 3 | – | 3 | 6 |
-| 11. History & recovery | 13 | – | 1 | – | – | 14 |
-| 12. Languages & translation | 1 | 4 | 3 | – | – | 8 |
-| 13. Context awareness | 5 | 1 | 2 | 1 | – | 9 |
-| 14. Audio input, sounds & haptics | 6 | 2 | – | – | 2 | 10 |
-| 15. Insights & stats | 1 | 1 | 1 | 2 | 1 | 6 |
-| 16. Coding / IDE features | – | 2 | 2 | – | – | 4 |
-| 17. Accounts, sync & teams | 1 | – | 5 | 7 | – | 13 |
-| 18. Privacy & data controls | 7 | 2 | 1 | – | 2 | 12 |
-| 19. Integrations & API | 1 | – | 2 | – | 2 | 5 |
-| 20. Pricing, plans & limits | 8 | 1 | 6 | 2 | – | 17 |
-| 21. Platform support & requirements | 2 | 3 | 1 | 3 | – | 9 |
-| 22. Onboarding & permissions | 7 | 5 | – | 1 | – | 13 |
-| 23. App shell, notifications & support | 4 | 2 | 3 | 2 | 1 | 12 |
-| **All** | **111** | **65** | **57** | **19** | **16** | **268** |
+| Area (as in the inventory) | Better | Same | Replaced by | Not kept | Rows |
+|---|---:|---:|---:|---:|---:|
+| 1. Activation & triggers | 6 | 10 | 4 | – | 20 |
+| 2. Overlay (Flow Bar / Flow Bubble) behaviour & settings | 18 | 11 | 5 | – | 34 |
+| 3. Dictation engine & session limits | 10 | 4 | 5 | 1 | 20 |
+| 4. AI auto-edits / cleanup / Smart Formatting | 5 | 5 | 2 | – | 12 |
+| 5. Styles & tone | 5 | 1 | 4 | – | 10 |
+| 6. Command Mode & Transforms | 4 | 5 | 2 | 1 | 12 |
+| 7. Dictionary | 5 | 3 | 1 | – | 9 |
+| 8. Snippets | 3 | 3 | 1 | – | 7 |
+| 9. Scratchpad / Notes | 1 | 3 | 2 | – | 6 |
+| 10. Notetaker / meetings | – | – | 3 | 3 | 6 |
+| 11. History & recovery | 14 | – | – | – | 14 |
+| 12. Languages & translation | 1 | 4 | 3 | – | 8 |
+| 13. Context awareness | 5 | 1 | 2 | 1 | 9 |
+| 14. Audio input, sounds & haptics | 7 | 3 | – | – | 10 |
+| 15. Insights & stats | 1 | 1 | 1 | 3 | 6 |
+| 16. Coding / IDE features | – | 2 | 2 | – | 4 |
+| 17. Accounts, sync & teams | 1 | – | 5 | 7 | 13 |
+| 18. Privacy & data controls | 7 | 2 | 1 | 2 | 12 |
+| 19. Integrations & API | 1 | – | 2 | 2 | 5 |
+| 20. Pricing, plans & limits | 8 | 1 | 6 | 2 | 17 |
+| 21. Platform support & requirements | 2 | 3 | 1 | 3 | 9 |
+| 22. Onboarding & permissions | 7 | 5 | – | 1 | 13 |
+| 23. App shell, notifications & support | 5 | 2 | 3 | 2 | 12 |
+| **All** | **116** | **69** | **55** | **28** | **268** |
 
 **By what Wispr Flow has on Android today**
 
-| Android there | Better | Same | Replaced by | Not kept | Gap | Rows |
-|---|---:|---:|---:|---:|---:|---:|
-| On Android there (Yes, Partial, Assume present) | 54 | 32 | 27 | 8 | 5 | 126 |
-| A limit or fault on Android there | 20 | 3 | – | 1 | 1 | 25 |
-| Not on Android there (No) | 32 | 26 | 23 | 5 | 7 | 93 |
-| Unknown on Android there | 2 | 2 | 1 | 1 | 1 | 7 |
-| Another platform's own version (n/a) | 3 | 2 | 6 | 4 | 2 | 17 |
+| Android there | Better | Same | Replaced by | Not kept | Rows |
+|---|---:|---:|---:|---:|---:|
+| On Android there (Yes, Partial, Assume present) | 58 | 34 | 25 | 9 | 126 |
+| A limit or fault on Android there | 21 | 3 | – | 1 | 25 |
+| Not on Android there (No) | 32 | 26 | 23 | 12 | 93 |
+| Unknown on Android there | 2 | 3 | 1 | 1 | 7 |
+| Another platform's own version (n/a) | 3 | 3 | 6 | 5 | 17 |
 
 ## 2. The two parity rules (brief §18)
 
 | Rule | Tested on | Result |
 |---|---|---|
-| **1.** Every Wispr Flow Android feature ships by M2, except those in D7 | 126 rows: Yes, Partial or Assume present, leaving out rows that only describe a limit | **Not met as written.** 93 pass, 8 are covered by D7, 25 are exceptions (below) |
-| **2.** Nothing free there on 2026-12-23 is Pro here | The same rows, against brief §15 | **Pass, with one line to fix.** No row that is free there needs Pro here. But §15 makes live sync of everything except words, snippets and Modes Pro. App Rules do part of the job of their styles, which sync free, so App Rules belong on the free side |
+| **1.** Every feature Wispr Flow had on Android on 2026-12-23 ships by M2. Named exceptions: D7; team packs and managed settings, tablets and a place per fold posture, and buying Pro tools (all M3); live sync (Later) | 126 rows: Yes, Partial or Assume present, leaving out rows that only describe a limit | **Met, except for one gesture.** 105 rows pass, 20 fall under a named exception, and 1 is late without being named (below) |
+| **2.** Nothing free there is Pro here | The same rows, against §15 | **Pass.** No row that is free there needs Pro here. When live sync comes, words, snippets, Modes and App Rules sync free, which covers what theirs syncs free |
 
-**Exceptions to rule 1**
+**The other 21 rows**
 
-| Rows | What is missing or late | Weight | Proposed |
-|---|---|---|---|
-| WF-047 | Matched only in part: the Bead hides in banking and payment apps (§6.4). Password managers are not named, and nothing says those apps are not read | High: a privacy default people already have | Name password managers in §6.4; say nothing is read and History keeps nothing there; list the rule in §16 under M1b. The Modes spec (§6.4, row S1) still ships it switched off |
-| WF-077, WF-078, WF-079, WF-080, WF-151, WF-155 | Languages. The brief promises commands and Tidy in English and names no other language for M2; D23 lets a market join with first run only saying what its language needs. Mixed Hindi and English may need your own key; Cantonese is not named | High for anyone not dictating in English | Name in §16 the languages that ship with commands, Tidy and an engine at M2, at least those of the D23 markets |
-| WF-033, WF-034 | No setting shrinks a Bead that is not in use | Medium | Add "Rest as a tab" in M1b (gap table) |
-| WF-171 | No promise about a microphone that disappears mid-sentence | Medium | Copy the speech spec's rule into JT-CAP-06 (gap table) |
-| WF-081 | Units ("5 kg") are not named; numbers, dates and currency are | Low | Add "units" to the Formatter line in §7.3, as in the text spec |
-| WF-268 | No way to tell a fake Just Talk app | Low | Publish the package id and signing fingerprint (gap table) |
-| WF-205 | Healthcare agreement: neither promised nor dropped | Low on a phone | Add to D7 (gap table) |
-| WF-116, WF-122, WF-194, WF-197 | Team packs and managed settings are M3. Word lists and snippet sets can be shared as files in M2 | Low: team plans only | Name team features as an exception in §18 |
-| WF-029, WF-238 | Tablets, foldables and a place per fold posture are M3 | Low: Wispr calls these devices unsupported | Name as an exception; in M1b the Bead must still stay on screen after a fold |
-| WF-219, WF-226, WF-227, WF-231 | Buying, restoring and the voice-reliance switch come with Pro in M3 | None: nothing is on sale before then | Name as an exception in §18 |
-| WF-200 | E-mail preferences are dropped, but D7 does not list them | None: there is no account and no address | Add "and everything that follows from an account" to D7 |
-| WF-235 | Mac, Windows, Linux and iPhone versions | None for Android | The Android app itself ships from M1a; no change |
+| Why | Rows | What to know |
+|---|---|---|
+| D7 (10) | WF-095, WF-188, WF-189, WF-191, WF-192, WF-195, WF-200, WF-205, WF-230, WF-262 | WF-095 and WF-191 are live sync, which backup, phone transfer and one file replace until our own sync ships (Later). The others are not kept (section 3) |
+| Team packs and managed settings, M3 (4) | WF-116, WF-122, WF-194, WF-197 | Word lists and snippet sets can be shared as files from M2 |
+| Tablets and a place per fold posture, M3 (2) | WF-029, WF-238 | Wispr calls these devices unsupported. From M1b the Bead stays on screen after a fold |
+| Buying Pro tools, M3 (4) | WF-219, WF-226, WF-227, WF-231 | As planned, nothing is on sale before then (D18) |
+| Not named (1) | WF-037 | Shaking the phone to end a snooze ships in M3. Its job is done from M1b in four other ways. See section 4 |
 
-**Covered by D7:** WF-095, WF-188, WF-189, WF-191, WF-192, WF-195, WF-230, WF-262. WF-095 and WF-191 are live sync, which backup, phone transfer and one file replace until our own sync ships; the others are not kept.
+**Counted as passing, though part of the row comes later.** What Wispr Flow has today is matched by M2 in each: Quiet voice (WF-072), Noisy place (WF-177), the Pro tools (WF-218, WF-229) and the offline edition (WF-256) are extras in M3. Samsung DeX (WF-052) has no milestone; it works poorly there. WF-235 passes for its Android part, the app itself, from M1a.
 
-**Counted as passing, though part of the row comes later.** What Wispr Flow has today is matched by M2 in each: Quiet voice (WF-072), Noisy place (WF-177), the Pro tools (WF-218) and the offline edition (WF-256) are extras in M3. Shake (WF-037) has no clear milestone, but other ways back come in M1b. Samsung DeX (WF-052) has no milestone; it works poorly there.
-
-**Free there, but with a cost here.** Rule 2 is about Pro, and these are not Pro. They still differ from Wispr Flow's free plan: languages the phone's engines handle badly (WF-151), mixed Hindi and English (WF-155), free-form changes of mind (WF-078) and the "Excited" manner (WF-087) may need your own key, at the provider's price. Rewrite on the phone is free, but so far only in English and on phones with about 8 GB of memory or more.
+**Free there, but with a cost here.** Rule 2 is about Pro, and these are not Pro. They still differ from Wispr Flow's free plan. A language with no good engine on the phone (WF-151, WF-155) needs your own key, at the provider's price, or the phone's recogniser, if its spike passes. Free-form changes of mind (WF-078) and the "Excited" manner (WF-087) need a language model: your own key, or Rewrite on the phone, which is free but so far only in English and on phones with about 8 GB of memory or more.
 
 ## 3. Not kept, with reasons
 
 | Rows | Not kept | Reason | In D7? |
 |---|---|---|---|
-| WF-188, WF-189, WF-190, WF-192, WF-200 | Account, sign-in, changing the e-mail address, switching accounts, e-mail preferences | Just Talk needs no account (JT-PRIV-01), so none of these has anything to act on | Mandatory sign-in: yes. The rest follows from it |
+| WF-188, WF-189, WF-190, WF-192, WF-200 | Account, sign-in, changing the e-mail address, switching accounts, e-mail preferences | Just Talk needs no account (JT-PRIV-01), so none of these has anything to act on | Yes |
+| WF-131, WF-132, WF-133, WF-214, WF-215 | Meeting assistant: recording calls, summaries, briefs, questions across meetings, links to AI tools and work apps | It is a second product, it needs servers and other people's consent, and the core loop comes first (§16). Long Notes capture (M3) and speaker labels (Later) stay as planned under D16 | Yes |
+| WF-100 | Recalling past dictations and reading the calendar by command | It needs calendar access and would send History to a language model. History search does the finding | Yes |
+| WF-181 | Voice Profile: persona, catch phrase, peak time | It profiles what you say. Stats count; they do not characterise | Yes |
+| WF-205, WF-206 | Healthcare agreement; security certificates | No Just Talk server receives dictations, so there is no service to certify and no party to sign. Claim neither and hint at neither. Look again if D4 adds a relay | Yes |
 | WF-160 | Screenshot context | "No screenshots, ever" (§9) | Yes |
 | WF-182 | Team leaderboard | Stats stay on the phone and compare you with nobody (JT-STAT) | Yes |
 | WF-195, WF-198 | Single sign-on; web dashboard for managers | No accounts and no Just Talk server | Yes |
 | WF-230 | Referral rewards | They need an account and a server; nothing is metered, so there is no free month to give | Yes |
 | WF-262 | Rating prompts by notification or pop-up | At most one in-app ask, ever, shown the same way whatever you answer (§10.4) | Yes |
 | WF-263 | Forced updates | An update is never forced before you can dictate on the phone (§2) | Yes |
-| WF-183 | Nudge cards for limits, streaks and tips | Quiet by default: one passing element after a dictation (§10.4) | No; add |
+| WF-183 | Nudge cards for limits, streaks and tips | Quiet by default: one passing element after a dictation (§10.4) | Yes |
 | WF-061 | Connecting to Wispr's service | Independent design (§14) | Not a feature |
 | WF-232, WF-235, WF-240, WF-242, WF-255 | Mac, Windows, Linux and iPhone versions, with their prices, requirements, permissions and shell | Android only (brief header) | Not Android features |
 
@@ -106,42 +100,22 @@
 | Row | Dropped part | Reason |
 |---|---|---|
 | WF-196 | Directory provisioning and audit logs | D7 and §10.6. The Access log stays on the phone |
-| WF-194 | Seats, invites and one bill for a team | No accounts; packs replace them. Central billing is not in D7 |
+| WF-194 | Seats, invites and one bill for a team | No accounts (D7); packs replace the sharing |
 | WF-231 | Student, educator and similar prices | Regional prices (D2) and the "I rely on voice input" switch (D12) instead |
 | WF-125 | Images and tabs in notes | Not in JT-NOTE-02 |
 | WF-178 | Speed percentile against other typists | Stats are never uploaded, so there is nobody to compare with |
 | WF-099 | Building an app by voice command | Ask answers or hands off to search; it does not act |
 | WF-136 | Next meeting in the Mac menu bar | Android only |
 
-## 4. Gaps: the brief says nothing
+## 4. Still open
 
-Each needs one line in the brief. "D7" means: list it as deliberately not kept, with this reason.
+Every row has a status. The brief leaves three details open.
 
-| Rows | Feature | Proposed resolution | Where |
-|---|---|---|---|
-| WF-033, WF-034 | Shrinking when idle, to an icon or a dot | Add "Rest as a tab": the Bead waits as the tab until you touch it or a dictation starts. The Modes spec already has the setting (`bead.rest_as_tab`). No separate dot | §6.2 and §11.1; M1b, Free |
-| WF-171 | A headset connected or lost mid-dictation | Connecting one changes nothing. If the microphone in use disappears, recording moves to the phone microphone, the pill says so and nothing already said is lost (speech spec) | JT-CAP-06; M1b |
-| WF-268 | Telling the real app from a fake | Show the package id and signing fingerprint in "Pro and about", on the compatibility page and in the store listing, once D0 fixes the id | JT-SUP; M2 |
-| WF-117 | A word that is both a term and a snippet cue | Allow it. Match the snippet cue against the words as heard, before replacements run, and warn when saving a clash | §7.3 stages 2 and 4; M2 |
-| WF-131, WF-132, WF-133, WF-214, WF-215 | Meeting assistant: recording calls, summaries, briefs, questions across meetings, links to AI tools and work apps | D7: it is a second product, it needs servers and other people's consent, and the core loop comes first (§16). Long Notes capture (M3) and speaker labels (Later) stay as planned under D16 | D7 |
-| WF-100 | Recalling past dictations and reading the calendar by command | D7: it needs calendar access and would send History to a language model. History search does the finding | D7 |
-| WF-181 | Voice Profile: persona, catch phrase, peak time | D7: it profiles what you say. Stats count, they do not characterise | D7 |
-| WF-205, WF-206 | Healthcare agreement; security certificates | D7: no Just Talk server receives dictations, so there is no service to certify and no party to sign an agreement. Claim neither, and do not hint at compliance. Look again if D4 adds a relay | D7 and §10.6 |
-| WF-130 | An organisation switching notes off | Add "Notes off" to the managed keys | §10.6; M3 |
-| WF-176 | Hearing aid as the microphone | Offer it in the microphone picker if Android lists it as an input; add one device to the microphone tests. The claim about Wispr Flow is itself unproven | JT-CAP-06; M2 |
+- **Shake to end a snooze (WF-037).** It ships in M3, and §18 does not name it among the exceptions to rule 1. Name it there, or bring it into M2.
+- **ChromeOS and Samsung DeX (WF-052, WF-239).** Planned, with no milestone.
+- **A picture with a problem report (WF-264).** Wispr Flow lets you attach one. The brief neither promises nor drops it.
 
-**Matches one line in the brief would complete.** The feature is there, but the brief leaves part of it open.
-
-| Rows | Left open | Proposed line | Where |
-|---|---|---|---|
-| WF-077 to WF-080, WF-151, WF-155 | Which languages have an engine, commands and Tidy by M2 | Name them; mixed Hindi and English and Cantonese included, or said to need a key | §16 (M2), JT-LANG-02 |
-| WF-191 | Whether App Rules sync free | "Live sync of words, snippets, Modes and App Rules" is free; say the same in JT-SYNC-03 | §15, §9 |
-| WF-081 | Units | "numbers, units, dates, currency" | §7.3 stage 3 |
-| WF-251 | Which phone makers get a keep-alive card | Name them, or say what an uncovered maker's owner sees | JT-REL-08 |
-| WF-260 | When the Theme setting ships | M1a: the settings screen exists from then | §16 |
-| WF-037, WF-039 | When shake ships. §6.3 lists it with the gestures (M2); the Modes spec says M3 | Say M2 or M3 | §16 |
-| WF-229 | Whether a Pro tool can be tried first. The pricing spec leans to a preview without saving | "Pro tools open on a sample before you buy; no timed trial" | §15 |
-| WF-149 | How to report a wrong transcript when a report never holds your words | Let the person add one dictation by hand, unticked by default; or say plainly that they cannot | §10.5, JT-PRIV-05 |
+What waits for a spike or a test is in section 5.
 
 ## 5. Where a match is thin
 
@@ -149,8 +123,11 @@ Someone switching could notice a difference in these rows, whatever their status
 
 | Rows | What to know |
 |---|---|
+| WF-033, WF-034 | Theirs shrinks after 5 idle seconds and can become a dot. Ours has no idle timer and no dot: it always rests as the tab, or it stays full size while the keyboard is open |
+| WF-043, WF-055, WF-056, WF-066 | "Offline" and live text need an engine on the phone that covers your language. Without one, an offline dictation is kept as audio with Retry, and there is no live text |
 | WF-044, WF-254 | When Android takes accessibility access away, their bubble can stay and show a repair sign. The Bead vanishes. The app always says so; whether the tile and keyboard still can is a spike |
-| WF-047 | Wispr Flow also hides in password managers and says it reads nothing there. The brief covers banking and payment apps only |
+| WF-047 | Both work from a list of apps that comes with updates. An app missing from the list is not hidden from, and neither covers a bank's website in a browser by default |
+| WF-052, WF-238, WF-239 | On a tablet, foldable, Chromebook or DeX the first screen says what is untested, and support is claimed only after speak, land and undo pass there (§13). On another display the Bead hides until you answer "Is this your own screen?", and it asks each time if Android cannot recognise the display again |
 | WF-048, WF-050, WF-051, WF-067, WF-068, WF-186 | Bank mode and insertion rest on reports and source reading. The spikes decide |
 | WF-053, WF-267 | Theirs is tested with TalkBack. Ours is designed for it, and a spike must show that it works on the overlay |
 | WF-059, WF-060, WF-072, WF-073 | No accuracy or speed figure for Just Talk exists. T4 and T8 decide |
@@ -161,7 +138,8 @@ Someone switching could notice a difference in these rows, whatever their status
 | WF-095, WF-191 | Someone with two devices keeps them in step by hand until live sync ships (Later) |
 | WF-109, WF-110 | The default engine has no proven way to be steered by your words (speech spec); a spike decides. Replacements work in any case |
 | WF-118 | Inside a sentence, a snippet cue needs a pause on both sides. Wispr Flow documents no such need |
-| WF-151, WF-152, WF-154, WF-155 | Wispr Flow lists 100+ languages from its cloud. The brief promises a table per language, not a number. On the phone alone, many languages may be weak or missing. Detection covers three languages at a time, and the table does not yet say which can be detected |
+| WF-079, WF-080, WF-151, WF-152, WF-154, WF-155 | Wispr Flow lists 100+ languages from its cloud, 33 of them with full punctuation. By M2 ours has commands, Tidy and the Formatter in six: English, German, Spanish, French, Brazilian Portuguese and Hindi. The rest get Exact, or Rewrite with your key. Recognising Hindi, mixed Hindi and English, or Cantonese needs your key or the phone's recogniser, which waits for a spike. Swiss German here means Swiss spelling; the brief does not mention the dialect. Detection covers three languages at a time |
+| WF-251 | Cards for Samsung, Xiaomi, Oppo, OnePlus, vivo and Honor. Their guides also cover Huawei, Realme, Motorola, Tecno and others; there, ours shows only Android's own battery step |
 
 ## 6. The matrix
 
@@ -408,7 +386,7 @@ In the inventory's order and grouping.
 | WF-160 | **Screenshot / screen-OCR context.** Optional full-screen screenshot | No° | §9 "No screenshots, ever" | — | — | **Not kept**: Never takes screenshots (D7) |
 | WF-161 | **App categories used for context.** Six kinds of app | Partial (four, for styles) | §8 rules by app, kind of app and kind of text box | Free | M2 | **Better**: Finer, and you can set them |
 | WF-162 | **Turning it off (desktop).** Desktop switch; app name still used | n/a (WF-164) | §9 Context switch and per-app consent | Free | M2 | **Better**: Remote sharing starts off |
-| WF-163 | **Context awareness (Android).** Reads nearby text before transcribing | Yes | §9 Landing check; Context for names | Free | M1b; M2 (Context) | **Replaced by**: By default it reads up to 40 characters each side of the caret, for spacing and capitals and to check that the text arrived; names if you switch that on. Nothing promises to match the tone or avoid repeats, as theirs does. Every read is in the Access log |
+| WF-163 | **Context awareness (Android).** Reads nearby text before transcribing | Yes | §9 Landing check; Context for names | Free | M1b; M2 (Context) | **Replaced by**: By default it uses only up to 40 characters each side of the caret, for spacing and capitals and to check that the text arrived; names if you switch that on. Nothing promises to match the tone or avoid repeats, as theirs does. Every read is in the Access log |
 | WF-164 | **Context-awareness off-switch (Android).** None documented | Assume present (likely absent) | §9 switches for Landing check, Context and Learning window; JT-PRIV-08 Pause | Free | M1b; M2 (Context) | **Better**: Each class has its own switch |
 | WF-165 | **What the Android accessibility service reads.** Statement in the listing and help pages | Yes | JT-PRIV-12 table of every use; JT-PRIV-04 Access log | Free | M1b | **Better**: You can check it on your own phone |
 | WF-166 | **Org-wide context control.** Admins switch it off for all | n/a (web admin setting; reaches Android through the account) | JT-TEAM managed key: context off | Free | M3 | **Same** |

@@ -39,10 +39,10 @@ One row per test, per reference phone. "First" is the first milestone it gates; 
 
 | Test | How it is measured | Sample † | Pass | First |
 |---|---|---|---|---|
-| **T1** offline and private | (a) Aeroplane mode, each surface, with the starter model and again with the downloaded one where that phone gets one. (b) Default set-up, models downloaded, network on: a capture on the phone that names the app behind each connection, from the press to 60 s after the result. (c) The same capture over a first day of use | 20 per surface; 20; one day | (a) All produce text. (b) 0 bytes from Just Talk. (c) Only destinations in the JT-PRIV-11 table, and no audio, text or identifier in what was sent | M1a |
+| **T1** offline and private | (a) Aeroplane mode, each surface, with the starter model and again with the downloaded one where that phone gets one. (b) Default set-up, models downloaded, network on: a capture on the phone that names the app behind each connection, from the press to 60 s after the result; then the same run with a VPN on. (c) The same capture over a first day of use | 20 per surface; 20 without a VPN and 20 with one; one day | (a) All produce text. (b) All produce text, with 0 bytes from Just Talk. (c) Only destinations in the JT-PRIV-11 table, and no audio, text or identifier in what was sent | M1a |
 | **T2** killed mid-sentence | Kills at random moments while a known clip plays: 40 app process, 40 engine process, 10 force stop, 10 reboot | 100 per phone, split across surfaces | Every session is in History with its words; at most the last 1 s of audio is missing (JT-CAP-03) | M1a |
-| **T3** it lands | The lab's run (§4) on the release build | 50 apps | 0 lost, 0 duplicated, every result one of the three; the three rates published; *Check it* at or under the ceiling S2 sets | M1b |
-| **T4** release to text | Ten-second clips through a loudspeaker, half with no pause over 300 ms, network off, model warm. Clock: finger release or Done, to the words drawn in the text box | 100 per phone | On the mid-range Samsung p50 under 0.6 s; p95 under the limit S5 sets. The other two phones are reported | M1a |
+| **T3** it lands | The lab's run (§4) on the release build, and the long runs of insertion-engine §13.2: 50 messages in one open chat, in each of the six chat apps the [complaint ledger](../research/00-complaint-ledger.md) names (C-01.R5), and a 20-minute dictation | 50 apps; each long run once per app and phone | 0 lost, 0 duplicated, every result one of the three, in the long runs too; the three rates published; *Check it* at or under the ceiling S2 sets | M1b |
+| **T4** release to text | Ten-second clips through a loudspeaker, half with no pause over 300 ms, network off, model loaded. Clock: finger release or Done, to the words drawn in the text box | 100 per phone | On the mid-range Samsung p50 under 0.6 s; p95 under the limit S5 sets. The other two phones, and cold starts (§7.1), are reported apart | M1a |
 | **T5** twenty minutes | A 20-minute reading on an idle phone, then one with notifications, app switches and a call (which pauses it; the tester resumes) | 2 per surface | Completes with no segment missing; in History | M1a |
 | **T6** first audio | Bead press, phone microphone. Clock: the press is classified, to the first frame of real audio, not zeros. Reported beside it, with no limit: time from touch-down, and starts from the keyboard, tile and external key. Runs with a screen reader on are reported separately, because Just Talk waits for its speech to end | 200 presses per phone | p95 under 150 ms | M1b |
 | **T7** first minutes | A person follows only what the screen says, and is filmed. (a) Tap Install, to the first dictation inserted in another app. (b) First open, to the first dictation inside the app, one permission. Wi-Fi at a recorded 50 Mbit/s †. The larger model's download is held back so that it cannot finish | 5 fresh installs per phone | (a) Under 2 min. (b) Under 60 s | M1a with the keyboard; M1b with the Bead |
@@ -56,6 +56,10 @@ One row per test, per reference phone. "First" is the first milestone it gates; 
 **What a clean run proves.** After *n* independent runs with no failure, the true failure rate can still be about 3/*n* (95%): 14% after 20 runs, 3% after 100. Five people out of five shows only that at least about 55% would succeed. So every zero is published with its *n*.
 
 **When a people test misses.** Fix the design and start again with five new people. Never add a sixth, and never reuse a participant.
+
+**The accessibility step (M1b).** Five † first-time users switch on accessibility access from first run, with no help. The phones include a OnePlus from the maker set (roadmap §3.1). Pass: at least four of the five finish (complaint C-02.R7).
+
+**Unwanted microphone starts (M1b)** are counted and published per phone, with no limit set: a finger that rests on the Bead before it drags opens the microphone by design (brief §6.3). The count is every dictation that a touch opened and in which nothing was said, during T7, T9 and T11.
 
 ## 3. Layers and devices
 
@@ -90,7 +94,7 @@ One suite runs unchanged against every engine behind JT-ENG-01: bundled, remote 
 | Label | Assertion |
 |---|---|
 | JT-QA/E1 | Capability flags are true: an engine flagged for live text produces it; one flagged on-device opens no connection |
-| JT-QA/E2 | Silence, room noise and an empty take return no words, not an error |
+| JT-QA/E2 | Silence, room noise, music with and without singing, the open sound or a haptic alone, and an empty take return no words, not an error |
 | JT-QA/E3 | After a cancel, or once a fallback has been used, a late answer changes nothing in the text box. A late Rewrite waits in History (JT-ENG-02) |
 | JT-QA/E4 | Refused key, no connection within 3 s, no answer within 15 s, a Rewrite over its limit (1.5 s on the phone, 3 s with a key), malformed answer, lost process, wrong hash: each returns its own typed failure |
 | JT-QA/E5 † | A pinned on-device model gives the same text for the same file twice |
@@ -112,7 +116,7 @@ Built with `:tools:insert-rig`, starting from the preview's `fixture/` app; neve
 
 Each screen reports its true content on a channel Just Talk cannot see. After every write the rig compares that truth with the outcome shown and checks that nothing outside the caret or selection moved. In masked and one-time-code boxes the Bead never appears and no content is read.
 
-**Running beside the real service.** A test can run beside the real accessibility service. The preview's CI does so on a virtual Android 15 device: it starts the test first and switches the service on afterwards ([`../product/preview-to-design.md`](../product/preview-to-design.md) §2.1). Two open-source projects had found that instrumentation could not (research 14, design implication 12). Android's UI test driver needs care: it suppresses other accessibility services unless its do-not-suppress flag is set **[vendor]** (preview-to-design §7; the research did not check this). The preview does not use that driver. The rig follows the preview's order and sets the flag wherever it uses the driver. Where that does not work, a debug-only broadcast sends a fixed string through the real service. Until **[spike S2]** confirms the flag, the truth comes from the fixture's channel or screenshots, never from the driver.
+**Running beside the real service.** A test can run beside the real accessibility service. The preview's CI does so on a virtual Android 15 device: it starts the test first and switches the service on afterwards ([`../product/preview-to-design.md`](../product/preview-to-design.md) §2.1). Two open-source projects had found that instrumentation could not (research 14, design implication 12). Android's UI test driver needs care: it suppresses other accessibility services unless its do-not-suppress flag is set **[vendor]** (preview-to-design §7; the research did not check this). The preview does not use that driver. The rig follows the preview's order and sets the flag wherever it uses the driver. Where that does not work, a debug-only broadcast sends a fixed string through the real service. **[spike S2]** confirms the flag. Either way, the truth comes from a screenshot or the fixture's own report, never from the driver or the service.
 
 ### 3.5 Overlay and accessibility tests
 
@@ -144,9 +148,10 @@ Full and Short are F and S in insertion-engine §13.2. About a third of devices 
 |---|---|---|
 | Samsung | Most-named in the reviews (67 mentions, research 12 §8); puts apps to sleep **[reports]** | Everything |
 | Xiaomi | Autostart and battery limits **[reports]** | Everything |
-| Oppo, OnePlus | Services killed at screen-off (an old Oppo model); settings reset by updates (OnePlus) **[reports]** | Microphone start, revocation, T11, force stop, accessibility shortcut, notification replies |
+| Oppo, OnePlus | Services killed at screen-off (an old Oppo model); settings reset by updates (OnePlus) **[reports]** | Microphone start, revocation, T11, force stop, accessibility shortcut, notification replies; on a OnePlus, the accessibility step (§2) |
+| vivo, Honor | Each has its own prevention card (JT-REL-08) | The card's steps, if a phone can be had |
 
-These reports are partly dated and unchecked on 2026 firmware (research 08 §7.2, §13); S4 replaces them. Tablets, foldables, DeX and ChromeOS wait for spike L3.
+These reports are partly dated and unchecked on 2026 firmware (research 08 §7.2, §13); S4 replaces them. Tablets, foldables, DeX and ChromeOS wait for spike L3; support for any of them is claimed only after speak, land and undo pass there (brief §13).
 
 **Emulators** are evidence for logic, layout, nodes and plain-Android input; never for microphone start, latency, memory, battery, heat or makers.
 
@@ -158,7 +163,7 @@ These reports are partly dated and unchecked on 2026 firmware (research 08 §7.2
 
 The research has no ranking of apps by use. S2 picks one public source per launch market (D23): the United States, the United Kingdom and India for M1b, plus Germany, Spain, France and Brazil for M2. Then, by rule:
 
-1. Leave out, with the reason recorded: apps with no text box, keyboards, launchers, and apps we cannot get a test account for. Banking and payment apps go to §4.4.
+1. Leave out, with the reason recorded: apps with no text box, keyboards, launchers, apps where a shipped rule hides the Bead (password managers, for example), and apps we cannot get a test account for. Banking and payment apps go to §4.4.
 2. Merge the markets' rankings by average rank and take the first 50. An app missing from one market's list counts there as one place below its last †.
 3. Freeze the list for the milestone. Redraw it for the next one; an app that drops out is tested once more.
 4. Test the hard cases as well (insertion-engine §13.2; research 12 §9), **but report them apart**. T3's rates cover the 50 only.
@@ -179,12 +184,12 @@ Only fixture sentences are dictated, between accounts we own.
 
 ### 4.3 Load and cadence
 
-At 10 s a run †, the full matrix (15 cases × 20 runs × 50 apps) is about 42 hours per phone; the short one (5 cases × 5 runs) is about 3.5. Hence:
+At 10 s a run †, the full matrix (15 cases × 20 runs × 50 apps) is about 42 hours per phone; the short one (5 cases × 5 runs) is about 3.5. The long runs (§2, T3) add about an hour and a half. Hence:
 
 | Trigger | Run |
 |---|---|
 | Weekly | Short, one phone, every listed app whose version changed, and every app named in a "This app refused" report since the last run (brief §10.5) |
-| Release candidate | Short on all; Full for any app whose result or version changed, or whose rung code changed |
+| Release candidate | Short on all; Full for any app whose result or version changed, or whose rung code changed; the long runs on the three reference phones |
 | Milestone; new Android version | Full on all |
 
 ### 4.4 From runs to the compatibility pack
@@ -201,7 +206,7 @@ Insertion-engine §6.3 owns the pack's contents, its second-person review and th
 
 ## 5. Speech quality and the head-to-head
 
-Speech-pipeline §10 owns the clips, their number, the held-out fifth, the metrics and the interval. The groups scored and published apart are the brief's: quiet, noisy, whispered, accents, names, numbers, two languages and, where volunteers agree, atypical speech. English comes first, with accents from each M1b market. For India, M1b is judged on Indian-accented English; Hindi and Hindi mixed with English are measured and reported, and do not gate before M2 (D23). German, Spanish, French and Brazilian Portuguese join for M2.
+Speech-pipeline §10 owns the clips, their number, the held-out fifth, the metrics and the interval. The groups scored and published apart are the brief's: quiet, noisy, whispered, accents, names, numbers, two languages and, where volunteers agree, atypical speech. English comes first, with accents from each M1b market. For India, M1b is judged on Indian-accented English; Hindi and Hindi mixed with English are measured and reported from M1b, and become a gate only when an engine on the phone is offered for them (D23). German, Spanish, French and Brazilian Portuguese join for M2.
 
 Groups are never averaged: in one study two systems tied on quiet speech (7.4% and 7.3% word errors) but scored 34.7% and 8.8% on 16 whispered clips from one speaker (research 09 §3.2, log 10).
 
@@ -209,7 +214,7 @@ Groups are never averaged: in one study two systems tied on quiet speech (7.4% a
 
 | Label | Rule |
 |---|---|
-| JT-QA-01/1 **Rivals** | Wispr Flow, Gboard voice typing and the leading open-source keyboard. That is the most-starred maintained voice keyboard on the day M1a testing starts (brief §2.1), and it stays the rival until the next milestone. Its name, star count and version are recorded. Until that day S5 uses whichever leads when it runs. Public apps only, never a private interface (brief §14). |
+| JT-QA-01/1 **Rivals** | Measured on every feature release: Wispr Flow, Gboard voice typing and the leading open-source voice keyboard. The last is whichever is the most-starred maintained one on the day M1a testing starts (brief §2.1); it stays the rival until the next milestone. Its name, star count and version are recorded. Until that day S5 uses whichever leads when it runs. Public apps only, never a private interface (brief §14). |
 | JT-QA-01/2 **Set-up** | Current store version, fresh install, a new user's defaults, same phone. Version, date, plan and settings are recorded. If a maker documents a better setting for a clip group, that is a second row, for us as for them. |
 | JT-QA-01/3 **Sound** | One loudspeaker at a fixed distance, a second for noise, the phone's own microphone, equal measured level at the phone. Just Talk is played the same way: file-fed numbers never appear beside a rival's. |
 | JT-QA-01/4 **Order** | Random clip order, products interleaved, three plays † of each. Every play counts; no retries. |
@@ -229,7 +234,7 @@ Before the first run, each rival's terms are checked for limits on automated use
 
 ### 5.3 Publication
 
-One page per feature release, generated from the result files: every row of §2 that applies for Just Talk, the rival rows of §5.1, counts, intervals, phones, versions, dates and settings. Rows we lose come first. Per-clip scores can be downloaded; audio only where the speaker agreed. A maker who shows us an error gets a dated correction. No rival is named in the store listing, and every claim there needs a passing test behind it (brief §14).
+One page per feature release, generated from the result files: every row of §2 that applies for Just Talk, the rival rows of §5.1, counts, intervals, phones, versions, dates and settings. Rows we lose come first. Per-clip scores can be downloaded; audio only where the speaker agreed. A maker who shows us an error gets a dated correction. No rival is named in the store listing, and every claim there needs a passing test behind it and states its limit in the same sentence (brief §14).
 
 ## 6. Kill, revocation and chaos tests
 
@@ -237,15 +242,15 @@ Each row runs on every surface that exists at that milestone, on the three refer
 
 | Label | What we do | What must be true after |
 |---|---|---|
-| JT-QA/K1 | Kill the app process at a random moment of a dictation | Session in History, at most 1 s lost, recognised on the phone with no network. With "keep nothing" on, the words are offered once, then deleted (JT-CAP-03). Whether the Bead returns by itself: **[spike S4]**. |
+| JT-QA/K1 | Kill the app process at a random moment of a dictation | Session in History, at most 1 s lost, recognised and tidied on the phone; nothing goes to a remote engine or language model until the user taps. With "keep nothing" on, the words are offered once, then deleted (JT-CAP-03). Whether the Bead returns by itself: **[spike S4]**. |
 | JT-QA/K2 | Kill the engine process, or take its memory | Bead stays; the same dictation completes. Two losses in one session end in *Problem* with playable audio. |
 | JT-QA/K3 | Kill between the write and the verdict | Never a second write (ARC-4). History says *Check it*. |
 | JT-QA/K4 † | Force stop | Android switches the service off **[source]** (research 08 §7.1). The first Just Talk surface opened says the Bead is off. Words are safe. Whether tile and keyboard still run: **[spike S4]**. |
 | JT-QA/K5 † | Switch the service off in Settings while the app lives, idle and mid-dictation | "Just Talk was switched off" within 2 s †, or, if the accessibility shortcut is set up, the silent, neutral notice that names it; a running dictation is kept (JT-REL-07). |
 | JT-QA/K6 † | Bank mode, then back by the accessibility shortcut | As android-integration §14, criterion 10. |
-| JT-QA/K7 † | Reboot, app update and system update, idle and mid-dictation | The Bead returns with nothing tapped (JT-REL-10); the session is recovered; a system update triggers the prevention re-check. |
+| JT-QA/K7 † | Reboot, app update, system update and a swipe from Recents, idle and mid-dictation | The Bead returns with nothing tapped (JT-REL-10); the session is recovered; a system update triggers the prevention re-check. Where a maker treats the swipe as a force stop, K4 applies instead. |
 | JT-QA/K8 | Cut the network before the press, mid-speech, at release; make it slow but alive | On-device text after 3 s without a connection or 15 s without an answer; Tidy text when a Rewrite passes its limit; and it says so. In a language no on-device engine covers well, the audio is kept with Retry (JT-ENG-02). |
-| JT-QA/K9 | Incoming call; screen off; a password box takes focus; another display is connected (Bead only); another app takes the microphone; microphone switched off in Quick Settings; headset lost; a start during a call | Audio so far is kept, the reason is shown, and the Bead never says *Listening* while no sound arrives. The start during a call is refused with the reason. A pause left for ten minutes ends *Kept*, never inserted (JT-BEAD-02). |
+| JT-QA/K9 | Incoming call; screen off; a password box takes focus; another display is connected (Bead only); another app takes the microphone; microphone switched off in Quick Settings; from M1b, the microphone in use disappears, or a new one is connected; a start during a call | Audio so far is kept, the reason is shown, and the Bead never says *Listening* while no sound arrives. A password box and another display also hide the pill; answering yes to "Is this your own screen?" carries on. When the microphone in use disappears, recording moves to the phone's own and the pill says so; a new one changes nothing (JT-CAP-06). The start during a call is refused with the reason. A pause left for ten minutes ends *Kept*, never inserted (JT-BEAD-02). |
 | JT-QA/K10 | Fill storage during a 20-minute take | Stops at the floor, keeps everything, says so (JT-CAP-04). |
 | JT-QA/K11 | Memory pressure, battery saver, a hot phone; on Android 17 the memory limiter | Work is shed in the order of speech §9.2. Recording is never shed. |
 | JT-QA/K12 | Take away the microphone or notification permission mid-session | Session kept; plain reason given. |
@@ -263,7 +268,7 @@ Each row runs on every surface that exists at that milestone, on the three refer
 | Quantity | Method | Limit |
 |---|---|---|
 | Step times | Each step of overview §5.2, recorded without content (ARC-9). Checked against a screen recording on 20 runs †; if they differ by more than 30 ms †, the recording wins | Each step's share there |
-| Cold start | T4 with the engine process stopped; T4 after a reboot | Reported. No words lost (JT-CAP-02/S1) |
+| Cold start | T4 for the first dictation in an app you rarely use, where the default model loads only at the press (JT-CAP-01); T4 with the engine process stopped; T4 after a reboot | Reported. No words lost (JT-CAP-02/S1) |
 | Memory | Peak of the app and engine processes over a 10-minute take, sampled twice a second | Engine: speech §9.2. App process at idle: S15 sets it |
 | Battery | 10 minutes of continuous speech, 3 runs †, unplugged, starting between 80% and 40% charge, aeroplane mode, fixed brightness, room at 20–24 °C †. The same screen without dictation is subtracted | S5 sets it; published per ten minutes |
 | Heat | Battery temperature rise in the same runs | At most 3 °C per ten minutes † (speech §9.2) |
@@ -297,19 +302,19 @@ All automated. One hit blocks a release (§11.2).
 
 | Label | Promise | Check | When |
 |---|---|---|---|
-| JT-QA/N1 | No words in logs or diagnostics (JT-PRIV-05) | 0 hits in the device log, our log, crash records, metrics, notifications, tile text and the "Report a problem" bundle | Every merge with a fake engine; nightly on phones with a real one |
+| JT-QA/N1 | No words in logs or diagnostics (JT-PRIV-05) | 0 hits in the device log, our log, crash records, metrics, notifications, tile text and the "Report a problem" bundle. No dictation is ticked beforehand; the bundle holds words only if the user adds one by hand (brief §10.5) | Every merge with a fake engine; nightly on phones with a real one |
 | JT-QA/N2 | Same, at build time | The type, logger and exception rules of JT-PRIV-05/1 are build checks | Every change |
 | JT-QA/N3 | Nothing leaves in "offline only" (JT-PRIV-02) | With every optional feature of the milestone set up, turn it on and trigger every row of the JT-PRIV-11 table: `:core:net` refuses each call (ARC-6), the phone's recogniser is not offered, and the capture shows 0 bytes from Just Talk. Android's own backup and Google Play's own statistics are outside this switch; the backup is checked against its own setting (JT-SYNC-01) | From M2, every merge; capture nightly |
 | JT-QA/N4 | Known destinations only (JT-PRIV-11) | A network client outside `:core:net` fails the build. The nightly capture reaches only destinations in the published table | Every change; nightly |
 | JT-QA/N5 | Offline edition (D9) | ARC-7 on the built package; then T1 on it | Every M3 build |
 | JT-QA/N6 | Dormant outside text boxes (JT-PRIV-08) | Replay 10,000 † recorded window and click events with no text box focused: 0 node reads, 0 database writes, no window, no model load (ARC-8) | Every merge |
-| JT-QA/N7 | Pause (JT-PRIV-08) | The same replay with text boxes focused and Pause on: the same zeros, and no new Access log row | Every merge |
+| JT-QA/N7 | Pause (JT-PRIV-08) | The same replay with text boxes focused and Pause on: the same zeros, and no new Access log row. Where the input channel cannot be closed without reconnecting, its calls are dropped unread | Every merge |
 | JT-QA/N8 | Fewest events (JT-PRIV-10) | The running service's subscription and flags equal android-integration §3.1 | Every merge |
 | JT-QA/N9 | Text-changed keeps time, window and count only | Feed events holding canary text; scan memory snapshots, database and logs after the handler returns | Nightly |
-| JT-QA/N10 | Masked and one-time-code boxes | Bead shown 0 times, content read 0 times, across fixture and web boxes | Every merge |
+| JT-QA/N10 | Masked and one-time-code boxes; banking, payment and password-manager apps (brief §6.4) | Bead shown 0 times, content read 0 times, across fixture and web boxes, and in a fixture app listed as each of those kinds. History keeps nothing from that app | Every merge |
 | JT-QA/N11 | Access log is complete (JT-PRIV-04) | JT-PRIV-04/A1, after every rig run | From M1b, every merge |
 | JT-QA/N12 | Receipt is true (JT-PRIV-03) | JT-PRIV-03/A1, against a stand-in provider | From M1b for on-device ("nothing"); from M2 for keys |
-| JT-QA/N13 | Encrypted; deletion is real (JT-PRIV-06) | JT-PRIV-06/A1 to A3. After retention expires, after 24 hours in *Recently deleted*, after *Delete now* or *Delete everything*, and after a "keep nothing" result is dismissed: 0 hits in the decrypted database, its write-ahead file and the audio folder | Nightly |
+| JT-QA/N13 | Encrypted; deletion is real (JT-PRIV-06) | JT-PRIV-06/A1 to A3. After retention expires, after 24 hours in *Recently deleted*, after *Delete now*, *Free up space* or *Delete everything*, and after a "keep nothing" result is dismissed: 0 hits in the decrypted database, its write-ahead file and the audio folder | Nightly |
 | JT-QA/N14 | One story (JT-PRIV-09, JT-PRIV-12) | The script of android-integration §14, criterion 14 | Every release |
 
 Two limits. A clean scan does not prove the encryption sound; that takes a security review before M2. Encrypted traffic can be read only in a test build that trusts our certificate; the released build is checked by destination and size.
@@ -328,7 +333,7 @@ Modes-and-customization owns the rules and their numbers. These tests ask whethe
 | JT-QA/V6 **Red switches and secrets** | A pack that tries to add an endpoint, a key, History or audio, to change every red switch of brief §11.1, and to bring in one of each item on the red list of §11.4, such as a replacement of a common word, a number or a negation. Endpoint and secrets are refused; red-list items arrive unticked, and no red switch changes until the user ticks it (JT-STU-09, JT-STU-11). Repeated through each preset, a restore, automation and the config folder as each ships. |
 | JT-QA/V7 **All or nothing** | Kill the app at 100 † random points while an import is applied: all items are there, or none. The restore point exists, and *Undo last change* returns every value (JT-STU-10). |
 | JT-QA/V8 **Round trip** | Export, wipe, import: every item is the same, byte for byte, red switches off until ticked. No export holds a canary key, address or History text. |
-| JT-QA/V9 **Old files** | One file of each kind from every released version still opens; the database migrates from every released version with nothing lost. |
+| JT-QA/V9 **Old files** | One file of each kind from every released version still opens; the database migrates from every released version with nothing lost. No Mode's level has changed, and the default Mode is the same (JT-TXT-01). |
 
 **Fuzzing.** One coverage-guided target per reader of outside data: item JSON, pack zip, word-list CSV, link and QR payload, config folder, full backup, provider answers, automation calls, and a user's own model file (JT-ENG-09). Each runs 60 s † on every change that touches it and 8 hours † a week. A failure is a crash, a hang over 2 s †, growth over 100 MB †, a file outside the staging folder, a network call, or a database change before the user presses Import. Every failing input joins the permanent set.
 
@@ -377,8 +382,8 @@ Each row adds to the ones above it. Roadmap §4–5 owns scope, spike exits and 
 |---|---|---|
 | **Spikes** | None. They set the numbers | Phones, app list and clip set frozen. The same build measured twice shows no clear difference on any row. Every "set by spike" in §2 has a number or a brief change |
 | **M1a** closed test | T1, T2, T4, T5, T7 by keyboard, T8 (English), T10 | Keyboard and in-app script on Android 10–17. Manifest contains no accessibility service. Keyboard insertion in the fixtures and the short lab run: 0 lost, 0 doubled, and no *Inserted* that the truth denies; here the editor's own cursor report, with a matching read, is the proof (JT-INS-01). K1–K4, K7 and K9–K14 on the keyboard and in the app. N1, N2, N4, N13. V9 starts with the first build |
-| **M1b** beta | + T3, T6, T7 with the Bead, T9, T11, T12; the M1a tests again on the Bead path | Play pre-flight (S1) passed. Every insertion gate. K1–K14 except K8. Bank matrix for the three M1b markets, on the live compatibility page. N6–N12 and N14. V1 for Beacon. Accessibility scripts at entry, people panel before beta ends. Health's counts equal the rig's (JT-QA-03/S1) |
-| **M2** public | + T13; T8 for every launch language | App list and bank matrix for all seven markets. Each joining market has a licence-cleared engine on the phone for its language, or first run says what that language needs (D23). Engine contract for each provider offered; K8; N3. V1–V8 for skins, bindings, Modes, words, and file sharing. Doubtful-word marks within S14's limits, or off (JT-FIX-01/S1). Guard gates of text §16.3. Security review † closed. First-time-user round repeated in each launch language † |
+| **M1b** beta | + T3, T6, T7 with the Bead, T9, T11, T12, the accessibility step (§2); the M1a tests again on the Bead path | Play pre-flight (S1) passed. Every insertion gate. K1–K14 except K8. Bank matrix for the three M1b markets, on the live compatibility page. N6–N12 and N14. V1 for Beacon. Accessibility scripts at entry, people panel before beta ends. Health's counts equal the rig's (JT-QA-03/S1). Keyboard and tile pass in a work profile (brief §10.6). Unwanted microphone starts counted (§2) |
+| **M2** public | + T13; T8 for every launch language; T10 for the five languages that gain commands and Tidy (brief §9) | App list and bank matrix for all seven markets. Each joining market has a licence-cleared engine on the phone for its language, or first run says what that language needs (D23). Engine contract for each provider offered; K8; N3. V1–V8 for skins, bindings, Modes, words, and file sharing. Doubtful-word marks within S14's limits, or off (JT-FIX-01/S1). Guard gates of text §16.3. Security review † closed. First-time-user round repeated in each launch language † |
 | **M3** | All, on tablets and foldables if spike L3 passed | N5 for the offline edition. Automation grants and hooks, as L8 allowed. On-device translation only if L9 passed. V2, V3 and V6 for whatever the skin, template and pack editors can produce. A model file the user brings: fuzzed, and refused unless it passes the self-test (JT-ENG-09). Team-pack signatures: wrong, expired and swapped keys refused |
 
 ## 12. What the build server cannot test
@@ -389,7 +394,7 @@ Each row adds to the ones above it. Roadmap §4–5 owns scope, spike exits and 
 | Sound, Bluetooth, rivals, battery, heat | Real air, real hardware | Quiet room, reference phones | Each release |
 | The 50 apps | Accounts, updates, moving layouts | Scripts on phones; a person for what breaks | §4.3 |
 | Banks | Only a customer can sign in | Volunteers, one per bank and market | Quarterly † |
-| T7, T9, T13 | First sight cannot be simulated | Moderated, new people each time | Each milestone; when first run or the Bead changes |
+| T7, T9, T13, the accessibility step | First sight cannot be simulated | Moderated, new people each time | Each milestone; when first run or the Bead changes |
 | Assistive technology in daily use | Scripts pass where people get stuck | Paid panel | Before M1b leaves beta, before M2, then yearly † |
 | Changed meaning; "as the speaker would want it" | A judgement | Blind reviewers, native in the language | Each new language or model |
 | The looks at 28 dp, in sunlight and in grey | Displays and eyes | Five testers | Each new skin |
@@ -398,7 +403,7 @@ Each row adds to the ones above it. Roadmap §4–5 owns scope, spike exits and 
 ## 13. Added to the spikes
 
 - **S2, first:** confirm that the UI test driver, with its flag set, leaves the service under test alone. Then the source of the app ranking, and the time per run.
-- **S5:** rivals' terms; the battery method; a capture tool that names the app behind each connection; how repeatable a loudspeaker run is. If two runs of one product differ by more than the gap we want to detect, clips or plays go up.
+- **S5:** rivals' terms; the battery method; a capture tool that names the app behind each connection, with a VPN on too; how repeatable a loudspeaker run is. If two runs of one product differ by more than the gap we want to detect, clips or plays go up.
 - **S15:** whether 5 ms per key is a limit people cannot feel and the rig can resolve.
 
 ## Open questions for the brief

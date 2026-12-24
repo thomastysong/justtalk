@@ -31,7 +31,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | [C-13](#c-13--android-gets-less-and-little-can-be-adjusted) | Android gets less, and little can be adjusted | Built for Android only, everything made and edited on the phone, every switch separate | **Reduced** | M2 |
 | [C-14](#c-14--battery-heat-and-a-slower-phone) | Battery, heat and a slower phone | It listens to four kinds of event and never to every screen change. The microphone is closed between dictations | **Reduced** | M1b |
 | [C-15](#c-15--notifications-that-never-go-away) | Notifications that never go away | None while idle, unless you hid or paused the Bead. One silent one while the microphone is open | **Solved by design** | M1b |
-| [C-16](#c-16--it-rewrites-what-was-said-and-android-has-no-off-switch) | It rewrites what was said, and Android has no off switch | Tidy cannot write a word you did not say. Word for word is a choice. Your original is always kept, one tap from a rewrite | **Solved by design** | M1a, M2 per app |
+| [C-16](#c-16--it-rewrites-what-was-said-and-android-has-no-off-switch) | It rewrites what was said, and Android has no off switch | Tidy cannot write a word you did not say. Word for word is a choice. Your original is always kept, one tap away after a rewrite | **Solved by design** | M1a, M2 per app |
 | [C-17](#c-17--advertising-billing-and-support) | Advertising, billing and support | Google Play billing only, no timed trial, and a public record of known faults | **Reduced** | M1a, M1b, M3 |
 | [C-18](#c-18--devices-left-out) | Devices left out | Android 10 to 12 get the keyboard and app. Tablets and foldables are planned for M3 | **Reduced** | M1a, M3 |
 | [C-19](#c-19--microphone-bluetooth-and-other-sound) | Microphone, Bluetooth and other sound | The phone's own microphone unless you choose another, and “Starting…” until sound arrives | **Reduced** | M1a, M1b, M2 |
@@ -39,7 +39,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | [C-21](#c-21--conflicts-with-assistive-technology) | Conflicts with assistive technology | One labelled button with its state, tested with TalkBack, Switch Access and Voice Access | **Reduced** | M1b |
 | [C-22](#c-22--look-alike-apps) | Look-alike apps | Our own name is cleared before launch, and one official page lists the genuine links and the signing fingerprint. Copies cannot be stopped | **Reduced** | M1b |
 
-**Verdicts:** 3 solved by design, 19 reduced. **Requirements:** 109 of 138 covered, 19 waiting on a spike, 7 accepted as not met, 3 partly.
+**Verdicts:** 3 solved by design, 19 reduced. **Requirements:** 109 of 138 covered, 19 waiting on a spike, 7 accepted as they are, 3 partly.
 
 ## 2. How to read this
 
@@ -170,7 +170,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-05.R1 | Survives a restart, an update and, where the maker allows, a swipe from Recents | JT-REL-10 AC1, AC2 · JT-QA/K7 | M1b | **Waits on S4** |
 | C-05.R2 | After seven unused days it is there, or you were told | JT-REL-04 AC1 · T11 | M1b | **Waits on S4** |
 | C-05.R3 | Says at once that it was switched off, or at the next contact | JT-REL-07 AC1 · JT-REL-04 AC1, AC2 | M1b | **Waits on S4** |
-| C-05.R4 | States the cause, opens the right screen, never advises reinstalling | JT-REL-02 AC1, AC2 · brief §10.2 | M1b | Covered |
+| C-05.R4 | States the cause, opens the right screen, never advises reinstalling | JT-REL-02 AC1, AC2, AC3 | M1b | Covered |
 | C-05.R5 | Offers this phone's prevention steps after the first success | JT-REL-08 AC1, AC2 | M1b | Covered |
 | C-05.R6 | Always one way to dictate without the service | JT-SRF-02 AC1 · JT-SRF-03 AC2 | M1a, M1b | Covered |
 
@@ -212,7 +212,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|---|---|---|
 | C-07.R1 | No word, speed or time limit on the phone | JT-CAP-04 AC1 · JT-PKG-03, JT-PKG-08 · T5 · pricing check C2 · soak test (PRD §3) | M1a | Covered |
 | C-07.R2 | Nothing that shipped free moves behind payment | JT-PKG-01 · JT-PKG-40 | M1a | Covered |
-| C-07.R3 | A change to a limit or price is announced in the app first | Brief §2 · PRD §3, “No surprises” · JT-PKG-60 | M1a, M3 | Covered |
+| C-07.R3 | A change to a limit or price is announced in the app first | JT-PKG-14, JT-PKG-60 (brief §2) | M1a, M3 | Covered |
 | C-07.R4 | A metered service shows what is left, and falls back to the phone at zero | D4 · JT-PKG-55, JT-PKG-56 (only if a relay is built) | Later | Covered |
 | C-07.R5 | No upgrade prompt around a dictation | JT-QUIET (d) AC3 · JT-PKG-10 | M1b | Covered |
 | C-07.R6 | Full price before buying; paid items labelled | JT-SUP (a) AC1, AC3 · JT-PKG-20, JT-PKG-22 | M1a, M3 | Covered |
@@ -227,14 +227,14 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | **Screens** | BeadModes · Languages · AppRules |
 | **Proof** | T8 |
 | **Milestone** | M2 |
-| **Verdict** | **Reduced.** Choosing and switching is fixable. Quality is not yet: no on-device engine in the research is proven for mixed speech. Hindi, Hindi mixed with English, Cantonese and several other South Asian languages need your key, or the phone's recogniser, until an engine on the phone meets the bar. |
+| **Verdict** | **Reduced.** Choosing and switching is fixable. Quality is not yet: no on-device engine in the research is proven for mixed speech. Hindi, Hindi mixed with English, and Cantonese need your key, or the phone's recogniser, until an engine on the phone meets the bar. So far, most other South Asian languages need a remote engine too. |
 
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-08.R1 | Active language on the Bead, changed in two taps | JT-LANG-01 AC3 | M2 | Covered |
-| C-08.R2 | Detects only among chosen languages; mix-up rate published | JT-LANG-01 AC2 · JT-LANG-02 (brief §9) · T8 | M2 | Covered |
+| C-08.R2 | Detects only among chosen languages; mix-up rate published | JT-LANG-01 AC2 · JT-LANG-02 AC1 · T8 | M2 | Covered |
 | C-08.R3 | Runs a dictation again in another language | JT-MODE-03 AC1 | M2 | Covered |
-| C-08.R4 | Never translates unless asked | JT-LANG-05 AC1 · JT-LANG-02 (brief §9) · text pipeline §10.1, G9 | M2 | Covered |
+| C-08.R4 | Never translates unless asked | JT-LANG-05 AC1, AC5 · text pipeline §10.1, G9 | M2 | Covered |
 | C-08.R5 | Script and variant per language | JT-LANG-03 AC1, AC2 | M2 | Covered |
 | C-08.R6 | Says which engine handles each language and pair | JT-LANG-02 AC1 · JT-LANG-04 AC1, AC2 | M2 | Covered |
 | C-08.R7 | Remembers the language per app | JT-MODE-02 AC2 · JT-MODE-08 AC1 | M2 | Covered |
@@ -287,7 +287,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | The floating button is the only way to start. People ask for a keyboard, a key, a tile. |
 |---|---|
 | **Evidence** | **Strong as a wish.** 60 Android reviews, by hand: the top Android feature request; 3.44★. |
-| **What you experience** | The Just Talk keyboard types while you speak. About 3 s † after the text is in, your own keyboard is meant to come back by itself. Or keep yours and use the Bead. Or pull down the tile, or press a key you chose. With a key and auto-finish you can dictate without touching the screen. |
+| **What you experience** | The Just Talk keyboard types while you speak. About 3 s † after the text is in, your own keyboard is meant to come back by itself; after *Check it* or *Kept* it waits for you. Or keep yours and use the Bead. Or pull down the tile, or press a key you chose. With a key and auto-finish you can dictate without touching the screen. |
 | **Screens** | Keyboard · SystemSurfaces · WaysIn · BeadGestures |
 | **Proof** | T7, by keyboard; JT-SRF-02 AC1 and AC2; spike S9 for the hand-over |
 | **Milestone** | M1a keyboard, M1b rest |
@@ -337,7 +337,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-13.R1 | Every job people do with it on Android, checked row by row | Brief §18, D7 · parity matrix §2, §3 | M2 | Covered |
 | C-13.R2 | Words, snippets, Modes and rules made on the phone | JT-MODE-01 AC2 · JT-DICT-01 AC1 · JT-SNIP AC1 | M1a, M2 | Covered |
 | C-13.R3 | Words and snippets in and out as files | JT-DICT-04 AC1 · JT-SNIP AC5 | M2 | Covered |
-| C-13.R4 | Words shown while you speak, or not | JT-SRF-02 AC1 · JT-BEAD (e) AC6 | M1a, M2 | Covered |
+| C-13.R4 | Words shown while you speak, or not | JT-SRF-02 AC1 · JT-BEAD (e) AC6. Needs an engine on the phone for that language (JT-ENG-02) | M1a, M2 | Covered |
 | C-13.R5 | Play, retry, edit, share and export from History | JT-HIST (b) AC1 · JT-SYNC-02 AC2 | M2 | Covered |
 | C-13.R6 | Edits selected text by voice and shows the change first | JT-EDIT-01 AC1, AC2 · JT-EDIT-04 (needs a language model) | M2 | Covered |
 | C-13.R7 | Separate settings for sound, vibration, theme, clean-up and other audio | JT-BEAD (f) AC2 · JT-TXT-01 AC1 · JT-CAP-10 AC1 · brief §5.1 | M1a, M1b, M2 | Covered |
@@ -397,10 +397,10 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-16.R1 | An exact level | JT-TXT-01 AC3. Spoken numbers still become digits, except in Word for word (brief §7.3) | M1a, M2 | Covered |
 | C-16.R2 | By default it cannot write a word you did not say | JT-TXT (d) AC1 · T10 | M1a | Covered |
 | C-16.R3 | Rejects a rewrite that changes a number, name, negation or pronoun | JT-TXT (f) AC1 | M2 | Covered |
-| C-16.R4 | Original always kept, one tap away, changes shown | JT-TXT-02 AC1, AC2, AC3 · brief §6.5 | M1a, M1b, M2 | **Accepted** |
+| C-16.R4 | Original always kept, one tap away, changes shown | JT-TXT-02 AC1, AC2, AC3 · JT-BEAD (e) AC5 | M1a, M1b, M2 | **Accepted** |
 | C-16.R5 | Level set per app and for one dictation | JT-TXT-01 AC2 · JT-MODE-02 AC2 · T13 | M2 | Covered |
 | C-16.R6 | Never answers or obeys dictated text | JT-TXT-03 AC1 | M2 | Covered |
-| C-16.R7 | An update never changes the level | JT-TXT-01 (brief §7.3) · JT-MODE-01 AC3 · JT-ENG-05 AC2 | M1a, M2 | Covered |
+| C-16.R7 | An update never changes the level | JT-TXT-01 AC4 · JT-MODE-01 AC3 · JT-ENG-05 AC2 | M1a, M2 | Covered |
 
 ### C-17 · Advertising, billing and support
 
@@ -417,10 +417,10 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|---|---|---|
 | C-17.R1 | The listing claims only what a test shows, limits beside the claim | Brief §14 · copy §8.4 | M1b | Covered |
 | C-17.R2 | Buy, restore and refund through Google Play, two taps away | JT-SUP (a) AC1, AC4 · JT-PKG-22 | M3 | Covered |
-| C-17.R3 | No trial or payment without a screen showing the total | JT-SUP (a) AC1 · JT-PKG-21 · brief §15 | M3 | Covered |
-| C-17.R4 | Report a problem without an account; none of your words in it | JT-SUP (b) AC1, AC2 | M1a | Covered |
+| C-17.R3 | No trial or payment without a screen showing the total | JT-SUP (a) AC1, AC3 · JT-PKG-21 | M3 | Covered |
+| C-17.R4 | Report a problem without an account; none of your words in it | JT-SUP (b) AC1, AC2; AC3 lets you add one dictation by hand | M1a | Covered |
 | C-17.R5 | Published reply target, known issues and changelog | JT-SUP (c) AC1, AC2 (D11) | M1b | **Partly** |
-| C-17.R6 | Automated replies are labelled | JT-SUP (c) · brief §10.5 | M1b | Covered |
+| C-17.R6 | Automated replies are labelled | JT-SUP (c) AC2 (brief §10.5) | M1b | Covered |
 
 ### C-18 · Devices left out
 
@@ -456,7 +456,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-19.R1 | You choose the microphone; the phone's own is the default | JT-CAP-06 AC1, AC2 | M1a, M2 | Covered |
 | C-19.R2 | “Starting” until a headset delivers sound | JT-CAP-02 AC3 | M1a, M1b | Covered |
 | C-19.R3 | Keep playing, lower or pause other audio, then restore it | JT-CAP-10 AC1 | M2 | Covered |
-| C-19.R4 | If the microphone is taken, keeps what was said and says why | JT-CAP-06 · JT-CAP-08 AC1 · JT-BEAD-02 AC4 · JT-QA/K9 | M1a, M1b | Covered |
+| C-19.R4 | If the microphone is taken, keeps what was said and says why | JT-CAP-06 AC4 · JT-CAP-08 AC1 · JT-BEAD-02 AC4 · JT-QA/K9 | M1a, M1b | Covered |
 
 ### C-20 · Work profiles
 
@@ -472,7 +472,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-20.R1 | Detects a work-profile install and explains | JT-ONB-05 AC4 · JT-TEAM (a) AC2 | M1b | **Waits on S4** |
-| C-20.R2 | Works there through its keyboard | JT-TEAM (a) AC1 · JT-REL-06 AC1 | M1b | Covered |
+| C-20.R2 | Works there through its keyboard | JT-TEAM (a) AC1 · JT-REL-06 AC1 · tried in S4 | M1b | Covered |
 | C-20.R3 | Never opens a settings screen that cannot succeed | JT-ONB-05 AC4 · JT-REL-06 AC2 · F-01.X6, F-01.X7, F-01.X8 | M1b | **Waits on S4** |
 
 ### C-21 · Conflicts with assistive technology
@@ -509,12 +509,12 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-22.R1 | A cleared, distinctive name and icon | Decision D0 · spike S13 | M1b | **Waits on S13** |
-| C-22.R2 | Official links and signing fingerprint in one place | JT-SUP (c) · brief §10.5 | M1b | Covered |
+| C-22.R2 | Official links and signing fingerprint in one place | JT-SUP (c) AC4 (brief §10.5) | M1b | Covered |
 | C-22.R3 | Never uses another product's name in the listing | Brief §14 · copy §9, check 16 | M1b | Covered |
 
 ## 4. Requirements with a gap
 
-Every requirement has an answer. This section lists the ones that are not simply covered. † marks a value to be tuned.
+These are the requirements that are not simply covered. † marks a value to be tuned.
 
 ### Accepted
 
