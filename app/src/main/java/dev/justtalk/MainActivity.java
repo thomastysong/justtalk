@@ -29,7 +29,7 @@ public final class MainActivity extends Options {
     private long began;
     private final Handler main=new Handler(Looper.getMainLooper());
     // The speech service needs a moment to let go of one session before it accepts the next.
-    private final Runnable again=()->{if(holdDown&&pending&&voice==null)listen();};
+    private final Runnable again=()->{if(voice==null)listen();};
     private final Runnable hold=()->{if(pending){holdDown=true;start();}};
     private final BroadcastReceiver changed=new BroadcastReceiver(){
         public void onReceive(Context c,Intent i) {
@@ -208,7 +208,10 @@ public final class MainActivity extends Options {
                 pending=false;
                 if(holdDown){
                     holdDown=false;
+                    // Released between two segments: there is no recogniser to finish.
+                    boolean between=main.hasCallbacks(again);main.removeCallbacks(again);
                     if(voice!=null)voice.finish();else if(!take.isEmpty())finished(false);
+                    else if(between){cancel();show(0);}
                 }
                 else v.performClick();
             }

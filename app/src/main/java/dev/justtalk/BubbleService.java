@@ -45,7 +45,7 @@ public final class BubbleService extends AccessibilityService {
     private View note;
     private final Runnable unnote=this::closeNote;
     // The speech service needs a moment to let go of one session before it accepts the next.
-    private final Runnable again=()->{if(holding&&down&&active)segment();};
+    private final Runnable again=()->{if(active&&voice==null)segment();};
     private Format format;
     private final Runnable shrink=()->{if(root!=null&&!active&&!down)idle(true);};
     private final Runnable wake=this::refreshNow;
@@ -184,8 +184,11 @@ public final class BubbleService extends AccessibilityService {
                     } else {dock(e);idle(false);}
                 } else if(holding) {
                     holding=false;
+                    // Released between two segments: there is no recogniser to finish.
+                    boolean between=main.hasCallbacks(again);main.removeCallbacks(again);
                     if(voice!=null)voice.finish();
                     else if(active&&!raw.isEmpty())controls(true);
+                    else if(active&&between){toast("No words detected. Tap the mic to retry.");discard();}
                 } else v.performClick();
             }
             case MotionEvent.ACTION_CANCEL -> {
