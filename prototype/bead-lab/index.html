@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @media (max-width: 900px) {
   .page { padding: 20px 16px 48px; }
   .head, .cols { grid-template-columns: minmax(0, 1fr); }
-  .head { row-gap: 12px; padding-bottom: 20px; }
+  .head { row-gap: 12px; width: 100%; max-width: 600px; margin: 0 auto; padding-bottom: 20px; }
   .left { margin: 0 -16px; }                               /* on a phone the sample app fills the width, at its true size */
   .controls { width: 100%; max-width: 600px; margin: 18px auto 0; }
 }
@@ -379,9 +379,12 @@ svg.instant * { transition: none !important; }
 .stage .kcard button:focus-visible { outline-color: var(--kc-fg); outline-offset: 2px; }
 /* What you said: the words that went in, with the ones that were taken out struck through */
 .lcard, .mcard { padding: 4px 16px 16px; }
-.lwords { max-height: 115px; overflow: auto; margin: 0 -12px; padding: 0 12px; font: 400 16px/23px var(--f-words); }
+.lcard .mhead button { position: relative; z-index: 1; }
+/* the words, with room above and below for the touch area of the first and last line */
+.lwords { max-height: 137px; overflow: auto; margin: -11px -12px; padding: 11px 12px; font: 400 16px/23px var(--f-words); }
 .lwords button { position: relative; margin: 0 -4px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--kc-dim); text-decoration: line-through; }
 .lwords button::after { content: ''; position: absolute; inset: -11px -8px; }
+.lwords button span { position: relative; z-index: 1; }     /* a word always wins over the touch area of the one below it */
 .lline { margin-top: 6px; min-height: 24px; font: 400 13px/24px var(--f-ui); color: var(--kc-dim); }
 #lFixed { word-spacing: 2px; }
 .lline button { position: relative; padding: 0; word-spacing: normal; border: 0; background: none; font: 600 14px/24px var(--f-ui); color: var(--kc-fg); text-decoration: underline; text-underline-offset: 3px; }
@@ -591,7 +594,7 @@ svg.instant * { transition: none !important; }
           <div class="chip ov fl" id="wordsChip"><span class="ctext" id="wordsText">No words found</span><i class="div"></i><button type="button" id="tryBtn">Try again</button></div>
           <div class="chip two ov fl" id="offerChip">
             <div class="crow"><button type="button" id="workCancel">Cancel</button></div><div class="cline"></div>
-            <div class="crow"><span class="ctext">Groq is slow</span><i class="div"></i><button type="button" id="useLocalBtn"><span>Use the <span class="nw">on-device</span> result now</span></button></div>
+            <div class="crow"><span class="ctext">Groq is slow</span><i class="div"></i><button type="button" id="useLocalBtn"><span><span class="nw">Use the on-device</span> <span class="nw">result now</span></span></button></div>
           </div>
           <div class="chip ov fl" id="busyChip"><span class="ctext">Still writing the last one</span><i class="div"></i><button type="button" id="busyCancel">Cancel</button></div>
           <div class="chip ov fl" id="stillChip"><span class="ctext"><span id="stillText">Still there?</span><span id="stillN"></span></span><i class="div"></i><button type="button" id="stillKeep">Keep listening</button></div>
@@ -1273,7 +1276,7 @@ function say(text) {                                       // spoken feedback, n
 function beadLabel() {
   const say = {
     press: 'Listening.', hold: 'Listening.', handsfree: 'Listening, hands-free.', paused: 'Paused, microphone closed.',
-    working: 'Working, microphone closed' + (settings.engine === 'remote' ? ', sent to ' + PROVIDER + '.' : '.'),
+    working: 'Working, microphone closed' + (settings.engine === 'remote' && !st.again ? ', sent to ' + PROVIDER + '.' : '.'),
     done: st.ask ? 'Check it. Sent, not confirmed.' : 'Inserted.', needs: 'Kept for you.'
   }[st.phase] || (st.chip === 'cancelled' && st.cancelled.length ? 'Cancelled. Recover is available.' : settings.outcome === 'refuse' ? 'Ready. Text will be kept here.' : st.idle === 'tab' ? 'Ready, small tab.' : 'Ready.');
   return 'Just Talk, dictate. ' + say;                     // the name never changes, only the state after it
@@ -1284,7 +1287,7 @@ function lookWords() {
     case 'hold': return 'Listening, hold to talk';
     case 'handsfree': return 'Listening, hands-free';
     case 'paused': return said(heardTokens()) ? 'Paused, words kept' : 'Paused';
-    case 'working': return settings.engine === 'remote' ? 'Working, sent to ' + PROVIDER : 'Working';
+    case 'working': return settings.engine === 'remote' && !st.again ? 'Working, sent to ' + PROVIDER : 'Working';
     case 'done': return st.ask ? 'Done: Check it' : 'Done: Inserted';
     case 'needs': return 'Needs you: Kept';
     case 'dragging': return 'Ready, being moved';
@@ -1344,7 +1347,8 @@ function renderSaid() {
     box.textContent = plain ? rawText(L.tokens) : '';
     if (!plain) for (const p of list) {
       if (!p.gone) { box.append(p.text + ' '); continue; }
-      const b = make('button', '', p.text);
+      const b = make('button');
+      b.append(make('span', '', p.text));
       b.type = 'button';
       b.setAttribute('aria-label', p.text + ', removed. Put it back.');
       b.addEventListener('click', () => putBack(p.tk, true));
@@ -1422,7 +1426,7 @@ function render() {
   if (pillOn) bead.setAttribute('aria-hidden', 'true'); else bead.removeAttribute('aria-hidden');
   const remote = settings.engine === 'remote', full = ph === 'ready' && st.idle === 'full';
   show('badge', full && settings.outcome === 'refuse');     // warn first: text will be kept here
-  show('pip', remote && (ph === 'press' || ph === 'hold' || ph === 'working'));
+  show('pip', remote && (ph === 'press' || ph === 'hold' || (ph === 'working' && !st.again)));
   for (const [id, sy] of [['badge', -1], ['pip', 1]]) {     // on the corner of the outline, and never over the glyph of a small Bead
     const [cx, cy] = corner(shapeOf(skin, shape === 'tab' ? 'ready' : shape), g.dir, sy);
     $(id).style.left = `calc(50% + ${g.dir} * max(${round1(cx)}%, 13px) - 9px)`;
@@ -1688,7 +1692,7 @@ function work(tokens, again, wordless) {                   // Working: the micro
   stop('rest', 'chip');
   st.workAt = performance.now();
   Object.assign(st, { phase: 'working', pending: tokens, offer: false, chip: '', panel: '', again: !!again, canUndo: !!wordless && st.canUndo });
-  const remote = settings.engine === 'remote' && !wordless;
+  const remote = settings.engine === 'remote' && !wordless && !again;   // kept text is already written: it is only typed in again, never sent again
   st.busy = false;
   st.write = () => wordless ? noWords(tokens) : land(tokens);
   after('work', remote ? 3500 : 700, st.write);
@@ -1718,7 +1722,7 @@ function land(tokens, again, local) {                      // local: the on-devi
   stop('work', 'offer');
   const hadFocus = $('offerChip').contains(document.activeElement) || $('busyChip').contains(document.activeElement);
   Object.assign(st, { offer: false, panel: '', chip: '' });
-  st.last = again || { n: ++serial, tokens, mode: settings.mode, text: worded(tokens, settings.mode), original: false, remote: settings.engine === 'remote' && !local };
+  st.last = again || { n: ++serial, tokens, mode: settings.mode, text: worded(tokens, settings.mode), original: false, remote: st.again ? st.last.remote : settings.engine === 'remote' && !local };
   learn.count++;
   if (settings.outcome === 'refuse') {
     st.phase = 'needs';
@@ -1998,7 +2002,7 @@ function change(key, value, live) {                        // one control change
   if (!live || sliding !== key) remember();
   sliding = live ? key : '';
   settings[key] = value;
-  settings.preset = '';
+  if (key in PRESET_BASE || key === 'side') settings.preset = '';   // what a preset does not decide, such as the app behind, leaves it on
   settle(key);
 }
 function settle(key) {                                     // after any change to settings
