@@ -503,7 +503,7 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 | History text, Receipts, Notes | `:core:data` | Encrypted database | Yes | Opt-in |
 | Setting values at every level, the user's own Modes, App Rules, Words, skins, bindings | `:core:settings` through `:core:data` | Encrypted database, the source of truth | Yes | Yes (JT-SYNC-01), except "I rely on voice input" (D12) |
 | Restore points, Access log, egress records, learned-rule counters, insertion profiles, Stats, Health totals | `:core:data` | Encrypted database | Yes | No |
-| Operational facts: first-run stage, last service connect and disconnect, whether the last start reached two minutes † (safe start, JT-REL-10), Bead wanted or not, Bank mode on, installed models, self-test results | Their modules | DataStore | Yes | No |
+| Operational facts: first-run stage, last service connect and disconnect, when the app process last started (safe start, JT-REL-10), Bead wanted or not, Bank mode on, installed models, self-test results | Their modules | DataStore | Yes | No |
 | Provider keys, webhook secrets, a pack publisher's signing key (M3) | `:core:secrets` | Encrypted values, key held by the Android Keystore | Yes | Never |
 | Speech and language models | `:engine:models` | App files, one folder per model and hash, not encrypted | Yes | No |
 | Built-in Modes, compatibility pack, licence register, kinds of app, strict finance apps | Read-only assets | In the app package | — | — |

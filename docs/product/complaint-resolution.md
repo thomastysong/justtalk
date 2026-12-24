@@ -580,7 +580,7 @@ These limits belong to Android, phone makers, banks, Google Play, or speech reco
 | Android's insert call reports nothing back. Terminals, some web pages and self-drawn text boxes may never confirm. | *Check it*, one copy only, and you decide. | Read in source; how often, S2 |
 | The Bead cannot put back what you had copied, if the clipboard had to be used. | It is announced. You can forbid it, and the text is then *Kept*. | Read in source |
 | The way the Bead types exists only from Android 13. | Keyboard, tile and app on Android 10 to 12. | Read in source |
-| No Bead and no tile in a work profile; no Bead where an administrator blocks it, or under Android 17's Advanced Protection. | Said before set-up; the keyboard instead. | Work profile: read in source. Advanced Protection: vendor extract; S4 |
+| No Bead and no tile in a work profile; no Bead where an administrator blocks it, or under Android 17's Advanced Protection. | Said before set-up; the keyboard instead. | Work profile: read in source. Advanced Protection: read in a 17-based source, behind a flag; shipped phones S4 |
 | Just Talk cannot detect that your screen is being shared. | A “Presenting” rule hides the Bead in meeting apps, and when another display is connected until you say it is your own. | Brief §6.4 |
 | Android gives an app no figure for its share of the battery. | Health shows minutes and processor time. | Brief §10.2 |
 

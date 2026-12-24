@@ -17,11 +17,11 @@ E={
 'BeadReview':('The optional review step. It is off from the start and switches on by itself where a rule presses send. It names the app, shows the text, and lets you keep talking before anything is typed.','s65 ins','JT-QUIET'),
 'BeadCheckIt':('The text was sent but the app gave no sign of it. Just Talk says so and lets you decide. It never sends the text a second time by itself.','ins','JT-INS-01 · JT-INS-09'),
 'BeadKept':('The page refused the text, so it is kept with Insert here, Copy and Retry. It is in History too.','ins','JT-INS-01'),
-'BeadWillKeep':('In an app known to refuse text, the badge and card say so before you speak, and offer the Just Talk keyboard instead.','ins','JT-INS-08 · JT-INS-10'),
+'BeadWillKeep':('In an app known to refuse text, the badge and a strip say so before you speak, and offer the Just Talk keyboard instead.','ins','JT-INS-08 · JT-INS-10'),
 'BeadCancelled':('Cancelling nearly two minutes of speech by mistake is not the end of it: Recover stays on the Bead, and the recording stays in History for 24 hours.','cap','JT-CAP-09'),
 'BeadNeedsYou':('Something stopped the dictation. One sentence names the cause, one button goes to the fix, and the card says whether anything was recorded.','s62','JT-CAP-08 · JT-SUP'),
-'BeadTry':('A working model of the Bead: tap, hold, slide to cancel or keep listening, More, pause, Undo. Open it on the design canvas and press Play, or use the [prototype](../../prototype/bead-lab/index.html).','s63 s65',''),
-'BeadModes':('Switch Mode or language without leaving the app, and say how long the choice should last: this once, while you are here, or always here.','mode s9','JT-MODE-02 · JT-LANG-01'),
+'BeadTry':('A working model of the Bead: tap, hold, slide to cancel or keep listening, More, pause, Undo. Download the file and open it in a browser.','s63 s65',''),
+'BeadModes':('Switch Mode or language without leaving the app, and say how long the choice should last: this once, until you leave, or always.','mode s9','JT-MODE-02 · JT-LANG-01'),
 'BeadMore':('Everything else the Bead can do, as a plain list, including moving it without dragging. The same actions are offered to TalkBack and Switch Access.','s61 s63','JT-ACC'),
 'BeadEdit':('Select text, say the change, and compare before and after. Nothing is replaced until you choose Apply.','edit','JT-EDIT-01 · JT-EDIT-06'),
 'BeadMoveCard':('Every move without a drag: nudge it, send it to the other edge, or keep a place for this app only.','s63 s64','JT-BEAD-04'),
@@ -30,7 +30,7 @@ E={
 'BeadTab':('In search boxes the Bead waits as a small tab at the edge, so it is not in the way of short typing.','s64','JT-MODE-06'),
 'BeadStates':('The whole system on one sheet: five looks, their variants, dark screens, and the same shapes with colour taken away.','s61 s62','JT-ACC'),
 'BeadOff':('What you see if Android or the phone maker switches the Bead off: a notification or the tile where they still run, and the app itself every time.','s62','JT-REL-02 · JT-REL-04 · JT-REL-07'),
-'Home':('Whether it is ready, a microphone that makes a real note, the latest dictations with their outcomes, and the Health summary.','s51','JT-REL-01'),
+'Home':('Whether it is ready, a large button that makes a real note, a kept dictation first if there is one, then the latest ones with their outcomes.','s51','JT-REL-01'),
 'HomeDark':('The same screen in the dark theme.','s51','JT-ACC'),
 'History':('Every dictation with its outcome, including the ones that were kept or cancelled. Anything can be searched, recovered or inserted again.','s9','JT-HIST · JT-CAP-03'),
 'HistoryDetail':('One dictation: the audio, what you said, what was written and exactly what changed. The Receipt lists the engine, where audio went, what was read and how the text got in.','s9 txt','JT-PRIV-03 · JT-TXT-02'),
@@ -44,7 +44,7 @@ E={
 'RuleEditor':('Everything for one app on one page. Each value says whether it was changed here or comes from the Mode or the global setting, and the rule says why it exists.','mode','JT-MODE-07'),
 'Languages':('Per language: what works on this phone, what needs a download, and what needs an engine elsewhere.','s9','JT-LANG-01 to 03 · JT-QA-02'),
 'Engines':('Speech and clean-up engines with size, measured speed on this phone and where your words go. Your own keys and your own server are first-class choices.','eng','JT-ENG-01 to 09'),
-'Bead':('Start from a preset, then tune. The last change can always be undone.','cus','JT-STU-10'),
+'Bead':('Pick a preset, see it in the preview, then tune. The last change can always be undone.','cus','JT-STU-10'),
 'BeadLook':('Skin, size, opacity, idle behaviour and meter, with a live preview you can drag and pinch.','skin','JT-STU-01'),
 'BeadBehaviour':('When the Bead shows, where it rests, how hiding works, Live text and automatic finish.','s64 cus','JT-STU-11'),
 'BeadGestures':('Three gestures are on from the start. Every other one says what it costs before you switch it on.','bind','JT-STU-04'),
@@ -53,8 +53,8 @@ E={
 'ImportReview':('A shared pack is opened item by item. Anything that sends text, presses send or reads the screen arrives unticked.','share','JT-STU-09 · JT-STU-10'),
 'Settings':('The whole app in one short list, with search over every setting.','s51','JT-STU-11'),
 'Surfaces':('Every way in, whether it is on, and what each one needs.','s5','JT-SRF'),
-'Health':('Live checks, the phone-specific steps, your own counts of Inserted, Check it and Kept, and a test that runs the whole path.','s2','JT-REL-01 · JT-REL-08 · JT-REL-11 · JT-QA-03'),
-'Privacy':('What has left the phone, what Just Talk notices, how long things are kept, and a pause that stops it noticing anything.','s9','JT-PRIV-02 · JT-PRIV-08 · JT-PRIV-10'),
+'Health':('Live checks, the phone-specific steps, your own counts of Inserted, Check it and Kept, a way to reset the Bead, and a test that runs the whole path.','s2','JT-REL-01 · JT-REL-08 · JT-REL-11 · JT-QA-03'),
+'Privacy':('What Just Talk has sent off the phone, what it notices, how long things are kept, and a pause that stops it noticing anything.','s9','JT-PRIV-02 · JT-PRIV-08 · JT-PRIV-10'),
 'AccessLog':('Every time Just Talk looked at a text box: when, in which app, what kind of look, and why.','s9','JT-PRIV-04'),
 'Stats':('Words, speed and time saved, counted on the phone and never uploaded.','s9','JT-STAT'),
 'Welcome':('One promise, one example of what the clean-up does, and two ways forward. No account, no carousel.','s52','JT-ONB-01'),
@@ -69,6 +69,17 @@ E={
 'SystemSurfaces':('The tile, the notifications, the live update and the widget.','s5','JT-SRF'),
 'BankMode':('Some bank apps will not open while any accessibility service is on. Bank mode switches Just Talk\'s off and shows two ways to bring it back.','s64','JT-REL-09'),
 'Tablet':('On a tablet with a keyboard, Live text sits beside the Bead and one key combination starts and finishes.','s64 s65','JT-STU-04'),
+'BeadOffApp':('What you see when you open Just Talk after the phone has switched the Bead off: the cause, a line that nothing you said was lost, and the two steps that bring it back.','s62','JT-REL-02 · JT-REL-07'),
+'BeadAccessible':('The Accessible set-up: a larger Bead with a stronger outline and a More button beside it, so nothing needs a hold or a slide.','s62 s63','JT-ACC'),
+'BeadKeptDark':('The *Kept* card over another app, in the dark theme.','s65 ins','JT-INS-01 · JT-ACC'),
+'LargeText':('Text at 200% on a narrow phone. The pill takes two rows, and strips and cards grow with their words.','s65','JT-ACC'),
+'BeadFeel':('Sounds, vibration, motion and labels, on a page of their own.','cus','JT-STU-11'),
+'HomeFirstDay':('Home before the first dictation: a short lesson, one large button, and a line that says where your dictations will show up.','s51 s52','JT-ONB-01'),
+'HistoryEmpty':('History before anything has been said: one line and one button.','s9','JT-HIST'),
+'HistoryDark':('History in the dark theme.','s9','JT-HIST · JT-ACC'),
+'HealthFix':('Health when one check fails: the failure comes first, with one sentence and one button, and the checks that pass are one group below it.','s2','JT-REL-01 · JT-REL-08'),
+'KeyboardListening':('The Just Talk keyboard with the microphone open. The Bead grows in the centre, your words go straight into the text box, and Cancel stays in sight.','s5','JT-SRF-02'),
+'Capture':('The one recording screen in the app. "Dictate a note", the tile and the widget open it, and so does the Bead where Android refuses it the microphone.','s5 cap','JT-SRF-03 · JT-CAP-01'),
 'SkinTally':('The same five looks as a mixing desk, for people who want every readout.','skin','JT-STU-01'),
 'SkinBlend':('The same five looks tinted from the wallpaper.','skin','JT-STU-01'),
 }
@@ -99,7 +110,7 @@ for pid,pname in pn.items():
             spec='Brief '+links+(f' · {ids}' if ids else '')
             wide=rows[n]['w']>500
             img='' if n=='BeadTry' else f'<a href="../design/screens/{n}.png"><img src="../design/screens/{n}.png" width="{300 if wide else 150}" alt="{title}"></a>'
-            if n=='BeadTry': img=f'[Source](../design/canvas/{n}.dc.html)'
+            if n=='BeadTry': img='[The model](../../prototype/bead-lab/index.html)'
             out.append(f'| {img} | **{title[0].upper()+title[1:]}**<br>{d}<br><sub>{spec}</sub> |')
         out.append('')
 open(R+'/docs/ux/screens.md','w').write('\n'.join(out).rstrip()+'\n')

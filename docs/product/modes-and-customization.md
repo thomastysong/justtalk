@@ -1240,7 +1240,7 @@ The colour figures are calculated from the hex values with the standard formulas
 
 - Tally Light is the tightest case for S3 (29.6 and 29.8). If the spike raises the threshold, its glyph and surface colours change, not the rule.
 - Tally Light's green is close to the green the app uses for a passed check. With that skin on, a passed check is a neutral mark, so the green still means only "microphone open".
-- `arch` and `gem` still have to be drawn and pass S7.
+- The closest pair of looks in Tally Light, the wavy ring and the circle, differs by 10.9%, and in Beacon and Blend by 10.8%, so all three pass S7 ([design language](../design/design-language.md) §13).
 - Blend stays quiet at rest but fills with its microphone-open colour while the microphone is open; a ring alone would not meet the brief's principle 2.
 
 ### 13.6 Acceptance

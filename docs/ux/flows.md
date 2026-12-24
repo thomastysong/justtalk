@@ -235,7 +235,7 @@ flowchart TD
     C -- "Set up" --> D["System keyboard settings: switch on, confirm"]
     D --> E["Practice: get in, speak, watch it hand back"]
     C -- "Not now" --> H["Home: dictate in the app, copy or share"]
-    E --> F["In another app: switch keyboard, speak, Done"]
+    E --> F["In another app: switch keyboard, speak, tap again"]
     F --> G["The text is typed in. Your keyboard comes back by itself"]
     G --> H
 ```
@@ -831,7 +831,7 @@ flowchart TD
     J --> M{"Masked password or one-time-code text box?"}
     M -- "Yes" --> M2["No microphone control. One key: back to your keyboard"]
     M -- "No" --> L["Tap to talk. Words appear in the text box as you speak"]
-    L --> D["Done, 'finish dictation', or auto-finish"]
+    L --> D["Tap again, 'finish dictation', or auto-finish"]
     D --> R["Rung 1: the final text replaces the live text"]
     R --> O{"Outcome"}
     O -- "Inserted" --> S{"Is 'Stay' on?"}
@@ -843,9 +843,9 @@ flowchart TD
 **Steps**
 
 1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile (M1b). It opens a small Just Talk window, which opens the keyboard picker as soon as it has the focus; then pick. With the Bead on, a tap on the tile starts a dictation instead (F-04). Android ignores a request that comes from the tile itself **[source]** (PC-19). (c) The microphone key of a keyboard that supports voice keyboards: one tap. Just Talk registers as a voice keyboard, and the key opens the first one that keyboard finds. If the phone's own voice typing is on, it often opens that instead (X12). Gboard and Samsung Keyboard are reported not to hand over (research 08 log 30, from another project's README; spike S9).
-2. **On it:** the microphone control with level and timer; Cancel and Done; a key back to your keyboard, always visible; delete, new line, cursor movement, common punctuation and Undo; the Mode chip (M2); and, where the Bead was set up and is now off, the banner of F-12.
+2. **On it:** the Bead, with level and timer: tap it to start and again to finish; Cancel, in the place of the Undo key while listening; a key back to your keyboard, always visible; delete, new line, cursor movement, common punctuation and Undo; the Mode chip (M2); and, where the Bead was set up and is now off, the banner of F-12.
 3. **Speak.** One tap starts. Live text is true live text: words are composed in the text box itself and corrected in place.
-4. **Finish** with Done, "finish dictation" or auto-finish. The final text replaces the live text through the keyboard's own connection. The editor's report that the cursor moved by the expected length, with a matching read, makes it Inserted without accessibility access; otherwise Check it.
+4. **Finish** with a second tap on the Bead, "finish dictation" or auto-finish. The final text replaces the live text through the keyboard's own connection. The editor's report that the cursor moved by the expected length, with a matching read, makes it Inserted without accessibility access; otherwise Check it.
 5. **Get out.** The keyboard hands back by itself 3 s † after *Inserted* (`switchToPreviousInputMethod()` **[source]**, PC-18). After *Check it* or *Kept* it stays until the user acts, so that the buttons work. The system accessibility timeout lengthens the 3 s. "Stay" keeps the keyboard open for long sessions; it is on in the Accessible set-up and while an assistive service runs.
 6. **Undo** shows until the hand-back. After that nothing of ours is attached to the text box, so Undo is gone. The text is in History, and the notification offers Insert last and Copy last (M1b).
 
@@ -855,7 +855,7 @@ flowchart TD
 
 - **S1** On each reference phone, the Just Talk keyboard is on screen within two taps by at least one route of step 1.
 - **S2** With "Stay" off and the default accessibility timeout, the keyboard hands back 3 s † after *Inserted* with no touch, and the previous one shows within another 500 ms † (spike S9). After *Check it* or *Kept* it never leaves by itself.
-- **S3** Text appears in the text box while speaking; after Done it holds the final text once, with nothing left over.
+- **S3** Text appears in the text box while speaking; after the finish it holds the final text once, with nothing left over.
 - **S4** The whole flow works with the accessibility service off, and on Android 10.
 - **S5** With "Stay" on, five dictations in a row need one tap each to start and none to return.
 - **S6** In a masked text box there is no microphone control and nothing is recorded (R12).

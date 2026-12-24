@@ -638,6 +638,7 @@ When Android has switched accessibility access off, no Bead code runs. The first
 | Storage `health.storage` | {size} free | Almost full | `needs.storage.body.start` · **Free up space** | Own data |
 | Advanced Protection `health.protection` | Off | On: the Bead cannot run | `off.cause.protection` · **Use the Just Talk keyboard** | Reading it: **verified at source**, research 08 §6.2 |
 | Profile `health.profile` | Personal | Work: the Bead cannot run here | `off.cause.work` | Reading it: **verified at source** |
+| Administrator's block `health.admin` | Not blocked | Blocked: the Bead cannot run here | `off.cause.admin` · **Use the Just Talk keyboard** | Detecting it: **not established** |
 | Bank mode shortcut `health.bank_shortcut` | Set up · hold both volume keys | Not set up (recommended, once Bank mode was used) | "Set up the volume-key shortcut." · **Set up** | **Verified at source**, research 11 §2 |
 | Another way in `health.keyboard` | Just Talk keyboard is on | Off (recommended) | "If the Bead is ever off, the keyboard still works." · **Turn on the keyboard** | **Verified at source**, research 11 §2 |
 | Your engine `health.provider` | {provider} answered {time} | {provider} did not answer, or refused the key. With no key on this phone: "No key on this phone" | §4.10, `remote` and `key` · **Open {provider} settings**. `key_missing` · **Add key** | Own data |
@@ -1252,6 +1253,7 @@ Behaviour is in [`automation-api.md`](../architecture/automation-api.md) §5–�
 | `auto.for`, `auto.tap` | For {app} · Tap to dictate | Capture screen, when the Bead is off; notification `notif.start`, where Android does not allow that screen (JT-SRF-12) | Second: **B.** |
 | `auto.repeat` | {app} keeps opening the microphone. | Buttons: "Block", "Allow" | |
 | `out.confirm` | Every dictation in {mode} will go to {place}, except from apps kept out of History. | Before a target is switched on | |
+| `out.keep_nothing` | "Keep nothing" does not stop this. | Under `out.confirm`, while "Keep nothing" is on | |
 | `hook.confirm` | Every dictation in {mode}, except from apps kept out of History, will go to {app}, which can change it before it is inserted. Just Talk does not check what comes back. | Before a hook is switched on. Its own consent, apart from Read text. | |
 | `out.file` | Files here are not encrypted, and Just Talk's retention settings do not delete them. If this folder is synced, your words leave this phone with it. | File target | |
 | `out.folder.shared` | Another phone writes to this folder. | Config folder | |

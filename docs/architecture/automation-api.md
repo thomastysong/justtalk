@@ -95,7 +95,7 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 
 | State of the phone | What `START` does |
 |---|---|
-| Bead on, unlocked, nothing running | Starts through the running service, bound to the focused text box **[spike S3]** (path A in [`android-integration.md`](android-integration.md) §6.2). If the phone refuses the microphone there, the capture screen opens straight away (brief §13). |
+| Bead on, unlocked, nothing running | Starts through the running service, bound to the focused text box **[spike S3]** (path A1 while the Bead shows, otherwise A3, in [`android-integration.md`](android-integration.md) §6.2). If the phone refuses the microphone there, the capture screen opens straight away (brief §13). |
 | No text box focused | Starts, with `WARNING=no_text_box`. A `field` result is *Kept*, with Insert here. |
 | An App Rule or "In this app" hides the Bead here. By default a rule does so in the banking, payment and password-manager apps on our list. | Starts. Just Talk reads and types nothing there, in any text box. A `field` result is *Kept*, with Copy but no Insert here, and the phone says why. Only an app with Read text gets `WARNING=hidden_by_rule`; one with Control alone is not told. |
 | A masked box is focused | `not_available_here`, for every target. The display case below gives the same code, so the reply does not say which it is: Control does not cover the kind of box. |
