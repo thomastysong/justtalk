@@ -14,7 +14,7 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 390px; height: 940px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 390px; height: 912px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
   <!-- What this board shows: the ways to start, follow or finish a dictation without the Bead, grouped by when they arrive -->
   <div style="padding: 22px 20px 0">
@@ -46,11 +46,11 @@ a{color:#101728}a:hover{color:#1B2540}
           <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Hidden until 19:45</div>
         </div>
       </button>
-      <a href="BankMode.dc.html" aria-label="Just Talk tile. Paused for your bank. Tap to go back." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728; text-decoration: none">
+      <a href="BankMode.dc.html" aria-label="Just Talk tile. Off for your bank. Tap to go back." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728; text-decoration: none">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg>
         <div style="min-width: 0; display: flex; flex-direction: column">
           <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
-          <div style="font-size: 13px; line-height: 18px; text-wrap: balance">Paused for your bank</div>
+          <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Off for your bank</div>
         </div>
       </a>
       <a href="BeadOff.dc.html" aria-label="Just Talk tile. Off, tap to fix." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728; text-decoration: none">
@@ -87,7 +87,6 @@ a{color:#101728}a:hover{color:#1B2540}
         <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
           <div style="font-size: 16px; line-height: 22px; font-weight: 600">Kept for you</div>
           <div style="font-size: 13px; line-height: 18px; color: #5A6275">This page did not accept the text.</div>
-          <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">The internet has dropped out every…</div>
         </div>
       </div>
       <div style="margin: 4px 0 0 36px; display: flex; align-items: center; gap: 20px">
@@ -126,7 +125,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":940}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":912}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

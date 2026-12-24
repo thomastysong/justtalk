@@ -14,7 +14,7 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 390px; height: 888px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
   <!-- What this board shows: a switched-off service cannot draw a Bead. Opening the app always says so; the notification and the tile only where Android still lets them run. -->
   <div style="padding: 24px 20px 0">
@@ -70,7 +70,7 @@ a{color:#101728}a:hover{color:#1B2540}
       <div style="margin-top: 8px; min-height: 64px; display: flex; align-items: center; gap: 16px">
         <div style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600">1</div>
         <div style="flex-grow: 1; min-width: 0; font-size: 15px; line-height: 21px; font-weight: 600">Turn accessibility access back on</div>
-        <button style="width: 126px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Open settings</button>
+        <button style="width: 126px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Open settings</button>
       </div>
       <div style="height: 1px; margin-left: 40px; background: #DDE0E6"></div>
       <div style="min-height: 64px; display: flex; align-items: center; gap: 16px">
@@ -80,6 +80,9 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
       <div style="height: 1px; margin-left: 40px; background: #DDE0E6"></div>
 
+      <div style="display: flex">
+        <a href="Keyboard.dc.html" style="height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Use the Just Talk keyboard</a>
+      </div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
         <a href="Health.dc.html" style="height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Why did this happen?</a>
         <button style="height: 44px; padding: 0; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">I don't need the Bead</button>
@@ -89,7 +92,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":888}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

@@ -14,14 +14,15 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 390px; height: 1360px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 390px; height: 1570px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
-  <!-- First-run header: back and the step's name. No counter, and no Skip: declining has its own button. -->
+  <!-- First-run header: back and the step's name. No counter. Not now leaves it for later; declining has its own button at the foot. -->
   <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
     <a href="WaysIn.dc.html" aria-label="Back to choosing your way in" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
     </a>
     <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Permission</div>
+    <a href="Home.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
   </div>
 
   <!-- Headline -->
@@ -38,11 +39,11 @@ a{color:#101728}a:hover{color:#1B2540}
     </div>
     <div style="display: flex; align-items: baseline; gap: 12px">
       <div style="width: 52px; flex: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px">Reads</div>
-      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">which app you are in, and the text around the cursor.</div>
+      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">which app you are in, and text in the box you dictate into.</div>
     </div>
     <div style="display: flex; align-items: baseline; gap: 12px">
       <div style="width: 52px; flex: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px">Never</div>
-      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">takes screenshots or works in password boxes.</div>
+      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">takes screenshots or works in boxes marked as passwords.</div>
     </div>
   </div>
 
@@ -60,12 +61,12 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
       <div>
         <div style="font-size: 15px; line-height: 22px; font-weight: 600">Type your words in, and check they arrived</div>
-        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads the same characters again, now with what it typed. If the app gives no sign, reads the whole text box once each time, and keeps only those.</div>
-        <div style="margin-top: 4px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Android also reports each text change, your typing included. Just Talk keeps only the time, window and count of added characters.</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads the same characters again, now with what it typed. Reads the whole text box once if the app gives no sign, before and after it fills an empty box in one step, and once for Insert again. Android hands over all its text each time; Just Talk keeps only those characters.</div>
+        <div style="margin-top: 4px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Android also reports each text change, your typing included. Just Talk ignores these, except for up to a second after it types something in: then it notes the time, window and count of added characters, to see that your words arrived.</div>
       </div>
       <div>
         <div style="font-size: 15px; line-height: 22px; font-weight: 600">Replace, edit or undo text when you ask</div>
-        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads the text you select or, before Undo, the same characters again. Holds replaced text until your next dictation, so Undo can put it back.</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads the text you select. Before Undo, Original, another Mode or a fix, reads back what it typed and the same characters. Holds replaced text as long as Undo is offered, so Undo can put it back.</div>
       </div>
     </div>
     <a href="AccessLog.dc.html" style="margin-top: 12px; height: 48px; box-sizing: border-box; border-top: 1px solid #DDE0E6; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275; text-decoration: none">
@@ -84,7 +85,7 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
       <div style="display: flex; align-items: flex-start; gap: 12px">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Shows in password or code boxes, or saves anything from them</div>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">Works in boxes an app marks as a password, or saves anything from them. A box that is not marked cannot be recognised.</div>
       </div>
       <div style="display: flex; align-items: flex-start; gap: 12px">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -92,7 +93,7 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
       <div style="display: flex; align-items: flex-start; gap: 12px">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Sends what it reads, unless you allow it for an app or use Edit by voice or Ask</div>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">Sends what it reads, unless you allow it for an app or use Edit by voice, Ask or Apply a Mode</div>
       </div>
       <div style="display: flex; align-items: flex-start; gap: 12px">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -125,6 +126,8 @@ a{color:#101728}a:hover{color:#1B2540}
     </ul>
   </div>
 
+  <div style="margin: 12px 20px 0; padding: 0 16px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: balance">Just Talk does not ask for “Display over other apps”.</div>
+
   <!-- Actions: agreeing and declining carry the same size, so declining is a real choice -->
   <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column">
     <a href="FindSwitch.dc.html" style="height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Agree and continue</a>
@@ -134,7 +137,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1360}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1570}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

@@ -28,13 +28,9 @@ a{color:#101728}a:hover{color:#1B2540}
   </div>
 
   <!-- Status: one dark card that says whether it works, with a microphone that makes a real note -->
-  <div style="margin: 8px 20px 0; box-sizing: border-box; height: 240px; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5; position: relative; overflow: hidden">
-    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #3DDC97">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-      <div>Ready beside your keyboard</div>
-    </div>
-    <div style="margin-top: 10px; width: 220px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 34px; line-height: 36px; font-weight: 700; letter-spacing: -0.6px">Tap a text box and talk.</div>
-    <div style="margin-top: 10px; width: 206px; font-size: 14px; line-height: 20px; color: #9AA3B8">The Bead appears beside your keyboard. Tap it and talk.</div>
+  <div style="margin: 8px 20px 0; box-sizing: border-box; height: 192px; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5; position: relative; overflow: hidden">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin-left: -3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    <div style="margin-top: 8px; width: 220px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px"><div>Ready beside</div><div>your keyboard</div></div>
 
     <div style="position: absolute; left: 20px; bottom: 20px; display: flex; gap: 6px">
       <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #1B2540; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #F7F7F5">
@@ -46,14 +42,27 @@ a{color:#101728}a:hover{color:#1B2540}
     </div>
 
     <!-- Dictate a note: the Bead in its Ready shape, drawn light on the dark card -->
-    <button aria-label="Dictate a note" style="position: absolute; right: 18px; top: 58px; width: 92px; height: 116px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: inherit; color: #F7F7F5; cursor: pointer">
+    <button aria-label="Dictate a note" style="position: absolute; right: 18px; top: 18px; width: 92px; height: 116px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: inherit; color: #F7F7F5; cursor: pointer">
       <svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#F7F7F5"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
       <div style="font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap">Dictate a note</div>
     </button>
   </div>
 
+  <!-- Kept: it waits above Latest until it is dealt with. The text opens its History page; Copy is the one button. -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 14px 10px 10px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; color: #101728">
+    <a href="HistoryDetail.dc.html" style="display: block; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728; text-decoration: none">Can we move the review to Thursday? I need one more day on the numbers.</a>
+    <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px">
+        <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #101728">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
+          <div>Kept for you</div>
+        </div>
+      <div style="flex-grow: 1; font-size: 13px; line-height: 18px; color: #5A6275">Work chat · 09:14</div>
+      <button style="height: 44px; flex: none; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Copy</button>
+    </div>
+  </div>
+
   <!-- Latest dictations -->
-  <div style="margin: 24px 20px 0; display: flex; align-items: center; justify-content: space-between">
+  <div style="margin: 14px 20px 0; display: flex; align-items: center; justify-content: space-between">
     <div style="font-size: 17px; line-height: 24px; font-weight: 600">Latest</div>
     <a href="History.dc.html" style="height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Open History</a>
   </div>
@@ -70,12 +79,12 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
     </a>
     <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; text-decoration: none; color: #101728">
-      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Can we move the review to Thursday? I need one more day on the numbers.</div>
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Hi Priya, sorry for the late reply.</div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Work chat · 09:14</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mail · 08:47</div>
         <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #101728">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
-          <div>Kept for you</div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          <div>Cancelled</div>
         </div>
       </div>
     </a>
