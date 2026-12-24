@@ -255,7 +255,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .pill .pdone:focus-visible { outline-offset: 2px; }
 .ptext { display: none; }
 .stage[data-labels] .ptext { display: inline; }
-.stage[data-labels] :is(#pillCancel, #pillDone) { padding: 0 10px 0 8px; }
+.stage[data-labels] :is(#pillCancel, #pillDone) { padding: 0 10px; }
+.stage[data-labels] #pillCancel > :first-child { display: none; }   /* spelled out, the word is enough: the pill still fits beside Resume */
 .slot { position: relative; flex: none; width: 48px; height: 48px; }
 .ptime { min-width: 36px; text-align: center; }
 

@@ -399,7 +399,8 @@ If the first countdown ends, the Cancelled strip shows with Recover (§4.7); if 
 | `undo.blocked.detail` | What you said is in History. | Second line | |
 | `undo.unconfirmed` | {app} did not confirm the Undo. Check the text before you go on. | When Undo was sent and nothing confirms it | |
 | `sent.copied`, `sent.notes`, `sent.app` | Copied · Saved to Notes · Sent to {name} | In place of Inserted, when the text was sent elsewhere by design: the Mode's destination, or the tile or a notification with the Bead off. Also in History. | **B.** `{name}` is the app, file or address. The icon is `copy`, `note` or `share`, never the check, which means only Inserted. |
-| `sent.copied.no_bead`, `sent.notes.no_bead` | The Bead is off, so this was copied. · The Bead is off, so this was copied and saved to Notes. | Under it, when that is because the Bead is off. The second after a start from the tile, from M2. | Buttons: "Open History" · "Open Notes". |
+| `sent.copied.no_bead`, `sent.notes.no_bead` | The Bead is off, so this was copied. · The Bead is off, so this was copied and saved to Notes. | Under "Copied", when that is because Android has switched the Bead off. The second after a start from the tile, from M2. | Buttons: "Open History" · "Open Notes". |
+| `sent.copied.also`, `sent.notes.also` | Also in History. · Also in History and Notes. | Under "Copied", in every other case without the Bead: not offered, not set up, blocked, not needed, or off for your bank. The second after a start from the tile, from M2. | None of these may say only "off" (JT-REL-04). The same buttons. |
 | `fix.title` | What you said | Card from Undo › More. The full card is M2; the struck-through words, Original and Copy are in M1b. | |
 | `fix.struck` | Tap a struck-through word to put it back. | Under the text | |
 | `fix.hear` | Hear this word | On a doubtful word (M2) | Plays the person's own audio. |
@@ -586,7 +587,7 @@ When Android has switched accessibility access off, no Bead code runs. The first
 | `off.app.why` | Why did this happen? | Link | |
 | `off.why.stopped` | When an app is force-stopped, Android also switches off its accessibility access. No app can switch it back on. Only you can. | Its answer | |
 | `off.why.battery` | Some phones stop apps in the background to save battery. Step 2 tells this phone to leave Just Talk running. | Second paragraph | |
-| `off.tile.dictate` | Dictate to clipboard | Beside the fix, when a tap on the tile opened it (JT-SRF-03) | **B.** |
+| `off.tile.dictate` | Dictate to clipboard | Beside the fix, when a tap on the tile opened it (JT-SRF-03). Also the title of the recording screen when the tile opened it | **B.** |
 | `off.not_needed` | I don't need the Bead | Text button | Stops every "off" message, the line on Home included. A tap on the tile then opens the recording screen, which records at once, or the keyboard picker (`ways.tile`, §4.23). |
 | `off.notif.title`, `off.notif.body` | Just Talk was switched off · {day} {time} · Its accessibility access was switched off. | Notification (JT-REL-07) | First: **B.** |
 | `off.notif.neutral.title`, `off.notif.neutral.body` | Just Talk is off · Hold both volume keys to turn it back on. | In its place, and silent, when Android's shortcut is set up: a deliberate press cannot be told from a revocation. | **B.** Names the shortcut that is set up (JT-REL-07). |
@@ -1719,6 +1720,8 @@ The artboards should follow.
 | 15 | Keyboard | "…comes back by itself after you finish." | `kbd.note` | Brief §5: it stays after Check it and Kept. |
 | 16 | Notes | "Notes stay on this phone." | `notes.local` | They leave it if you share or export them, or include them in Android's backup. |
 | 17 | Privacy and data | "Offline only" does not name the phone's own recogniser | The second line of `priv.offline` | Brief §7.2: another app does that work. |
+| 18 | Bead behaviour | Other audio: "Lower it" | "Pause it" | It is the default (`capture.other_audio`). |
+| 19 | Tile, in Bank mode | "Paused for your bank" | `tile.bank` | Pause is another switch, and it leaves the access on (§2). |
 
 ---
 

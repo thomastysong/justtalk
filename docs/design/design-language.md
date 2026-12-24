@@ -442,7 +442,7 @@ Behaviour, placement and closing are in the bead specification.
 
 **The capture screen** is one screen for every recording that Just Talk makes in a window of its own: "Dictate a note" on Home, the tile, the widget, and the fallback when Android refuses the Bead the microphone. It rises from the bottom like any half-sheet, over a scrim. From the top:
 
-1. A 48 row: "Dictate a note", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small. Opened for that reason, or from the tile, the screen also has the text button "Use the Just Talk keyboard" there, which opens Android's keyboard picker. The sheet grows by the height of what is added.
+1. A 48 row: "Dictate a note", from the tile "Dictate to clipboard", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small. Opened for that reason, or from the tile, the screen also has the text button "Use the Just Talk keyboard" there, which opens Android's keyboard picker. The sheet grows by the height of what is added.
 2. Your words as you speak, Transcript, the last four lines: settled words Ink, words still being heard Slate. Where there is no live text the space stays empty.
 3. The timer, centred.
 4. The Bead, listening at 131 as on the keyboard, its centre 172 above the bottom edge, where the keyboard has it.

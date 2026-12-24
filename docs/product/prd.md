@@ -244,11 +244,12 @@ A tap on the tile starts or finishes a dictation. The tile also shows status, an
 *P5 · Free · M1b · Android 10+*
 
 1. With the Bead on and a text box focused, a dictation started from the tile ends *Inserted*, *Check it* or *Kept* for that box. Where an App Rule hides the Bead it ends *Kept* (JT-BEAD-04 AC8).
-2. Where the Bead cannot type (Android 10–12, the Bead never set up, or a user who said "I don't need the Bead"), a tap opens the capture screen, which records at once. The text goes to the clipboard and History, and from M2 to Notes too, and the result says so. One setting, "Without the Bead, the tile opens", offers The recorder (default) · The keyboard picker; with the second, the tap opens Android's keyboard picker and records nothing.
+2. Where the Bead cannot type (Android 10–12, the Bead never set up or blocked by Advanced Protection or an administrator, or a user who said "I don't need the Bead"), a tap opens the capture screen, which records at once. The text goes to the clipboard and History, and from M2 to Notes too, and the result says so. One setting, "Without the Bead, the tile opens", offers The recorder (default) · The keyboard picker; with the second, the tap opens Android's keyboard picker and records nothing.
 3. When Android has switched the Bead off, the subtitle reads "Off, tap to fix" and a tap opens the guided fix, with "Dictate to clipboard" beside it, where Android still runs the tile (JT-REL-04); its text goes where AC2 says. For a user who said "I don't need the Bead", AC2 applies instead.
 4. While the Bead is hidden, the tile gives the reason (for example "Hidden here because: banking app"), and Bring back in its panel returns it. For a banking app it adds "If it refuses to open, use Bank mode."
 5. Each of the panel's five actions works, and none needs the Bead on screen. Whether holding the tile opens the panel on every maker's phone: **[spike]**.
 6. With the Bead on, a tap opens the microphone at once. The service then closes the shade, and the dictation is bound to the text box that takes the focus back within 500 ms†. If none does, nothing is bound and Done asks "Insert here?". The second tap also closes the shade before anything is written. Until the shade has closed the tile shows "Listening"; after that the pill shows. Whether the box takes the focus back: **[spike]**.
+7. On a locked phone a tap asks for the unlock first **[spike]**; then it does what AC2, AC3 or AC6 says. The microphone never opens before the unlock.
 
 #### JT-SRF-04 Home-screen widget and app shortcuts
 

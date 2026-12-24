@@ -845,7 +845,7 @@ flowchart TD
 
 **Steps**
 
-1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile (M1b), where the Bead cannot type: Android 10–12, the Bead never set up, or "I don't need the Bead". A tap opens the capture screen, which records at once; the words go to the clipboard and History, and from M2 to Notes too. Its text button **Use the Just Talk keyboard** opens Android's keyboard picker; then pick: three taps. The button closes the microphone first: a recording in which nothing was said is dropped, and one with words is finished as with Done. Settings › Ways in has one setting for this, "Without the Bead, the tile opens": *The recorder* (default) · *The keyboard picker*. With the second, the tile opens a small Just Talk window, which opens the picker as soon as it has the focus, and nothing is recorded; then pick: two taps. With the Bead on, a tap on the tile starts a dictation instead (F-04); if Android has switched the Bead off, it opens the fix (F-12). Android ignores a request that comes from the tile itself **[source]** (PC-19). (c) The microphone key of a keyboard that supports voice keyboards: one tap. Just Talk registers as a voice keyboard, and the key opens the first one that keyboard finds. If the phone's own voice typing is on, it often opens that instead (X12). Gboard and Samsung Keyboard are reported not to hand over (research 08 log 30, from another project's README; spike S9).
+1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile (M1b), where the Bead cannot type: Android 10–12, the Bead never set up or blocked by Advanced Protection or an administrator, or "I don't need the Bead". A tap opens the capture screen, which records at once; the words go to the clipboard and History, and from M2 to Notes too. Its text button **Use the Just Talk keyboard** opens Android's keyboard picker; then pick: three taps. The button closes the microphone first: a recording in which nothing was said is dropped, and one with words is finished as with Done. Settings › Ways in has one setting for this, "Without the Bead, the tile opens": *The recorder* (default) · *The keyboard picker*. With the second, the tile opens a small Just Talk window, which opens the picker as soon as it has the focus, and nothing is recorded; then pick: two taps. With the Bead on, a tap on the tile starts a dictation instead (F-04). Otherwise, if Android has switched the Bead off, it opens the fix (F-12), and in Bank mode the way back (F-13). On a locked phone every tap on the tile asks for the unlock first, and nothing is recorded before that **[spike S3]**. Android ignores a request that comes from the tile itself **[source]** (PC-19). (c) The microphone key of a keyboard that supports voice keyboards: one tap. Just Talk registers as a voice keyboard, and the key opens the first one that keyboard finds. If the phone's own voice typing is on, it often opens that instead (X12). Gboard and Samsung Keyboard are reported not to hand over (research 08 log 30, from another project's README; spike S9).
 2. **On it:** the Bead, with level and timer: tap it to start and again to finish; Cancel, in the place of the Undo key while listening; a key back to your keyboard, always visible; delete, new line, cursor movement, common punctuation and Undo; the Mode chip (M2); and, where the Bead was set up and is now off, the banner of F-12.
 3. **Speak.** One tap starts. Live text is true live text: words are composed in the text box itself and corrected in place.
 4. **Finish** with a second tap on the Bead, "finish dictation" or auto-finish. The final text replaces the live text through the keyboard's own connection. The editor's report that the cursor moved by the expected length, with a matching read, makes it Inserted without accessibility access; otherwise Check it.
@@ -869,7 +869,7 @@ flowchart TD
 
 | # | Trigger | What the user sees | Then |
 |---|---|---|---|
-| X1 | The phone shows no keyboard-switch key | Practice and WaysIn show the tile route | Spike S9 |
+| X1 | The phone shows no keyboard-switch key | Where the Bead cannot type, Practice and WaysIn show the tile route; otherwise the path in Settings (F-02.X2) | Spike S9 |
 | X2 | The text box does not get its focus and keyboard back after the capture screen or the tile's window | The user taps the text box again | One more tap: four from the recorder, three from the picker. Spike S9 |
 | X3 | The Just Talk keyboard is not switched on | WaysIn, at the keyboard stage | F-01 step 6 |
 | X4 | The microphone permission is missing | "Just Talk needs the microphone." **Turn on** | — |
@@ -933,7 +933,7 @@ Every cause, how it is detected and what Android does is in `reliability-health.
 | Paused (JT-PRIV-08) | "Paused" | Resume, on the tile's panel, Privacy or Home |
 | Bank mode | "Off for your bank" | F-13 |
 | Switched on, but not running | "Not running, tap to fix" | Switch it off and on again |
-| Android 10–12 | No status; a tap opens the capture screen or, if chosen, the keyboard picker (F-11 step 1) | Just Talk keyboard (F-02) |
+| Android 10–12; blocked by Advanced Protection or an administrator | No status; a tap opens the capture screen or, if chosen, the keyboard picker (F-11 step 1) | Just Talk keyboard (F-02, F-11) |
 
 **Steps to get back**
 
