@@ -22,7 +22,8 @@ final class Checks {
         expect(f.render("uma bicicleta","Formal","pt-BR"),"uma bicicleta");
         expect(f.render("郵便局","Casual","ja-JP"),"郵便局");
         expect(f.render("postcard comma go","Casual","en-US"),"Postcard, go");
-        expect(f.render("number one bananas number two apples","Formal","en-US"),"1. bananas\n2. apples.");
+        expect(f.render("number one bananas number two apples","Natural","en-US"),"1. bananas\n2. apples.");
+        expect(f.render("number one bananas number two apples","Formal","en-US"),"1. Bananas\n2. Apples.");
         expect(f.render("When question mark","Excited","en-US"),"When?");
         expect(f.render("Hi There.","Lowercase","en-US"),"hi there");
         expect(f.render("I actually care","Formal","en-US"),"I actually care.");
