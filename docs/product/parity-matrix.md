@@ -5,7 +5,7 @@
 
 **Evidence.** Nothing here was tested on a phone. Only pages hosted on GitHub were read directly; everything else about Wispr Flow was seen as search-engine extracts. The Just Talk columns are what the brief promises, not what has been built or measured. Do not quote a row in public without checking both sides first. The store listing never names another product, and a claim in it needs a passing test and states its limit in the same sentence (§14).
 
-**In short.** Of 268 rows, 116 are better, 69 the same, 55 replaced by something different or matched only in part, and 28 not kept, each with a reason. No row is without an answer. Of the 126 features Wispr Flow has on Android today, 58 are better and 34 the same. Parity rule 2 passes. Rule 1 passes with the exceptions the brief names, except for one gesture (section 2). Better is a promise, not a result: section 5 says where a match is thin. "§" always means a section of the brief, unless another file is named.
+**In short.** Of 268 rows, 116 are better, 69 the same, 55 replaced by something different or matched only in part, and 28 not kept, each with a reason. No row is without an answer. Of the 126 features Wispr Flow has on Android today, 58 are better and 34 the same. Parity rule 2 passes. Rule 1 holds, with the exceptions the brief names, for all but one gesture (section 2). Better is a promise, not a result: section 5 says where a match is thin. "§" always means a section of the brief, unless another file is named.
 
 ## 1. Counts
 
