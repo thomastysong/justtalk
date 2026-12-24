@@ -20,3 +20,18 @@ jobs:
           java-version: '17'
       - name: Test formatting and insertion policy
         run: bash checks/run.sh
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.11.1'
+      - name: Build the Android 13+ preview
+        run: gradle :app:assembleDebug --no-daemon --console plain
+      - name: Check APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk JustTalk-preview.apk
+          sha256sum JustTalk-preview.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JustTalk-Android
+          path: JustTalk-preview.apk
+          if-no-files-found: error
