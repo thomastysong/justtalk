@@ -864,6 +864,7 @@ function pieces(tokens, modeKey, live) {
     out.push(last = { tk, text: start ? word[0].toUpperCase() + word.slice(1) : word });
     start = /[.?!]$/.test(word);
   }
+  if (last && live && mode.noStop) last.text = last.text.replace(/\.$/, '');   // the same while you speak: it appears when a next sentence follows
   if (!last || live) return out;
   last.text = last.text.replace(/,$/, '');
   if (!/[.?!]$/.test(last.text)) last.text += '.';         // stopped mid-sentence: still end it cleanly
@@ -888,7 +889,7 @@ const hash = n => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Mat
 // A press starts talking about half a second after the microphone opens; after a tap people take a breath first, which also leaves time to reach for More.
 function buildPlan(first, kind) {
   const plan = [];
-  let t = kind === 'handsfree' ? 1200 : 560, v = 0;
+  let t = kind === 'hold' || kind === 'press' ? 560 : learn.count ? 1200 : 800, v = 0;   // a breath before the first word, a short one the first time
   for (let s = 0; s < 30; s++) {
     for (const tk of SCRIPT[(first + s) % SCRIPT.length]) {
       const dur = tk.filler ? 280 : 60 + 150 * tk.syl;
@@ -938,8 +939,9 @@ function hear(now) {
     voice.level = noiseLevel(voice.clock);
   } else voice.level = 0;
   if (voice.level > 0.15) voice.sound = true;
-  if (heard !== voice.heard) { voice.heard = heard; voice.lastHeard = now; renderLive(); }
+  if (heard !== voice.heard) { voice.heard = heard; voice.lastHeard = now; renderLive(); if (heard === lesson(s)) render(); }
 }
+const lesson = s => SCRIPT[s.first % SCRIPT.length].length;   // words in the first sentence: "Tap here again to finish" arrives when it has been said
 const heardTokens = () => st.session ? st.session.plan.slice(0, voice.heard) : [];
 
 // The real microphone feeds an analyser and nothing else: no recorder, no buffer kept, no output.
@@ -1312,12 +1314,13 @@ function pageNote(text) {                                  // one line from the 
   say(text);
   after('pageNote', 6000, () => pageNote(''));
 }
+const settled = () => performance.now() - voice.lastHeard > 700;   // a pause in the speech: every word so far has settled
 function renderLive() {
   const words = write(heardTokens(), settings.mode, true).split(' ').filter(Boolean), box = $('liveWords');
   box.textContent = '';
   if (!words.length) box.append(make('span', 'ours', 'Listening'));
   else {
-    const cut = Math.max(0, words.length - 3);             // settled words, then the few still being heard
+    const cut = settled() ? words.length : Math.max(0, words.length - 3);   // settled words, then the few still being heard
     box.append(words.slice(0, cut).join(' ') + ' ', make('span', '', words.slice(cut).join(' ')));
   }
   box.parentNode.classList.toggle('tail', box.offsetHeight > box.parentNode.clientHeight);
@@ -1452,7 +1455,7 @@ function render() {
   for (const [id, h] of [['stillChip', 48], ['pausedChip', $('pausedText').offsetHeight], ['finishTip', 32]]) { near($(id), outer); $(id).style.top = g.by - 28 - 8 - h + 'px'; }
   show('stillChip', ph === 'handsfree' && st.still > 0);
   show('pausedChip', ph === 'paused' && pillOn);
-  show('finishTip', ph === 'handsfree' && !st.still && settings.firstLabels && !learn.finished);
+  show('finishTip', ph === 'handsfree' && !st.still && settings.firstLabels && !learn.finished && (mic.an || settings.voice !== 'words' || voice.heard >= lesson(st.session)));
   $('stillText').textContent = mic.an && !voice.signal ? 'No sound from the microphone' : 'Still there?';
   $('stillN').textContent = mic.an && !voice.signal ? '' : (voice.heard || voice.sound ? ' Pausing in ' : ' Stopping in ') + (st.still || 3);
   show('live', open && ph !== 'press' && (settings.live === 'always' || (settings.live === 'handsfree' && ph === 'handsfree')));
@@ -1632,6 +1635,7 @@ function tick() {
   const now = performance.now();
   hear(now);
   renderClock();
+  if (voice.heard && settled() && $('liveWords').lastChild.textContent) renderLive();
   if (st.phase !== 'handsfree') return;
   // Nothing heard at all: the session stops after 8 s (30 s in the Accessible set-up). Once there was any sound, even a doubtful one, it is
   // never cancelled: thinking is not an error, so it pauses, and only after 120 s without speech. Either way it counts down from 3 first.
