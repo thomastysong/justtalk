@@ -31,7 +31,7 @@
 | Product | Surface | Offline | Own keys / model choice | Custom modes | Per-app rules | Live preview | Original kept | Triggers | Min. Android | Price | Notable weakness |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **Wispr Flow** 2.9.1 | Bubble | No | No / no | No; preset styles, English only | Four app categories; fixed list of banks | No | No; the raw transcript is never shown. Audio kept for retry | Tap or hold the bubble | 13 | 1,000 words a week free (stops at 1,500); $15/mo or $144/yr | Reviewers report lost text; account required; five-minute cap; three permissions |
-| **Typeless** | Keyboard, plus a bubble since 28 Oct 2026 | No | No / no | No | Tone adapts by app, not editable | n/d | n/d | Mic button; tap the bubble | 7 for the keyboard (weak) | Free allowance unpublished, about 2,000 words a week (weak); $30/mo or $144/yr | No cancel once stopped (one user); text lost when it freezes (reviews) |
+| **Typeless** | Keyboard, plus a bubble since 28 Oct 2026 | No | No / no | No | Tone adapts by app, not editable | n/d | n/d | Mic button; tap the bubble | 7 for the keyboard (weak) | Free allowance unpublished, about 2,000 words a week (weak); $30/mo or $144/yr | No cancel once stopped (one user); text lost when it froze (one reviewer) |
 | **Superwhisper** | Bubble | No on Android | Desktop yes; Android n/d | Yes, your own instructions | Desktop yes; Android n/d | n/d | n/d | Tap or hold | 13 (third party) | $8.49/mo, $84.99/yr, $249.99 once | Phones only; about 3.8★ (weak) |
 | **Aqua Voice** | Button beside the keyboard | No | No / no | "Custom Instructions" in Pro; Android unconfirmed | No | Desktop only | Confirm step for edits | Button | 10; tablets too | One-time free allowance; Pro about $10–12/mo (weak) | Small free allowance; online only |
 | **Willow** | Floating mic | Desktop only | No / no | No | No | n/d | n/d | Mic button | n/d | Free tier sources conflict; $15/mo or $144/yr | Its listing says text-box contents are sent to its servers when the mic is used; three weeks old |
@@ -72,7 +72,7 @@ Missing one is a reason to leave. None is a reason to come.
 | TS-2 | A floating control over your own keyboard, tap and hold | The most-praised idea in the category (R04 §3) | JT-SRF-01, §6.3 |
 | TS-3 | Works in any text box, notification replies and address bars included | Praised by name (R03 §3) | JT-INS-01…04 |
 | TS-4 | Cued self-correction and spoken lists | "Actually, make that three" is a loved moment (R03 §3) | JT-TXT stages 1 and 5 |
-| TS-5 | Cancel, retry, history with audio | Wispr retries from saved audio; Typeless is criticised for losing text and having no cancel (R07 §3.1) | JT-CAP-09, JT-HIST |
+| TS-5 | Cancel, retry, history with audio | Wispr retries from saved audio; one reviewer of Typeless reports losing text when it froze, and one developer reports that it has no cancel (R07 §3.1) | JT-CAP-09, JT-HIST |
 | TS-6 | Dictionary and snippets on the phone | 26 and 9 parity requests (R12 §4) | JT-DICT, JT-SNIP |
 | TS-7 | Many languages and quick switching | 161 language mentions (R12 §12) | JT-LANG-01, -02 |
 | TS-8 | Tone suited to the app | Wispr, Typeless and Superwhisper offer a form of it | JT-MODE-02 |
@@ -192,7 +192,7 @@ Missing one is a reason to leave. None is a reason to come.
 |---|---|---|
 | Names | Flow, Flow Bar, Flow Bubble, Hub, Canto, Styles, Command Mode, Scratchpad, Polish, Prompt Engineer, Insights | Bead, Mode, Receipt, Health and plain words (brief §3) |
 | Look | Lemon-cream background, serif display type, the Figtree typeface, lilac, forest teal, an audio-bars logo, a dark pill with white waveform bars, blue for "voice detected" (R10 A.6) | A shape whose edge is the meter; one hue that means the microphone is open |
-| Structure | Wispr's tab layout; its fixed style categories; its bubble pictures or shake-to-return | The brief's five destinations; modes and rules the user owns |
+| Structure | Wispr's tab layout; its fixed style categories; its bubble pictures | The brief's five destinations; modes and rules the user owns |
 | Other rivals | Dictate's six button designs; Rambler's glow | Same rule: patterns are fair, expression is not |
 | Code and prompts | Teardown write-ups or unofficial clients as a reference for protocol, data model or prompts; any project for getting round another product's limits; prompts or code from GPL and AGPL projects | Write from scratch; study permissively licensed code and credit it |
 | Components | FUTO code (non-commercial), TEN VAD (bars competing uses) until cleared, non-commercial Moonshine models, models with unclear licences (R06 §C.7, R09 §7) | Licence register: not verified at source means not shippable |

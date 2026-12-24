@@ -100,7 +100,8 @@ Just Talk takes no screenshots, so the Bead cannot know what is behind it. Its o
 | Any fill below 100% opacity | Ring | Second ring outside it |
 
 - The two tones are 16.66:1 apart, so against any flat background one of them has at least 4.08:1 (√16.66) **[computed]**; DL-02 tests it. Whether the edge is easy to see over a photograph is **[spike]**.
-- Rings are drawn outward from the silhouette and are not counted in any size here. Each is 3% of the size (the Bead's size, or another control's height) and at least 1.5 dp. "Stronger outline" doubles that to 6% and 3 dp. It is off by default, because the rule never depends on it, and on in the Accessible set-up. The Ink ring on Working is always 6%.
+- Rings are drawn outward from the silhouette and are not counted in any size here. Each is 3% of the size (the Bead's size, or another control's height) and at least 1.5 dp. "Stronger outline" doubles that to 6% and 3 dp. It is off by default, because the rule never depends on it, and on in the Accessible set-up.
+- One ring is not drawn outward: the Ink ring on Working is always 6% and is centred on the wavy outline, 3% inside it and 3% outside. Drawn wholly outward, it pinches between the waves. The Porcelain ring starts where it ends.
 - Leave 10% of the size, and at least 6 dp, clear on every side, so that nothing clips the rings.
 - Idle opacity fades the fill only, after the same 4 s † without a touch as *When idle* (§5.1). Rings and glyph stay at 100%, and below 100% the glyph gains a 1 dp halo in the opposite tone.
 - Badges are Porcelain with one Ink ring; their fill is the second tone.
@@ -112,13 +113,13 @@ Just Talk takes no screenshots, so the Bead cannot know what is behind it. Its o
 Beacon may appear in these places and no others:
 
 1. The fill of the Listening Bead.
-2. The small scallop in the hands-free pill and in the hold readout.
-3. The Listening Bead on Just Talk's own surfaces while *they* hold the microphone: practice box, Just Talk keyboard, in-app capture. Whether the recording notification can show it in colour is **[spike]**; if not, its icon and timer carry the state.
+2. The scallop in the hands-free pill, 48 with the microphone, and the small one, 24, in the hold readout.
+3. The Listening Bead on Just Talk's own surfaces while *they* hold the microphone: practice box, Just Talk keyboard, capture screen (§10.4). Whether the recording notification can show it in colour is **[spike]**; if not, its icon and timer carry the state.
 4. A truthful picture of a listening Bead, in the store listing or in help (brief §12).
 
 Never on text, buttons, links, focus rings, selection, progress, badges, charts, warnings, the launcher icon, onboarding decoration or marketing colour. The word "Listening" is Ink or Porcelain.
 
-**Timing.** The hue is cut in with the first display frame after the microphone opens and cut out with the first after it closes. It never fades, because a fade would show it over a closed microphone. The size step starts with it. The timer, the open cue and the word "Listening" wait for the first audio frame; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed (brief §6.1). Pausing closes the microphone: the pill's scallop turns Porcelain and still. Android's own microphone indicator is required to be green **[vendor]** (research 10 §B.11); how closely the two can keep step is **[spike]**. Live updates cannot be colourised **[vendor]** (research 10 §B.8).
+**Timing.** The hue is cut in with the first display frame after the microphone opens and cut out with the first after it closes. It never fades, because a fade would show it over a closed microphone. The size step starts with it. The timer, the open cue and the word "Listening" wait for the first audio frame; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed (brief §6.1). Pausing closes the microphone: the pill's scallop turns Porcelain and still, and keeps its microphone, in Ink. Android's own microphone indicator is required to be green **[vendor]** (research 10 §B.11); how closely the two can keep step is **[spike]**. Live updates cannot be colourised **[vendor]** (research 10 §B.8).
 
 **Enforcement.** On the canvas, every element using the hue carries `data-mic-open`, and a lint fails any other use. In code, Beacon is not a Material colour role: it is one token read only by the listening renderer. Other skins follow the same rule. Each has one microphone-open colour value, the same in both themes; "too close" (brief §11.3) means ΔE under 25 from any other fill, a starting value to check on real displays. Beacon's nearest neighbour among fills, Raspberry, is 27.7 away **[computed]**.
 
@@ -160,7 +161,7 @@ The Google Fonts repository marks all four as SIL Open Font License **[source]**
 | Title | Bricolage | 22 / 28 | 700 | −0.3 | Sub-screen and sheet titles, wordmark |
 | Heading | Instrument | 17 / 24 | 600 | 0 | Section headings |
 | Row title | Instrument | 16 / 22 | 600 | 0 | Rows, card titles, large buttons |
-| Body | Instrument | 15 / 22 | 400 | 0 | Explanations |
+| Body | Instrument | 15 / 22 | 400 (600 for emphasis) | 0 | Explanations |
 | Action | Instrument | 14 / 20 | 600 | 0 | Compact buttons, chips, segments, strip actions |
 | Small | Instrument | 13 / 18 | 400, 600 | 0 | Second lines, captions, field labels |
 | Tiny | Instrument | 12 / 16 | 600 | 0 | Tags, navigation labels. Nothing is smaller. |
@@ -200,7 +201,7 @@ Each look is a closed curve around the centre of a 100-unit box, so any one can 
 
 For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle), with one lobe pointing up.
 
-**Two looks must differ in outline, not only in glyph.** Test: with both centred on the same 100-unit box and not rescaled, the area covered by only one of them is at least 10% of the area covered by either. In the table above the closest pair, Listening in silence against Working, differs by 10.8% **[computed]**. The canvas shapes are shallower and four of their pairs fail (Listening in silence against Done is 3.2%), so build from this table. The skin validator applies the same 10% (modes §13.4, S7).
+**Two looks must differ in outline, not only in glyph.** Test: with both centred on the same 100-unit box and not rescaled, the area covered by only one of them is at least 10% of the area covered by either. In the table above the closest pair, Listening in silence against Working, differs by 10.8% **[computed]**. The skin validator applies the same 10% (modes §13.4, S7).
 
 **The tab** is Ready out of the way: a 16 × 56 Ink bar at the screen edge, 10 dp corners on its inner side, a 3 × 20 Porcelain bar inside.
 
@@ -209,6 +210,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 ### 5.2 The shape is the meter
 
 - The scallop's depth follows the captured level, from the silence value to the full value in the table. It rises over about 50 ms and falls over about 200 ms. Start with a scale linear in decibels, from −60 dBFS (silence) to −15 dBFS (full), and tune it on real microphones, whispers included **[spike]**.
+- In pictures, quiet, talking and loud are −60, −30 and −15 dBFS: 42 ± 3.4, 41.3 ± 5.5 and 41 ± 6.5. In the 48 scallop of the pill the lobes are then 3.3, 5.3 and 6.2 dp deep from valley to crest. Draw the three at the same size, side by side, so that the depth is all that changes.
 - It is driven by real audio, never by a loop. No signal means a still edge.
 - It never flattens into a circle, because the circle means Done.
 - The lobes do not rotate. Travelling motion belongs to Working.
@@ -223,14 +225,14 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 | 20 | Cards, in the app and over other apps |
 | 28 | Hero card, top of a sheet |
 | Full | Buttons, chips, tags, pill, strips |
-| Exceptions | 10 on the tab, 18 on Live text |
+| Exceptions | 10 on the tab, 18 on Live text, 6 on the blank keys of §11 |
 
 ## 6. Iconography
 
-- 24-unit grid, 2-unit stroke, round caps and joins, no fill, one colour from the text it sits with. Drawn line never under 1.5 dp, so icons at 14–16 dp use a 2.6–3 unit stroke.
+- 24-unit grid, 2-unit stroke, round caps and joins, no fill (except `bead-tab` when selected), one colour from the text it sits with. Drawn line never under 1.5 dp, so icons at 14–16 dp use a 2.6–3 unit stroke.
 - Sizes: 24 in headers and rows, 22 in navigation, 20 in 40 dp tiles and buttons, 14–16 in tags, 10 in badges.
 - An icon-only control has a spoken label.
-- `back`, `chevron`, `undo`, `redo` and the text-line icons mirror in right-to-left languages. The question mark takes the form the language uses.
+- `back`, `chevron`, `undo`, `redo` and the text-line icons mirror in right-to-left languages. `history` and `replay` do not: a clock turns the same way everywhere. The question mark takes the form the language uses.
 - Each meaning below is fixed: the icon means this and nothing else.
 
 | Icon | Means | Icon | Means |
@@ -238,7 +240,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 | `history` | History | `quote` | Exact |
 | `modes` | Modes | `lines-ragged` | Tidy |
 | `words` | Words | `lines-full` | Rewrite |
-| `bead` | The Bead destination | `brackets` | Custom |
+| `bead-tab` | The Bead destination | `brackets` | Custom |
 | `health` | Health | `pencil` | Edit by voice |
 | `receipt` | Receipt | `keep-listening` | Keep listening |
 | `check` | Inserted, passing | `eye-off` | Hidden |
@@ -246,6 +248,22 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 | `tray` | Kept | `mic` | Dictate |
 | `phone` | On this phone | `leaves-phone` | Sent off the phone |
 | `undo` | Undo | `trash` | Delete |
+| `stop` | Finish speaking | `gear` | Settings |
+| `gesture` | Gestures | `sliders` | Behaviour |
+| `replay` | Practise again | `wrench` | Advanced |
+
+How to draw the ones that are easily mistaken, in units of the grid:
+
+| Icon | Drawing |
+|---|---|
+| `history` | A clock: a circle of radius 8.4, open at the upper left, ending there in an arrowhead that points back, anticlockwise. Two hands, up and to the lower right. |
+| `replay` | The same open circle turned over, its arrowhead pointing clockwise. No hands. |
+| `bead-tab` | The soft square of Ready, 17 wide, as an outline, with a centre dot of radius 2. Selected: the square is filled and the dot takes the colour behind it. |
+| `sliders` | Three upright lines, each with a round knob at a different height. |
+| `gesture` | A hand with one finger pointing up, and an open ring of radius 5.7 round the fingertip. No rays, so that it never reads as a sun. |
+| `wrench` | An open-ended wrench, lying from lower left to upper right. |
+| `gear` | A ring with eight square teeth and a round hole of radius 2.6. |
+| `stop` | A square of 12 with corners of 2. |
 
 **Where audio goes** has its own mark: a hollow 8 dp ring means on this phone; a filled dot with `leaves-phone` means sent. It always has words beside it, except on the Bead's sending pip, which has a spoken label.
 
@@ -355,9 +373,9 @@ Names and API levels are **[source]** (research 10 §B.6); the fallbacks are cho
 
 | State | Rule |
 |---|---|
-| Touch target | At least 48 × 48, whatever the drawn size. Targets never overlap. In the pill they may touch; everywhere else the 8 gap of §10.1 applies. |
+| Touch target | At least 48 × 48, whatever the drawn size. Targets never overlap. Separate controls are at least 8 dp apart. Parts of one component may touch: the pill, list rows, segments, tiles of one grid, the bottom bar. Inside a strip or card, an action that types, removes or sends text keeps 8 dp to its neighbour. For words inside running text, a touch goes to the nearest tappable word, so boxes do not overlap. |
 | Pressed | One step along: Ink → Ink Raised, Mist → Line, Paper → Mist. Dark theme: Porcelain → Mist, Ink Line → Ink Raised, Ink Raised → Ink. |
-| Selected | Ink fill with Porcelain content. A selected tile takes a 2 dp Ink border and a check. |
+| Selected | Ink fill with Porcelain content. A selected tile takes a 2 dp Ink border and a check. A choice that is not selected never has an Ink outline. |
 | Focused | 3 dp ring in Ink, 2 dp gap (Porcelain in the dark theme) |
 | Disabled | Mist fill, Slate label, and one line saying why. Dark theme: Ink on a card, else Ink Raised, with Slate Light. No faded text. |
 
@@ -367,7 +385,7 @@ Colours are for the light theme; §12 maps the dark one.
 
 | Component | Size | Drawing |
 |---|---|---|
-| Header | 64 high | One of the five destinations: Display M, and a 48 `settings` button at the end. Sub-screen: a 48 `back` button, then Title. |
+| Header | 64 high | One of the five destinations: Display M, and a 48 `gear` button at the end. Sub-screen: a 48 `back` button, then Title. |
 | Primary button | 52 high, padding 24 | Ink, Row title in Porcelain |
 | Secondary button | 52 high, padding 24 | 1.5 dp Ink outline |
 | Tonal button | 44 high, padding 16 | Mist, Action |
@@ -375,18 +393,19 @@ Colours are for the light theme; §12 maps the dark one.
 | Icon button | 48, icon 24 | No fill |
 | Switch | 52 × 32 | On: Ink track, 24 Porcelain thumb at the end. Off: 2 dp Slate outline, 16 Slate thumb. |
 | Segmented control | 48 high, segments 40, padding 4 | Mist trough; selected segment Ink |
-| Slider | Track 16 high, handle 4 × 36, 6 gap each side | Ink filled, Track unfilled; value in Readout |
+| Slider | Label row 48 high; under it the track, 16 high, handle 4 × 36, 6 gap each side | Ink filled, Track unfilled. The label row starts with the name in Row title and ends with the value in Readout, centred in 48, between a 48 minus and a 48 plus button. Each button is a 36 Mist circle with a 20 icon, `minus` or `plus`, and moves one step. Its spoken name starts with the setting: "Size, smaller". The track keeps the full width. |
 | List row | At least 64 high; 40 tile, 12 gap | Row title, Small second line, then chevron, value or switch. Dividers inset 68. |
 | Card | Radius 20, padding 16 | Paper, 1 dp Line |
 | Quiet card | Radius 20, padding 16 | Mist, no border |
-| Hero card | Radius 28, padding 20 | Ink. One per screen at most. |
+| Hero card | Radius 28, padding 20 | Ink; in the dark theme Ink Raised with 1 dp Ink Line. Its one button is Porcelain with Ink content in both themes: 52 high, or 64 for "Dictate a note" on Home, with `mic` before the words. On Home the card holds the status line, a link to Health with a 48 target, and that button; until the first success the lesson stands between them. One hero card per screen at most. |
 | Tag (not tappable) | 24 high, 28 when it stands outside a list; padding 10 | Tiny on Mist. **Pro tag:** Paper, 1 dp Ink outline, item by item. |
-| Choice chip | 44 high, padding 16 | Unselected: Paper, 1 dp Line. Selected: Ink. |
+| Choice chip | 44 high, padding 16 | Unselected: Paper, 1 dp Slate edge. Selected: Ink. |
 | Text or search field | 52 high, radius 14, padding 16 | Paper, **1 dp Slate edge** (6.11:1), Small 600 label above |
+| Empty screen | At most 280 wide, centred, its middle a third of the way down the free space | The icon of the destination or list, 24 in a 48 Mist tile; 16 below it one line in Heading, centred; 20 below that one primary button, where there is something to do. No picture, and no search field, filter or day heading until there is an item. Where only a part of a page is empty, as on Home, in Modes and in App Rules, the line stands in a quiet card in the place of the list, with a tonal button if it has one; on Home the button is the one on the hero card. Words and buttons: "Empty screens" in copy.md. |
 | Dictation card | Card | Transcript, two or three lines; app and time in Small; outcome tag. In History, also a 48 `copy` button. |
 | Receipt block | Card | Readout 13 / 18, one fact per line: label in Slate, value in Ink, aligned to opposite edges. No torn-paper decoration. |
 | Numbered step | 24 circle | Ink, Porcelain numeral. For instructions on one screen; first-run steps are named, not counted (JT-ONB-03). |
-| Bottom navigation | 80 high | Five destinations; selected: 56 × 32 Ink pill, Tiny 600 label |
+| Bottom navigation | 80 high | Five destinations; selected: 56 × 32 Ink pill, Tiny 600 label. The labels stop growing at 130% text size (JT-ACC-11). |
 
 **Diff.** Transcript face, under the labels "You said" and "Written" (an edit uses "Before" and "After"). Removed words are struck through in Slate. Added words are weight 600 on a Mist mark (Ink Line in the dark theme), radius 4. In a Tidy diff a marked word is always one you said (a number or unit in its written form, or a corrected word in the place of the one it corrects) or one from your Words. Tidy cannot write a word you did not say. A doubtful word has a dotted underline, 2 dp thick, 4 dp below the text.
 
@@ -400,30 +419,42 @@ Behaviour, placement and closing are in the bead specification.
 | Listening Bead | 1.36 × rest and at least 12 larger: 76 | As above, with the timer beside it. "Starting…" stands in the timer's place until the first audio frame. |
 | Sending pip, *will be kept* badge | 18, icon 10 | Porcelain circle, 2 dp Ink edge, `leaves-phone` or `tray`; lower and upper corners on the side away from the screen edge |
 | Learning mark; waiting-word dot (JT-DICT-03) | 18, icon 10; dot 8 | Same circle with `words` while the learning window is open; a plain dot when a proposal waits in History. Upper corner on the screen-edge side. |
-| Mode chip | 32 high, target 48 | Ink pill, 14 icon, Tiny. Above Ready. |
+| Mode chip | 32 high, target 48 | Ink pill, 14 icon, Tiny. Above Ready, 8 from the Bead's touch target. |
 | More button, Accessible set-up only | 48 | Ink circle, `more` in Porcelain. Beside Ready, 8 from it. It stays while Working, so that "Start the next one" (M2) can be reached. |
 | First-time label | 32 high | Ink pill, Small 600, 6 dp pointer |
 | Hold readout | 40 high | Ink pill: 24 scallop, timer, "Let go to insert" in Slate Light |
 | Hold targets | 48, labelled | **Keep listening:** Ink. **Cancel:** Porcelain, 2 dp Ink edge. |
-| Hands-free pill | 56 high, padding 6, gap 4 | Ink: Cancel 44, scallop 32, timer, More 44, Done 44 in Porcelain. Done is centred on the Bead's old centre. Pause and the Mode chip join when enabled. |
-| Strip: Undo, Check it, Cancelled, No words found, Nothing left to insert, a refused start, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). No words found is one line with one action, Try again; Nothing left to insert is one line with one action, Use original. |
+| Hands-free pill | 56 high and 244 wide (292 with Pause), padding 6, gap 4 | Ink. From the end furthest from the screen edge: Cancel 44, scallop 48, timer 36, More 44, Done 44. The scallop carries the microphone, 20, in Ink, and one Porcelain ring (§3.3). It is always the largest and brightest item. Done is a 44 circle with a 2 dp Porcelain outline and no fill, holding `stop` in Porcelain, and is centred on the Bead's old centre. Cancel (`close`) and More (`more`) are icons in Slate Light, without a disc. Pause and the Mode chip join when enabled. |
+| Strip: Undo, Check it, Cancelled, No words found, Nothing left to insert, Still writing the last one, a refused start, Will be kept, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. 8 between Undo and its neighbour, and between Insert again and Copy, with the divider in the middle of the gap. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). No words found is one line with one action, Try again; Nothing left to insert is one line with one action, Use original; Still writing the last one is one line with one action, Cancel. Will be kept has its line in the first row and Use the Just Talk keyboard here in the second. On the slow-engine strip Cancel has the second row to itself. |
 | Caption under a strip | 28 high, padding 10 | Porcelain in both themes, 1 dp Line, Small. One line: where the speech was handled, in Ink 600, or one offer in its place (brief §6.5). Readouts such as word count and time are Slate, and off by default. |
-| Card: Kept, Ready to insert, Needs you, "Is this your own screen?", Fix, Edit, Ask, More | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
+| Card: Kept, Ready to insert, Needs you, "Is this your own screen?", Fix, Edit, Ask, More, Move | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
 | Live text | 8 from each side, padding 12 × 14 | Ink, 1 dp Ink Line. Settled words Porcelain, words still being heard Slate Light. Footer: where audio goes, Mode or timer. |
 | **Hide…** target | 72, labelled | Ink, `eye-off` |
-| Just Talk keyboard | 320 high, keys 56, padding 12 | Porcelain; keys Mist, new line Ink. The Bead rests at 96 in the centre and grows to 131 (1.36 ×) while listening; the timer takes the caption line above it. |
+| Just Talk keyboard | 320 high, keys 56, padding 12 | Porcelain; every key Mist, new line included, so that the Bead is the one dark thing on it. The Bead rests at 96, its centre 148 below the top edge. Listening: see below. |
+| Capture screen | A half-sheet, 440 high, padding 20 | Porcelain. The one recording screen of the app: see below. |
 | Half-sheet: Mode and language, Hide…, History, Notes, a long answer | Full width, radius 28 at the top, padding 20 | Porcelain, 36 × 4 handle, `close` icon button, scrim behind |
 
-Strips and cards sit 8 dp from the Bead. "Is this your own screen?" is the exception: it opens by itself on the phone's own display while the Bead is hidden, so it stands alone (brief §6.4, §6.5).
+**Placement.** The Bead stays where it was: opening a strip or card never moves it. A wide card sits above the Bead with its lower edge 8 above it, or below it if there is no room above. A narrow card, such as More, may sit beside it, 8 away. The Move card opens in the half of the screen away from the Bead and stays there while the Bead moves (bead specification §9). "Is this your own screen?" is the exception: it opens by itself on the phone's own display while the Bead is hidden, so it stands alone (brief §6.4, §6.5).
+
+**The Just Talk keyboard while listening.** The Bead grows round its centre from 96 to 131 (1.36 ×), in the hue, with the microphone and both edge tones. The timer takes the caption line above it; until the first audio frame "Starting…" stands there. Under it is one line, "Tap here again to finish", and tapping the Bead is how you finish. **Cancel** takes the place of the Undo key, the upper key on the starting side: the same Mist key, with `close`. It is about 60 from the Bead, out of the way of a tap to finish, and like Undo it only takes your words back out. Live words go straight into the text box, so no panel opens over the app. Every other key stays where it is. When the words are in, the Bead shows the check, and the Undo key is back in its place.
+
+**The capture screen** is one screen for every recording that Just Talk makes in a window of its own: "Dictate a note" on Home, the tile, the widget, and the fallback when Android refuses the Bead the microphone. It rises from the bottom like any half-sheet, over a scrim. From the top:
+
+1. A 48 row: "Dictate a note", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small, with the text button "Use the Just Talk keyboard", and the sheet grows by their height.
+2. Your words as you speak, Transcript, the last four lines: settled words Ink, words still being heard Slate. Where there is no live text the space stays empty.
+3. The timer, centred.
+4. The Bead, listening at 131 as on the keyboard, its centre 172 above the bottom edge, where the keyboard has it.
+5. Two buttons side by side, 12 apart, each half the width: **Cancel** at the start, a secondary button, and **Done** at the end, a primary button with `stop` before the word. As in the pill, they are at opposite ends. There is no `close` icon, because these two are the ways out.
 
 ## 11. Drawing other people's apps
 
 For mock-ups, store pictures and help pages.
 
-- Surfaces: `#ECEEF2` background, `#F7F7F5` bars, `#FFFFFF` bubbles and boxes, `#D5D9E2` and `#C9CED8` for shapes, `#DDE0E6` hairlines. A dark host is `#3A4254` with `#D5D9E2` text.
-- Text, dictated text included, is `#3A4254`: 10.06:1 on boxes, 9.38 on bars, 8.66 on the background, 7.12 and 6.37 on the two shape greys, 7.33 on the keyboard block **[computed]**. Slate is allowed on boxes and bars only. Dark-host text is 7.12.
+- Surfaces: `#ECEEF2` background, `#F7F7F5` bars, `#FFFFFF` bubbles and boxes, `#D5D9E2` and `#C9CED8` for shapes, `#DDE0E6` hairlines. A dark host is `#3A4254`, with `#2E3A59` for its bars, boxes and keyboard block, `#3A4254` for its blank keys, and `#D5D9E2` text.
+- Text, dictated text included, is `#3A4254`: 10.06:1 on boxes, 9.38 on bars, 8.66 on the background, 7.12 and 6.37 on the two shape greys, 7.33 on the keyboard block **[computed]**. Slate is allowed on boxes and bars only. Dark-host text is 7.12 on the background and 7.96 on `#2E3A59`.
 - Names are generic: Messages, Mail, Work chat, Browser, Notes app, Bank. No brand colour, logo or real product name.
-- Your keyboard is a flat `#D9DCE3` block labelled "Your keyboard stays here", never a drawing of one. No status bar, clock or phone frame.
+- Your keyboard is a `#D9DCE3` block with blank keys, never a copy of a real one. The keys are `#ECEEF2` with corners of 6: no letters, no icons, no brand, no shadow and no caption. On the 390-wide canvas the block is 300 high, with 8 at each side. From the top: 48 with nothing in it, for the suggestion bar; four rows of keys 44 high, 12 apart; 40 free at the foot. Keys are 32 wide and 6 apart: ten in the first row, nine in the second, centred; the third has seven between two of 51; the fourth is 51, 32, a space bar of 184, 32, 51. On other widths the keys share the space in the same proportions. Live text covers the suggestion bar and the first row.
+- No status bar, clock or phone frame.
 - The hue appears only if the picture shows an open microphone.
 
 ## 12. Dark theme and Material colour roles
@@ -442,7 +473,7 @@ The app follows the phone's theme unless you choose Light or Dark in Settings �
 | Text | Ink | Porcelain | `onBackground`, `onSurface`, `onSecondaryContainer` |
 | Secondary text | Slate | Slate Light | `onSurfaceVariant` |
 | Primary action, selection | Ink / Porcelain | Porcelain / Ink | `primary` / `onPrimary` |
-| Hero card | Ink / Porcelain | Porcelain / Ink | `inverseSurface` / `inverseOnSurface` |
+| Hero card | Ink / Porcelain | Ink Raised, Ink Line / Porcelain | None in light: own token. In dark, `surfaceContainerLow`, as Card |
 | Hairline; slider track, sheet handle | Line; Track, Handle | Ink Line | `outlineVariant`; own tokens |
 | Control edge | Slate | Slate Light | `outline` |
 | Fail | Raspberry Deep, Tint | Raspberry, Shade | `error` and `onErrorContainer`, `errorContainer`; `onError` Porcelain / Ink |
@@ -450,8 +481,8 @@ The app follows the phone's theme unless you choose Light or Dark in Settings �
 | Microphone open | Beacon | Beacon | **None, ever** |
 
 - **In Beacon, the Bead, tab, pill, strips and Live text do not change with the theme.** They stay Ink. The app under them may not follow the same theme, and the edge rule already handles any background. Cards, sheets and the Just Talk keyboard do follow the theme.
-- A hero card inverts the theme, so inside it use the other theme's values.
-- Set every other Material role too, because an unset one brings a library colour with its own hue. `secondary` and `tertiary` repeat `primary`; their containers and `primaryContainer` repeat the tonal control; `inversePrimary` is the other theme's `primary`; the fixed roles are Mist with Ink; `surfaceBright` and `surfaceDim` are the app background; `surfaceTint` matches `surface`; `scrim` is Ink.
+- In the dark theme a hero card is one step lighter than the page. Only its button is Porcelain. Inside a hero card use the dark theme's values in both themes.
+- Set every other Material role too, because an unset one brings a library colour with its own hue. `secondary` and `tertiary` repeat `primary`; their containers and `primaryContainer` repeat the tonal control; `inverseSurface` and `inverseOnSurface` repeat `primary` and `onPrimary`; `inversePrimary` is the other theme's `primary`; the fixed roles are Mist with Ink; `surfaceBright` and `surfaceDim` are the app background; `surfaceTint` matches `surface`; `scrim` is Ink.
 - Pass the container colour explicitly to stock sheets, cards and the navigation bar. Which role each reads by default is not established.
 
 ## 13. The other two skins
@@ -464,7 +495,7 @@ Skins dress the Bead and its panels. They do not recolour the app or change the 
 | Surface (dark / light) | Ink, both | `#15171A` / `#EEF0F2` | Wallpaper; fallback `#121417` / `#F4F5F7` |
 | Microphone open, one value for both themes | Beacon | Green `#3DDC84` | Amber `#F2B134`, never from the wallpaper |
 | Ready | Soft square | Arch | Soft square |
-| Listening | Scallop, 9 | Scallop, 12 | Scallop, 9 |
+| Listening | Scallop, 9 | Dial: scallop, 12 | Scallop, 9 |
 | Working / Done | Wavy ring / circle | Wavy ring / circle | Wavy ring / circle |
 | Needs you | Soft diamond | Gem | Soft diamond |
 | Meter | Edge | Segments along the edge, plus readouts | Ring |
@@ -475,7 +506,19 @@ Skins dress the Bead and its panels. They do not recolour the app or change the 
 - **What no skin changes:** the five looks and their meanings, when the hue turns on and off, Cancel and Done, the 48 dp target, a glyph on every look, and the edge rule, drawn with the skin's own two tones (at least 9:1 apart).
 - **Secondary text on a panel** has no role in the skin file. In the other two skins it takes the glyph colour.
 - **Tally Light keeps its green, so in that skin a passed check is a neutral mark.** The green is ΔE 3.6 from Mint **[computed]**, and it must mean only "microphone open". The app draws the mark in neutral colours, in both themes, and keeps its icon and word. The same holds for any skin whose microphone-open colour is within ΔE 25 of a pass or fail colour.
-- **Build both from this table, not from their artboards**, which do not match it yet (§15.3). Arch and gem still have to be drawn and pass DL-05.
+
+**Their own shapes**, on the 100-unit box of §5.1. A look that is not listed uses Beacon's shape.
+
+| Shape | Build geometry |
+|---|---|
+| **Arch**, Tally Light Ready | 82 wide. A half circle of radius 41 round (50, 47), so its top is at 6, on straight sides down to a flat foot at 93. Foot corners 9. The microphone sits 2 lower than in Beacon. |
+| **Dial**, Tally Light Listening | Twelve round lobes that meet in notches: radius 38.3 + 9.3 × \|cos(6 × angle)\|, so 38.3 in the notches and 47.6 on the crests. The shape is still; the lamps show the level. Its face is `#15171A` in both themes, with a hub of the green, radius 28, that holds the microphone. |
+| **Lamps**, the Tally Light meter | Twelve strokes on a circle of radius 37.4, one under each lobe: 5.2 thick, round ends, about 15° long. Unlit `#4A4F57`, lit green. They light one by one from the foot, clockwise: 2 at −52 dBFS, 8 at −30, all 12 at −15. |
+| **Gem**, Tally Light Needs you | Corners at (30, 6), (70, 6), (96, 36), (96, 46), (59, 96), (41, 96), (4, 46) and (4, 36), each rounded to 5. The exclamation mark sits higher: its stroke runs from 25 to 49, its dot is at 63. |
+| **Ring**, the Blend meter | A circle of radius 33, 4 thick, `#121417`, inside the scallop and round the microphone, over a track of the same colour at 20%. It rises from the foot up both sides at once and closes at the top at full level. The scallop itself stays at its silent shape. |
+| **At 32 dp and under** | Dial: hub 27, lamps on radius 37.6, 6.4 thick. Ring: radius 26, 7.5 thick, track 22%, and no microphone. |
+
+With these shapes every pair of looks in Tally Light differs by at least 10.9% (the wavy ring against the circle) **[computed]**, so DL-05 passes. Blend has Beacon's silhouettes and its 10.8%.
 
 ## 14. For the Android implementer
 
@@ -489,7 +532,7 @@ Compose Material 3 1.5.0 is the base. API names and status are **[source]** (res
 6. **Stock or custom.** Stock, restyled: buttons, switch, slider, navigation, sheets; `ButtonGroup` with `ToggleButton` for segments; `LinearWavyProgressIndicator` for downloads, in Ink. Custom: everything in §10.4. Do not use `LoadingIndicator` (experimental, and a sixth shape).
 7. **Elevation.** Zero tonal and shadow elevation on every stock component in the app.
 8. **System surfaces.** The tile, notifications and live update are drawn by Android; supply monochrome icons and words. Widgets are vector and text only.
-9. **Order.** M1a needs the theme in Light and Dark, §10.3 and the five looks, for the Just Talk keyboard and practice box. M1b adds §10.4 and the edge rule, except the parts whose features arrive in M2: Mode chip, sending pip, learning mark and dot, rule offers, Live text over other apps, the Mode and language sheet, the slow-engine strip, Original on the Undo strip, and the Ready to insert, Edit, Ask and full Fix cards. In M1b, More on the Undo strip opens a card with Original, Copy and the struck-through words; Try another Mode and the full Fix card join it in M2. M2 adds the rest, and Tally Light and Blend.
+9. **Order.** M1a needs the theme in Light and Dark, §10.3 and the five looks, for the Just Talk keyboard, the capture screen and the practice box. M1b adds §10.4 and the edge rule, except the parts whose features arrive in M2: Mode chip, sending pip, learning mark and dot, rule offers, Live text over other apps, the Mode and language sheet, the slow-engine strip, Original on the Undo strip, and the Ready to insert, Edit, Ask and full Fix cards. In M1b, More on the Undo strip opens a card with Original, Copy and the struck-through words; Try another Mode and the full Fix card join it in M2. M2 adds the rest, and Tally Light and Blend.
 
 ## 15. Checks and spikes
 
@@ -506,11 +549,11 @@ Labels are for tests; they are not feature IDs.
 | DL-05 | Every pair of silhouettes in a skin differs by at least 10% (§5.1), the listening shape taken at silence. |
 | DL-06 | Shown the five looks in greyscale, without words, five of five people sort them correctly after one introduction; the same with motion off. |
 | DL-07 | No text under 12 sp. No face outside the four wherever they cover the script. Transcript appears only on the left column of §4.3. |
-| DL-08 | Every touch target is at least 48 × 48 dp, at every Bead size and when the Bead has shrunk. |
+| DL-08 | Every touch target is at least 48 × 48 dp, at every Bead size and when the Bead has shrunk, and the gaps between targets follow §10.2. |
 | DL-09 | At 200% font size nothing is cut on any screen or panel. |
 | DL-10 | With animations off, Listening still shows hue, size step, timer and a level. |
 | DL-11 | No Mint or Raspberry on any overlay, tile, widget or notification, or on the Just Talk keyboard. |
-| DL-12 | The Listening Bead is its full resting size times the skin's listening scale (Beacon 1.36), to the nearest dp, and at least 12 dp larger, in an app, on the Just Talk keyboard and in the practice box, also when it starts shrunk or as the tab. Hands-free over an app, the pill is the size step. |
+| DL-12 | The Listening Bead is its full resting size times the skin's listening scale (Beacon 1.36), to the nearest dp, and at least 12 dp larger, in an app, on the Just Talk keyboard, on the capture screen and in the practice box, also when it starts shrunk or as the tab. Hands-free over an app, the pill is the size step, and its scallop is at least 48 and carries the microphone. |
 
 ### 15.2 Spikes this document needs
 
@@ -518,11 +561,9 @@ Those marked **[spike]** above, plus three: the drawing cost of the morph with t
 
 ### 15.3 Where the canvas needs to catch up
 
-1. Quiet scallop, wavy ring and diamond need the deeper geometry of §5.1.
-2. Every look needs both edge tones on every host. The canvas mostly draws one, by host.
-3. Text and search fields need a Slate edge; destructive buttons need the `trash` icon.
-4. Tally Light needs redrawing: its Ready, Done and Needs you share one rounded rectangle, and its meter is a ladder beside the Bead. Blend rightly keeps Beacon's silhouettes, but needs the amber of §13 and a ring for its meter: it draws a darker amber and says the edge is the meter.
-5. Not drawn: the "Starting…" label, the shrunk Bead, the Accessible set-up's More button, the No words found and Nothing left to insert strips, the "Is this your own screen?" card, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, the Just Talk keyboard while listening, and every dark screen but Home.
+1. Text and search fields and unselected choice chips need a Slate edge; destructive buttons need the `trash` icon.
+2. The sheets for Tally Light and Blend draw the dark ring on Working wholly outward; it is centred (§3.3).
+3. Not drawn: the "Starting…" label, the shrunk Bead, the No words found, Nothing left to insert and Still writing the last one strips, the "Is this your own screen?" card, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, Welcome with the Accessible offer, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
 
 ## 16. Open questions for the brief
 

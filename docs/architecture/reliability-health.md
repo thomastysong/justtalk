@@ -8,7 +8,7 @@ This file owns JT-REL and the Health side of JT-QA-03. Owned elsewhere: processe
 
 **Ships.** Recovery, engine supervision and storage (§5, §9, §10) in M1a; the rest in M1b. Later parts are marked M2 or M3.
 
-**Standing of claims.** **[source]** platform code read by the research. **[vendor]** vendor documentation, partly seen as excerpts. **[background]** general platform knowledge the research did not verify. **[spike Sn]** to prove; spikes are in [`../product/roadmap.md`](../product/roadmap.md) §4. **[not established]** the research has no answer. **†** a starting value proposed here. `RF-n` labels are local to this file; `C1`–`C12` are checks under JT-REL-01, and `JT-REL-nn/Sn` are acceptance tests.
+**Standing of claims.** **[source]** platform code read by the research. **[vendor]** vendor documentation, partly seen as excerpts. **[background]** general platform knowledge the research did not verify. **[spike Sn]** to prove; spikes are in [`../product/roadmap.md`](../product/roadmap.md) §4. **[not established]** the research has no answer. **†** a starting value proposed here. `RF-n` labels are local to this file; `C1`–`C13` are checks under JT-REL-01, and `JT-REL-nn/Sn` are acceptance tests.
 
 ## 1. Rules
 
@@ -30,25 +30,25 @@ This file owns JT-REL and the Health side of JT-QA-03. Owned elsewhere: processe
 | RF-2 | Access removed while the process is dead (reported after updates and deep sleep, research 04 §2.2) | No, until a surface is opened | Enabled list at the next process start | At the next Just Talk surface | Guided fix, then prevention (§7) |
 | RF-3 | Force stop, by the user or a phone maker. Android removes the service from the enabled list **[source]** (research 08 log 6); on 15+ it also cancels pending intents and disables widgets **[vendor]** | No, until a surface is opened. Tile and keyboard: **[spike S4]** | As RF-2, plus Android's own record (§6.3) | Home always; Tile and Banner where they still run | As RF-2 |
 | RF-4 | Process killed: memory, or a swipe from Recents that the phone does not treat as a force stop | Again, once Android binds the service (§3.2) | Unfinished journal; exit record | Not told, unless a dictation was cut short: recovered card (§5) | None needed |
-| RF-5 | App process keeps crashing, or access is on but the service never starts | Yes, in short runs | Crash count; enabled but not connected for 10 s † | Home, Tile, Banner: "On, but not running" | Safe start (§9); switch off and on again |
+| RF-5 | App process keeps crashing, or access is on but the service never starts | Yes, in short runs | Exit records and the time of the last start (§9); enabled but not connected for 10 s † | Home, Tile, Banner: "On, but not running" | Safe start (§9); switch off and on again |
 | RF-6 | Battery restriction or app sleeping | Until it acts | Check C4 | Health. Never a Notice in advance | Maker card (§7) |
 | RF-7 | Microphone permission removed, blocked phone-wide, or held by another app | Yes | Permission check; silenced callback **[vendor]**; no signal at all during a session | *Needs you* on the Bead or keyboard; during a session, "No sound from the microphone" | The permission, Quick Settings, or another way in (JT-CAP-08) |
 | RF-8 | Phone refuses to start the microphone from the Bead | Yes | Exception at start | A small capture screen opens at once, the first time too, or a transparent start where S3 clears one; Health names the phone (brief §13) | The capture screen, or the keyboard; tried again after an update |
 | RF-9 | Model missing or corrupt | Yes | File check; hash after a failed load | *Needs you*; Health | Starter model at once where it covers the language, else audio kept; download again |
 | RF-10 | Engine crash or hang | Yes: separate process | Supervisor (§9) | Longer Working; after a second loss, *Problem* with the audio safe | Automatic once; then *Try again* |
-| RF-11 | No network | Yes | Engine chain (JT-ENG-02) | On the result and the Receipt. Never an alarm | On-device result; for a language no on-device engine covers well, audio kept with *Retry* |
+| RF-11 | No network | Yes | Engine chain (JT-ENG-02) | On the result and the Receipt. Never an alarm | On-device result; for a language no on-device engine covers well, audio kept with *Try again* |
 | RF-12 | Storage full | Yes | Free space before and during a session | Session stops and is kept, with the reason | §10 |
 | RF-13 | App update | Again, once bound | App version changed since the last start | Not told, if the Bead returns | None needed (JT-REL-10) |
 | RF-14 | Reboot | After first unlock **[spike S4]** | — | Not told | None needed |
-| RF-15 | Advanced Protection, Android 17: blocks services not declared as accessibility tools **[vendor, excerpt]**, and seen behind a flag in one Android 17-based source (research 11 §5). Existing grants revoked: press reports only | Unknown **[spike S4]** | State readable from Android 16 **[source]** | Home and Health: reason, no "fix" | Just Talk keyboard (JT-REL-06) |
-| RF-16 | Installed in a work profile: the service cannot be enabled **[source]** (research 04 log 18) | Yes, except the Bead | Method **[not established]** | First run, Home, Health | Keyboard and tile; or a personal-profile install |
+| RF-15 | Advanced Protection, Android 17: blocks services not declared as accessibility tools **[vendor, excerpt]** and removes a grant that exists; both seen behind a flag in one Android 17-based source **[source]** (the block: research 11 §5), shipped phones **[spike S4]**. In that source an administrator's own allow list overrides it | Unknown **[spike S4]** | State readable from Android 16 **[source]** | Home and Health: reason, no "fix" | Just Talk keyboard (JT-REL-06). Switching Advanced Protection off does not restore the grant: the user must switch Just Talk on again |
+| RF-16 | Installed in a work profile: the service cannot be enabled **[source]** (research 04 log 18), and Android offers no tile there **[source]** | Yes, except the Bead and the tile | `UserManager.isManagedProfile()`, Android 11+ **[source]** | First run, Home, Health | The Just Talk keyboard; for the Bead or the tile, an install in the personal profile |
 | RF-17 | Administrator block, applied when the service binds **[source]** (research 11 §5) | Yes, except the Bead | Method **[not established]** | As RF-16, naming the organisation | Keyboard and tile |
 | RF-18 | Switching back on is refused: a call with a non-contact (16+), or a test build installed from a file **[source]** (research 08 §6.2) | Yes | The guided fix returns without access | In the guided fix | After the call; or allow the restricted setting |
 | RF-19 | Notifications off | Yes | Check C3 | Health (recommended, not broken) | Allow. Until then RF-1 behaves like RF-2 |
 | RF-20 | App data cleared, or Android's own limits on apps nobody opens | **[not established]** | Bead set up in Android, but no facts stored | Home, as first run | First run (§13) |
 | RF-21 | The microphone in use disappears, for example a headset disconnects | Yes | Device change during capture | The pill says so | Recording moves to the phone's microphone; nothing already said is lost (JT-CAP-06) |
 
-**Not a failure, and never called "off":** Bank mode, Pause (JT-PRIV-08), and Hidden by a rule or for a while.
+**Not a failure:** Bank mode, Pause (JT-PRIV-08), and Hidden by a rule or for a while. Bank mode is called "off for your bank", never only "off"; the other two are never called "off".
 
 **How common it is.** One shipping dictation app counted 21 of 99 installs losing accessibility access at least once: 43 losses, 36 later recovered, most of them orderly stops with no known cause (research 14 §3.4; that developer's own figures).
 
@@ -85,7 +85,7 @@ The state is computed afresh each time a surface asks. The first row that matche
 
 | After | What Android does | Standing |
 |---|---|---|
-| Process kill or crash | Marks the service crashed, keeps it enabled, binds it again | **[source]** for Android 14 (research 04 log 12). Other versions and makers **[spike S4]** |
+| Process kill or crash | Marks the service crashed, keeps it enabled, binds it again; after a second quick crash only about 30 minutes later (§9) | **[source]** for Android 14 (research 04 log 12). Other versions and makers **[spike S4]** |
 | Swipe from Recents | On stock Android, a plain kill: the Bead returns. On some makers' phones, by report, a force stop: it does not (RF-3) | **[spike S4]** |
 | Reboot | Binds enabled services after first unlock | **[background]**, **[spike S4]** |
 | App update | Binds the service again | **[spike S4]** |
@@ -109,6 +109,7 @@ In DataStore, no user content, readable without opening the database:
 | `last_seen_at` | While handling a text-box focus, at most every 15 min † |
 | `disconnected_at`, `disconnect_kind` | In the unbind callback, before anything else |
 | `bank_since` | Before Bank mode switches the service off |
+| `started_at` | Every start of the app process, once the previous value has been read (§9) |
 | `app_version`, `os_build` | End of each start |
 | `stops` | The last 20 † stops: time, class, certainty, process. Android's records are copied here at each start, so later pruning does not matter |
 
@@ -121,8 +122,8 @@ In DataStore, no user content, readable without opening the database:
 | **Off** | "Off, tap to fix" | "The Bead is off · Fix it" | "The Bead is off", the cause (§6.3), button **Open the right screen** | §4.2 |
 | **NotRunning** | "Not running, tap to fix" | "The Bead is not running · Fix it" | "Android has it switched on but has not started it. Switch it off and on again." | None |
 | **Connecting** | "Starting…" | None | None | None |
-| **BankMode** | "Paused for your bank" | "Bead is paused for your bank · Bring it back" | "Bead is paused for your bank", since when, and the way back | Silent (§8) |
-| **Unavailable** | No status; dictates | None | The reason, button **Use the Just Talk keyboard** | None, except at unbind (§4.2) |
+| **BankMode** | "Off for your bank" | "The Bead is off for your bank · Bring it back" | "The Bead is off for your bank", since when, and the way back | Silent (§8) |
+| **Unavailable** | No status; dictates. In a work profile there is no tile | None | The reason, button **Use the Just Talk keyboard** | None, except at unbind (§4.2) |
 | **NotSetUp** | No status; dictates | None | "The Bead is not set up yet." **Set up the Bead**. No line after "I don't need the Bead" | None |
 | Paused | "Paused" | None | "Just Talk is paused. It is not observing anything." **Resume** | Silent |
 | Hidden | "Hidden until 15:20", or "Hidden here because: banking app" (the row of [bead-spec](../ux/bead-spec.md) §10 that won) | None | The same, with **Bring back** | Silent, timed hides only |
@@ -131,7 +132,7 @@ In DataStore, no user content, readable without opening the database:
 - **Tapping the tile when it says "tap to fix"** opens the guided fix (§4.3), with **Dictate to clipboard** beside it: the text goes to the clipboard and History, or Notes from M2 (JT-SRF-03). After "I don't need the Bead" a tap dictates at once. In an app where an App Rule hides the Bead, a tap still dictates, but that dictation ends *Kept*, with Copy, and says why (brief §6.4). For Bank mode see §8. Holding the tile opens its panel in every state **[spike S3]**.
 - **Android 10–12:** the Bead was never offered, so Home shows no Bead line at all.
 - If a dictation was cut short, Home shows the recovered words above the status.
-- **Pause always links to Bank mode:** "Banks still see Just Talk. Use Bank mode." Hidden shows the same line where an app from the bundled finance list is installed.
+- **Pause always links to Bank mode:** "Banks still see Just Talk. Use Bank mode." Hidden shows the same line where an app from the bundled finance list is installed. Where the reason for hiding is "banking app", the tile's panel and Health add: "If it refuses to open, use Bank mode."
 
 ### 4.2 The notice posted at unbind (JT-REL-07)
 
@@ -147,7 +148,7 @@ flowchart TD
   W -- "still enabled" --> S["Post nothing: update, shutdown or rebind"]
 ```
 
-**"At once" means within 2 s † of the callback.** The second look exists so that an app update never raises a false alarm. Whether the setting has already changed when unbind runs is **[not established]** (S4).
+**"At once" means within 2 s † of the callback.** The second look exists so that an app update never raises a false alarm. When the service switches itself off, the setting has already changed by the time unbind runs **[source]** (Android 13, 16 and 17-based). For the other causes, and on makers' versions, S4 finds out.
 
 The first row that applies gives the text:
 
@@ -167,10 +168,10 @@ The same guided fix opens from every surface; the system screen is at most two t
 
 1. **Shortcut first, if it is set up:** "Hold both volume keys" (or the gesture in use). Android then enables the service with no consent dialog **[source]** (research 11 §5). Whether the assignment survives a force stop, and makers' versions, are **[spike S4]**; until proven, step 2 is shown beside it.
 2. **Otherwise Android's accessibility settings,** with a picture of the main switch for this maker. Android shows its full-access warning again (one project's report, research 14 §3.4). A direct link to our own page is not guaranteed **[source]** (research 11 §5).
-3. **Return.** The app notices the grant within 2 s and comes back by itself (JT-ONB-05), with the Bead over the practice box. If the user returns without access, the guide names the block it can detect (RF-15 to RF-18), or shows the picture again. If access is on but the service still does not start after one off-and-on, it names an administrator or work-profile block as possible causes and offers the Just Talk keyboard.
+3. **Return.** The app notices the grant within 2 s and comes back by itself (JT-ONB-05), with the Bead over the practice box. If the user returns without access, the guide names the block it can detect (RF-15 to RF-18), or shows the picture again. If access is on but the service still does not start after one off-and-on, it names an administrator's block as a possible cause and offers the Just Talk keyboard.
 4. **Offer the shortcut** if it is not set up, so that next time step 1 applies (brief §6.4). Set-up ends with a practice run.
-5. **Prevention** (§7) follows if this maker's steps are not done. Exception: RF-1 with the shortcut set up, which was probably deliberate.
-6. **From the second unexplained loss in 30 days †,** Health says how often it has happened and recommends the Just Talk keyboard as the main way in on this phone. The Bead stays available. Every loss is *unexplained* except Advanced Protection and that same RF-1 case.
+5. **Prevention** (§7) follows if this maker's steps are not done. Exception: RF-1 with the shortcut set up, which was probably deliberate. There the guided screen asks one line instead, "Didn't switch it off yourself?", with the button **It wasn't me**. The button opens this maker's card and counts the loss as unexplained.
+6. **From the second unexplained loss in 30 days †,** Health says how often it has happened and recommends the Just Talk keyboard as the main way in on this phone. The Bead stays available. Every loss is *unexplained* except Advanced Protection and that same RF-1 case, unless the user tapped **It wasn't me**. Without that tap, Health still counts the RF-1 case in the total, as "may have been you".
 
 ## 5. The journal and session recovery (JT-REL-05)
 
@@ -228,16 +229,17 @@ Health has at least these checks. Each returns Working, Broken, Not applicable o
 | C5 | **Speech engine** | Files and sizes present; last load; last self-test; losses in 7 days | Download again; use the starter | Own data |
 | C6 | **Storage** | Free space against §10 | Storage screen | Own data |
 | C7 | **Advanced Protection** (16+) | `isAdvancedProtectionEnabled()` | Keyboard. On 16 it is only a note: the block arrives with 17 | Reading **[source]**; block as RF-15 |
-| C8 | **Work profile or administrator** | — | Keyboard and tile | Method **[not established]** (S4) |
+| C8 | **Work profile** | `UserManager.isManagedProfile()`, Android 11+; needs no permission | The Just Talk keyboard | **[source]** |
 | C9 | **Last recorded stop** | `stops` (§3.3) | "Why did this happen?" | §6.3 |
 | C10 | **Way back by shortcut** (recommended once Bank mode has been used or access was lost) | Whether Android's shortcut settings name Just Talk | Set up and practise | **[source]** (research 11 §2) |
 | C11 | **Another way in** (recommended) | Just Talk keyboard enabled | Enable | **[source]** (research 11 §2) |
 | C12 | **Your engine** (M2, only with a provider set up) | Key present; last answer per provider | Key page, naming the provider; **Add key** if the key is missing | Own data |
+| C13 | **Administrator's block** in the personal profile | — | Keyboard and tile | Method **[not established]** (S4) |
 
 - **When they run:** when Health or Home opens, on return from a fix, after a failed dictation, after an app or system update. Never on a timer.
 - Home's status line is the worst result. "Everything works" needs every applicable check to be Working; a step the user marked as done counts.
-- On Android 10–12, and after "I don't need the Bead", C1, C4, C7 and C10 are Not applicable.
-- **Also on this screen:** the self-test, the numbers of §11, Reset the Bead, Report a problem, replay first run, links to the public tracker, changelog, known-issues list and compatibility page (JT-SUP), and an explanation of Google Play's accessibility reminder before it first appears (JT-QUIET).
+- On Android 10–12, and after "I don't need the Bead", C1, C4, C7, C10 and C13 are Not applicable.
+- **Also on this screen:** the self-test, the numbers of §11, Reset the Bead, the reason with **Bring back** while the Bead is hidden, Report a problem, replay first run, links to the public tracker, changelog, known-issues list and compatibility page (JT-SUP), and an explanation of Google Play's accessibility reminder before it first appears (JT-QUIET).
 
 ### 6.2 The self-test
 
@@ -260,7 +262,7 @@ First match wins. *Certainty* decides how the sentence is phrased.
 | # | Enabled? | Our record | Android's record | Certainty | Sentence on Home |
 |---|---|---|---|---|---|
 | 1 | No | — | Advanced Protection on (17) | Recorded state | "Advanced Protection is on, and it blocks the Bead. The Just Talk keyboard still works." |
-| 2 | No | `bank_since` | — | Recorded | "Bead is paused for your bank." |
+| 2 | No | `bank_since` | — | Recorded | "The Bead is off for your bank." |
 | 3 | No | Unbind ran | — | Time yes, who no | "Just Talk's accessibility access was switched off on Tuesday at 14:02." |
 | 4 | No | No unbind | Force-stopped (15+), or an exit record that S4 maps to a stop | Recorded | "Just Talk was stopped on Tuesday at 14:02 and its accessibility access was switched off." Without a recorded time, the day and time are left out |
 | 5 | No | No unbind | Anything else, or nothing | Unknown | "Just Talk's accessibility access is off. Android did not record why." |
@@ -326,10 +328,10 @@ The platform sequence is in [`android-integration.md`](android-integration.md) �
 
 | Step | Do | If it fails |
 |---|---|---|
-| 1 | First use only: offer to set up Android's shortcut, ending with a practice run (off, then on again). The first volume-key use on a phone shows a system dialog instead of toggling **[source]** (research 11 §5) | "Not now" continues; the way back is then Settings |
+| 1 | First use only: offer to set up Android's shortcut, ending with a practice run (off, then on again), and to add the tile if it is missing. The first volume-key use on a phone shows a system dialog instead of toggling **[source]** (research 11 §5) | "Not now" continues; the way back is then Settings |
 | 2 | End any session as *Kept* | — |
 | 3 | If the Just Talk keyboard is selected, hand back to the previous one | Say that some banks object to it |
-| 4 | Write `bank_since`, **then** post the silent notice "Bead is paused for your bank" | Notice missing: Tile, Banner and Home still say it |
+| 4 | Write `bank_since`, **then** post the silent notice "The Bead is off for your bank" | Notice missing: Tile, Banner and Home still say it |
 | 5 | `disableSelf()`; wait until the service is neither enabled nor bound, at most 2 s † | Clear `bank_since`, withdraw the notice, say "Android did not switch Just Talk off", and open the settings screen |
 | 6 | With *Open ‹your bank› without Just Talk*: only now open the bank | Say so; the service stays off |
 
@@ -337,7 +339,7 @@ The platform sequence is in [`android-integration.md`](android-integration.md) �
 - **While it is on:** the keyboard and Notes work, and a tap on the tile opens the way back. Bank mode survives a reboot, update or force stop and is never counted as a loss.
 - **The way back** is §4.3, steps 1 and 2. With the shortcut set up, the notice names it: "Hold both volume keys to bring it back." Connecting clears Bank mode with no further tap.
 - **Forgotten:** Home, Tile and Banner keep saying it. There is no second notice.
-- **Three limits,** stated on this sheet and, for a listed app, before the Bead is first switched on (JT-ONB-03): a few banks also object to an unfamiliar keyboard being *enabled*; one payment app (reported in India) stays blocked until the phone restarts; one South African bank is reported to look for the app being *installed*, which Bank mode cannot help. All rest on reports **[spike S10]**.
+- **Three limits,** stated on this sheet and, for a listed app, before the Bead is first switched on (JT-ONB-03): a few banks also object to an unfamiliar keyboard being *enabled*; one payment app (reported in India) stays blocked until the phone restarts; one South African bank is reported to look for the app being *installed*, which Bank mode cannot help. All rest on reports **[spike S10]**. From Android 13 the service could also switch its own keyboard off and on again **[source]**; Bank mode does not, and S10 finds out whether any bank needs it.
 - **The bank still refuses:** for an app the bank matrix lists, name its limit. Otherwise: "Just Talk's accessibility access is off. Something else on this phone may be the cause." Both lead to **This app refused** in Report a problem, which feeds the compatibility page (JT-SUP).
 - **No promise.** Copy never says a bank will accept Just Talk.
 
@@ -356,10 +358,11 @@ The platform sequence is in [`android-integration.md`](android-integration.md) �
 | No first audio frame | 3 s | "Starting…" becomes the plain reason |
 | Recorder without a session | Any time | Close the microphone at once and log a defect |
 | Bead drawn but not usable | After each show: its window is not attached, is off-screen, or is fully transparent | Remove and add it once; then log a defect. A review of another product describes such an invisible control (research 12 §5.2) |
-| App process crash loop | 3 crashes in 10 min | Safe start |
+| App process crashes | Once within two minutes † of starting, or three times in 10 min | Safe start |
 
 - **Never silent.** A switch to a smaller engine appears on the Receipt and in Health (JT-ENG-05).
-- **Safe start** (JT-REL-10): until the user asks for their own back, the default look and position, no model loading at focus, and learned insertion profiles ignored. Hide rules, "keep nothing" and every red switch stay as the user set them, and nothing they made is changed. Home says "Just Talk crashed three times in ten minutes, so the Bead is back with its default look and position", with **Use my look and position again** and **Report a problem**. Ending the loop matters: one project reports that repeated crashes made Android mark its service as malfunctioning (research 04 §2.2).
+- **When safe start applies** (JT-REL-10). After a crash within two minutes † of starting, or three crashes in ten minutes. For the first, two signs must agree: Android's last exit record for the app process says crash, native crash or not responding, and that run ended less than two minutes after `started_at` (§3.3). A short run alone is not enough, because a memory kill, a force stop, an update, a switch-off or a restart of the phone also ends one. Crashes of the engine process never count. One early crash has to be enough: after a second one within two minutes of a start, Android waits about 30 minutes before it starts the service again, then longer **[source]** (Android 13 to 17). S4 measures the wait on makers' phones.
+- **What safe start does:** until the user asks for their own back, the default look and position, no model loading at focus, and learned insertion profiles ignored. Hide rules, "keep nothing" and every red switch stay as the user set them, and nothing they made is changed. Home says "Just Talk crashed, so the Bead is back with its default look and position", with **Use my look and position again** and **Report a problem**. Ending the loop matters: one project reports that repeated crashes made Android mark its service as malfunctioning (research 04 §2.2).
 - **Not built:** anything that restarts the accessibility service, or a foreground service that guards it.
 
 ## 10. Storage pressure
@@ -385,7 +388,7 @@ Health's own daily totals, kept 90 days †, shown for 30. They are separate fro
 | **Outcomes** (JT-QA-03) | *Inserted*, *Check it*, *Kept*, *Problem*: count and share. *Cancelled* is counted apart. A session in which no words were found, nobody spoke or nothing was left to insert has no outcome and is not counted |
 | **Presence rate** | Text boxes where the Bead was shown within 200 ms †, out of those where [`bead-spec.md`](../ux/bead-spec.md) §10 says Ready or tab |
 | **Time off** | From the recorded stop (or `last_seen_at`, marked "about") to the next connect. Bank mode is excluded |
-| **Losses** | Times access was lost, by class of §6.3. Practice runs and Bank mode are excluded |
+| **Losses** | Times access was lost, by class of §6.3; those that "may have been you" (§4.3) are marked. Practice runs and Bank mode are excluded |
 | **Recovered** | Sessions found unfinished, by the outcome each ended with |
 | **Engine losses** | Per model: crash, hang, memory |
 | **Time to text** | Release to commit, and release to the app's own signal: p50 and p95, per engine |
@@ -416,10 +419,11 @@ Phones, rigs and the nightly random run are in [`test-strategy.md`](test-strateg
 | JT-REL-10/S1 (K7) * | Kill the process, swipe the app from Recents, reboot and unlock, update the app: 20 † each | The Bead is there at the next text box with no action, and in a box already active within 1 s † of the connect. Where the phone treats the swipe as a force stop, JT-REL-04/S1 applies to it instead |
 | JT-REL-07/S1 (K5) | Switch access off in Settings, and with the shortcut, app alive: 20 † each, with the shortcut set up and not | Notice within 2 s †; one at most; neutral, silent and naming that shortcut exactly when one is set up; gone after reconnecting. With notifications denied, the next surface says it |
 | JT-REL-07/S2 | Update the app 20 † times; reboot 20 † times; 20 † practice runs | 0 "switched off" or "is off" notices |
+| JT-REL-07/S3 | With the shortcut set up, switch access off twice; open the guided fix both times and tap **It wasn't me** once | That loss is unexplained and the maker's card opens; the other is in Health's total as "may have been you" |
 | JT-REL-04/S1 * | Force stop, then open only the tile, only the keyboard, or only the app | The first one opened says the Bead is off and reaches the system screen in two taps |
-| JT-REL-04/S2 | Put Presence in each state of §4.1; then tap "I don't need the Bead" | Every surface shows its own line; "off" appears only for Off. After the tap no surface says "off", and the tile dictates at once |
+| JT-REL-04/S2 | Put Presence in each state of §4.1; then tap "I don't need the Bead" | Every surface shows its own line; the wording of Off appears only for Off. After the tap no surface says "off", and the tile dictates at once |
 | JT-REL-02/S1 | Cause each row of §6.3 on Android 13 to 17 | The sentence matches the row; no cause is claimed without its record |
-| JT-REL-06/S1 * | Advanced Protection on (Android 17); a work-profile install; an administrator block | Home gives the reason (work profile and administrator: once S4 has found how to detect them); the main button is the keyboard; nothing offers to turn the Bead back on; the keyboard and tile dictate in the work profile |
+| JT-REL-06/S1 * | Advanced Protection on (Android 17); a work-profile install; an administrator block | Home gives the reason (administrator: once S4 has found how to detect it); the main button is the keyboard; nothing offers to turn the Bead back on. In the work profile the keyboard dictates, and neither the Bead nor the tile is offered |
 | JT-REL-09/S1 (K6) | 50 † Bank mode cycles over all M1b entries, some during a dictation, some killed between steps 4 and 5 | One tap each after the first use; service neither enabled nor bound before the bank opens; 0 alarms; 0 lost sessions; Bank mode clears on connect |
 | T11 * | Test-strategy §2 and §6: seven days, a text box focused three times a day, with the prevention steps (the gate) and without (published) | At every check the Bead appears, or the notice, tile or banner had already said it was off. A maker whose phone silences all three is named as a published exception. Health's presence rate and time off agree with the tester's log |
 
@@ -431,7 +435,7 @@ Phones, rigs and the nightly random run are in [`test-strategy.md`](test-strateg
 | JT-REL-01/S2 | Self-test with a silent microphone, a dead engine, and a box that drops, doubles or hides text | The right step fails with the right line |
 | JT-REL-01/S3 | Change one byte of a model; delete a model | Never loaded; starter used; next dictation succeeds |
 | JT-REL-05/S5 | Freeze the engine process in load and in decode | Trips within its limit; Cancel answers throughout; at most one replay |
-| JT-REL-10/S2 | Force three crashes in ten minutes | Safe start; hidden apps stay hidden; the user's set-up is unchanged and returns on request |
+| JT-REL-10/S2 | Crash the app process once within two minutes of a start; crash it three times in ten minutes. Then, within two minutes of a start: kill it, force-stop it, update it, crash only the engine process | Safe start at the next start after each of the first two, and after none of the others; hidden apps stay hidden; the user's set-up is unchanged and returns on request |
 | JT-REL-08/S1 | Start with a changed Android build value and a reset battery setting | One silent notice at most; hand-marked steps ask again |
 | JT-REL-08/S2 | Load prevention data without `proof` | Generic card only |
 | JT-REL-03/S1 | 24 h idle with the Bead on, no download running | No foreground service, notification, wake lock or scheduled job; no microphone indicator |
@@ -442,16 +446,17 @@ Phones, rigs and the nightly random run are in [`test-strategy.md`](test-strateg
 
 | Spike | Question |
 |---|---|
-| S4 | What the enabled setting and the bound list say at the moment of unbind, for: Settings, shortcut, Bank mode, update, shutdown; and how long the callback has |
+| S4 | What the enabled setting and the bound list say at the moment of unbind, for: Settings, shortcut, update, shutdown, and Bank mode on makers' versions; and how long the callback has |
+| S4 | How long Android waits before it starts the service again after one, two and three quick crashes |
 | S4 | Does Android's shortcut assignment survive a force stop, and does using it start a force-stopped app's service? |
 | S4 | Which of Android's shortcut settings names Just Talk for the volume keys and which for a gesture, per version and maker |
 | S4 | How often does access vanish with the process dead and no force stop? |
 | S4 | Which exit reasons appear for a user's stop, a maker's stop, a memory kill, an update; how many records are kept |
 | S4 | Is the Just Talk keyboard still enabled and selectable after a force stop? |
 | S4 | Does Android limit an app whose service is on but whose screens nobody opens for months? What happens after "clear storage"? |
-| S4 | How to detect a work profile and an administrator block, and what both lists say when Just Talk is installed in both profiles |
+| S4 | How to detect an administrator's block; whether makers' own spaces, such as Samsung Secure Folder, report as a work profile; and what both lists say when Just Talk is installed in both profiles |
 | S5 | Load and decode limits of §9 per phone; what a memory-limiter kill of the engine process looks like |
-| S10 | Time from `disableSelf()` to the service leaving both lists; whether banks accept it at once |
+| S10 | Time from `disableSelf()` to the service leaving both lists; whether banks accept it at once; whether any bank needs the Just Talk keyboard switched off as well |
 
 ## Open questions for the brief
 

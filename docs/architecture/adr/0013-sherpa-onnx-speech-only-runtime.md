@@ -6,7 +6,7 @@
 
 ## Context
 
-The starter and the proposed default come from different model families, and S5 may change both. One runtime should run them all on an ordinary processor, under a licence we may ship. GPL, AGPL, LGPL and MPL components stay out until D1 is decided (brief §14).
+The starter and the proposed default come from different model families, and S5 may change both. One runtime should run them all on an ordinary processor, under a licence we may ship. GPL, AGPL and LGPL components stay out until D1 is decided; unmodified MPL-2.0 files compiled into a library are allowed (brief §14).
 
 ## Decision
 

@@ -11,7 +11,7 @@ People must see at a glance whether they are being recorded. Android 12 and late
 ## Decision
 
 1. The Bead has one hue: in the default skin, Beacon `#FF5A1F`.
-2. An open microphone is shown three ways: the hue, a clear step up in size, and a running timer.
+2. An open microphone is shown three ways: the hue, a clear step up in size (hands-free, the pill is that step), and a running timer.
 3. Hue and size change when the microphone opens and go back when it closes. The timer, the open cue and the word "Listening" wait for the first audio; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed.
 4. The hue appears nowhere else: not on buttons, links, marketing or the app icon at rest. A truthful picture of a listening Bead may show it.
 5. Every skin has exactly one microphone-open colour, the same in light and dark, used for nothing else in that skin. The validator refuses any other fill closer than ΔE 25 (a starting value) and any skin that loses the listening cue with reduced motion.

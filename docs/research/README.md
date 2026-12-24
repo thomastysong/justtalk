@@ -38,7 +38,7 @@ This folder holds the evidence behind the [design brief](../00-design-brief.md) 
 | 3. Completeness critique | Asked what was missing or contradictory |
 | 4. Five addenda | Reports 11–15 filled those gaps; their corrections went back into 01–10 |
 | 5. Synthesis | The `00-` files |
-| 6. Fairness pass | Removed teardown detail, reproduced prompts, individuals' names and unverified claims about companies. 05, 06 and 07 list their edits |
+| 6. Fairness pass | Wording made neutral; statements about companies attributed and dated; detail from unofficial technical write-ups, reproduced prompts and reviewers' names left out |
 
 ## How far to trust each kind of claim
 
@@ -53,7 +53,7 @@ This folder holds the evidence behind the [design brief](../00-design-brief.md) 
 | Speed, accuracy, memory | Other people's tests on other hardware | Direction only; figures from different tests cannot be compared |
 | How other products look | Text descriptions; no screenshot was viewed | Low |
 
-Reports 08 and 10 say Android's developer site was also opened in the first pass; report 10's log says not. Treat it as extracts.
+Android's developer site was read as search extracts.
 
 ### Confidence legend
 

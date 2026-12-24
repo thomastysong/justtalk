@@ -13,6 +13,13 @@ This folder describes the **full product**: research, product and interface spec
   <img src="design/screens/Health.png" width="200" alt="Health, which says whether Just Talk is working">
 </p>
 
+## For the owner: two minutes
+
+- **What was designed:** a floating control and a voice keyboard for Android, the app around them, and how to build both. [See the screens](ux/screens.md), or download [the Bead model](../prototype/bead-lab/index.html) and open it in a browser.
+- **Why it should be better:** of 268 Wispr Flow features, the design aims to better 116, match 70, replace or partly match 54 and leave out 28. Of 22 groups of complaints, 3 are designed out and 19 reduced. These are design judgements; nothing has been tested on a phone.
+- **Decide now:** the name and application id (D0), who publishes it (D11) and the first markets (D23). [All decisions](00-design-brief.md#17-decisions-for-the-owner).
+- **Do next:** change the application id, then start the five jobs in [the build path](product/preview-to-design.md#6-build-path).
+
 ## Six promises
 
 | | Promise | In practice |
@@ -22,14 +29,14 @@ This folder describes the **full product**: research, product and interface spec
 | 3 | It only changes what you allow | Default clean-up can delete, punctuate and format. It cannot write a word you did not say. The original is always kept. |
 | 4 | It is yours, and you can check | On the phone by default. Every dictation has a Receipt that says what ran and where it went. |
 | 5 | It is there, or it tells you why | When the phone switches it off, you are told the next time you open Just Talk, with the steps to fix it. |
-| 6 | It bends | Modes, per-app rules, gestures, skins, engines and automation, all exportable as files. |
+| 6 | It bends | Modes (saved ways of writing), rules per app, gestures, looks, speech engines and automation, all exportable as files. |
 
 ## Start here
 
 | If you want to… | Read |
 |---|---|
-| Understand the product in one sitting | [Design brief](00-design-brief.md) |
-| Try the Bead | Open [`prototype/bead-lab/index.html`](../prototype/bead-lab/index.html) in a browser |
+| Understand the product in about ten minutes | [Design brief](00-design-brief.md), sections 1, 2 and 17. The rest is reference. |
+| Try the Bead | Download [`prototype/bead-lab/index.html`](../prototype/bead-lab/index.html) and open it in a browser |
 | See every screen | [`design/screens/`](design/screens/), explained in [Screens](ux/screens.md) |
 | Check what it keeps from Wispr Flow, and what it leaves out | [Parity matrix](product/parity-matrix.md), 268 rows compared |
 | Check how it answers each complaint, and where only in part | [Complaint resolution](product/complaint-resolution.md) |
@@ -47,12 +54,12 @@ This folder describes the **full product**: research, product and interface spec
 | `design/` | [Design language](design/design-language.md), [tokens](design/tokens.json), [screen images](design/screens/) and their [sources](design/canvas/) |
 | `architecture/` | How it fits into Android: [overview](architecture/overview.md), [integration](architecture/android-integration.md), [insertion](architecture/insertion-engine.md), [speech](architecture/speech-pipeline.md), [text](architecture/text-pipeline.md), [data and privacy](architecture/data-privacy-security.md), [reliability](architecture/reliability-health.md), [automation](architecture/automation-api.md), [tests](architecture/test-strategy.md), [licences](architecture/licence-register.md), [decisions](architecture/adr/README.md) |
 | `research/` | [Index and method](research/README.md), [feature inventory](research/00-wispr-flow-feature-inventory.md), [complaint ledger](research/00-complaint-ledger.md), [opportunity map](research/00-opportunity-map.md) and the reports behind them |
-| `reviews/` | [Red-team review](reviews/brief-red-team.md) of the first version of the brief |
-| `../prototype/bead-lab/` | One-file interactive prototype of the Bead |
+| `reviews/` | [What the first review of the brief changed](reviews/brief-red-team.md) |
+| `../prototype/bead-lab/` | Interactive model of the Bead, in one file. It loads its fonts from Google Fonts. |
 
 ## How far to trust it
 
-- **Nothing in this design has been tested on a phone.** The preview has been exercised on a virtual Android 15 device only. Platform behaviour comes from documentation, source code and public reports. The risky parts are listed as spikes in the [roadmap](product/roadmap.md) and come first.
+- **Nothing in this design has been tested on a phone.** The preview has been exercised on a virtual Android 15 device only. Platform behaviour comes from documentation, source code and public reports. The risky parts are tried first, in short experiments on real phones (the [roadmap](product/roadmap.md) calls them spikes).
 - **Most facts about other products were read as search extracts**, not on the original page. The research labels its confidence claim by claim.
 - **Prices and performance numbers for Just Talk are targets**, not measurements.
 

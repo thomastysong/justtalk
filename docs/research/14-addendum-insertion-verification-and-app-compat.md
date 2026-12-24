@@ -25,7 +25,7 @@ Those reports assume `AccessibilityInputConnection.commitText` works in essentia
 
 **Which Dictate issues matter.** #132 (an OpenRouter model-list bug, though two insertion commits reference it) and #382 (a keyboard-feature audit) are not insertion bugs. The insertion history in Dictate is #156, #161, #276, #277, #278, #310, #314, #392, #415, #443, #465, #528. HeliBoard #2845 is a feature request with no insertion content. [primary]
 
-**Licences.** Dictate Keyboard is Apache-2.0 and Ramble is MIT, so their code can be studied and reused with attribution. EnviousWispr-Android and Termux are GPLv3: ideas only, no code. Check openWispr's licence before reusing anything. Third-party write-ups about how closed-source apps insert text exist; they are unverified and were not used for the design. Just Talk does not inspect or copy proprietary code.
+**Licences.** Dictate Keyboard is Apache-2.0 and Ramble is MIT, so their code can be studied and reused with attribution. EnviousWispr-Android and Termux are GPLv3: ideas only, no code. Check openWispr's licence before reusing anything. Just Talk does not inspect or copy proprietary code.
 
 ---
 
@@ -166,8 +166,6 @@ Files: [design doc for #141](https://github.com/Envious-Labs-LLC/EnviousWispr-An
 | [#604](https://github.com/Envious-Labs-LLC/EnviousWispr-Android/issues/604) | Samsung Internet page fields expose no web nodes at all (focused node is a plain `FrameLayout`); Chrome, Brave and DuckDuckGo expose the same page's fields. Clipboard only, by decision. (Filed before the #668 session tier existed; whether that tier now covers it is not recorded.) |
 | [#603](https://github.com/Envious-Labs-LLC/EnviousWispr-Android/issues/603) | Gmail compose opened from a `mailto:` link: the window's root was null at start, so no target could be pinned. A late pin was rejected twice in review because nothing ties a late-found node to the field the dictation started in. Clipboard only. |
 | [#622](https://github.com/Envious-Labs-LLC/EnviousWispr-Android/issues/622) (open) | The accessibility switch goes off in the field: 14 of 89 installs (later reading 21 of 99, 43 losses, 36 recovered, half within 4 hours). Samsung 19% vs others 11%, not shown to be significant. Most were orderly stops, cause unknown. While off, text goes to the clipboard. Each re-enable re-triggers Android's full-access warning. |
-
-**Closed-source apps.** Third-party write-ups about how Wispr Flow inserts text exist. They are unverified and were not used for the design; Wispr's own help pages (§3.6) are the source used here for its behaviour.
 
 ### 3.5 Other trackers
 

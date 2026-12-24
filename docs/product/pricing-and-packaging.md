@@ -88,7 +88,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | JT-SRF-06 | Hardware triggers | All, including the experimental ones (JT-PKG-05). | — | Up to three keys or switches M1b; rest M3 |
 | JT-SRF-07 | Share target | *Learn words from this*: any number of times, each up to **20,000 words** (starting value). *Clean up text*: unlimited. *Transcribe audio*: any number of files, each up to **15 minutes**. | Longer audio files. Subtitles export. | Text M2; audio M3 |
 | JT-SRF-08 | Text-selection action "Edit with Just Talk" | Yes (LM). | — | M2 |
-| JT-SRF-09 | System speech recogniser | Yes. | — | M3 |
+| JT-SRF-09 | System speech recogniser | Yes: off until switched on; only engines on this phone serve other apps. | — | M3 |
 | JT-SRF-10 | Live update (Android 16+) | Yes. | — | M3 |
 | JT-SRF-12 | Automation: intents and Tasker plugin | Control grant (§3.6). | Read text and Change settings grants. | M3 |
 
@@ -106,7 +106,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | §7.3 stages 1–4 | Spoken commands and own phrases, dictionary, formatter, snippets | All. | — |
 | §7.3 stage 5 | **Exact** and **Tidy** | Both, with the full Tidy recipe per Mode. | — |
 | §7.3 stage 5 | **Rewrite** (LM) | Yes: on phones that pass the self-test (opt-in beta, English), or with the user's key. Rule chips Shorter, Clearer, Keep my tone, and up to **10** of the user's own. | — |
-| §7.3 stage 5 | **Custom** (LM) | The user's own instructions in plain language, up to 8,000 characters. | Template editor: placeholders, model settings, test bench. |
+| §7.3 stage 5 | **Custom** (LM) | The user's own instructions in plain language, up to 8,000 characters. A switch, "Use the text before the cursor", off by default. | Template editor: placeholders, model settings, test bench. |
 | §7.3 stage 6 | Guard | *Faithful*, *Transform* and *Off* (Off is Advanced, a red switch, marked on the Receipt). | — |
 | JT-TXT-01 to -04 | Level per Mode; original kept; diff; dictation never answers | All. | — |
 | JT-INS-01 to -10 | Insertion ladder, three outcomes, never twice, Undo, "Never touch my clipboard", live typing, warn first, held line breaks | All. | — |
@@ -149,14 +149,14 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | JT-REL-01 to -11 | Health and reliability | All, including Bank mode and the idle budget. | — |
 | JT-ACC, JT-QUIET | Accessibility; quiet by default | All. | — |
 | JT-SUP | Support | The same for everyone, with one published reply target. Pro does not buy faster support. | — |
-| JT-TEAM | Work and teams | Work-profile support. Subscribing to a team pack. Obeying managed configuration; under "Notes off", existing notes can still be exported, and a Mode that sends to Notes ends *Kept*. | Publishing a team pack, as part of authoring packs (§8.7). |
+| JT-TEAM | Work and teams | Work-profile support, with the Just Talk keyboard only. Subscribing to a team pack. Obeying managed configuration; under "Notes off", existing notes can still be exported, and a Mode that sends to Notes ends *Kept*. | Publishing a team pack, as part of authoring packs (§8.7). |
 
 ### 3.6 Customisation and automation (brief §11)
 
 | ID | Area | Free | Pro adds |
 |---|---|---|---|
 | §11 | Presets | All seven. | — |
-| §11 | Bead › Look, Feel, Behaviour, Gestures; per-surface settings | Everything, across the full published ranges: size 28–96 dp, idle opacity 20–100%, hide 1 minute–24 hours or until turned back on, hold threshold 150–1,000 ms, auto-finish 1–10 s. | — |
+| §11 | Bead › Look, Feel, Behaviour, Gestures; per-surface settings | Everything, across the full published ranges: size 28–96 dp, idle opacity 20–100%, hide length 1 minute–24 hours, hold threshold 150–1,000 ms, auto-finish 1–10 s. | — |
 | JT-STU-11, -10 | Settings search, reset, "changed from default"; restore points | Yes, with "Undo last change" and the last 10 states. | — |
 | JT-STU-04 | Bindings | The whole table: every trigger, every action, global or per App Rule. | — |
 | JT-STU-01 | Skins | Beacon, Tally Light, Blend. Importing a skin file (the validator applies). | Skin editor. |
@@ -212,7 +212,7 @@ Two things for the owner.
 
 | Brief wording (§15) | Features | ID |
 |---|---|---|
-| Hands-free start and stop | Start: the Bead through TalkBack, Switch Access or Voice Access ("tap Just Talk"), or one key or switch on an external keyboard. Finish: "stop listening" where an engine on the phone gives live text for the language, auto-finish after a pause, or the same key. Voice start when it ships | JT-ACC, JT-SRF-06, §7.3 stage 1, JT-CAP-05, D15 |
+| Hands-free start and stop | Start: the Bead through TalkBack, Switch Access or Voice Access ("tap Just Talk"), or one key or switch on an external keyboard. Finish: "finish dictation" where an engine on the phone gives live text for the language, auto-finish after a pause, or the same key. Voice start when it ships | JT-ACC, JT-SRF-06, §7.3 stage 1, JT-CAP-05, D15 |
 | Hardware and switch triggers | Up to three external-keyboard keys or switches: start and finish, Cancel, Undo (M1b); wired headset button, volume-key hold, Bluetooth headset button, mouse and stylus buttons (M3); every accessibility action on the Bead | JT-SRF-06, JT-ACC |
 | The automation that assistive technology needs | The Control grant; the whole bindings table | JT-AUTO, JT-STU-04 |
 | Also free, and relevant | The Accessible set-up (M1b); High-visibility and Left-handed presets (M2); no session cap; Edit by voice; the reset that needs no Bead | §10.3, §11, JT-CAP-04, JT-EDIT |
@@ -223,7 +223,7 @@ Android's accessibility shortcut turns Just Talk on and off and is not a way to 
 
 | Aspect | Specification |
 |---|---|
-| Where | On the Pro page, in the first screenful, with the same visual weight as Buy. On every Pro sheet (§5), as a text button under Buy. Settings search finds it for "accessibility", "disability", "voice input", "rely" and "free". |
+| Where | On the Pro page, in the first screenful, with the same visual weight as Buy. On the Pro sheet (§5), as a text button under Buy. Settings search finds it for "accessibility", "disability", "voice input", "rely" and "free". |
 | Control | One tap on, one tap off. No dialog asks for a reason, a document or a contact. After switching on, one line confirms: "Pro is unlocked on this phone." |
 | Strings | `pro.rely.switch` and `pro.rely.detail` in [`../ux/copy.md`](../ux/copy.md) §4.22. |
 | Effect | Every Pro entry unlocks at once, with no network. |
@@ -240,8 +240,8 @@ A Pro price, a Buy button or an invitation to get Pro may appear on these surfac
 | ID | Surface | Behaviour |
 |---|---|---|
 | JT-PKG-20 | **Pro label** | `pro.tag` beside each Pro item (TalkBack: "Pro feature"). Pro items are never hidden. When Pro is unlocked the label stays, in a neutral style. |
-| JT-PKG-21 | **Pro sheet** | Opens only when the user tries to keep something made in a sample (JT-PKG-24): `pro.locked`, one sentence on what it does, price, Buy, "I rely on voice input", Not now, a link to the Pro page. No reminder after Not now. |
-| JT-PKG-22 | **Pro page** | The top of Settings › **Pro and about**, two taps from Home (brief §5.1). In order: what stays free, with a link to the full table; the Pro list for the installed build, from the tier map; "One purchase. No subscription." with price and Buy; the "I rely on voice input" switch; Restore purchase; refund terms; purchase state; any notice under JT-PKG-14. How long a purchase covers updates is not printed until D2 is decided. Licences follow below, then the official links, package id and signing fingerprint (brief §10.5). |
+| JT-PKG-21 | **Pro sheet** | Opens only when the user tries to keep something made in a sample (JT-PKG-24): `pro.locked`, one sentence on what it does, price, Buy, "I rely on voice input", Not now, a link to the Pro page. No reminder after Not now. It opens for nothing else: every other route to Pro leads to the Pro page. |
+| JT-PKG-22 | **Pro page** | The top of Settings › **Pro and about**, two taps from Home (brief §5.1). In order: what stays free, with a link to the full table; the Pro list for the installed build, from the tier map; "One purchase. No subscription." with price and Buy; the "I rely on voice input" switch; Restore purchase; refund terms; purchase state; any notice under JT-PKG-14. How long a purchase covers updates is not printed until D2 is decided. Licences and the privacy policy follow below, then the official links, package id and signing fingerprint (brief §10.5). |
 | — | Store listing | What is free, what Pro adds, the price. Each claim needs a passing test behind it and states its limit in the same sentence (brief §14). |
 
 The Pro list is collapsed and expands on tap, so that Buy and the switch fit in the first screenful.
@@ -297,7 +297,7 @@ The failure to avoid: Wispr Flow's help pages say an upgrade can take several mi
 
 ### 6.4 Restoring (JT-PKG-35)
 
-On a new phone or after a reinstall, opening the Pro page asks Google Play what the signed-in Google account owns and unlocks Pro with no further action. *To prove: B2.* Until then Pro tools open on their samples, and the Pro sheet links to the Pro page. **Restore purchase** asks again and answers with one of three messages (words in `ux/copy.md` §4.22):
+On a new phone or after a reinstall, opening the Pro page asks Google Play what the signed-in Google account owns and unlocks Pro with no further action. *To prove: B2.* Until then Pro tools open on their samples. **Restore purchase** asks again and answers with one of three messages (words in `ux/copy.md` §4.22):
 
 - `pro.restore.found`: the purchase was found and Pro is unlocked.
 - `pro.restore.none`: Google Play found no Pro purchase for the account it is signed in to, and how to try another account.
@@ -354,7 +354,7 @@ These are the questions for the billing pre-flight in the Spikes. The M1a billin
 | B10 | Can used credit purchases be listed again on a new phone? | §8.6 |
 | B11 | What the Play Console, and a server-side token check, tell the publisher about a buyer | JT-PRIV-11, §8.6 |
 | B12 | Regional prices: can each country's price be set by hand; tax-inclusive display; minimum and maximum prices | H2, H5 |
-| B13 | Promo-code quota per period and product type (the red-team review says 500 per quarter; no source in the research). Test purchases for named testers | §7 |
+| B13 | Promo-code quota per period and product type (no source found in the research). Test purchases for named testers | §7 |
 | B14 | Payments policy: a self-declared free unlock (JT-PKG-06); prepaid balances | D12, §8.6 |
 | B15 | Can a recurring product sit beside a one-time product in one app with no account? | PD14 |
 | B16 | Family sharing of one-time purchases | §6.7 |
@@ -389,7 +389,7 @@ Replace any input and the conclusions move.
 | H4 | Average revenue per sale ÷ US price (`mix`) | 1.00 and 0.75 | Placeholder. Follows from H2 and where buyers are. |
 | H5 | Taxes and currency loss (`tax`) | 0 | Not modelled (B12), so every example overstates net revenue. |
 | H6 | Refund rate (`refund`) | 0 and 5% | Placeholder. |
-| H7 | Share of would-be buyers who use the switch instead (`leak`) | 0 · 25% · 50% | Cannot be measured (§4.2). Placeholder. |
+| H7 | Share of would-be buyers who use the switch instead (`switch_share`) | 0 · 25% · 50% | Cannot be measured (§4.2). Placeholder. |
 | H8 | Share of new installs that would buy Pro if the switch did not exist (`conv`) | 1% · 3% · 5% | Placeholders with no basis in the research. Expect the low end (§8.4). |
 | H9 | Yearly cost to cover (`C`) | $50,000 · $150,000 · $400,000 | Scale markers, not estimates (§8.5). |
 | H10 | Model download per new install | 220–670 MB for the first better model | Research 09 §6.5 candidates: 224–416 MB (English, 4–6 GB phones) or about 670 MB (multilingual, 6 GB or more). A 78 MB starter ships in the app. An on-device Rewrite model would add about 330–2,590 MB (research 15 §3.3); none is chosen. |
@@ -408,7 +408,7 @@ Replace any input and the conclusions move.
 ```
 net_sale        = P_us × mix × (1 − fee) × (1 − refund) × (1 − tax)
 buyers_per_year = C ÷ net_sale
-installs_needed = buyers_per_year ÷ (conv × (1 − leak))
+installs_needed = buyers_per_year ÷ (conv × (1 − switch_share))
 delivery_cost   = new_installs × MB_per_install ÷ 1,000 × egress      (zero for what Google Play delivers)
 ```
 
@@ -428,7 +428,7 @@ Buyers needed each year to cover a yearly cost:
 | $150,000 | 18,750 | 12,500 | 9,375 | 7,500 |
 | $400,000 | 50,000 | 33,334 | 25,000 | 20,000 |
 
-Worked example, all placeholders: `C` = $150,000 and $12 net needs 12,500 buyers a year. At `conv` 3% and `leak` 25% that is about 556,000 new installs, every year; at `conv` 1%, about 1.7 million.
+Worked example, all placeholders: `C` = $150,000 and $12 net needs 12,500 buyers a year. At `conv` 3% and `switch_share` 25% that is about 556,000 new installs, every year; at `conv` 1%, about 1.7 million.
 
 ### 8.4 What a one-time purchase can and cannot fund
 
@@ -454,7 +454,7 @@ No line has been costed.
 | Line | Driver | Created by | Known from research |
 |---|---|---|---|
 | **Model hosting and delivery** | New installs × download size, plus model updates | JT-ENG-03, JT-ONB-01 | Sizes: H10. Free users cost the same as buyers. In the main edition, model files come from Google Play's asset delivery, with a hash-pinned public mirror as second source. The pre-flight checks Play's size limits; one open-source app ships a 486 MB model as a Play asset pack (research 06 §B.4, read at source). |
-| **Support** | Active users; the reply target (proposed: a person within three working days, D11) sets a staffing floor | JT-SUP | Unanswered support and billing disputes dominate Wispr's Trustpilot reviews (research 03 §2.7; small, self-selected sample). |
+| **Support** | Active users; the reply target (proposed: a person within three working days, D11) sets a staffing floor | JT-SUP | Slow or missing replies and billing trouble are what Trustpilot reviewers of Wispr Flow report most (small, self-selected sample, newest seen March 2026; research 03 §2.7). |
 | **Maintenance per release** | Releases per year × (compatibility pack, changelogs, published tables); feature releases per year × scorecard | §2.1, JT-INS-04, JT-ENG-05, JT-LANG-02, §14 | — |
 | **Maintenance per Android version and phone maker** | Yearly platform release; maker updates | JT-REL-08, §16 Spikes | Maker background-killing: research 08 §7.2. |
 | **Store and policy** | Accessibility and microphone-service declarations, developer verification | D3, D11 | Research 08 §6.1–§6.3 (excerpts). Verification: four countries from September 2026, globally in 2027. Fees not established. |
@@ -580,16 +580,10 @@ Re-read every figure here on the vendor's live page before it appears in a publi
 | PD1 | What the business must be | D18 | Public good · break-even · self-funding | Decide first (§8.8). | Before M2 scope is frozen (PD16) |
 | PD2 | Pro price, and whether it steps up | D2 | $14.99 · $19.99 · $24.99; flat, or one pre-announced step | As §8.2: $14.99, then one published step | Before the public listing (roadmap) |
 | PD3 | Regional bands | D2 | Automatic conversion · hand-set bands | Hand-set, published, by one external measure | Before Pro goes on sale |
-| PD4 | Trial | §15 | — | **Closed.** Pro tools open on a sample; there is no timed trial (JT-PKG-24). | — |
 | PD5 | Hosted relay | D4 | Stay server-free · build the relay | Decide on quality; price it to cover itself (§8.6) | After the Tidy spike; built no earlier than the M2 scorecard |
-| PD6 | Charge for team packs | §10.6, §15 | — | **Closed.** Publishing is part of pack authoring in Pro, with no recurring charge (§8.7). | — |
-| PD7 | Free length for a shared audio file | §15 | — | **Closed.** The brief sets 15 minutes. It can only go up. | — |
-| PD8 | Pro in the offline edition | D9 | — | **Closed.** The edition is free. B7 decides only whether the Pro tools can be sold in it (§6.7). | — |
 | PD9 | "I rely on voice input" as specified in §4.2 | D12 | Confirm · drop the switch and keep §4.1 free | Confirm, pending B14 | Before the first M3 test build |
 | PD10 | Beta | — | Locked as in production · labelled unlock | Locked (JT-PKG-43) | Before the first M3 test build |
 | PD11 | Just Talk's own refund promise | §10.5 | Play's terms only · 30 days on request | 30 days, if B6 allows | Before Pro goes on sale |
-| PD12 | Who hosts model files, and who pays | JT-ENG-03, JT-PRIV-11 | — | **Closed.** Google Play, with a public mirror as second source (§8.5). | — |
-| PD13 | What a 2.0 means | §15 | — | **Closed.** JT-PKG-12 is the rule. | — |
 | PD14 | Supporter contribution: voluntary, through Google Play, unlocks nothing | — | None · one-off or recurring | Yes under public good or break-even | After M2 |
 | PD15 | Pro in builds from source | D1 | — | Accept that self-built copies have Pro unlocked | With D1 |
 | PD16 | Whether the public launch must earn | D18, §16 | As planned: on sale in M3, with the first Pro tool · bring the template editor and scheduled backup into M2 | As planned, unless D18 needs income at launch. One tool sold as "Pro" invites refunds, so the first price must fit what is there (§8.2). | Before M2 scope is frozen |

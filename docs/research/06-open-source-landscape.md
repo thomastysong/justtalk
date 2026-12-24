@@ -763,14 +763,6 @@ These lines supersede the first- and second-pass log rows and body text they nam
 | C2 | Specific bugs item 1; complaint table; log row 3 | Dictate #132 removed from the insertion bugs (it is an OpenRouter model-list bug); the real issue list given | 14 |
 | C3 | Cleanup latency gap; design implication 6; open question 4 | "No phone latency figures" → figures exist. On-device model tier → opt-in beta, English only, after a self-test | 15 |
 
-### Edits for publication (2026-12-24)
-
-| # | What changed |
-|---|---|
-| P1 | A.3: every reproduced prompt replaced by a description with a link; log row 16 reworded |
-| P2 | Long README quotations (Whispering, FluidVoice, WhisperIME) paraphrased |
-| P3 | Framing: Part A title, scope and purpose lines reworded; notes about how the research was run removed |
-
 ### Source credibility
 
 - **Strong (read directly at HEAD on 2026-12-23):** source files, manifests, licence files and READMEs of Dictate Keyboard, Ramble, FluentFlow, SyntaxAdi/OpenWispr, Offline Voice Input, FUTO Voice Input, Handy, OpenWhispr, FreeFlow, Amical, VoiceInk, Tambourine, Whispering, Voquill, FluidVoice, sherpa-onnx, transcribe.cpp, whisper.cpp, Moonshine, soniqo, llama.cpp, LiteRT-LM, ONNX Runtime docs, TEN VAD, Silero VAD, Smart Turn, and the AOSP mirror for platform APIs. HEAD moves; none of these links is pinned to a commit.

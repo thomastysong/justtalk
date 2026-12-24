@@ -70,7 +70,7 @@ flowchart LR
 3. **First audio frame.** The open cue (a haptic, and an earcon where sounds are on), the timer and the word "Listening" come now, never before. In a hold the timer joins when the hold is confirmed.
 4. **Engines catch up** from sample 0 whenever they are ready.
 
-The keyboard, the app and other triggers skip step 1. On the Working Bead a tap cancels, so a hold there (M2) counts as a press only when it is confirmed at the hold threshold; the microphone opens then, not at 100 ms. What happens when Android refuses the start (JT-CAP-08) is in android-integration §6.3.
+The keyboard, the app and other triggers skip step 1. On the Working Bead a tap opens no microphone: it shows "Still writing the last one" (brief §6.2). So a hold there (M2) counts as a press only when it is confirmed at the hold threshold; the microphone opens then, not at 100 ms. What happens when Android refuses the start (JT-CAP-08) is in android-integration §6.3.
 
 The open cue, sound or haptic, may be heard in the recording (spike S3), so its sample range is journaled and never counts as speech; the audio under it is kept, because the user may already be talking. People also let go early: S5 tests 0, 100 and 200 ms of extra recording after release. The default is 0, because the hue must match the recorder.
 
@@ -83,7 +83,7 @@ A frame counts as speech if **either** detector says so: Silero VAD (MIT, about 
 | Discard audio | **Never.** Every sample from first frame to release reaches the recogniser | The journal keeps everything. Stretches over 2 s † where neither detector hears speech skip the recogniser; if the take comes back empty they are decoded after all |
 | Trim the ends | No | Yes, leaving 500 ms † before and 300 ms † after |
 | Cut segments (§4.4) | Yes; every sample belongs to a segment | Yes |
-| Timers: 8 s without speech, 30 s of silence, auto-finish | None | Yes |
+| Timers: 8 s without a sound, 120 s † without speech, auto-finish (below) | None | Yes |
 | Short hold (under about 600 ms), released on the Bead, with no speech becomes a tap | Yes | — |
 | Neither detector heard speech, yet the engine returned text (Whisper invents phrases on silence) | Text that is only a lone mark or a phrase on the bundled phantom list ("you", "Thank you for watching") counts as an empty result. **Any other text is used**, because it may be a whisper; the Receipt notes it | Same |
 
@@ -95,7 +95,9 @@ A frame counts as speech if **either** detector says so: Silero VAD (MIT, about 
 | No words | Either detector heard something, but the result is empty | One line says "No words found · Try again". *Try again* does not repeat the same pass: it skips no quiet part, uses the next engine in the chain if there is one, and lets the user pick another of their languages |
 | Nobody spoke | The user finished the session, there was a signal, neither detector heard speech, and the result is empty | The session ends silently, with a quiet row in History. With a screen reader running it says "Stopped. Nothing was heard." |
 
-The last two have no outcome, count in no figure, are `no_words` for automation, and keep their audio (§3). A hands-free session that ends through "Still there?" is *Cancelled · Recover* instead.
+The last two have no outcome, count in no figure, are `no_words` for automation, and keep their audio (§3). A hands-free session that "Still there?" cancels is *Cancelled · Recover* instead.
+
+**"Still there?"** (JT-BEAD-02). *Doubtful* sound is loud enough for the energy detector, but Silero does not call it speech. For the 8 s limit it counts as speech, so the countdown cancels only a hands-free session in which neither detector has heard anything. The 120 s † limit (`capture.long_silence_pause_s`, can be off) runs from the last speech Silero heard, or from the start if it heard none. The same countdown shows, then the session pauses. So a session with only doubtful sound is paused, never cancelled. What is said after the pause is not recorded, and the pill says so.
 
 **Auto-finish** is off by default; when on, 1–10 s, default 2 s, counted from the last speech either detector heard. A turn-end model (Smart Turn v3.2: BSD-2-Clause, 8 MB, 23 languages **[source]**) may later lengthen the wait after an unfinished sentence, never shorten it.
 
@@ -106,7 +108,7 @@ The phone microphone is used even when a headset is connected. Each other input 
 | Input | Route | Expect |
 |---|---|---|
 | Phone, wired, USB | `setPreferredDevice()` | No added delay expected; not checked at source **[spike S3]** |
-| Classic Bluetooth | Android 13+: `setCommunicationDevice()`; on error clear and retry once. Older: `startBluetoothSco()` | Lower audio quality **[vendor]**; about 1 s to open, an estimate (research 08 §4.4) |
+| Classic Bluetooth | Android 12+: `setCommunicationDevice()`; on error clear and retry once. Android 10 and 11: `startBluetoothSco()`, which fails silently without `MODIFY_AUDIO_SETTINGS` **[source]**. That permission is granted at install and never asked for (android-integration §9) | Lower audio quality **[vendor]**; about 1 s to open, an estimate (research 08 §4.4) |
 | LE Audio | `setPreferredDevice()` on a `TYPE_BLE_HEADSET` input | Better quality **[vendor]** |
 | Hearing aid | In the picker when Android lists it as an input; opened by the route for the type Android reports | Which phones list one is not established |
 
@@ -115,9 +117,9 @@ The Bead says "Starting…" until the headset delivers a frame. After 3 s † (S
 ### 2.5 Other sound (JT-CAP-10)
 
 - **Other audio.** Default **pause**: music from the phone's speaker would be recorded, and background voices broke every recogniser in the one dictation study (research 09 §3.2). *Pause* and *lower* are transient audio-focus requests made once the service is in the foreground and released when the recorder stops, not when text lands.
-- **Interruptions.** An incoming call, the screen turning off, a password box taking focus or another display being connected pauses the session, with the microphone closed. If the user says that the display is their own, the dictation carries on. A pause left alone for ten minutes is filed in History as *Kept*, never inserted (JT-BEAD-02). During a call no dictation can start: the Bead says "You are in a call".
-- **The screen.** *Keep the screen on while listening* is a setting, off by default.
-- **Screen reader.** Default *wait for it*: the recorder starts when its speech stops, or after 1.5 s †, so T6 is reported separately with a screen reader running. How to detect the end of its speech is not established (S8). *Cancel its echo* stays hidden until proven: the echo-cancelling audio source is privacy-sensitive and falls outside the policy branch in §2.1.
+- **Interruptions.** An incoming call, the screen turning off, a password box taking focus, another display being connected, or an app where a shipped privacy rule or Presenting hides the Bead coming to the front pauses the session, with the microphone closed. If the user says that the display is their own, the dictation carries on. A pause left alone for ten minutes is filed in History as *Kept*, never inserted (JT-BEAD-02). During a call no dictation can start: the Bead says "You are in a call".
+- **The screen** stays on while the user dictates hands-free, because a pause follows when it turns off. The setting (`capture.keep_screen_on`) can be switched off.
+- **Screen reader.** Default *wait for it*: the recorder starts when its speech stops, or after 1.5 s †, so T6 is reported separately with a screen reader running. Android tells an app which kinds of audio are playing **[source]**, and Google's TalkBack speaks with the accessibility usage **[source]**, so the recorder waits until none of that kind is active. S8 confirms this with other screen readers; if it fails, the wait is a fixed delay. On the phone's speaker, moving the screen reader's focus to a control of the pill pauses the session, because the control's name would be recorded. *Cancel its echo* stays hidden until proven: the echo-cancelling audio source is privacy-sensitive and falls outside the policy branch in §2.1.
 
 ### 2.6 Optional aids (JT-CAP-07)
 
@@ -189,6 +191,7 @@ A **transcript**, before any text stage, is *the original* (JT-TXT-02). It is a 
 - **Open risk for the starter.** sherpa-onnx loads Moonshine v2 **[source]**, but whether it runs the streaming models as streams is not established. If it does not, Moonshine's own library (MIT) ships too, or transcribe.cpp, which documents streaming for the English ones (research 06 §C.2).
 - That library also holds Moonshine's key terms; sherpa-onnx documents hot words for transducer models only **[source]**. S7 decides whether they alone are worth a second runtime.
 - transcribe.cpp (MIT) is the fallback if sherpa-onnx fails S5. One Android app ships it with a 486 MB, 4-bit fine-tune of Parakeet v3 **[source]** (research 06 §B.2).
+- **16 KB memory pages.** Google Play requires native libraries to support them **[vendor]**. An engine whose library fails the build check ([`test-strategy.md`](test-strategy.md) §3.9) is no candidate until it is rebuilt.
 - Neural processors come later: Qualcomm builds are one binary per chip with a fixed window, and no MediaTek build was found (research 09 §2.4). Native code is never downloaded, only weights.
 
 ### 4.3 Models
@@ -241,15 +244,15 @@ Step 2 needs word times. An engine without them cuts only at pauses and cannot p
 
 Streaming engines need no segments; they are finalised at long pauses and at release.
 
-**Live text** is always local, so a language that no engine on the phone covers has none (§5). A phone under strain sheds it (§9.2). The final engine's words replace it segment by segment, and settled text does not change again. "Stop listening", like every spoken command that ends or cancels, is matched on live text, shown or not. So on the Bead it works from M1b, before Live text is shown there in M2. Where there is none, Done, a key or auto-finish ends the dictation.
+**Live text** is always local, so a language that no engine on the phone covers has none (§5). A phone under strain sheds it (§9.2). The final engine's words replace it segment by segment, and settled text does not change again. "Finish dictation", like every spoken command that ends or cancels, is matched on live text, shown or not. So on the Bead it works from M1b, before Live text is shown there in M2. Where there is none, Done, a key or auto-finish ends the dictation.
 
-**Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3) use this same path.
+**Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3, engines on this phone only) use this same path.
 
 **A second dictation** (M2). A hold, or *Start the next one*, while the last take is still Working starts a new session (§2.2); at most one waits (brief §6.2). Its audio goes to its own journal file, and the engine finishes the first take before it starts on the second, so results come out in order.
 
 ### 4.5 Cold start
 
-When a text box gains focus, the starter model loads, and the default model with it in apps where the user dictated recently. Elsewhere the default model loads at the press (JT-CAP-01). T12 decides whether this holds; S15 measures it and sets what counts as recent. Models unload 5 minutes † after last use. If the default model is still loading 2 s † after release, the starter's text is used where it covers the language, and the caption under Undo and the Receipt say so. If memory does not allow both (S5), or the language is not covered, Working continues until the default model finishes.
+When a text box gains focus, the starter model loads, and the default model with it in apps where the user dictated recently. Elsewhere the default model loads at the press (JT-CAP-01). T12 decides whether this holds; S15 measures it and sets what counts as recent. Models unload 5 minutes † after last use. If the default model is still loading 2 s † after release (`engines.default_model_wait_s`), the starter's text is used where it covers the language, and the caption under Undo and the Receipt say so. The kept audio can be run again with the default model: in More, from M2. If memory does not allow both (S5), or the language is not covered, Working continues until the default model finishes.
 
 ### 4.6 Vocabulary biasing
 
@@ -273,7 +276,7 @@ So the default model has no proven biasing. Every engine still gets replacements
 | **A. Send a clip** | One HTTPS upload, OpenAI-compatible | Groq, OpenAI `gpt-transcribe`, any address including the user's own server | Built first: one client covers many providers |
 | **B. Stream** | One provider-specific socket per session | Soniox, ElevenLabs, OpenAI `gpt-live-transcribe`; then Deepgram | One adapter each |
 
-Prices, limits and retention terms were seen only as search extracts (research 09 §3.1); each is read on the provider's page before the engine's own page states it (JT-ENG-06). Plain http is refused except for a server on the user's local network, with a warning. Model names are settings, not constants: OpenAI shuts down three transcription models on 26 February 2027.
+Prices, limits and retention terms were seen only as search extracts (research 09 §3.1); each is read on the provider's page before the engine's own page states it (JT-ENG-06). Plain http is refused except for a server on the user's local network, with a warning. Once the app targets Android 17, such a server also needs Android's local-network permission, asked for when its address is saved (android-integration §9). Model names are settings, not constants: OpenAI shuts down three transcription models on 26 February 2027.
 
 - **Setting up a key** ends with a test clip sent to the provider; a failure names who is responsible: the key, the provider or the network.
 - **Connection.** Streaming sessions took a median 0.66–1.4 s to open in one study, so audio is buffered and sent as a burst; whether each provider accepts one is to test. Only the first remote step opens early, because one provider is reported to bill open time.
@@ -302,7 +305,7 @@ flowchart TD
   N -- yes --> W
   N -- no --> O
   O -- text --> U2["Use it, say so, list it on the Receipt"]
-  O -- "none, or below the bar and not allowed" --> B["Problem: audio safe, Retry"]
+  O -- "none, or below the bar and not allowed" --> B["Problem: audio safe, Try again"]
 ```
 
 | Failure | Limit | Next |
@@ -317,16 +320,16 @@ flowchart TD
 - The phone's **final** engine decodes alongside a remote one, so the fallback is ready at release and disagreement can be measured (§8). In battery saver, or when the phone is hot, §9.2 sheds that work; the fallback then decodes from the journal.
 - **For the Receipt** the chain runner hands over each step with its engine, version and destination, why a step was passed over, the terms sent as bias, and whether trimming, speed-up or the starter was used.
 - After 2 s of Working on a remote engine the Bead offers "Use the on-device result now": the phone's own text at Tidy, whatever the Mode. Once a transcript is used, open speech requests are cancelled and a late transcript is ignored.
-- **Languages no on-device engine covers well** (§6.2). The guaranteed fallback is the kept audio with *Retry*. A below-bar model runs only if the user allows it for that language, and its text is marked; until then there is no live text in that language either. The Mode chip and the languages table say "needs a connection" before the user speaks.
+- **Languages no on-device engine covers well** (§6.2). The guaranteed fallback is the kept audio with *Try again*. A below-bar model runs only if the user allows it for that language, and its text is marked; until then there is no live text in that language either. The Mode chip and the languages table say "needs a connection" before the user speaks.
 
 ## 6. Languages (JT-LANG)
 
 ### 6.1 Choosing the language
 
-1. **One active language:** no detection. Force it where the engine allows.
+1. **One active language:** no detection. Force it where the engine allows; elsewhere item 4 applies here too.
 2. **Two or three inside one engine that detects for itself** (Parakeet): that engine decides per segment.
 3. **Two or three needing different engines:** identify the language on the first 3 s † of speech, or at release if sooner, choosing only among the active ones, while audio is buffered. If the best two are within 0.2 † in probability, use the language last used in this app. The only identifier the research shows taking a candidate list is Whisper's, in sherpa-onnx **[source]**; it is one more download, and its size, speed and accuracy on 3 s of speech are for S5.
-4. **Check the result.** Outside Translate, the result is in the language spoken. An identifier for text, not chosen yet, checks what the engine wrote. Outside the active set: re-run with the likeliest active language forced where the engine allows; otherwise mark the take doubtful. This matters most for Parakeet, which can drift into English on accented speech (research 06 §C.2). The check cannot see a mix-up between two active languages, so §10 measures how often each pair is mixed up.
+4. **Check the result.** Outside Translate, the result is in the language spoken. An identifier for text, not chosen yet, checks what the engine wrote. A result in a language outside the active set is run again in the likeliest active language, on an engine that can be told the language. Where none can, it goes in marked doubtful, and More offers another language. This matters most for Parakeet, which picks the language itself and can drift into English on accented speech (research 06 §C.2). The check cannot see a mix-up between two active languages. §10 measures both: how often a result leaves the active set, and how often each pair is mixed up.
 5. The Mode chip shows the language used. *Try another Mode* re-runs the take in another one (JT-MODE-03).
 
 Detection is never open-ended: in one project it turned accented English into Ukrainian (research 09 §5.5).
@@ -432,11 +435,13 @@ For a remote engine, replace the decode row with the provider's wait (§4.7).
 | Resource | Budget | Basis |
 |---|---|---|
 | No field focused, idle time passed | No engine process, foreground service or recorder | JT-CAP-01, T12 |
-| Engine process peak | Low 750 MB † · Mid 1,300 MB † · High 1,800 MB † | §4.3 peaks. Parakeet and Tiny together need about 1,200–1,600 MB, so Mid may not hold both |
+| Engine process peak | Low 750 MB † · Mid 1,300 MB † · High 1,800 MB † | §4.3 peaks, without Android 17's limit (below). Parakeet and Tiny together need about 1,200–1,600 MB, so Mid may not hold both |
 | Battery per ten minutes of dictation; battery cost of loading at focus | Not established; S5 sets and publishes the first, S15 the second | — |
 | Heat, ten minutes of continuous speech | Up to 3 °C rise † | Published six-minute runs rose 1.5–3.5 °C **[one bench]** |
 
-Different runtime settings and weight files cut Parakeet's memory after loading by about 90% on a Mac (sherpa-onnx issue 4557), but peak use stayed near 995 MB and no Android result was found. S5 tries it. Android 17's memory limiter can kill the engine process **[vendor]**; §3 recovers from it.
+Different runtime settings and weight files cut Parakeet's memory after loading by about 90% on a Mac (sherpa-onnx issue 4557), but peak use stayed near 995 MB and no Android result was found. S5 tries it.
+
+**Android 17's memory limiter** can kill the engine process; §3 recovers from it. Two accounts differ on how it counts: the source of an Android 17-based tree sets a limit for each process **[source]**, and Google's guide speaks of one limit for all processes of the app together **[vendor]**. Both give the tighter limit, the one for an app that is not visible, to a dictation over another app. The design aims at the stricter reading: app and engine together under that limit. S5 checks the budgets above against the limits it reads on the phones.
 
 **When the phone is hot, short of memory or in battery saver**, work is shed in this order: re-decoding for live text; the side-by-side final engine (§5); live text itself; then decoding waits until release. Recording and journaling are never shed. S5 picks the temperature levels for "hot" (shed work) and "very hot" (unload when idle); how Android reports them was not researched.
 
@@ -453,16 +458,16 @@ Different runtime settings and weight files cut Parakeet's memory after loading 
 | Speech starting at the cue; speech ending at release | Clipped first and last words |
 | Silence, room noise, the open cue alone, screen-reader speech | Must produce no text |
 | Music, with and without singing | Reported, not a gate: a detector that keeps whispers may also pass singing |
-| Twenty-minute readings; far-field recordings over 20 s | T3 and T5; the export defect in §4.3 |
+| Twenty-minute readings with a 60 s pause in them; far-field recordings over 20 s | T3 and T5; the export defect in §4.3 |
 
 Clean-up clips (T10) belong to the text pipeline.
 
 | Metric | Definition |
 |---|---|
-| Word errors | Against the verbatim reference, ignoring case and punctuation, numbers normalised. Character errors for languages written without spaces |
+| Word errors | Against the verbatim reference, ignoring case and punctuation, numbers normalised. Character errors for languages written without spaces. Scored apart: short takes answered by the starter while the default model loads (§4.5), with the share of dictations that took this path |
 | Edits per 100 words | Word edits from default clean-up output to the text "as the speaker would want it written" |
 | Names, numbers | Share written exactly right |
-| Mix-up rate | For each pair, with both languages active: share of one-language takes written in the other language. Published in the languages table |
+| Mix-up rate | For each pair, with both languages active: share of one-language takes written in the other language. Published in the languages table. Reported beside it: the share of results in a language outside the active set, with one active language as well |
 | Invented words | Count on the no-text group, where the bar is zero, and on the music clips, where it is only reported |
 | Release-to-text | p50 and p95 with the model loaded (T4). Reported apart: the first dictation in an app the user rarely uses |
 | Peak memory, battery, heat | Engine process peak; per ten minutes |
@@ -495,11 +500,12 @@ Setting ids, ranges and defaults (`capture.*`, `engines.*`) are in the registry 
 | JT-CAP-03/S3 | Until the user taps, recovery opens no network connection, even for a Mode with a remote recogniser or language model |
 | JT-CAP-05/S1 | In hold to talk, samples received by the engine equal samples recorded, by count and hash, before padding |
 | JT-CAP-05/S2 | On the whispered clips, recognised text is dropped only if it is on the phantom list |
+| JT-CAP-05/S3 | Hands-free, no session of whispered or atypical clips is cancelled while the speaker is talking |
 | JT-ENG-02/S1 | With the network cut before the press, mid-speech and at release, the on-device text is used and a late remote answer changes nothing |
 | JT-ENG-03/S1 | A file with one wrong byte is never loaded; a download interrupted ten † times completes to the right hash |
 | JT-ENG-04/S1 | One forced engine loss completes normally; two in one session end in *Problem* with the audio playable |
 | JT-ENG-08/S1 | A 20-minute take without network, from a chain that starts remote, completes on the phone |
-| JT-LANG-01/S1 | On clips in the active languages, a result in any other language is re-run or marked doubtful. Every pair offered has a published mix-up rate |
+| JT-LANG-01/S1 | On clips in the active languages, one or several, a result in any other language is run again on an engine that can be told the language or, where none can, marked doubtful; the share of such results is reported. Every pair offered has a published mix-up rate |
 | JT-FIX-01/S1 | Marking meets both limits in §8 on the held-out clips, or is off for that class |
 | JT-FIX-02/S1 | On 200 † hand-timed words, the slice contains the whole word at least 95% † of the time |
 
@@ -508,9 +514,9 @@ Setting ids, ranges and defaults (`capture.*`, `engines.*`) are in the registry 
 | Spike | Question |
 |---|---|
 | S1 | Whether Google Play's asset delivery takes files of the sizes in §4.3 |
-| S5 | Size, memory and accuracy of a post-defect Parakeet export · segmented against whole-take accuracy · word times and confidence per model · Moonshine streaming inside sherpa-onnx · whether the detector rule keeps whispers with Silero v6.3 · how often music, sung or not, gives text, and whether anything stops that without losing whispers · stopping a decode at release · decode interval and Mid limit (§4.4) · Tiny and Parakeet running at once on High phones · language identification on 3 s of speech · cost of a journal flush every 0.5 s |
+| S5 | Size, memory and accuracy of a post-defect Parakeet export · segmented against whole-take accuracy · word times and confidence per model · Moonshine streaming inside sherpa-onnx · whether the detector rule keeps whispers with Silero v6.3 · how often music, sung or not, gives text, and whether anything stops that without losing whispers · stopping a decode at release · decode interval and Mid limit (§4.4) · Tiny and Parakeet running at once on High phones · language identification on 3 s of speech · which text identifier checks the result, and how often Parakeet leaves the active set · Android 17's memory limit on each phone, which process was killed and when, and whether model weights mapped from a file count · cost of a journal flush every 0.5 s |
 | S7 | Biasing gain and cost per model |
-| S8 | How to know that a screen reader is speaking |
+| S8 | Whether waiting on the accessibility audio usage (§2.5) works with Samsung's TalkBack and two speech engines |
 | S13 | Licences of the exact Parakeet and Whisper files, SenseVoiceSmall and Nemotron 3.5, and who converted each file |
 | S14 | The threshold in §8 for each phone class and chain |
 | S15 | The cost of loading at focus as §4.5 says, and what counts as recent |

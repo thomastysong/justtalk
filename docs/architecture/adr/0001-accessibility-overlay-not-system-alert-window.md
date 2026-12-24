@@ -6,7 +6,7 @@
 
 ## Context
 
-The Bead must sit over any app, including the keyboard's top row. Android has two window types for this. Read in Android 16 source; phone makers' builds are unchecked **[source]** (research 08 §3.1, log 3–5):
+The Bead must sit over any app, including the top of the keyboard. Android has two window types for this. Read in Android 16 source; phone makers' builds are unchecked **[source]** (research 08 §3.1, log 3–5):
 
 | | Accessibility overlay | App overlay (`SYSTEM_ALERT_WINDOW`) |
 |---|---|---|

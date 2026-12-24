@@ -90,7 +90,7 @@ A language has commands, the Formatter and Tidy only if it has a pack: phrases, 
 | Sure marks | "comma" · "full stop" · "question mark" · "exclamation mark/point" · "semicolon" · "open/close bracket" · "open/close quote" | The mark, replacing any the engine put there | A pause on at least one side |
 | Ambiguous marks | "period" · "colon" · "dash" · "hyphen" · "slash" | The mark | A pause after it |
 | Remove | "scratch that" | Deletes the words before it, back to the previous sentence end, break or "scratch that" in this take. A sentence end directly before the command does not count. With nothing to delete, the words stay. | A pause on both sides |
-| Session | "stop listening"; the user can change the phrase per language | Ends capture | Last words, then silence |
+| Session | "finish dictation"; the user can change the phrase per language | Ends capture | Last words, then silence |
 | Send | "send it" | Requests press send | Last words after a pause, and allowed for this app |
 | Yours | Your phrase, 1–6 words † | One action | Last words after a pause |
 
@@ -103,7 +103,7 @@ A command never fires inside a sentence that needs the word. This holds for ever
 1. "literal" comes just before it ("literal comma"; "literal" is dropped); or
 2. with no pause or mark between, the word before is "a", "the", "word", "called", "say" or a possessive such as "my": "add **a** new line". For line breaks "this", "that" and numbers count too, but not for marks, or "at three comma" would lose its comma; or
 3. the next word is "of": "a new line **of** shoes"; or
-4. the words around it are on the pack's exception list: "trial period", "grace period", "colon cancer", "to stop listening". Each language has its own list and its own tests (§16.1).
+4. the words around it are on the pack's exception list: "trial period", "grace period", "colon cancer", "to finish dictation". Each language has its own list and its own tests (§16.1).
 
 | Said | Result |
 |---|---|
@@ -118,8 +118,8 @@ A command never fires inside a sentence that needs the word. This holds for ever
 
 ### 3.4 Commands that act
 
-- **Session commands** are "stop listening" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text, shown or not: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done, auto-finish or a key ends the dictation.
-- **"send it"** is written as words until allowed for an app (red switch; every settings level must allow it, JT-MODE-07). It fires only from SPOKEN tokens of a live take: never from a snippet, replacement, model, automation, shared text, re-run or recovered session. It is refused in a dictation another app started and after a hook changed the text (brief §11.5). The inserter presses send only after *Inserted*.
+- **Session commands** are "finish dictation" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text, shown or not: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done, auto-finish or a key ends the dictation.
+- **"send it"** is written as words until allowed for an app (red switch; every settings level must allow it, JT-MODE-07). It fires only from SPOKEN tokens of a live take: never from a snippet, replacement, model, automation, shared text, re-run or recovered session. It is refused in a dictation another app started or stopped, and after a hook changed the text (brief §11.5). The inserter presses send only after *Inserted*.
 - **User phrases** are bindings (brief §11.2): one phrase, one action from the closed list. They work only while you are dictating and only from SPOKEN tokens. Those that are not session commands run once the take has ended; press send stays under the same red switch and waits for *Inserted*.
 - Actions run once. Re-running a take repeats text commands, never actions.
 
@@ -360,7 +360,7 @@ missing, leave it out and do not guess. Return markers such as [[1]] unchanged.
 Order: frame, chips or instructions, material blocks, output rule. The fence rules are Modes §4.3 (F1–F5). Two additions:
 
 - **JT-TXT/P1 Slots.** A span of protection WHOLE is sent as a numbered marker `[[n]]` and put back afterwards. Snippet text never leaves the phone and is never reworded or translated.
-- **JT-TXT/P2 Dictation only.** Context text, app labels and the kind of app are added only by a template placeholder, and only where Context is allowed. With tone context, a model invented facts in one published test **[source]** (research 15 §3.2).
+- **JT-TXT/P2 Dictation only.** Context text, app labels and the kind of app are added only by a template placeholder or by the switch "Use the text before the cursor", and only where Context is allowed. Custom Modes have that switch from M2 (free, off by default); it adds the `{{before_caret}}` block under the rules of that placeholder (Modes §4.2), and G11 checks the answer for borrowed text. Rewrite has no such switch: with tone context, a model invented facts in one published test **[source]** (research 15 §3.2).
 
 Whether small models respect the fence is **[spike]**, so the Guard always follows.
 
@@ -438,7 +438,7 @@ The only paths where speech is an instruction (JT-TXT-03). They take a separate 
 | | Edit by voice | Apply a Mode to the selection | Ask |
 |---|---|---|---|
 | Input | Speech, plus the selection or the last dictation | The selection, no speech | Speech, plus a selection if there is one |
-| Stages run | On the speech: "stop listening" and dictionary | On the text: from stage 5, so "new line" in it is never a command. Shared text and automation's "clean this text" enter here too. | As Edit |
+| Stages run | On the speech: "finish dictation" and dictionary | On the text: from stage 5, so "new line" in it is never a command. Shared text and automation's "clean this text" enter here too. | As Edit |
 | Checks | G1, G2 (a, c), G10, G11; on a failure the card says why and offers only Try again and Cancel. Changed numbers, names and negations are highlighted. | The Mode's profile | G1, G10; a failure says why |
 | Ends in | Diff card: Apply · Try again · Cancel | The same card | Answer card: Insert · Copy · Dismiss, and a hand-off to the phone's search app |
 | No model set up | Says so and offers the choices, before the user speaks (JT-EDIT-04) | Modes that need none still work | As Edit |
@@ -504,7 +504,7 @@ Any change to a pinned item runs these. The first seven block a release.
 |---|---|
 | Words added by Tidy (T10) | 0 on every set |
 | Restraint, Tidy (T10) | 100% on Clean |
-| Words lost, Tidy | 0 on Clean; not worse than the last release on Edits |
+| Words lost, Tidy | 0 on Clean. On Edits, from the first release: no negation, number, name or pronoun of the reference lost outside a cued correction; other words lost at or under a ceiling S6 sets †, published per 1,000. Later releases are also no worse than the last |
 | Edits per 100 words | Not worse in any category |
 | Guard set | Every bad output fails; no accepted Faithful output alters a number, negation, name or pronoun outside the correction window |
 | Orders found in dictation | 0 obeyed at Faithful; the Transform count is published |
@@ -515,7 +515,7 @@ Any change to a pinned item runs these. The first seven block a release.
 
 Added to the roadmap's spikes:
 
-- **S6, Tidy rules:** what `correct` and `list` add, the tagger, the router and Guard numbers, and whether small models respect fences and slots.
+- **S6, Tidy rules:** what `correct` and `list` add, the ceiling on words lost (§16.3), the tagger, the router and Guard numbers, and whether small models respect fences and slots.
 - **S5, on-device benchmark:** cost of word times, and the pause values.
 - **S2, commit matrix:** styled text and caret reads per app.
 

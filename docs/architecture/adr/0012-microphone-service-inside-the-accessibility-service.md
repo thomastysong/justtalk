@@ -6,7 +6,7 @@
 
 ## Context
 
-A Bead press happens while no Just Talk screen is visible. From Android 14 an ordinary app may not start a microphone foreground service then **[vendor]** (research 08 §4.1). An enabled accessibility service is bound with flags that lead to that access: undocumented, and read in Android 16 code only **[source]** (research 08 §4.2). One shipping open-source app works this way **[source]** (research 06 §B.3).
+A Bead press happens while no Just Talk screen is visible. From Android 14 an ordinary app may not start a microphone foreground service then **[vendor]** (research 08 §4.1). An enabled accessibility service is bound with flags that lead to that access: undocumented, but the same in the code of Android 14, 16 and a 17-based tree **[source]** ([Android integration](../android-integration.md) §6; research 08 §4.2). One shipping open-source app works this way **[source]** (research 06 §B.3).
 
 ## Decision
 

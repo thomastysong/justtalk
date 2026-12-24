@@ -23,7 +23,7 @@ Proof of *Inserted*:
 
 Limits:
 
-- At most one unconfirmed write per dictation. Another rung needs proof that the first did not arrive. "No answer" is not proof.
+- At most one unconfirmed write per dictation. Another rung needs proof that the first did not arrive, or a tap on Insert again after which a look does not find the text. "No answer" is not proof.
 - Very long text goes in as several writes. If one is not confirmed, the rest is *Kept*, and the Bead says which part arrived.
 - The verdict normally comes within 0.3 s and never later than 1 s. The text never waits for it.
 - "Send issued" is journalled before each write, so recovery never writes twice.
@@ -33,7 +33,7 @@ Text sent elsewhere by design has its own words, such as "Copied" (brief §3). A
 ## Consequences
 
 - "It lands" becomes three counts the user can see (JT-QA-03).
-- The service always receives text-changed events, keeping only time, window and count (JT-PRIV-10).
+- The service always receives text-changed events. It ignores them unless an insertion awaits its verdict, and then keeps only time, window and count (JT-PRIV-10).
 - Undo, Original, Try another Mode and a fix first read back the text Just Talk typed, and nothing else beyond 40 characters each side of the caret (brief §9).
 - Blind spots need rules per kind of box: Chrome's address bar sends no such event, and one project's screen read ran 0.3 s behind (research 14 §4, §6) **[spike S2]**.
 

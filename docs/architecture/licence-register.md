@@ -13,7 +13,7 @@ This is engineering triage from public files, not legal advice.
 1. **Not verified at source means not shippable.** "At source" means a named person read it at the exact version we ship. For code, fonts and data, *it* is the publisher's own licence file. For a model, it is the publisher's own model card at a fixed revision, archived, plus the licence file if there is one. If a model has no card, the publisher's documentation beside the file stands in, archived the same way. A converter's restatement is never proof.
 2. **Anything that reaches someone outside the team needs a row:** in the app package, downloaded by the app, or uploaded to any Google Play track, asset packs included. That covers the S1 skeleton. Models still *to verify* may be tested on the team's own phones and go no further.
 3. **Excluded:** source-available and non-commercial components, and any licence that limits who may use the thing, for what, or how much they may earn.
-4. **Components under GPL, AGPL, LGPL or MPL stay out** until decision D1 settles the client's own licence (brief §14). D1's answer then changes the allowed list in check LR-C4.
+4. **Components under GPL, AGPL or LGPL stay out** until decision D1 settles the client's own licence (brief §14). D1's answer then changes the allowed list in check LR-C4. MPL-2.0 is allowed for unmodified files compiled into a library, with its notice and a link to that exact source.
 5. **Google's client libraries are the one exception to open licences:** a short list of named libraries, in the main edition and the offline edition only ([§3.6](#36-android-libraries)).
 6. **A code licence covers model weights only if it says so, or if the weights sit in that repository.** Otherwise the weights need their own proof.
 7. **Converted, quantised or fine-tuned files carry every licence in the chain:** original model, fine-tune, converter.
@@ -34,12 +34,14 @@ This is engineering triage from public files, not legal advice.
 
 ## 2. Duties by licence
 
-The register tables name a licence; this table says what that costs us. It is the author's reading, starting from the red-team review's list; S13 confirms each line against the licence text.
+The register tables name a licence; this table says what that costs us. It is the author's reading; S13 confirms each line against the licence text.
 
 | Licence | Ship with the app | Show | Record changes | Share-alike |
 |---|---|---|---|---|
 | **MIT, BSD-2, BSD-3** | Copyright line and full licence text | Licences and credits | Not required; we record them anyway | No |
 | **Apache-2.0** | Full licence text, copyright lines, and the contents of the project's NOTICE file if it has one | Licences and credits | Mark files we modified | No |
+| **BSL-1.0** | Copyright line and full licence text; for compiled code alone the licence does not require it, and we do it anyway | Licences and credits | Not required; we record them anyway | No |
+| **MPL-2.0** (unmodified files compiled into a library) | Notice and full licence text | Licences and credits, with a link to the exact source of the version we ship | We make none: a changed file is not allowed (rule 4) | The MPL files stay under the MPL; the rest of the app does not |
 | **CC BY 4.0** (models) | Credit in the form the licensor asks for, licence name, link to the licence and to the original, and any copyright or disclaimer notice the licensor supplies | Licences and credits **and** the model's own page | State what was changed and by whom, for example "converted to ONNX and quantised to int8 by ‹who›". "Unchanged" if nothing was | No |
 | **OFL** (fonts) | Licence text and copyright line for each family | Licences and credits | If the family reserves its name, a modified or subset file may not use that name | Font files stay under the OFL; to confirm that the app is unaffected |
 | **OpenMDW-1.1** | Not established: terms not read | — | — | — |
@@ -55,8 +57,10 @@ The register tables name a licence; this table says what that costs us. It is th
 
 | Row | Component and artefact | Used for | Licence as reported | Standing | Status | First used |
 |---|---|---|---|---|---|---|
-| LR-10 | **sherpa-onnx**, built from source, speech only. Newest seen: v2.0.4; tag not chosen | Recognition, speech detection, noise suppression, punctuation | Apache-2.0 | File read (research 06 log 9, 41) | **Cleared** | M1a |
+| LR-10 | **sherpa-onnx**, built from source, speech only. Newest seen: v2.0.4; tag not chosen | Recognition, speech detection, noise suppression, punctuation | Apache-2.0 | File read (research 06 log 9, 41) | **Cleared**, its own code only | M1a |
 | LR-11 | **ONNX Runtime** and every other library linked into LR-10, one sub-row each. Version 1.28.2 was seen bundled, on macOS (research 09 §2.2 notes) | Inside LR-10 | Not established | Not verified | **To verify** | M1a |
+| LR-11.1 | **Eigen**, linear algebra. sherpa-onnx fetches version 5.0.1 and also uses it through kaldi-decoder; ONNX Runtime pins its own copy | Inside LR-10 and LR-11 | MPL-2.0 | Repository statement: ONNX Runtime's third-party notices | **To verify** | M1a |
+| LR-11.2 | **mp11**, from Boost | Inside LR-11 | BSL-1.0 | Repository statement: the same notices; ONNX Runtime's dependency list pins it | **To verify** | M1a |
 | LR-12 | **Moonshine Voice** library | Second runtime, only if sherpa-onnx cannot run Moonshine as a stream (S5) or its key terms prove worth it (S7) | MIT | File read (research 06 log 40) | **Cleared** | M1a, only if needed |
 | LR-13 | **transcribe.cpp** | Fallback if sherpa-onnx fails S5 | MIT | File read (research 06 log 10) | **Cleared** | M1a, only if needed |
 | LR-14 | **LiteRT-LM**. Newest seen: v0.21.0 | On-device Rewrite beta: one of LR-14 and LR-15, not chosen | Apache-2.0 | File read (research 06 log 41) | **Cleared** | M2 |
@@ -119,7 +123,7 @@ No model has been chosen and none is cleared.
 | LR-41 | **SpeakoFlow Mini 0.8B**, a fine-tune of Qwen3.5-0.8B, 542 MB | None captured | Not verified | **To verify** |
 | LR-42 | **localflow-clean**, a fine-tune of Qwen3.5 0.8B, 351 MB | None captured | Not verified | **To verify** |
 | LR-43 | **Qwen3 0.6B** (343 MB) and **1.7B** (977 MB), LiteRT-LM files | "Typically Apache-2.0" | Not verified (research 06 §C.4) | **To verify** |
-| LR-44 | **Gemma 4 E2B**, LiteRT-LM file, 2,590 MB. The published files were replaced on 14 December 2026, so pin a revision | Reports disagree. Research 09 §2.2: Gemma terms. The red-team review: Apache-2.0, to be confirmed on the card | Not verified | **To verify**. Excluded if the card shows Google's own terms |
+| LR-44 | **Gemma 4 E2B**, LiteRT-LM file, 2,590 MB. The published files were replaced on 14 December 2026, so pin a revision | Reports disagree. Research 09 §2.2: Gemma terms. Apache-2.0 is also reported, with no source found in the research; to be confirmed on the card | Not verified | **To verify**. Excluded if the card shows Google's own terms |
 
 Smaller general models such as SmolLM2 have no row: research 15 §4 advises against using any language model under 500M parameters for clean-up.
 
@@ -183,12 +187,13 @@ Android's own interfaces need no row, because we do not distribute them. The sam
 | **TEN VAD** | Apache-2.0 with added conditions: it may not be deployed "in a way that competes with Agora's offerings" | File read (research 06 log 17; 09 log 39) | Silero VAD with an energy detector |
 | **Moonshine models under its Community License**: Korean Tiny and Ukrainian Base; the older non-streaming Arabic, Japanese, Korean, Mandarin, Ukrainian and Vietnamese models; Spanish Base | Non-commercial | File read (research 09 §2.2 notes) | LR-20 to LR-22. Reopens if a later release relicenses them |
 | **FUTO Voice Input and FUTO Keyboard** | Source First licences allow changes and distribution only for non-commercial purposes | File read (research 06 log 7) | — |
-| **Gemma 3 and earlier**, and fine-tunes such as CKaffeVoice | Reported to be under Google's own terms | Terms not read (research 06 §C.4); excluded on the red-team review's proposal | LR-40 to LR-44 |
+| **Gemma 3 and earlier**, and fine-tunes such as CKaffeVoice | Reported to be under Google's own terms | Terms not read (research 06 §C.4); exclusion proposed | LR-40 to LR-44 |
 | **LFM2 and LFM2.5** | Licence capped by revenue | Mixed (research 15 §3.4) | Same |
 | **VoiceInk Refine** | Limited to its own app | Mixed (research 15 §3.4) | Same |
 | **GPL-3.0 code**: FluidVoice, VoiceInk, HeliBoard, Sayboard, nerd-dictation, Whisper Writer, whisper-to-input, EnviousWispr-Android, Termux | Copyleft: ideas only | Files read, except EnviousWispr-Android and Termux, which are stated in research 14's introduction (research 06 log 41) | D1, if the client itself takes a compatible licence |
 | **AGPL-3.0 code**: Whispering, Tambourine, VoiceTypr, Voquill, parakeet-dictation | Same | Files read; parakeet-dictation from its README (research 06 log 41; 07 log 33) | Same |
-| **Any library under LGPL or MPL** | Same (rule 4). None is planned | — | D1 |
+| **Any library under LGPL** | Same (rule 4). None is planned | — | D1 |
+| **MPL-2.0 files we would have to change** | Rule 4 allows only unmodified ones | — | D1 |
 | **Code with no licence file**: SyntaxAdi/OpenWispr, voice-bubble | No file, so no clear permission | Repository read (research 06 log 32; 10 log 52) | A licence file |
 | **ML Kit GenAI libraries**, including Gemini Nano | Proprietary, and refused when another app is on top | Search extract; one developer's keyboard test (research 09 §2.2, 15 §3.7) | Not part of the plan (brief §7.2) |
 
@@ -247,11 +252,11 @@ Pull requests report failures. **Any build uploaded to a Play track stops on the
 | LR-C4 | A licence id is outside the allowed list below, or the manifest and the register disagree | Set a row to `GPL-3.0-only`; put `google-client` on LR-64 |
 | LR-C5 | The list of sources fetched and linked into the native libraries differs from the LR-11 sub-rows, or the speech library contains text-to-speech code | Switch text-to-speech on |
 | LR-C6 | A shipped or downloadable file's SHA-256 differs from its row. A new version always needs a new signature | Swap a model file |
-| LR-C7 | A duty is empty. Any model: `changes`. CC BY: `credit` or `licenceLink`. MIT, BSD, Apache-2.0 and OFL: `copyright` or `licenceText`. `own-work`: `copyright`. `google-client`: `licenceLink`. Any row: `noticeFile`, where the proof folder has a NOTICE file | Blank `changes` on LR-23 |
+| LR-C7 | A duty is empty. Any model: `changes`. CC BY: `credit` or `licenceLink`. MIT, BSD, BSL-1.0, Apache-2.0 and OFL: `copyright` or `licenceText`. MPL-2.0: `licenceText` or `licenceLink` (the exact source); the build also fails if its `changes` is not "Unchanged". `own-work`: `copyright`. `google-client`: `licenceLink`. Any row: `noticeFile`, where the proof folder has a NOTICE file | Blank `changes` on LR-23 |
 | LR-C8 | A name or hash on the excluded list appears anywhere in the package or manifest | Add a TEN VAD file |
 | LR-C9 | The rows on the generated screen are not exactly the rows used by this edition | Hide one row |
 
-**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the main edition and the offline edition; `own-work` for our own recordings, lists, language packs and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
+**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `BSL-1.0`, `Apache-2.0`; `MPL-2.0` for unmodified files compiled into a library; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the main edition and the offline edition; `own-work` for our own recordings, lists, language packs and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
 
 The two editions differ: the offline edition has no rows for components it does not contain. It contains the Billing client only if a purchase works without the internet permission (D9).
 
@@ -260,7 +265,7 @@ The two editions differ: the offline edition has no rows for components it does 
 In Settings › Pro and about, two taps from Home (brief §5.1), and generated on every build. Nobody edits it by hand.
 
 - **Groups:** speech models, language models, software, fonts, data and sound. Inside a group, alphabetical.
-- **Each entry:** name, version, credit or copyright line, licence name, change note if there is one. For a model the note is always there: it says who converted and quantised the file, or "Unchanged". Opening it shows the full licence text and any NOTICE contents.
+- **Each entry:** name, version, credit or copyright line, licence name, change note if there is one, and for MPL-2.0 the address of the exact source. For a model the note is always there: it says who converted and quantised the file, or "Unchanged". Opening it shows the full licence text and any NOTICE contents.
 - **Models are listed whether or not they are downloaded.** The same credit block appears at the foot of the model's own page (`eng.credit` and `eng.credit.changes` in [`../ux/copy.md`](../ux/copy.md)).
 - **Offline.** Every text is in the package. Web addresses are shown as text that can be copied, and the screen never needs them.
 - **Languages.** Labels are translated. Licence texts and credits stay as published.
@@ -287,7 +292,7 @@ This is the work of S13(c). Each step ends in signed rows. Model cards must be o
 |---|---|---|---|
 | 1 | LR-23 | Open the publisher's card at the revision of the chosen file. Settle CC BY 4.0 against the "NVIDIA open model licence agreement". Copy the requested credit and the 25 languages. Establish who made the export and that it postdates the fix | One licence, one credit line, one change note. If unsettled when S5 reports, M1a ships on Moonshine |
 | 2 | LR-20 to LR-22 | Read the licence again at the pinned version and archive the publisher's model card (rule 1). Match each file to the MIT list, not the Community License list. Find out who made the sherpa-onnx packages | Every file in the manifest is on the MIT side |
-| 3 | LR-10, LR-11; LR-12 or LR-13 if S5 needs one | Pick the tag and build speech only. List every linked library from the build itself, not from documentation. Read each licence and any NOTICE | LR-C5 passes and every sub-row is signed |
+| 3 | LR-10, LR-11; LR-12 or LR-13 if S5 needs one | Pick the tag and build speech only. List every linked library from the build itself, not from documentation; LR-11.1 and LR-11.2 are already known. Read each licence and any NOTICE | LR-C5 passes and every sub-row is signed |
 | 4 | LR-30 | Pin the version; read the licence and archive the publisher's documentation beside the file at that version | Signed |
 | 5 | LR-60 | Choose the encryption approach with the owner of `data-privacy-security.md`; read its licence and those of what it links to. The fallback named there, encrypting the text columns ourselves, needs no row if it uses only Android's own cryptography | Signed, or no component needed |
 | 6 | LR-50 to LR-53 | Read each family's licence file; record its version, copyright lines and reserved names; decide whether to subset | Four signed rows |

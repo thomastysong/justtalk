@@ -34,7 +34,7 @@ No setting, profile, pack or import can weaken these.
 | JT-INS-09/1 | **Never twice.** After any write, the same text is written again automatically only on proof that the first write did not arrive (§4.3). | The fixture accepts text and hides every signal: exactly one copy, *Check it*. |
 | JT-INS-09/2 | **A write is logged before it is sent.** After a crash, a logged attempt with no verdict becomes *Check it* and is never re-sent. | Kill between log and verdict: no write after restart. |
 
-A tap on **Insert again**, **Insert here**, **Insert last** or **Retry** authorises one more insertion, under the same limits.
+A tap on **Insert again**, **Insert here**, **Insert last** or **Retry** authorises one more insertion, under the same limits. §4.4 says how **Insert again** goes on.
 
 ## 2. Parts
 
@@ -51,7 +51,7 @@ A tap on **Insert again**, **Insert here**, **Insert last** or **Retry** authori
 
 **Threads** are set in [`overview.md`](overview.md) §5.1: one for writes, one for reads. Handlers on the main looper only store values, because a busy looper makes writes to a dead connection likelier (research 14 §2.3). A read through the connection can block for 2 s **[source]** (research 14 §2.2), so every read has a time limit, and none starts while another is stuck.
 
-**Service configuration** is in [`android-integration.md`](android-integration.md) §3.1. This engine depends on four parts of it: `flagInputMethodEditor`; text-changed events subscribed at all times, because Chromium emits only event types that some enabled service asked for **[source]** (research 14 §2.4); `notificationTimeout` 0, so that those events are not delayed; and no focusable overlay window, because one ended a web view's editing session **[reported]** (research 14 §3.4). During Pause (JT-PRIV-08) nothing is written and every event is dropped unread. The input channel is closed where the phone allows that without reconnecting; where it does not, its calls are dropped unread.
+**Service configuration** is in [`android-integration.md`](android-integration.md) §3.1. This engine depends on four parts of it: `flagInputMethodEditor`; text-changed events subscribed at all times, because Chromium emits only event types that some enabled service asked for **[source]** (research 14 §2.4); `notificationTimeout` 0, so that those events are not delayed; and no focusable overlay window, because one ended a web view's editing session **[reported]** (research 14 §3.4). During Pause (JT-PRIV-08) nothing is written and every event is dropped unread. The input channel is closed too, which Android allows without reconnecting the service **[source]** (Android 13, 16 and a 17-based tree); any call that still arrives is dropped unread.
 
 ## 3. The ladder
 
@@ -70,13 +70,13 @@ flowchart TD
     R -- sent --> W["Wait for proof, at most 1 s"]
     W -- "proof (§4.1)" --> I["Inserted. Undo"]
     W -- "proven unchanged" --> N
-    W -- "neither" --> CI["Check it.<br/>Insert again, Copy"]
+    W -- "neither" --> CI["Check it.<br/>Insert again (§4.4), Copy"]
     N -- yes --> R
     N -- no --> K
     K -. "Insert here, or Retry" .-> B
 ```
 
-"Nothing was sent" means no connection, an action the app refused, or a failed precondition. That a refused node action is reported back to Just Talk is **[spike]**; where it is not, the action counts as sent. Once something was sent, only §4.3 opens the next rung. Very long text goes through in parts (§7.2), each with its own verdict. The optional *Ready to insert* step (brief §6.5) runs before this diagram starts. It waits for **Insert**; only where press send is in force may it insert by itself, after a visible countdown.
+"Nothing was sent" means no connection, an action the app refused, or a failed precondition. That a refused node action is reported back to Just Talk is **[spike]**; where it is not, the action counts as sent. Once something was sent, only §4.3, or a tap on **Insert again** (§4.4), opens the next rung. Very long text goes through in parts (§7.2), each with its own verdict. The optional *Ready to insert* step (brief §6.5) runs before this diagram starts. It waits for **Insert**; only where press send is in force may it insert by itself, after a visible countdown, and never in the Accessible set-up or while an assistive service runs.
 
 ### 3.1 Rung 1: Just Talk keyboard
 
@@ -94,7 +94,7 @@ flowchart TD
 - **Android.** 13+ **[source]**.
 - **Needs.** The binding holds and the connection is not null. "Input started" proves nothing: it can be true with a null connection **[source]** (research 14 §2.2).
 - **Seen by.** §4. The call is one-way and returns nothing **[source]**.
-- **Fails when.** The session id changed in flight, the connection was deactivated, the user's keyboard has no session yet, or the editor ignores the call; all silent **[source]** (research 14 §2.2). Or the connection is live but the app has replaced its editor, the "works for the first message only" failure **[reported]** (research 14 §3.1).
+- **Fails when.** The session id changed in flight, the connection was deactivated, the user's keyboard has no session yet, or the editor ignores the call; all silent **[source]** (research 14 §2.2). Or the connection is live but the app has replaced its text box, the "works for the first message only" failure **[reported]** (research 14 §3.1). Fetching the connection again does not cure that; step 4 below and a lesson in §6.2 are the answer.
 - **Skipped when.** There is no connection, or the profile marks the rung as not working here.
 
 Procedure, in this order:
@@ -102,7 +102,7 @@ Procedure, in this order:
 1. Check for Cancel and check the binding (§5).
 2. If the last `onStartInput` was under 60 ms ago, wait until 60 ms pass without another.
 3. Get the connection. If it is null, wait up to 250 ms for a session. Still null: nothing was sent.
-4. If the bound node does not report focus, send `ACTION_FOCUS` to that node only and wait 40 ms. Compose boxes refused node writes without this **[reported]** (research 14 §3.1).
+4. Refresh the bound node (a *Placement* read; any text is dropped unread). If it does not report focus, send `ACTION_FOCUS` to that node only and wait 40 ms. Compose boxes refused node writes without this **[reported]** (research 14 §3.1). Leave a box that already has focus alone: Android ignores the action there **[source]**.
 5. Read the text around the caret (§7.1), for at most 150 ms. This is the **baseline**. With no answer, go on without one; then only E1 can prove arrival, and there is no second write.
 6. Apply the Joiner, line-break rule and control-character filter (§7).
 7. Log the attempt to the journal and flush.
@@ -116,7 +116,7 @@ With a live session but no editable node (a canvas editor), commit only if the s
 
 - **Mechanism.** A sensitive clip, then `ACTION_PASTE` on the bound node. §11 covers the clipboard.
 - **Android.** The action is API 18 (research 08 §2.2); the rung exists only with the Bead, so 13+.
-- **Needs.** Rung 2 sent nothing or is proven not to have arrived; a bound, focused node; `insert.clipboard_rung` allowed at every level (JT-MODE-07).
+- **Needs.** Rung 2 sent nothing, is known not to work here (§6.2) or is proven not to have arrived; a tap on **Insert again** stands in for that proof (§4.4). Also a bound, focused node; `insert.clipboard_rung` allowed at every level (JT-MODE-07).
 - **Seen by.** §4.
 - **Fails when.** The app refuses paste, reads the clip late, or exposes no node.
 - **Skipped when.** "Never touch my clipboard" is on (JT-INS-05), a Mode or rule denies it, or the editor is a canvas or key-driven.
@@ -125,14 +125,14 @@ With a live session but no editable node (a canvas editor), commit only if the s
 
 - **Mechanism.** `ACTION_SET_TEXT`. It replaces the **whole** value **[vendor]** (research 08 §2.2), so it is never used to splice.
 - **Android.** The action is API 21; as rung 3, 13+.
-- **Needs.** Rungs 2 and 3 sent nothing or are proven not to have arrived, and the box is **proven empty**: the node's text is empty or the node says it is showing its hint (how reliably apps say so is **[spike]**), and any connection read is empty too. Text that merely *equals* the hint is not proof; the user may have typed it. The look that showed rung 2 had not arrived serves here; if nothing was sent, one look is taken now.
+- **Needs.** The same of rungs 2 and 3 as rung 3 needs of rung 2, and the box is **proven empty**: the node's text is empty or the node says it is showing its hint (how reliably apps say so is **[spike]**), and any connection read is empty too. Text that merely *equals* the hint is not proof; the user may have typed it. The look that showed rung 2 had not arrived serves here; if nothing was sent, one look is taken now.
 - **Seen by.** One look at 950 ms, so this verdict always comes late. An event alone is not enough, because a keyboard can undo text set from outside **[reported]** (research 14 §3.2).
 - **Fails when.** The keyboard restores its own word, or the box is not focused.
 - **Skipped when.** Anything is in the box, or the editor is web, canvas, key-driven or unknown.
 
 ### 3.5 Rung 5: Kept
 
-The text stays on the *Kept* card and in History (§10 has the exceptions). **Insert here** binds to the box focused now and runs the ladder from the top; so do **Insert last** and Insert in History. **Retry** repeats it in the original box and, once, ignores what the profile says does not work. **Copy** is the user's own act, so it works even with "Never touch my clipboard" on.
+The text stays on the *Kept* card and in History (§10 has the exceptions). **Insert here** binds to the box focused now and runs the ladder from the top; so do **Insert last** and Insert in History, both from M1b. **Retry** repeats it in the original box and, once, ignores what the profile says does not work. **Copy** is the user's own act, so it works even with "Never touch my clipboard" on.
 
 **Key events** are not in the ladder. Only the compatibility pack can name them, and its first version does not: no project the research read shows them working where a commit fails (research 14 §5).
 
@@ -142,7 +142,7 @@ The text stays on the *Kept* card and in History (§10 has the exceptions). **In
 
 | | Evidence | Weight | Blind spots |
 |---|---|---|---|
-| **E1** | **Text-changed event** after the write, with an added-character count that matches (below). It names the window, not the box, so it counts only while the binding holds. | **Proof** | Absent in Chrome's address bar, in views marked sensitive and in native boxes without focus **[source]** (research 14 §2.3–2.4, §4). Absence proves nothing. |
+| **E1** | **Text-changed event** after the write, with an added-character count that matches (below). It counts only while the binding holds. The event can name its box, but asking is one more look at the app **[source]**; the spike measures whether that is worth it (§15). | **Proof** | Absent in Chrome's address bar, in views marked sensitive and in native boxes without focus **[source]** (research 14 §2.3–2.4, §4). Absence proves nothing. |
 | **E2** | **The look:** one fresh read of the bound node finds the text directly before the caret, and the baseline did not have it there | **Proof** | Compose nodes stayed empty about 300 ms after a visible write, sometimes for seconds; some nodes flatten blank lines or return a placeholder **[reported]** (research 14 §3, §6). |
 | **E3** | Read-back through the connection that wrote | Supporting | Confirmed text in an editor the app had already thrown away **[reported]** (research 14 §1). |
 | **E4** | `onUpdateSelection`: the caret stands where the written text began plus the length sent | Rung 1: **proof**, with a matching E3 (JT-INS-01). Rungs 2–4: a candidate, supporting only until the spike has compared it with E1 | No project read uses it; reliability unknown **[spike]**. |
@@ -165,7 +165,7 @@ Times run from each rung's write, except that the 1,000 ms run from the first wr
 
 If E1 arrives, the box is not looked at (JT-CTX), except on rung 4, which always looks once, at 950 ms.
 
-Another rung starts only if at least 300 ms remain. Every success measured in the research was confirmed within 172 ms **[reported]** (research 14 §6). A box known to be unconfirmable gets *Check it* at once. Between write and verdict a tap on the Bead does nothing: sent text cannot be recalled (brief §6.2).
+Another rung starts only if at least 300 ms remain. Every success measured in the research was confirmed within 172 ms **[reported]** (research 14 §6). A box known to be unconfirmable gets *Check it* at once. Between write and verdict there is no Cancel: sent text cannot be recalled (brief §6.2).
 
 ### 4.3 Proven unchanged
 
@@ -183,7 +183,7 @@ Null means "cannot tell", never "failed"; so a paste made because there was no c
 
 ### 4.4 What each kind of editor can prove
 
-| Editor | Recognised by [spike] | Proof | Second write? | Best outcome expected |
+| Editor | Recognised by [spike] | Proof | Automatic second write? | Best outcome expected |
 |---|---|---|---|---|
 | **Standard:** native, Compose, React Native (by inference) | Focused editable node, real input type | E1, then E2 | On proof | *Inserted* |
 | **Web page,** in a browser or an app | Web input-type variation, or a web view around the node | E1, then E2 in short boxes | No | *Inserted*; *Check it* in complex editors. Samsung Internet exposes no page nodes **[reported]**, so its pages are handled as canvas. |
@@ -195,17 +195,17 @@ Null means "cannot tell", never "failed"; so a paste made because there was no c
 
 The table is for the Bead. On rung 1, E4 with a matching E3 is proof in every kind of editor that reports its caret.
 
-**Insert again** on *Check it* first checks the binding, then looks again. If the text is now there, nothing is written and the outcome is corrected to *Inserted*. If only the connection says so, the user is believed and the text is written once more.
+**Insert again** on *Check it* first checks the binding, then looks again. If the text is now there, nothing is written and the outcome is corrected to *Inserted*. If it is not, the tap counts as the user's word that the first write did not arrive, whatever the connection says, and the ladder goes on from the next allowed rung: paste, announced as always. "Never touch my clipboard" still rules paste out. Where no rung is left, or no look is possible (the box has no node, or the Landing check is off), the text is written once more the same way, after a warning that it may then stand there twice (`checkit.again.warn`). The new write is judged like any other, with its own 1,000 ms.
 
 ### 4.5 With the Landing check switched off
 
-No reads, so no baseline, E2 or E3, and the Joiner leaves spacing and capitals alone; *S* comes from the selection callbacks. E1 still confirms, because it stores a count and never text. Without E1, and so always on rung 1 with the service off, the outcome is *Check it* (`READS_OFF`). Nothing can be proven unchanged, so there is never a second write, and Undo is not offered.
+No reads, so no baseline, E2 or E3, and the Joiner leaves spacing and capitals alone; *S* comes from the selection callbacks. E1 still confirms, because it stores a count and never text. Without E1, and so always on rung 1 with the service off, the outcome is *Check it* (`READS_OFF`). Nothing can be proven unchanged, so there is never an automatic second write, and Undo is not offered.
 
 ## 5. Field binding and "Insert here?"
 
-Recorded when the press is confirmed: display, window, package, field id and input type from `EditorInfo`, the focused node if any, and the generation. The node comes from `findFocus(FOCUS_INPUT)`, never from a search. Android can hand over the box's text with it; Just Talk drops that text unread (JT-CTX, *Placement*). `onStartInput` alone is enough to bind, because an app can move the keyboard into a box without a focus event **[reported]** (research 14 §3.4).
+Recorded when the press is confirmed or, after a start from the tile, once the shade has closed (below): display, window, package, field id and input type from `EditorInfo`, the focused node if any, and the generation. The node comes from `findFocus(FOCUS_INPUT)`, never from a search. Android can hand over the box's text with it; Just Talk drops that text unread (JT-CTX, *Placement*). `onStartInput` alone is enough to bind, because an app can move the keyboard into a box without a focus event **[reported]** (research 14 §3.4).
 
-A focus change never stops the listening, except into a password box, which pauses it (JT-INS-02). The binding is checked only when there is text to write. A half-sheet of ours that takes the focus is not a change: the dictation stays bound to the box it started in (brief §6.5), and the check waits until the sheet closes.
+A focus change never stops the listening, except into a password box or into an app where a shipped privacy rule or "Presenting" hides the Bead, which pause it (JT-INS-02; brief §6.3). The binding is checked only when there is text to write. A half-sheet of ours that takes the focus is not a change: the dictation stays bound to the box it started in (brief §6.5), and the check waits until the sheet closes.
 
 | At insertion time | Verdict |
 |---|---|
@@ -221,7 +221,9 @@ A focus change never stops the listening, except into a password box, which paus
 
 Asking costs less than words sent to the wrong person. Needless questions should stay under 2% of dictations in the matrix.
 
-A dictation started with no box focused (from the tile or a key, for example) has no binding. If a box is focused at the end, ask; if none is, *Kept*. With the Bead off there is no insertion, and brief §5 says where the text goes. On a phone where the Bead must open the small capture screen (brief §13), focus leaves the box, so that dictation may end in "Insert here?".
+**Started from the tile.** The open shade has the focus, and a tap on the tile does not close it **[source]**. So the microphone opens at once, the service closes the shade, and the dictation is then bound to the text box that takes the focus within 500 ms. Only the binding waits, never the recording. A second tap, to finish, needs the shade open again, so the service closes it before the binding is checked and the text is written. Whether the box takes the focus back in time, both times, is **[spike]** (S3; [`android-integration.md`](android-integration.md) §6.2).
+
+A dictation started with no box focused (from a key, for example, or from the tile when no box takes the focus) has no binding. If a box is focused at the end, ask; if none is, *Kept*. With the Bead off there is no insertion, and brief §5 says where the text goes. On a phone where the Bead must open the small capture screen (brief §13), focus leaves the box, so that dictation may end in "Insert here?".
 
 **Two dictations (M2).** The next dictation can start while this one is Working, and one at most waits (brief §6.2). Each has its own binding. They are inserted in order: the second is not written before the first has its verdict.
 
@@ -239,7 +241,7 @@ One entry per **app × kind of text box × editor** (JT-INS-04). The kinds are t
 | `second_write` | `on_proof` · `never` | Default from §4.4. Learning never loosens it. |
 | `line_breaks` | `keep` · `hold_back` | Key-driven: `hold_back`. A rule's `insert.line_breaks` wins. |
 | `node_access` | `allowed` · `none` | `none`: pack only. No node lookups in this app, because it objects to them (research 14 §3.1). |
-| `tallies` | Per rung: *Inserted*, *Check it*, sent nothing, proven unchanged; current streaks | Learned entries only |
+| `tallies` | Per rung: *Inserted*, *Check it*, sent nothing, proven unchanged, shown by the connection only; current streaks | Learned entries only |
 | `seen` | App version if visible, Android version, last-used day | |
 | `source` | `default` · `pack` · `learned` · `user` | Shown in "Settings for this app" |
 
@@ -247,11 +249,12 @@ One entry per **app × kind of text box × editor** (JT-INS-04). The kinds are t
 
 ### 6.2 Learning and forgetting
 
-Only results of the ladder teach. A moved focus, masked box, locked phone, Cancel or user setting does not.
+Only results of the ladder teach, and one tap: **Insert again**, when its look does not find the text, counts once towards the first lesson. A moved focus, masked box, locked phone, Cancel or user setting does not.
 
 | Lesson | Learned after | Effect |
 |---|---|---|
 | This rung does not work here | It sent nothing or was proven unchanged 3 times in a row | The ladder starts at the next allowed rung |
+| The app replaced its text box | 3 in a row with no text-changed event, where the connection shows the text and the look does not | Rung 2 counts as not working here. The next dictation starts at paste, announced; where paste is not allowed, the *will be kept* badge shows (§6.4). |
 | Cannot be confirmed | 5 *Check it* in a row with no E1 or E2 | Verdict at 300 ms. Listening goes on to 1,000 ms; a proof in that time corrects the outcome to *Inserted* and clears the lesson. |
 
 **Probation.** A lesson goes on probation after 30 days, an app or Android update, or a pack that tested a newer version. The rung is then tried once: success removes the lesson, failure renews it. Whether Just Talk can see another app's version without asking to see all packages is **not established**; if not, the other triggers apply.
@@ -283,7 +286,7 @@ Every request but one is for up to **40 characters before and 40 after** the car
 
 If text is selected, the connection hands it over with the same request. A selection that the dictation replaces is held, up to 10,000 characters, for as long as the Undo record (§8.1), so that Undo can restore it. Just Talk's own text, read back or selected in §8, is compared and dropped. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion, Undo or replacement, with the number of reads.
 
-Before a write, only the connection is asked; a null answer means no read. A node is read only for a look: one for a write that the app gives no sign of (§4.2); always one after set-text, and at most one before it, to prove the box empty (§3.4); and one for **Insert again** (§4.4). It hands over the **whole** text of the box, and the connection the whole selection; the engine compares, keeps the amounts above and drops the rest at once.
+Before a write, only the connection is asked for text; a null answer means no read. A node is read only for a look: one for a write that the app gives no sign of (§4.2); always one after set-text, and at most one before it, to prove the box empty (§3.4); and one for **Insert again** (§4.4). It hands over the **whole** text of the box, and the connection the whole selection; the engine compares, keeps the amounts above and drops the rest at once.
 
 A placeholder is never text. If the connection says the box is empty, it is empty. A node's text is ignored when the node says it is showing its hint or the text equals the hint; the surroundings then count as unknown, not as empty.
 
@@ -312,7 +315,7 @@ What stands before the caret is known first from Just Talk's own last insertion,
 
 **Length.** If the node reports a maximum length (**[spike]**; research 08 §1.1 lists the value from background knowledge) and the text would exceed it, nothing is sent: *Kept*, too long.
 
-**Very long text.** Text over 10,000 characters goes in as several writes, in order, cut at paragraph or sentence ends; if one is not confirmed, the rest is *Kept* (`PARTIAL`, JT-INS-09). Each part must be *Inserted* before the next is sent, and has its own 1,000 ms. A tap on the Bead between two parts also keeps the rest. The card says which part arrived and which is unconfirmed; Copy gives the full text; **Insert here** writes only the parts never sent. The largest size one commit can carry is **not established [spike]**.
+**Very long text.** Text over 10,000 characters goes in as several writes, in order, cut at paragraph or sentence ends; if one is not confirmed, the rest is *Kept* (`PARTIAL`, JT-INS-09). Each part must be *Inserted* before the next is sent, and has its own 1,000 ms. **Cancel** between two parts, on the strip that a tap on the Bead opens, also keeps the rest. The card says which part arrived and which is unconfirmed; Copy gives the full text; **Insert here** writes only the parts never sent. The largest size one commit can carry is **not established [spike]**.
 
 ## 8. Undo and replacing
 
@@ -363,15 +366,15 @@ In the Just Talk keyboard, live text is native (§3.1) and on from M1a. The rest
 | Box | Detected by | Behaviour |
 |---|---|---|
 | Masked password | A password variation of the input type **or** the node's password flag. Web pages mislabel, so either is enough (research 08 §1.4). | Never: no Bead, read, write or saved text. If it turns masked before insertion: *Kept*. |
-| One-time code | **Not established [spike].** Until then, numeric password variations. | Same |
-| Asks keyboards not to learn, including "visible password", which is not masked | Input type; the "do not learn" flag is **not established [spike]** | Ask once per app. Out of History by default, so *Kept* text lives in the journal until it is dismissed or the next dictation starts, and the card says so. |
+| One-time code | **Not established [spike].** Until then, numeric password variations. | Same, as far as the box can be recognised |
+| Asks keyboards not to learn, including "visible password", which is not masked | Input type; the "do not learn" flag is **not established [spike]** | Ask once per app. A Yes given for a browser does not cover a password box that its page has revealed, which arrives as "visible password": there Just Talk asks each time. Out of History by default, so *Kept* text lives in the journal until it is dismissed or the next dictation starts, and the card says so. |
 | Marked sensitive for accessibility (Android 14+) | Node and events are withheld from a service not declared as an accessibility tool **[source]** (research 14 §2.3) | This rule is for the Bead path only; the Just Talk keyboard cannot see the mark. The box looks like a canvas editor, and only the editor's input type can show that it is masked. In banking, payment and password-manager apps, no box with hidden nodes is written to, even where the user has brought the Bead back: *Kept*. Elsewhere one commit, which ends *Check it*. |
 
 **Where an App Rule hides the Bead** (brief §6.4), shipped or the user's own, a dictation can still be started from the tile, a key or automation. The accessibility service then reads and types nothing there, in any box, marked or not. The dictation ends *Kept* (`RULE`), with Copy, and says why; **Insert here** and **Retry** are not offered while that app is in front. The Just Talk keyboard works there as anywhere. A No to "Is this your own screen?" is not such a rule: a dictation the user then starts from the tile or a key works as usual.
 
-**Banking, payment and password-manager apps** (brief §6.4). By default, from M1b, the Bead is hidden there and the accessibility service reads nothing; from M2 the user can change that per app. The Just Talk keyboard, if chosen there, works as in any app. History keeps nothing from these apps, so *Kept* text from them follows the same journal rule.
+**Banking, payment and password-manager apps** (brief §6.4). By default, from M1b, the Bead is hidden in those on our published list, and the accessibility service reads and types nothing there, in any box; from M2 the user can change that per app. The Just Talk keyboard, if chosen there, works as in any app. History keeps nothing from these apps, so *Kept* text from them follows the same journal rule.
 
-**Press send** runs only after *Inserted*, while the binding holds, and where Mode and App Rule both allow it. Never after *Check it*, in a dictation another app started, or after a hook changed the text (brief §11.5).
+**Press send** runs only after *Inserted*, while the binding holds, and where Mode and App Rule both allow it. Never after *Check it*, in a dictation another app started or stopped, or after a hook changed the text (brief §11.5).
 
 ## 11. The clipboard rung, step by step
 
@@ -436,7 +439,8 @@ Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to
 
 ### 13.1 Rig
 
-- **Fixture app,** run in CI, one screen per failure: drops the commit; accepts and hides every signal; swaps its editor after Send; restarts input twice 5 ms apart; returns its placeholder as text; trims, capitalises or truncates; updates its node after 400 ms and after 2 s; answers reads after 1.5 s; rewrites its text from code; accepts a paste and reads the clip 700 ms later; exposes no nodes; marks its box as sensitive to accessibility tools; empties its buffer; turns masked mid-dictation; reuses one box for two conversations; moves the caret without keeping the text; ignores `setSelection`; drops the second part of a very long text.
+- **Fixture app,** run in CI, one screen per failure: drops the commit; accepts and hides every signal; swaps its editor after Send; restarts input twice 5 ms apart; returns its placeholder as text; trims, capitalises or truncates; updates its node after 400 ms and after 2 s; answers reads after 1.5 s; rewrites its text from code; accepts a paste and reads the clip 700 ms later; exposes no nodes; marks its box as sensitive to accessibility tools; empties its buffer; turns masked mid-dictation; reuses one box for two conversations; moves the caret without keeping the text; ignores `setSelection`; drops the second part of a very long text; ignores the commit but accepts paste, as some web editors do; reveals a web password box; shows a six-digit code box with no mark.
+- **Pass lines for two of these.** *Swaps its editor after Send:* never *Inserted* while the visible box is empty and, once the lesson of §6.2 is learned, the text is in the visible box, once. *Ignores the commit but accepts paste:* after **Insert again** the text is in the box, once.
 - **Beside the real service.** Tests run beside the real accessibility service, as the preview's CI already does on a virtual device. Android's UI test driver suppresses other accessibility services unless its do-not-suppress flag is set **[vendor]**. The order of steps and the flag are in [`test-strategy.md`](test-strategy.md) §3.4.
 - **Debug-only trigger,** for phones where that does not work: a broadcast that sends a fixed string through the real service.
 
@@ -459,14 +463,14 @@ Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to
 | Key-driven | Termux | *Check it* | A line break runs a command | F | S |
 | Self-drawn | WeChat, a game with a text box | *Check it* or *Kept* | No session | F | S |
 | Flutter, React Native | One sample app each | *Inserted* | Focus on a wrapper; text rewritten from script | F | S |
-| Masked, one-time code | A web login, a code form | Nothing offered | Mislabelled web boxes | F | F |
+| Masked, one-time code | A web login, a code form | Nothing offered where the box is masked or recognised | Mislabelled web boxes; a revealed web password box; a code box with no mark | F | F |
 | Drawn by the keyboard | Gboard translate | No Bead | No session is possible **[source]** (research 14 §2.3) | S | S |
 
-**Cases.** Empty box † · caret in the middle † · write within 100 ms of focus † · focus moved before the write † · second dictation after Send † · selection active · keyboard mid-word · emoji and other surrogate pairs · 500 words · line breaks · Undo, and Undo after an edit · process killed between write and verdict · clipboard allowed and denied · hardware keyboard · Landing check off · Original, and one word fixed, where the editor ignores `setSelection`: the new text stands there once, and one Undo removes it · started from the tile in an app where an App Rule hides the Bead: *Kept*, with no read and no write.
+**Cases.** Empty box † · caret in the middle † · write within 100 ms of focus † · focus moved before the write † · second dictation after Send † · selection active · keyboard mid-word · emoji and other surrogate pairs · 500 words · line breaks · Undo, and Undo after an edit · process killed between write and verdict · clipboard allowed and denied · hardware keyboard · Landing check off · Original, and one word fixed, where the editor ignores `setSelection`: the new text stands there once, and one Undo removes it · started from the tile in an app where an App Rule hides the Bead: *Kept*, with no read and no write · started and finished from the tile over a focused text box: the text is in that box.
 
 **Long runs,** part of T3 and counted apart from the cases, once per app on each reference phone:
 
-- 50 messages dictated and sent in one open chat, in each of the six chat apps the [complaint ledger](../research/00-complaint-ledger.md) names (C-01.R5): WhatsApp, Telegram, Messenger, Signal, Google Messages and Instagram. The fiftieth lands as the first did.
+- 50 messages dictated and sent in one open chat, in each of the six chat apps the [complaint ledger](../research/00-complaint-ledger.md) names (C-01.R5): WhatsApp, Telegram, Messenger, Signal, Google Messages and Instagram. The text is in the visible box all 50 times. An app that misses this ships with the paste start or the badge in the pack, and is named on the compatibility page.
 - A 20-minute dictation, long enough to be written in parts (§7.2), in two multi-line boxes. In one with a standard editor (§4.4) all of it lands, once. In one that cannot confirm, the rest ends *Kept*.
 
 **Gates,** over the whole matrix and the long runs, against ground truth:
@@ -476,6 +480,7 @@ Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to
 3. Verdict within 300 ms for at least 95% of *Inserted* results, and never after 1,000 ms (plus 50 ms for measuring).
 4. Steps 1–7 of §3.2 take under 100 ms at p95 in standard editors.
 5. The three rates are published per app. The spike sets the ceiling for *Check it* (T3).
+6. Sent but absent (*Check it*, and the text is not in the box): 0 in the 50-message runs. Elsewhere it is counted and published per app, under a ceiling the spike sets.
 
 ## 14. Metrics
 
@@ -498,10 +503,10 @@ They leave the phone only in a diagnostics bundle the user has seen and sent (D1
 
 Ordered by how much of this document falls if the answer is no:
 
-1. E1 fires, with usable counts, in native, Compose, Chromium and Flutter boxes.
+1. E1 fires, with usable counts, in native, Compose, Chromium and Flutter boxes. Also how often the event names its box when asked, and how long that takes. If this is adopted, the lookup compares identity only, counts as a *Placement* read, drops any text unread and runs outside the event handler; where it fails, the present rule stands.
 2. "Proven unchanged" is never wrong, after a commit or a paste, and a refused node action is reported back. If it is wrong once, `second_write` becomes `never` everywhere.
 3. `onUpdateSelection` with a matching read is right on rung 1 in every editor. If it is as reliable as E1 on the Bead path too, fewer accessibility events are needed (JT-INS-01).
-4. Android 17's double reconnect on the accessibility route, whether 60 ms of quiet is enough, what a *restarting* input start means, and whether the input channel can be closed and reopened (§2).
+4. Android 17's double reconnect on the accessibility route, whether 60 ms of quiet is enough, what a *restarting* input start means, and whether closing and reopening the input channel works on each maker's phones, also while a box has the focus (§2).
 5. Google Docs, Sheets, Samsung Internet pages, games, and replies in each maker's shade.
 6. Whether clearing the clip at 1 s works from the service, and whether it breaks pastes in slow apps.
 7. Reading back the whole of a long insertion, and events for deletions, across editors (§8.1); `setSelection` and reported positions, which moving the caret back and replacing a span in place need, and removing and typing again where selection is ignored (§8.2).

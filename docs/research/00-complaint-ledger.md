@@ -64,7 +64,7 @@ You speak, it finishes, and the text is not in the field. Either nothing comes b
 
 *Against:* "I have never 'lost' a dictation even when it fails" (`faeb0ba0`, 2026-09-07, 5★, 👍9) `review`
 
-**Root cause.** Android's insert call returns nothing, so an app can drop text with no error ([addendum 14][a14], from Android source). A stale connection to the text box fits the "first message only" pattern (`inference`). Some apps report their hint text as if it were content ([PR #127][pr127], another project) `third party`. Audio is transcribed remotely, so a dropped upload leaves nothing unless the recording was saved.
+**Root cause.** Android's insert call returns nothing, so an app can drop text with no error ([addendum 14][a14], from Android source). An app that replaces its text box after a message is sent, so that later text goes into the discarded one, fits the "first message only" pattern (`inference`, from addendum 14 §1). Some apps report their hint text as if it were content ([PR #127][pr127], another project) `third party`. Audio is transcribed remotely, so a dropped upload leaves nothing unless the recording was saved.
 **Fix status: Partly fixed.** Clipboard fallback, a copy button, History and Retry exist; the [2.3.0 notes][d230] (2026-09-01) say dictated text now lands more reliably. Still documented: "In apps where direct insertion cannot be verified, Flow falls back to the clipboard and shows a notification" ([guide][fg06]); "Some apps report a paste failure even though the text landed, and pasting again duplicates it" (`vendor`); and "The 5-minute limit cannot be changed or disabled, and there is no remaining-time display." ([vendor][dlimit])
 
 **The ideal product**
@@ -606,7 +606,7 @@ Absence here means "not found in what we could read", not "does not happen".
 | Claim or expected complaint | What was found |
 |---|---|
 | Disputes about screen capture on desktop | Secondary accounts only, mostly from competing vendors, with conflicting dates; no primary source found, so it is not repeated here. Wispr documents desktop screen reading as off by default. 3 of 7,007 reviews mention screenshots, none about this. |
-| Claims about desktop data collection, and about a public chart drawn from dictation data | Individual write-ups and press coverage. Not verified, not about Android, not used for the design. |
+| Claims about a public chart drawn from dictation data | Write-ups and press coverage. No statement by Wispr was found, and it is not about Android. |
 | Compliance certificates | No fault at Wispr was found. Wispr says it invalidated earlier certificates itself in March 2026 because of concerns about an outside platform that prepared the reports, and has been re-audited since. |
 | Organisations that have banned Wispr Flow | None found. |
 | Bank users want the bubble shown, or are upset that it hides | 0 reviews. The complaint is that the bank refuses to run. |

@@ -5,7 +5,7 @@
 
 **Evidence.** Nothing here was tested on a phone. Only pages hosted on GitHub were read directly; everything else about Wispr Flow was seen as search-engine extracts. The Just Talk columns are what the brief promises, not what has been built or measured. Do not quote a row in public without checking both sides first. The store listing never names another product, and a claim in it needs a passing test and states its limit in the same sentence (§14).
 
-**In short.** Of 268 rows, 116 are better, 70 the same, 54 replaced by something different or matched only in part, and 28 not kept, each with a reason. No row is without an answer. Of the 126 features Wispr Flow has on Android today, 58 are better and 35 the same. Both parity rules hold, rule 1 with the exceptions the brief names (section 2). Better is a promise, not a result: section 5 says where a match is thin. "§" always means a section of the brief, unless another file is named.
+**In short.** Of 268 rows, 116 are better, 70 the same, 54 replaced by something different or matched only in part, and 28 not kept, each with a reason. No row is without an answer. Of the 126 features Wispr Flow has on Android today, 58 are better and 35 the same. Of the two parity rules, rule 1 is met with the exceptions the brief names and five rows matched only in part, and rule 2 is met (section 2). Better is a promise, not a result: section 5 says where a match is thin. "§" always means a section of the brief, unless another file is named.
 
 ## 1. Counts
 
@@ -59,8 +59,8 @@
 
 | Rule | Tested on | Result |
 |---|---|---|
-| **1.** Every feature Wispr Flow had on Android on 2026-12-23 ships by M2. Named exceptions: D7; team packs and managed settings, tablets and a place per fold posture, and buying Pro tools (all M3); live sync (Later) | 126 rows: Yes, Partial or Assume present, leaving out rows that only describe a limit | **Met.** 106 rows pass and 20 fall under a named exception (below) |
-| **2.** Nothing free there is Pro here | The same rows, against §15 | **Pass.** No row that is free there needs Pro here. When live sync comes, words, snippets, Modes and App Rules sync free, which covers what theirs syncs free |
+| **1.** Every feature Wispr Flow had on Android on 2026-12-23 ships by M2. Named exceptions: D7; team packs and managed settings, tablets and a place per fold posture, and buying Pro tools (all M3); live sync (Later) | 126 rows: Yes, Partial or Assume present, leaving out rows that only describe a limit | **Met, except in part for WF-077, WF-078, WF-151, WF-155 and WF-163.** 101 rows pass, those five are matched only in part, and 20 fall under a named exception (below) |
+| **2.** Nothing that is free there on Android is Pro here | The same rows, against §15 | **Pass.** No row that is free there needs Pro here. When live sync comes, words, snippets, Modes and App Rules sync free. On their other platforms notes also sync free (WF-128) and Stats show a month-over-month figure (WF-178); here live sync of Notes and trends are Pro |
 
 **The other 20 rows**
 
@@ -73,7 +73,7 @@
 
 **Counted as passing, though part of the row comes later.** What Wispr Flow has today is matched by M2 in each: Quiet voice (WF-072), Noisy place (WF-177), the Pro tools (WF-218, WF-229) and the offline edition (WF-256) are extras in M3. In WF-052 the hardware keyboard is matched in M1b; Samsung DeX, which works poorly there, is tested in M3 and claimed only if it passes. WF-235 passes for its Android part, the app itself, from M1a.
 
-**Free there, but with a cost here.** Rule 2 is about Pro, and these are not Pro. They still differ from Wispr Flow's free plan. A language with no good engine on the phone (WF-151, WF-155) needs your own key, at the provider's price, or the phone's recogniser, if its spike passes. Free-form changes of mind (WF-078) and the "Excited" manner (WF-087) need a language model: your own key, or Rewrite on the phone, which is free but so far only in English and on phones with about 8 GB of memory or more.
+**Free there, but with a cost here.** Rule 2 is about Pro, and these are not Pro. They still differ from Wispr Flow's free plan. A language with no good engine on the phone (WF-151, WF-155) needs your own key, at the provider's price, or the phone's recogniser, if its spike passes. Free-form changes of mind (WF-078), the "Excited" manner (WF-087) and fitting the tone of the text already there (WF-163) need a language model: your own key, or the model on the phone, which is free but so far only in English and on phones with about 8 GB of memory or more, and may in the end serve only Rewrite.
 
 ## 3. Not kept, with reasons
 
@@ -116,7 +116,9 @@ Someone switching could notice a difference in these rows, whatever their status
 
 | Rows | What to know |
 |---|---|
-| WF-043, WF-055, WF-056, WF-066 | "Offline" and live text need an engine on the phone that covers your language. Without one, an offline dictation is kept as audio with Retry, and there is no live text |
+| WF-025, WF-026, WF-052 | Knowing that a hardware keyboard is in use, or that the keyboard was closed, rests on spike S2 |
+| WF-035 | Search boxes always get the tab in M1b; you can change that from M2 |
+| WF-043, WF-055, WF-056, WF-066 | "Offline" and live text need an engine on the phone that covers your language. Without one, an offline dictation is kept as audio with Try again, and there is no live text |
 | WF-044, WF-254 | When Android takes accessibility access away, their bubble can stay and show a repair sign. The Bead vanishes. The app always says so; whether the tile and keyboard still can is a spike |
 | WF-047 | Both work from a list of apps that comes with updates. An app missing from the list is not hidden from, and neither covers a bank's website in a browser by default |
 | WF-052, WF-238, WF-239 | On a tablet, foldable, Chromebook or DeX the first screen says what is untested, and support is claimed only after speak, land and undo pass there (§13). On a monitor or in a desktop mode the Bead hides until you answer "Is this your own screen?", and it asks each time if Android cannot recognise the display again |
@@ -124,6 +126,7 @@ Someone switching could notice a difference in these rows, whatever their status
 | WF-053, WF-267 | Theirs is tested with TalkBack. Ours is designed for it, and a spike must show that it works on the overlay |
 | WF-059, WF-060, WF-072, WF-073 | No accuracy or speed figure for Just Talk exists. T4 and T8 decide |
 | WF-064 | With the screen off, a dictation pauses. The iPhone app carries on. Ours comes with Notes in M3 |
+| WF-069 | After you change app, ours asks "Insert here?"; theirs inserts into the app in front |
 | WF-070, WF-143 | If the paste step is used, what you had copied is lost. Wispr Flow restores it on desktop, not, as far as documented, on Android |
 | WF-076, WF-087, WF-097, WF-102 | Rewording, some styles, and editing by voice need your own key or a phone that can run a model. Wispr Flow includes the model in its price |
 | WF-077, WF-078 | Tidy removes "um" and "uh" but leaves "like" and "you know" alone (text spec). It resolves only simple swaps; Wispr Flow uses a language model for this at no charge |
@@ -131,6 +134,7 @@ Someone switching could notice a difference in these rows, whatever their status
 | WF-109, WF-110 | The default engine has no proven way to be steered by your words (speech spec); a spike decides. Replacements work in any case |
 | WF-118 | Inside a sentence, a snippet cue needs a pause on both sides. Wispr Flow documents no such need |
 | WF-079, WF-080, WF-151, WF-152, WF-154, WF-155 | Wispr Flow lists 100+ languages from its cloud, 33 of them with full punctuation. By M2 ours has commands, Tidy and the Formatter in six: English, German, Spanish, French, Brazilian Portuguese and Hindi. The rest get Exact once their engine has passed the benchmark, or Rewrite with your key. Recognising Hindi, mixed Hindi and English, or Cantonese needs your key or the phone's recogniser, which waits for a spike. Swiss German here means Swiss spelling; the brief does not mention the dialect. Detection covers three languages at a time |
+| WF-163 | Matching the tone of the text already there, or not repeating it, works only in a Custom Mode with "Use the text before the cursor" on, so it needs a language model |
 | WF-251 | Cards for Samsung, Xiaomi, Oppo and OnePlus, and for vivo and Honor once tested on one. Their guides also cover Huawei, Realme, Motorola, Tecno and others. On any phone without a card, ours shows only Android's own battery step |
 
 ## 6. The matrix
@@ -165,10 +169,10 @@ In the inventory's order and grouping.
 | WF-014 | **iOS keyboard trigger.** Mic key on Wispr's keyboard; user swipes back | No (top Android request) | JT-SRF-02 Just Talk keyboard | Free | M1a | **Same**: Returns to your own keyboard by itself, 3 s after *Inserted*, with no second app to keep open. Getting in takes up to two taps, a target a spike must confirm; the brief calls it "a fallback, not an equal" on some keyboards |
 | WF-015 | **OS-level entry points.** Action Button, Siri Shortcuts, widget, Live Activity | No (no tile, widget or notification action) | JT-SRF-03 tile; -05 notification actions; -04 shortcuts and widget; -10 live update | Free | M1b; M3 (widget, start shortcuts, live update) | **Same**: Android's own equivalents. The notification can stop, cancel or reuse a dictation, not start one |
 | WF-016 | **Continuous Dictation (iOS).** Keep dictating while switching apps | No (app switch undocumented) | JT-BEAD-02 the session goes on; JT-INS-02 asks "Insert here?" | Free | M1b | **Same**: Never writes into the new app unasked |
-| WF-017 | **Android: bubble is the only trigger.** Nothing else starts a dictation | Yes (limit) | JT-SRF-02 keyboard; -03 tile; -06 keys; Home microphone | Free | M1a; M1b | **Better**: Several ways in, some with no text box open |
+| WF-017 | **Android: bubble is the only trigger.** Nothing else starts a dictation | Yes (limit) | JT-SRF-02 keyboard; -03 tile; -06 keys; "Dictate a note" on Home | Free | M1a; M1b | **Better**: Several ways in, some with no text box open |
 | WF-018 | **Processing gate (sequential pipeline).** No new dictation while the last one processes | Yes° (limit) | §6.2 a hold starts the next one while the Bead works | Free | M2 | **Better**: One can wait; results go in in order, each to its own text box |
 | WF-019 | **Tap debounce.** Repeat taps ignored for a moment | Unknown° | JT-BEAD-01 a second press within 500 ms is ignored | Free | M1b | **Same**: Our number is our own; theirs is unverified |
-| WF-020 | **Wake word / voice trigger.** None for dictation | No° | §10.3 start by Voice Access; end with "stop listening" where an engine on the phone gives live text, elsewhere by auto-finish or a key; wake phrase is D15 | Free | M1b; Later (wake phrase) | **Same**: Neither has a wake word at launch |
+| WF-020 | **Wake word / voice trigger.** None for dictation | No° | §10.3 start by Voice Access; end with "finish dictation" where an engine on the phone gives live text, elsewhere by auto-finish or a key; wake phrase is D15 | Free | M1b; Later (wake phrase) | **Same**: Neither has a wake word at launch |
 
 ### 6.2 Overlay (Flow Bar / Flow Bubble) behaviour & settings
 
@@ -178,7 +182,7 @@ In the inventory's order and grouping.
 |---|---|---|---|---|---|---|
 | WF-021 | **Flow Bar.** Floating pill: resting, recording, processing | Partial (the bubble) | JT-SRF-01 the Bead, five looks | Free | M1b | **Replaced by**: Our own control, told apart by outline, not colour |
 | WF-022 | **Bar docking.** Drag to dock left or right; follows the display | Partial (snaps to an edge) | JT-BEAD-04 drag; either side; one position per orientation and display | Free | M1b | **Same**: Rests on an edge by default |
-| WF-023 | **Hide / snooze the bar.** Hide for 1 hour or for good; hide from screen capture | Partial (10-minute snooze only) | §6.3 Hide…: for an hour, in this app, until I turn it back on | Free | M1b | **Same**: Any length from 1 minute to 24 hours, and per app. Hiding from a screen share is only a spike; the "Presenting" rule hides the Bead in meeting apps and when another display is connected instead |
+| WF-023 | **Hide / snooze the bar.** Hide for 1 hour or for good; hide from screen capture | Partial (10-minute snooze only) | §6.3 Hide…: for an hour or the length you set, in this app, until I turn it back on | Free | M1b | **Same**: Any length from 1 minute to 24 hours, and per app. Hiding from a screen share is only a spike; the "Presenting" rule hides the Bead in meeting apps and when another display is connected instead |
 | WF-024 | **Bar quick controls.** Right-click for microphone, language, auto-apply | No° | §6.3 More and the Mode chip; JT-CAP-06 microphone in Settings | Free | M1b (More); M2 (chip, microphone) | **Replaced by**: Mode and language are two taps from rest; the microphone is chosen in Settings, not from the Bead |
 
 **2b. Android Flow Bubble**
@@ -195,8 +199,8 @@ In the inventory's order and grouping.
 | WF-032 | **Bubble opacity.** 20–100% | Yes | §11.1 idle opacity 20–100%, default 100% | Free | M1b | **Same**: The edge keeps 3:1 contrast at every opacity |
 | WF-033 | **Shrink when idle.** Optional: shrinks after 5 s idle | Yes | §6.2 "When idle": Stay (default), Shrink or Tab. Shrink draws the Bead at its smallest size after 4 s without a touch | Free | M1b | **Same**: Off by default, as theirs is. The touch target keeps its full size |
 | WF-034 | **Shrink to a dot.** Optional: shrinks to a dot | Yes | §6.2 "When idle": Shrink or Tab | Free | M1b | **Same**: The smallest size, or a slim tab at the edge, instead of a dot |
-| WF-035 | **Shrink in search fields.** Optional: shrinks in search boxes, not browser bars | Yes | JT-MODE-06 search and address bars get the tab | Free | M1b | **Better**: On by default and covers browser address bars |
-| WF-036 | **Snooze.** Fixed 10 minutes, by a slow drag | Yes | §6.3 drag to Hide… | Free | M1b | **Better**: You choose how long |
+| WF-035 | **Shrink in search fields.** Optional: shrinks in search boxes, not browser bars | Yes | JT-MODE-06 search and address bars get the tab | Free | M1b; M2 (changing it) | **Better**: On by default and covers browser address bars |
+| WF-036 | **Snooze.** Fixed 10 minutes, by a slow drag | Yes | §6.3 drag to Hide…: an hour, or the length you set | Free | M1b | **Better**: You choose how long, from 1 minute to 24 hours |
 | WF-037 | **Shake to end snooze.** Two firm shakes end a snooze | Yes | §6.2 tile, notification, app shortcut or Health; shake is opt-in (JT-STU-04) | Free | M1b; M2 (shake) | **Better**: Four ways back that need no motion. Shake is off by default |
 | WF-038 | **End snooze in app.** "End snooze now" on Home | Yes | JT-SRF-05 "Hidden until 15:20 · Bring back"; the tile | Free | M1b | **Better**: No need to open the app |
 | WF-039 | **Shake to summon the bubble anywhere.** A shake brought it up anywhere | No (removed) | JT-SRF-03 tile; JT-STU-04 shake while hidden, opt-in | Free | M1b; M2 (shake) | **Replaced by**: The tile starts a dictation anywhere. Shake only brings back a hidden Bead, not one where no text box is open |
@@ -206,8 +210,8 @@ In the inventory's order and grouping.
 | WF-043 | **Offline state.** Bubble turns grey; tap and hold blocked | Yes | JT-PRIV-02 dictation runs on the phone | Free | M1a; M1b (Bead) | **Better**: There is no offline state |
 | WF-044 | **Reconnect / repair states.** Spinner, warning triangle, retry icon | Yes | JT-REL-04 "Bead is off" in the app, and on the tile and keyboard where Android still runs them (spike); JT-REL-07 a notice if the app is alive; JT-REL-01 Health | Free | M1b | **Replaced by**: Their bubble can show its own repair sign; the Bead cannot, because it goes when the service goes (§6.2). The cause and time are given where Android recorded them |
 | WF-045 | **Word-limit and session-limit states.** Upgrade sheet or time-limit warning | Yes | No word or session limit (§2, JT-CAP-04) | Free | M1a | **Better**: Nothing to warn about |
-| WF-046 | **Sensitive-field hiding.** Hidden in password, PIN, number and phone boxes | Yes | JT-MODE-06 never in masked or one-time-code boxes; the tab in number and phone boxes | Free | M1b; M2 (editing) | **Same**: Never in masked or one-time-code boxes. Number and phone boxes get the tab, so numbers can be dictated; a PIN box the app does not mask would get it too |
-| WF-047 | **Banking / payment / password-manager hiding.** Hides by itself in banking apps and password managers; reads nothing there | Yes (fixed list) | §6.4 hidden by default in banking, payment and password-manager apps; the accessibility service reads and types nothing there and History keeps nothing from there | Free | M1b; M2 (editing) | **Better**: The same default, and you can change it per app; their list is fixed. The Just Talk keyboard, if you choose it there, works as in any app |
+| WF-046 | **Sensitive-field hiding.** Hidden in password, PIN, number and phone boxes | Yes | JT-MODE-06 never in boxes the app masks, or in one-time-code boxes as far as a spike shows they can be recognised; the tab in number and phone boxes | Free | M1b; M2 (editing) | **Same**: Never in boxes the app masks. Number and phone boxes get the tab, so numbers can be dictated; a PIN or code box that is not masked or recognised would get it too |
+| WF-047 | **Banking / payment / password-manager hiding.** Hides by itself in banking apps and password managers; reads nothing there | Yes (fixed list) | §6.4 hidden by default in the banking, payment and password-manager apps on our published list; the accessibility service reads and types nothing there and History keeps nothing from there | Free | M1b; M2 (editing) | **Better**: The same default, and you can change it per app; their list is fixed. The Just Talk keyboard, if you choose it there, works as in any app |
 | WF-048 | **A pause that satisfies banking apps.** None: switch the service off in Android Settings | No | JT-REL-09 Bank mode switches the service off | Free | M1b | **Better**: One tap does what they send you to Android Settings for, and Android's shortcut brings it back. Some banks object even so (§6.4); reports, not tests |
 | WF-049 | **User per-app hide / allow list.** None | No | JT-BEAD-03 Only in apps I choose, from a plain list; Hide… In this app, until you bring the Bead back there; App Rules | Free | M1b; M2 (App Rules) | **Better**: You decide where it shows; they fix the list |
 | WF-050 | **Notification replies and browser address bars.** Works there; Chrome may reject the text | Yes | §6.4 works in inline replies; address bars get Exact and no final full stop | Free | M1b | **Same**: No final full stop in an address bar. Whether text lands in replies and address bars is part of the insertion spike |
@@ -221,7 +225,7 @@ In the inventory's order and grouping.
 | WF ID | Feature | Android there today | Just Talk | Tier | Milestone | Status |
 |---|---|---|---|---|---|---|
 | WF-055 | **Cloud-only pipeline.** All speech goes to the cloud | Yes (limit; cloud only, no offline mode) | JT-PRIV-02 on the phone by default | Free | M1a | **Better**: Works in aeroplane mode (T1) |
-| WF-056 | **Behaviour without network.** Cannot start offline; a mid-way drop keeps audio | Yes (limit) | JT-CAP-03 journal; JT-ENG-02 a local engine, where one covers the language | Free | M1a | **Better**: Starts and finishes offline. If no engine on the phone covers the language, the audio is kept with Retry |
+| WF-056 | **Behaviour without network.** Cannot start offline; a mid-way drop keeps audio | Yes (limit) | JT-CAP-03 journal; JT-ENG-02 a local engine, where one covers the language | Free | M1a | **Better**: Starts and finishes offline. If no engine on the phone covers the language, the audio is kept with Try again |
 | WF-057 | **iOS offline drafts ("Turtle mode").** On-device drafts when offline (title only) | No° | JT-ENG-02 a local engine, where one covers the language | Free | M1a | **Same**: Text on the phone when offline. Theirs is known from a title only, so no more is claimed |
 | WF-058 | **Network diagnostics and VPN compatibility.** No connection test; a help article | No (help article only) | JT-REL-01 self-test; JT-SUP errors name the provider or key | Free | M1b; M2 (your keys) | **Better**: The default needs no network. T1 is run with and without a VPN |
 | WF-059 | **Speech models.** Own cloud model, same on every plan | Yes (Americas first) | §7.2 engines you choose; JT-ENG-05 pinned versions | Free | M1a; M2 (your keys) | **Replaced by**: Accuracy is unproven until T8 measures both |
@@ -250,7 +254,7 @@ In the inventory's order and grouping.
 | WF-077 | **Filler removal.** Removes um, uh, false starts, repeats | Yes (always on) | §7.3 Tidy removes fillers, stutters and repeats | Free | M1a (English); M2 (five more languages) | **Replaced by**: Rules, not a language model. "Like", "you know" and false starts with no cue stay in (text spec); one published test of such rules caught about nine fillers in ten |
 | WF-078 | **Backtrack (self-correction).** "5 pm, no actually 6 pm" becomes "6 pm" | Yes (always on) | §7.3 Tidy handles like-for-like swaps with a cue | Free; LM (free-form) | M1a (English); M2 (five more languages, Rewrite) | **Replaced by**: Tidy fixes simple swaps only; the brief says it does not promise more (§7.3). Freer changes of mind need Rewrite |
 | WF-079 | **Automatic lists and paragraphs.** Spoken sequences become lists | Yes (plain-text lists) | §7.3 Tidy: lists, and paragraphs at long pauses | Free | M1a (English); M2 (five more languages) | **Same** |
-| WF-080 | **Spoken punctuation and breaks.** "Comma", "new line", "new paragraph" | Yes | §7.3 stage 1 spoken commands | Free | M1a (English); M2 (five more languages) | **Same**: Tested not to fire in "trial period" |
+| WF-080 | **Spoken punctuation and breaks.** "Comma", "new line", "new paragraph" | Yes | §7.3 stage 1 spoken commands | Free | M1a (English); M2 (five more languages) | **Same**: Must never fire in "trial period"; T10 checks it |
 | WF-081 | **Numbers and units.** Standardises numbers and units | Yes | §7.3 stage 3 Formatter: numbers, units, dates, currency; "numbers as digits" is a switch | Free | M1a (English); M2 (five more languages, variants) | **Same**: Works the same whichever engine you use |
 | WF-082 | **Context-aware punctuation and capitalisation.** Drops the full stop in chats; fits the cursor | Yes | §7.3 Joiner; Message Mode | Free | M1a; M2 (Message) | **Same** |
 | WF-083 | **Capitalisation control.** No setting | No° | §7.3 recipe: capitals, casual lower case | Free | M2 | **Better**: No setting was found there |
@@ -269,7 +273,7 @@ In the inventory's order and grouping.
 | WF-091 | **App → category mapping.** Wispr decides which app is which | Yes (no user mapping) | §8 App Rules per app or kind of app | Free | M2 | **Better**: You decide |
 | WF-092 | **Applying a change.** Save, then the next dictation only | Yes | JT-MODE-03 Try another Mode | Free | M2 | **Better**: Also re-runs a dictation already made |
 | WF-093 | **Style setup prompt.** A card stays until you finish it | Yes | JT-ONB-07 "How tidy?" | Free | M2 | **Replaced by**: One optional step, no standing card |
-| WF-094 | **iOS keyboard style switcher.** A style picked on the keyboard lasts 15 minutes | No | JT-MODE-02 the Mode chip, above the Bead | Free | M2 | **Better**: This once, while I am in this app, or always here |
+| WF-094 | **iOS keyboard style switcher.** A style picked on the keyboard lasts 15 minutes | No | JT-MODE-02 the Mode chip, above the Bead | Free | M2 | **Better**: This once, until you leave, or always |
 | WF-095 | **Style sync.** Styles follow the account across devices | Yes° | JT-SYNC-01, -02 backup, phone transfer, one file; JT-SYNC-03 live sync | Free | M2; Later (live sync) | **Replaced by**: A copy, not a live link, until our own sync ships (D7) |
 | WF-096 | **User-defined styles / free-form prompt.** Not possible | No° | JT-MODE-01 your own Modes; rule chips; Custom | Free; LM (Rewrite, Custom) | M2 | **Better**: They offer presets only |
 
@@ -311,7 +315,7 @@ In the inventory's order and grouping.
 | WF-118 | **Snippets (voice text expansion).** Say the trigger, get up to 4,000 characters | Yes | JT-SNIP say a cue, get the expansion | Free | M2 | **Same**: 20,000 characters, and variables. But inside a sentence the cue needs pauses around it; theirs does not |
 | WF-119 | **Rich-text snippets.** Formatted text in some apps | Partial (formatted only in compatible apps) | JT-SNIP rich text where the text box accepts it | Free | M2 | **Same** |
 | WF-120 | **Android snippet editing.** Add, edit, delete by swipe | Yes | §5.1 Words: snippets | Free | M2 | **Same** |
-| WF-121 | **Snippet bulk import.** JSON, paid | No | JT-SNIP import and export | Free | M2 | **Better**: Free, and it exports |
+| WF-121 | **Snippet bulk import.** JSON, paid | No | JT-SNIP import from our own file or a two-column CSV, and export | Free | M2 | **Better**: Free, and it exports. Their format is offered once it has been checked |
 | WF-122 | **Team snippets.** Shared replies from a team plan | Partial (by sync) | JT-STU-09 snippet set as a file; JT-TEAM signed pack | Free | M2 (file); M3 (pack) | **Replaced by**: As WF-116 |
 | WF-123 | **Long-snippet insertion.** Long ones may paste in part | Yes (limit; known failure) | JT-INS-09 several writes, in order | Free | M2 | **Better**: Says which part arrived and keeps the rest |
 | WF-124 | **Variables / placeholders in snippets.** None | No° | JT-SNIP date, time, cursor, a prompt, clipboard | Free | M2 | **Better**: They have static text only. The clipboard variable works in the keyboard and the app only |
@@ -322,7 +326,7 @@ In the inventory's order and grouping.
 |---|---|---|---|---|---|---|
 | WF-125 | **Scratchpad (desktop).** Floating pad, tabs, images, versions | No | JT-NOTE-01, -02 Notes card over the current app | Free | M2 | **Replaced by**: Pin, search and versions; no images or tabs |
 | WF-126 | **Scratchpad / Notes (iPhone).** Notes by date, searchable | No | JT-NOTE-02 list by date, search, pin, edit, versions | Free | M2 | **Same** |
-| WF-127 | **Scratchpad on Android / dictate with no field focused.** Absent | No | §5.1 Home microphone; JT-SRF-03 tile | Free | M1a (in the app); M1b (tile); M2 (Notes) | **Better**: Dictate with no text box open |
+| WF-127 | **Scratchpad on Android / dictate with no field focused.** Absent | No | §5.1 "Dictate a note" on Home; JT-SRF-03 tile | Free | M1a (in the app); M1b (tile); M2 (Notes) | **Better**: Dictate with no text box open |
 | WF-128 | **Notes sync.** Notes follow the account | No | JT-SYNC-01, -02 opt-in backup and file; JT-SYNC-03 | Free; Pro (live sync) | M2; Later (live sync) | **Replaced by**: A copy, not a live link |
 | WF-129 | **Scratchpad as paste-failure safety net.** A failed paste opens the pad | No° (clipboard and history) | §7.4 Kept; send it to Notes | Free | M1b; M2 (Notes) | **Same** |
 | WF-130 | **Admin: disable Scratchpad.** Organisation switch | n/a (no Scratchpad on Android) | JT-TEAM managed key: Notes off | Free | M3 | **Same**: Existing notes can still be exported |
@@ -343,10 +347,10 @@ In the inventory's order and grouping.
 | WF ID | Feature | Android there today | Just Talk | Tier | Milestone | Status |
 |---|---|---|---|---|---|---|
 | WF-137 | **History list.** By date; copy, retry, report, delete | Yes | JT-HIST every dictation, with its outcome | Free | M1a | **Better**: Adds audio, the original and the outcome |
-| WF-138 | **Search, edit, re-insert in history.** None on Android | No° | JT-HIST search, edit, Insert | Free | M1a (Insert); M2 (search, edit) | **Better**: They have none of the three on Android |
+| WF-138 | **Search, edit, re-insert in history.** None on Android | No° | JT-HIST search, edit, Insert | Free | M1b (Insert); M2 (search, edit) | **Better**: They have none of the three on Android |
 | WF-139 | **History capacity (Android).** 25,000 to 100,000 entries by free space | Yes (limit) | JT-HIST you set age and storage budget | Free | M1a | **Better**: Text stays until you delete it |
 | WF-140 | **History never syncs.** Local only; a new phone starts empty | Yes (limit) | JT-SYNC-01, -02 backup or file, if you opt in | Free | M2 | **Better**: History can move to a new phone |
-| WF-141 | **Retry / re-transcribe.** Failed ones only, needs internet | Yes (failed only) | JT-HIST Retry; JT-MODE-03 Try another Mode or language | Free | M1b; M2 (any dictation) | **Better**: Any dictation, in any Mode or language, offline too, while its audio is kept (7 days by default) |
+| WF-141 | **Retry / re-transcribe.** Failed ones only, needs internet | Yes (failed only) | JT-HIST Try again on a Problem; JT-MODE-03 Try another Mode or language | Free | M1a; M2 (any dictation) | **Better**: Any dictation, in any Mode or language, offline too, while its audio is kept (7 days by default) |
 | WF-142 | **Audio retention and playback.** Audio stored, no playback | Partial (stored, no playback) | JT-HIST play; 7 days by default | Free | M1a | **Better**: You can hear it and set how long it stays |
 | WF-143 | **Clipboard fallback (Android).** Failed text overwrites the clipboard | Yes | §7.4 Kept; JT-INS-05 "Never touch my clipboard" | Free | M1b | **Better**: The clipboard step is announced and can be forbidden |
 | WF-144 | **Recover after timeout.** Button after the 20-minute stop | No (submits at 4:59) | JT-CAP-03 the journal saves speech as you talk | Free | M1a | **Better**: No timeout; a killed session comes back |
@@ -378,7 +382,7 @@ In the inventory's order and grouping.
 | WF-160 | **Screenshot / screen-OCR context.** Optional full-screen screenshot | No° | §9 "No screenshots, ever" | — | — | **Not kept**: Never takes screenshots (D7) |
 | WF-161 | **App categories used for context.** Six kinds of app | Partial (four, for styles) | §8 rules by app, kind of app and kind of text box | Free | M2 | **Better**: Finer, and you can set them |
 | WF-162 | **Turning it off (desktop).** Desktop switch; app name still used | n/a (WF-164) | §9 Context switch and per-app consent | Free | M2 | **Better**: Remote sharing starts off |
-| WF-163 | **Context awareness (Android).** Reads nearby text before transcribing | Yes | §9 Landing check; Context for names | Free | M1b; M2 (Context) | **Replaced by**: By default it uses only up to 40 characters each side of the caret, for spacing and capitals, to check that the text arrived, and to prove the box unchanged before Undo or before saying *Kept*. Undo, Original, Try another Mode and a fix also read back the text Just Talk typed. Where the app gives no sign, and when it fills an empty box in one step, it looks at the whole box and keeps only those characters. Names are read only if you switch that on. Nothing promises to match the tone or avoid repeats, as theirs does. Every read is in the Access log |
+| WF-163 | **Context awareness (Android).** Reads nearby text before transcribing | Yes | §9 Landing check; Context for names; in a Custom Mode, "Use the text before the cursor" | Free; LM (tone) | M1b; M2 (Context, the switch) | **Replaced by**: By default it uses only up to 40 characters each side of the caret, for spacing and capitals, to check that the text arrived, and to prove the box unchanged before Undo or before saying *Kept*. Undo, Original, Try another Mode and a fix also read back the text Just Talk typed. Where the app gives no sign, and when it fills an empty box in one step, it looks at the whole box and keeps only those characters. Names are read only if you switch that on. Fitting the tone and avoiding repeats, as theirs does everywhere, works only in a Custom Mode with a switch that is off by default. Every read is in the Access log |
 | WF-164 | **Context-awareness off-switch (Android).** None documented | Assume present (likely absent) | §9 switches for Landing check, Context and Learning window; JT-PRIV-08 Pause | Free | M1b; M2 (Context) | **Better**: Each class has its own switch |
 | WF-165 | **What the Android accessibility service reads.** Statement in the listing and help pages | Yes | JT-PRIV-12 table of every use; JT-PRIV-04 Access log | Free | M1b | **Better**: You can check it on your own phone |
 | WF-166 | **Org-wide context control.** Admins switch it off for all | n/a (web admin setting; reaches Android through the account) | JT-TEAM managed key: context off | Free | M3 | **Same** |
@@ -434,7 +438,7 @@ In the inventory's order and grouping.
 | WF-196 | **Enterprise IT.** Provisioning, audit logs, device management | No (no MDM on Android) | JT-TEAM managed configuration | Free | M3 | **Replaced by**: Device management yes; provisioning and audit logs not kept (§10.6) |
 | WF-197 | **Admin data controls.** Organisation locks | Partial (locks shown) | JT-TEAM managed keys: on-device only, allowed engines, context off, Notes off, retention and more | Free | M3 | **Replaced by**: Set by the phone's management, not a web admin |
 | WF-198 | **Team insights (admin).** Web dashboard for managers | No° | None | — | — | **Not kept**: No hosted dashboards (D7) |
-| WF-199 | **Android work profile.** Must be installed in the personal profile | Partial (personal-profile install only) | JT-TEAM keyboard and tile work inside the work profile; JT-REL-06 | Free | M1a (keyboard); M1b (tile, detection, both tested there) | **Better**: A work-profile install can dictate; the Bead still needs a personal one |
+| WF-199 | **Android work profile.** Must be installed in the personal profile | Partial (personal-profile install only) | JT-TEAM the Just Talk keyboard works inside the work profile; JT-REL-06 | Free | M1a (keyboard); M1b (detection; tested there) | **Better**: A work-profile install can dictate; the Bead and the tile still need a personal one |
 | WF-200 | **E-mail / marketing preferences.** Marketing opt-out on the web | Partial° (web) | None | — | — | **Not kept**: No account, so no address to write to (D7) |
 
 ### 6.18 Privacy & data controls
@@ -448,17 +452,17 @@ In the inventory's order and grouping.
 | WF-205 | **HIPAA.** Signed agreement on Growth and up | Partial (locks shown; agreement signed elsewhere) | None | — | — | **Not kept**: No Just Talk server receives dictations, so we claim nothing here (D7) |
 | WF-206 | **Certifications.** SOC 2, self-reported | n/a (company-wide) | None | — | — | **Not kept**: As WF-205 (D7) |
 | WF-207 | **Data location and encryption.** United States only, encrypted | Yes | JT-PRIV-06 encrypted on the phone | Free | M1a | **Better**: No Just Talk server holds your words |
-| WF-208 | **Subprocessors and telemetry.** Several processors; Android trackers unknown | Unknown | JT-PRIV-05 no analytics; JT-PRIV-11 table | Free | M1a | **Better**: Everything that can leave is listed, with a control |
+| WF-208 | **Subprocessors and telemetry.** Several processors; Android trackers unknown | Unknown | JT-PRIV-05 no analytics; JT-PRIV-11 table | Free | M1a | **Better**: Everything that can leave is listed, with its control where there is one |
 | WF-209 | **Data copy / deletion requests.** By support request | No (support only) | JT-PRIV-06 delete everything; JT-SYNC-02 one-file copy | Free | M1a; M2 (one file) | **Better**: Done in the app |
-| WF-210 | **Sensitive-content safeguards (Android).** Hidden in password boxes; sensitive clips flagged | Yes | JT-MODE-06 masked and one-time-code boxes: never; §7.4 sensitive, self-clearing clip | Free | M1b | **Same**: Banking apps: see WF-047 |
-| WF-211 | **Play Data safety declaration.** Google's categories | Yes° | JT-PRIV-11, -12 two published tables | Free | M1a; M1b (accessibility table) | **Better**: Names each destination and how to stop it |
+| WF-210 | **Sensitive-content safeguards (Android).** Hidden in password boxes; sensitive clips flagged | Yes | JT-MODE-06 never in boxes the app masks, or in one-time-code boxes as far as they can be recognised; §7.4 sensitive, self-clearing clip | Free | M1b | **Same**: Banking apps: see WF-047 |
+| WF-211 | **Play Data safety declaration.** Google's categories | Yes° | JT-PRIV-11, -12 two published tables | Free | M1a; M1b (accessibility table) | **Better**: Names each destination, and its control where there is one |
 | WF-212 | **Google Play accessibility review prompts.** Play asks users to review access | Yes (limit) | §10.4 Health explains it first | Free | M1b | **Same**: The same prompt from Google Play; you are told beforehand |
 
 ### 6.19 Integrations & API
 
 | WF ID | Feature | Android there today | Just Talk | Tier | Milestone | Status |
 |---|---|---|---|---|---|---|
-| WF-213 | **Voice Interface API.** Partners only | No | JT-SRF-09 recogniser for other apps; JT-SRF-12 | Free; Pro (text grants) | M3 | **Replaced by**: For apps on the phone, not a web service |
+| WF-213 | **Voice Interface API.** Partners only | No | JT-SRF-09 recogniser for other apps, off until you switch it on, with engines on this phone only; JT-SRF-12 | Free; Pro (text grants) | M3 | **Replaced by**: For apps on the phone, not a web service |
 | WF-214 | **MCP connector.** Gives meetings and notes to AI tools | No | None | — | — | **Not kept**: Part of the meeting assistant (D7) |
 | WF-215 | **App connectors.** Gmail, Slack, calendar, Perplexity | No° | None | — | — | **Not kept**: Part of the meeting assistant (D7). Search hand-off: see WF-099 |
 | WF-216 | **Hardware plugins.** Logitech plug-in | No | JT-SRF-06 keys on any external keyboard | Free | M1b; M3 | **Replaced by**: As WF-013 |

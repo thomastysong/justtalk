@@ -384,7 +384,6 @@ Wispr's stated reason for cloud-only: "everyone gets the newest model instantly 
 | March 2026 | Wispr says its earlier SOC 2 Type II and ISO 27001 certificates were "proactively invalidated in March 2026 due to platform integrity concerns at the original auditor". The concern Wispr names is about the auditor, not about Wispr's own controls. | [primary, via J ch. 21 citing the security FAQ] |
 | April 2026 | New SOC 2 Type I from A-LIGN, clean opinion. ISO 27001:2022 Stage 1 done, Stage 2 planned June 2026. | same |
 | Later 2026 | Wispr's own pages now say the SOC 2 Type II audit is complete: its enterprise-privacy page says the report is available through the Trust Center, and a Wispr article says the report was issued 2026-08-31 covering 2026-04-23 to 2026-07-23. Third-party reviews that say the observation period is still open appear to predate that. Wispr's pages differ on ISO 27001 (one says the certificate is pending issue, another that a current A-LIGN certificate is held). HIPAA is offered through a signed BAA on Growth and Enterprise plans rather than as a certification. None of the reports themselves were seen. | [primary, via extracts, self-reported] ([enterprise privacy](https://wisprflow.ai/enterprise-privacy), [Wispr safety article](https://wisprflow.ai/dictation-blogs/is-wispr-flow-safe-security-and-privacy)); request the reports from the [Trust Center](https://trust.wispr.ai/) |
-| 2026 | Further third-party claims about the desktop apps and the company. Each rests on one author or one competitor, none concerns Android, and none was verified. They are not repeated here, and nothing in the design depends on them. | not used |
 | Ongoing | Wispr warns that imitation "Wispr Flow" apps have appeared on Google Play. | [primary] ([fake-apps doc](https://docs.wisprflow.ai/articles/6573848530-fake-android-apps-impersonating-wispr-flow)) |
 | Play Data safety | "may share … Personal info, Financial info and 5 others"; "may collect … Personal info, Financial info and 6 others". | [primary, summary only] ([Play listing](https://play.google.com/store/apps/details?id=com.wispr.flowapp)) |
 
@@ -497,11 +496,10 @@ Wispr reports p99 per user. Just Talk should record the same metric locally and 
 9. **Reports about screen images** (§10.3). Secondary sources disagree on dates and details, and no primary source was found in either pass. Do not repeat them as fact.
 10. **SOC 2 Type II / ISO 27001 status** as of December 2026. Wispr's own pages now say the SOC 2 Type II report was issued (2026-08-31, per a Wispr article); ISO 27001 status differs between Wispr pages. No report or certificate was seen.
 11. **Independent latency measurements**, especially on Android. Only Wispr's targets and competitor-run benchmarks exist.
-12. **Third-party claims about the desktop apps** were not verified and are not used (§10.3).
-13. **Bubble position persistence** and exact placement algorithm relative to the keyboard are not documented by Wispr.
-14. **Direct page access.** Because Wispr, Baseten, store and press pages could not be opened, every quote from them should be re-checked against the live page.
-15. **Canto dates.** Resolved in the second pass: Canto was first previewed on 2026-08-17 with the Series B announcement (multiple press reports); the 2026-09-17 date is the later research post, and Wispr's "What's new" page dates the production switch to 2026-09-15.
-16. **Docs drift.** Some help-center facts here come from a June 2026 compilation (field guide) and may have changed (Android auto-detect is settled: none, *(corrected 2026-12-24, addendum 13)*): hands-free, cleanup controls, work-profile support and dictionary limits (one article states a 40-entry limit for manually added personal entries, which conflicts with other docs).
+12. **Bubble position persistence** and exact placement algorithm relative to the keyboard are not documented by Wispr.
+13. **Direct page access.** Because Wispr, Baseten, store and press pages could not be opened, every quote from them should be re-checked against the live page.
+14. **Canto dates.** Resolved in the second pass: Canto was first previewed on 2026-08-17 with the Series B announcement (multiple press reports); the 2026-09-17 date is the later research post, and Wispr's "What's new" page dates the production switch to 2026-09-15.
+15. **Docs drift.** Some help-center facts here come from a June 2026 compilation (field guide) and may have changed (Android auto-detect is settled: none, *(corrected 2026-12-24, addendum 13)*): hands-free, cleanup controls, work-profile support and dictionary limits (one article states a 40-entry limit for manually added personal entries, which conflicts with other docs).
 
 ---
 
@@ -604,21 +602,12 @@ These lines supersede the first- and second-pass log rows and body text they nam
 | C1 | §1 item 9; §3.2 Trigger; §8.2; §11 row 6 | "Bubble only with the soft keyboard" → default only; an optional setting has existed since about August 2026. Not on addendum 13's list for this report; follows from its §3.11 | 13 |
 | C2 | §8.1 Billing | "No Google Play billing" → Play billing live since about mid-September 2026, web subscriptions also honoured | 13 |
 | C3 | §9 storage row; §10 Local retention; §12 item 21; §13 item 3 | "Android has no local-data setting" → true through September 2026; December docs describe keep / 24 h / never. Privacy toggle confirmed | 13 |
-| C4 | §11 row 13; §13 item 16; log row 19 | Auto-detect conflict → not reproducible; three current articles say none on Android | 13 |
+| C4 | §11 row 13; §13 item 15; log row 19 | Auto-detect conflict → not reproducible; three current articles say none on Android | 13 |
 | C5 | §8.2 banking; log row 17 | "100+ apps" → number unknown; Venmo and Revolut re-confirmed as named | 13 |
 | C6 | §11 row 9; §12.3 item 12 | Editable exclusion list presented as the answer to banking → privacy and annoyance only; banks need the service switched off | 11 |
 | C7 | §12.4 items 13 and 14 | Ladder commit → set-text splice → paste with clipboard restore → commit, judge, paste only on proven failure, set-text only into an empty field, hold. The old clip cannot be restored from the background | 14 |
 | C8 | §8.4; Sources; log row 31; Source credibility | Counts removed as anonymous → reinstated from the public dataset with Android values | 12 |
 | C9 | §3.2 Context; §5.2 | "Since 2026-03-31" → start date unresolved: March here, about late November in addendum 13. Not on addendum 13's list for this report; follows from its §3.8 | 13 |
-
-### Edits for publication (2026-12-24)
-
-| # | What changed |
-|---|---|
-| P1 | Teardown-derived detail removed from §1, §2, §3.1, §4.2, §4.4, §5, §6, §7.1, §7.2, §7.5, §9, §10.3, §11 and §13, with its links; log rows 7, 9, 29, 30 and 35 withdrawn, rows 8 and 10 narrowed |
-| P2 | §10.3 reduced to Wispr's own statements plus one attributed, unverified report with its counter-evidence; other unverified claims removed |
-| P3 | Names of individuals removed; "Wispr", "the company" or "a reviewer" used instead |
-| P4 | Links to app-download pages removed; the listing sites are named only |
 
 **Source credibility**
 

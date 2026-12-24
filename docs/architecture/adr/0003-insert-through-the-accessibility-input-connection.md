@@ -22,7 +22,7 @@ One ladder; the Bead starts at rung 2. Detail: [insertion engine](../insertion-e
 | 4 | Set-text | Text box proven empty |
 | 5 | *Kept* | Nothing above worked |
 
-- Fetch the connection again for every write and test it for null. A stale one gives "works for the first message only".
+- Fetch the connection again for every write and test it for null, so a stale one is never used. That alone does not cure "works for the first message only": there the connection is live, but the app has replaced its text box. After three such misses in a row †, the next dictation in that app starts at paste, or shows the *will be kept* badge.
 - Read off the main thread; a read can block for 2 seconds **[source]** (research 14 §2.2).
 - Where an App Rule, shipped or the user's, hides the Bead, the accessibility service writes to no box, marked or not: the dictation ends *Kept* (brief §6.4). A box marked accessibility-sensitive gets no write in banking, payment and password-manager apps, even where the user has brought the Bead back; elsewhere one, ending *Check it* (JT-INS-01). The Just Talk keyboard cannot see the mark, and works as in any app.
 - Moving down a rung follows [0004](0004-three-insertion-outcomes.md).
