@@ -9,8 +9,27 @@ android {
         minSdk 33
         targetSdk 35
         testInstrumentationRunner 'dev.justtalk.Smoke'
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.2.0'
+    }
+    // The release key lives outside the repository. Without it, the release build is left unsigned.
+    def keyFile = System.getenv('JUSTTALK_KEYSTORE')
+    signingConfigs {
+        release {
+            if (keyFile) {
+                storeFile file(keyFile)
+                storePassword System.getenv('JUSTTALK_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('JUSTTALK_KEY_ALIAS') ?: 'justtalk'
+                keyPassword System.getenv('JUSTTALK_KEY_PASSWORD') ?: System.getenv('JUSTTALK_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            if (keyFile) signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

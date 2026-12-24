@@ -9,6 +9,11 @@ import java.util.*;
 
 /** A small vector set shared by the launcher, activity and Android overlay. */
 final class Art {
+    /** Our windows are hidden from screenshots. Only a debuggable build can lift that, for store pictures, with a marker file. */
+    static int secure(android.content.Context c){
+        boolean debug=(c.getApplicationInfo().flags&android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0;
+        return debug&&new java.io.File(c.getFilesDir(),"ui-test/capture").exists()?0:android.view.WindowManager.LayoutParams.FLAG_SECURE;
+    }
     static final int INK=0xff1a1917, ORANGE=0xffff6937, PAPER=0xfff7f6f1;
     static final int[] PALETTE={ORANGE,0xfff4ba40,0xff99dfb5,0xff88c8ff,0xffbaa4fb,0xffff93af};
     static final String[] NAMES={"Ember","Honey","Mint","Sky","Iris","Rose"};
@@ -30,6 +35,10 @@ final class Art {
         final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
         Glyph(Context ctx,String glyph,int color,float size) {
             super(ctx);this.glyph=glyph;this.color=color;this.glyphSize=size;
+        }
+        /** Clickable icons are announced as buttons. */
+        @Override public CharSequence getAccessibilityClassName() {
+            return isClickable()?android.widget.Button.class.getName():super.getAccessibilityClassName();
         }
         private void line(Canvas c,float... a) {
             Path path=new Path();path.moveTo(a[0],a[1]);

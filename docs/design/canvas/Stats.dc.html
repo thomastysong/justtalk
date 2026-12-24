@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stats, kept on this phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 904px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Settings, title -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Settings.dc.html" aria-label="Back to Settings" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Stats</div>
+  </div>
+
+  <!-- Period -->
+  <div role="group" aria-label="Period" style="margin: 8px 20px 0; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+    <button aria-pressed="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">This week</span></button>
+    <button aria-pressed="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">All time</span></button>
+  </div>
+
+  <!-- The one big figure -->
+  <div style="margin: 32px 20px 0">
+    <div style="display: flex; align-items: baseline; gap: 10px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 44px; line-height: 46px; font-weight: 700">4,812</div>
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">words this week</div>
+    </div>
+    <div style="margin-top: 6px; font-size: 13px; line-height: 18px; color: #5A6275">About 1 h 40 min saved over typing at 36 words a minute</div>
+  </div>
+
+  <!-- Speed, count, how often it was undone -->
+  <div style="margin: 24px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: stretch">
+    <div style="flex: none; padding-right: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">142</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">words a minute</div>
+    </div>
+    <div style="width: 1px; flex: none; background: #DDE0E6"></div>
+    <div style="flex: 1 1 0; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">96</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">dictations</div>
+    </div>
+    <div style="width: 1px; flex: none; background: #DDE0E6"></div>
+    <div style="flex: 1 1 0; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">3%</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">undone</div>
+    </div>
+  </div>
+
+  <!-- Where you talk: words by app -->
+  <div style="margin: 24px 20px 0">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">Where you talk</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Words by app</div>
+    </div>
+    <div style="margin-top: 10px; box-sizing: border-box; padding: 10px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 40px; display: flex; align-items: center; gap: 12px">
+        <div style="width: 80px; flex: none; font-size: 15px; line-height: 22px; font-weight: 600">Messages</div>
+        <div aria-hidden="true" style="flex: 1 1 0; height: 8px; border-radius: 4px; background: #D5D9E2"><div style="width: 100%; height: 8px; border-radius: 4px; background: #101728"></div></div>
+        <div style="width: 42px; flex: none; text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">1,930</div>
+      </div>
+      <div style="height: 40px; display: flex; align-items: center; gap: 12px">
+        <div style="width: 80px; flex: none; font-size: 15px; line-height: 22px; font-weight: 600">Mail</div>
+        <div aria-hidden="true" style="flex: 1 1 0; height: 8px; border-radius: 4px; background: #D5D9E2"><div style="width: 73.6%; height: 8px; border-radius: 4px; background: #101728"></div></div>
+        <div style="width: 42px; flex: none; text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">1,420</div>
+      </div>
+      <div style="height: 40px; display: flex; align-items: center; gap: 12px">
+        <div style="width: 80px; flex: none; font-size: 15px; line-height: 22px; font-weight: 600">Work chat</div>
+        <div aria-hidden="true" style="flex: 1 1 0; height: 8px; border-radius: 4px; background: #D5D9E2"><div style="width: 52.3%; height: 8px; border-radius: 4px; background: #101728"></div></div>
+        <div style="width: 42px; flex: none; text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">1,010</div>
+      </div>
+      <div style="height: 40px; display: flex; align-items: center; gap: 12px">
+        <div style="width: 80px; flex: none; font-size: 15px; line-height: 22px; font-weight: 600">Notes app</div>
+        <div aria-hidden="true" style="flex: 1 1 0; height: 8px; border-radius: 4px; background: #D5D9E2"><div style="width: 23.4%; height: 8px; border-radius: 4px; background: #101728"></div></div>
+        <div style="width: 42px; flex: none; text-align: right; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">452</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it was written: dictations by Mode -->
+  <div style="margin: 24px 20px 0">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">How it was written</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Dictations by Mode</div>
+    </div>
+    <div style="margin-top: 10px; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-wrap: wrap; gap: 8px">
+      <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+        <div>Message</div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500">61</div>
+      </div>
+      <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+        <div>Everyday</div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500">18</div>
+      </div>
+      <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+        <div>Email, my way</div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500">11</div>
+      </div>
+      <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+        <div>Note</div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500">6</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Where the counting happens, and the switch for it -->
+  <div style="margin: 12px 20px 0; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 12px">
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+      <div style="font-size: 15px; line-height: 22px; font-weight: 600">Count my dictations</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Counted on this phone. Never uploaded.<br>No leaderboards.</div>
+    </div>
+    <button role="switch" aria-checked="true" aria-label="Count my dictations" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+  </div>
+
+  <!-- A card you send yourself, and a clean slate -->
+  <div style="margin: 24px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <button style="height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>
+      <span>Make a card to share</span>
+    </button>
+    <button style="height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #C2185B; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg><span style="text-decoration: underline; text-underline-offset: 3px">Wipe the counts</span></button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":904}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

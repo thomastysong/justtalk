@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead behaviour, timing and manners</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1136px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to the Bead tab, title, and what differs from the defaults. The dot here is the key to the dots below. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Bead.dc.html" aria-label="Back to Bead" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Behaviour</div>
+    <button aria-label="Changed: 1. Show what you changed" style="height: 48px; min-width: 48px; flex: none; padding: 0 8px; border: 0; background: transparent; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; cursor: pointer">
+      <span style="width: 8px; height: 8px; flex: none; border-radius: 4px; background: #101728"></span>
+      <span style="text-decoration: underline; text-underline-offset: 3px">Changed: 1</span>
+    </button>
+  </div>
+
+  <!-- Where it appears -->
+  <div style="margin: 4px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Where it appears</div>
+  <div role="radiogroup" aria-label="Where it appears" style="margin: 10px 20px 0; height: 56px; box-sizing: border-box; padding: 0 4px; border-radius: 28px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+    <button role="radio" aria-checked="true" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">Everywhere</span></button>
+    <button role="radio" aria-checked="false" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; color: #101728; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">Only in apps<br>I choose</span></button>
+    <button role="radio" aria-checked="false" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; color: #101728; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">Only when<br>I call it</span></button>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Beside every text box, unless an App Rule hides it.</div>
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+    <!-- "When idle" in Look is another thing: it applies while the keyboard is open. -->
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">When the keyboard is closed</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Full size again when it opens</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">Small tab</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Hiding lasts</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">From 1 minute to 24 hours</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">An hour</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+
+  <!-- While you talk: how it ends, then the manners. "Hold starts after" lives in Gestures only. -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">While you talk</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+    <div style="padding: 8px 16px">
+      <div style="min-height: 48px; margin-right: -6px; display: flex; align-items: center">
+      <div id="finish-label" style="flex-grow: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600">Finish by itself after&nbsp;a&nbsp;pause</div>
+      <button aria-label="Finish by itself after a pause, shorter" aria-disabled="true" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; color: #5A6275; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 18px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></span></button>
+      <div style="width: 48px; flex: none; text-align: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap">Off</div>
+      <button aria-label="Finish by itself after a pause, longer" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 18px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+    </div>
+      <div style="font-size: 13px; line-height: 18px; margin: 2px 0 2px; color: #5A6275">A pause of 1–10 s can finish for you.</div>
+    <div role="slider" tabindex="0" aria-labelledby="finish-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="Off" style="height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">
+      <div style="width: 4px; height: 36px; flex: none; border-radius: 2px; background: #101728"></div>
+      <div style="flex-grow: 1; height: 16px; border-radius: 8px; background: #D5D9E2"></div>
+    </div>
+    </div>
+  </div>
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Pause after a long silence</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">The microphone closes. Your words stay.</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">2 min</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Longest dictation</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">A timer shows how long it has been</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">No limit</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Keep the screen on while you dictate hands-free</div>
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Keep the screen on while you dictate hands-free" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Other audio</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Music and videos, while you talk</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">Pause it</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Live text</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Shows words as you speak</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">Hands-free only</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+
+  <!-- When it types -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">When it types</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600">Undo stays for</div><div role="img" aria-label="Changed" style="width: 8px; height: 8px; flex: none; border-radius: 4px; background: #101728"></div></div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">After that, find it in More</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">20 s</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <a href="BeadReview.dc.html" style="width: 100%; margin: 0; border: 0; background: transparent; text-decoration: none; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Ask before inserting</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Shows the text first</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">When it presses send</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Add a space after</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">So your next words do not run on</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">When needed</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1136}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

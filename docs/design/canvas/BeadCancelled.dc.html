@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, cancel can be undone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's work chat, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254"># launch-plan</div>
+      <div style="font-size: 12px; color: #5A6275">Work chat</div>
+    </div>
+  </div>
+
+  <!-- The channel: three short messages. The last one asks for the long answer that was being dictated. -->
+  <div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Priya</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Where are we on the launch checklist?</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Marcus</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Pricing page is live on staging.</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Priya</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Good. Talk us through the rest?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Host app input row: still empty, because the dictation was cancelled before anything was typed in -->
+  <div style="position: absolute; left: 0; right: 0; top: 488px; height: 56px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; gap: 8px; background: #F7F7F5; border-top: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 2px; font-size: 15px; color: #5A6275">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+      <div>Message # launch-plan</div>
+    </div>
+    <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #C9CED8"></div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- After Cancel: the chip sits where Undo would, for as long as Undo would. Ink and Porcelain only; the microphone is closed. -->
+  <div style="position: absolute; right: 8px; top: 384px; display: flex; flex-direction: column; align-items: stretch; gap: 8px">
+
+    <div style="display: flex; align-items: center; gap: 8px">
+      <!-- The Cancelled chip: what happened, then the one way back -->
+      <div style="flex-grow: 1; height: 48px; border-radius: 24px; background: #101728; display: flex; align-items: center; box-shadow: 0 0 0 1.5px #F7F7F5, 0 8px 24px rgba(16,23,40,0.28)">
+        <div style="flex: 1 1 0; padding: 0 12px 0 20px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 500; color: #9AA3B8; white-space: nowrap">Cancelled</div>
+        <div style="width: 1px; height: 24px; flex-shrink: 0; background: #2E3A59"></div>
+        <button style="flex: 1 1 0; height: 48px; min-width: 44px; padding: 0 20px 0 12px; border: 0; border-radius: 0 24px 24px 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Recover</button>
+      </div>
+
+      <!-- The Bead, back in its Ready look and docked where it was -->
+      <button aria-label="Just Talk, dictate. Cancelled. Recover is available." style="width: 56px; height: 56px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+          <path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#101728" stroke="#F7F7F5" stroke-width="6" stroke-linejoin="round" style="paint-order: stroke"></path>
+          <g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g>
+        </svg>
+      </button>
+    </div>
+
+    <!-- One quiet line under it: how much speech, and how long it is kept -->
+    <div role="status" style="margin-right: 4px; height: 28px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(16,23,40,0.12); font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">1 min 48 s of speech is safe for 24 hours.</div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!--
+CHOICE CHIPS. 44 high, 8 apart, wrapping. The selected one is Ink. Every other one is Paper with a 1 px Slate edge #5A6275, never Line and never Ink:
+Line cannot be seen as an edge, and an Ink outline reads as half selected. With an icon: 16, stroke 2.4, 6 before the words, padding 12 on that side.
+Dark theme: selected Porcelain with Ink words; the others Ink Raised with a Slate Light edge #9AA3B8 and Porcelain words.
+One choice out of several: role="radiogroup" on the row, role="radio" and aria-checked on each chip.
+-->
+
+  <div role="group" aria-label="Show" style="margin: 16px 20px 0; display: flex; flex-wrap: wrap; gap: 8px">
+    <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">All</button>
+    <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Kept</button>
+    <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg><span>Message</span></button>
+  </div>

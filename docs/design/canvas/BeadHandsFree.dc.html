@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, hands-free with Live text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+@keyframes jt-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.jt-bead{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's notes app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Weekend list</div>
+      <div style="font-size: 12px; color: #5A6275">Notes app</div>
+    </div>
+  </div>
+
+  <!-- The note: a few lines already there, and the caret on the next line -->
+  <div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Farmers market before nine</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Return the library books</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Call Dad about Sunday lunch</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+    </div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- Shown once: the same spot that started it also finishes it. A plain label, not a control; its nub points at Done. -->
+  <div style="position: absolute; right: 8px; top: 430px; height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #101728; display: flex; align-items: center; box-shadow: 0 0 0 1.5px #F7F7F5; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.18))">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5; white-space: nowrap">Tap here again to finish</div>
+    <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true" style="position: absolute; right: 21px; bottom: -6px; display: block; overflow: visible"><path d="M1.88 3L5.6 8Q7 9 8.4 8L12.12 3" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linejoin="round"></path><path d="M0 0L5.6 8Q7 9 8.4 8L14 0Z" fill="#101728"></path></svg>
+  </div>
+
+  <!-- The pill: hands-free after a tap. Always Cancel, the open microphone, timer, More, Done. Done sits exactly where the Bead was; Cancel is furthest from it. -->
+  <div role="group" aria-label="Just Talk, dictate. Listening, hands-free." style="position: absolute; right: 8px; top: 476px; height: 56px; box-sizing: border-box; padding: 0 6px; border-radius: 28px; background: #101728; display: flex; align-items: center; gap: 4px; box-shadow: 0 0 0 1.7px #F7F7F5, 0 8px 24px rgba(16,23,40,0.28)">
+    <button aria-label="Cancel dictation" style="width: 48px; height: 56px; flex: none; margin: 0 -2px; padding: 0; border: 0; background: transparent; color: #9AA3B8; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div class="jt-bead" data-mic-open role="img" aria-label="The microphone is open" style="width: 48px; height: 48px; flex: none; animation: jt-breathe 0.9s ease-in-out infinite alternate"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M50 3.2C51.82 3.2 53.61 4.4 55.11 6.25C56.62 8.1 57.82 10.53 58.89 12.49C59.96 14.45 60.94 15.88 62.24 16.36C63.55 16.83 65.22 16.37 67.3 15.55C69.38 14.74 71.86 13.65 74.21 13.2C76.55 12.75 78.69 12.98 80.08 14.15C81.47 15.32 82.08 17.39 82.04 19.77C82 22.15 81.36 24.79 80.92 26.98C80.48 29.17 80.31 30.9 81 32.1C81.7 33.3 83.28 34.02 85.4 34.73C87.52 35.45 90.12 36.21 92.2 37.37C94.28 38.53 95.77 40.09 96.09 41.87C96.4 43.66 95.54 45.64 93.98 47.44C92.41 49.24 90.23 50.85 88.48 52.24C86.74 53.64 85.5 54.85 85.26 56.22C85.02 57.58 85.77 59.15 86.93 61.06C88.09 62.97 89.6 65.22 90.45 67.45C91.3 69.67 91.44 71.83 90.53 73.4C89.62 74.97 87.69 75.93 85.33 76.3C82.98 76.68 80.28 76.51 78.04 76.45C75.8 76.4 74.08 76.53 73.01 77.42C71.95 78.32 71.52 80 71.18 82.21C70.85 84.42 70.55 87.11 69.77 89.36C68.99 91.62 67.71 93.36 66.01 93.98C64.3 94.6 62.2 94.09 60.16 92.86C58.11 91.64 56.15 89.77 54.48 88.29C52.8 86.81 51.39 85.8 50 85.8C48.61 85.8 47.2 86.81 45.52 88.29C43.85 89.77 41.89 91.64 39.84 92.86C37.8 94.09 35.7 94.6 33.99 93.98C32.29 93.36 31.01 91.62 30.23 89.36C29.45 87.11 29.15 84.42 28.82 82.21C28.48 80 28.05 78.32 26.99 77.42C25.92 76.53 24.2 76.4 21.96 76.45C19.72 76.51 17.02 76.68 14.67 76.3C12.31 75.93 10.38 74.97 9.47 73.4C8.56 71.83 8.7 69.67 9.55 67.45C10.4 65.22 11.91 62.97 13.07 61.06C14.23 59.15 14.98 57.58 14.74 56.22C14.5 54.85 13.26 53.64 11.52 52.24C9.77 50.85 7.59 49.24 6.02 47.44C4.46 45.64 3.6 43.66 3.91 41.87C4.23 40.09 5.72 38.53 7.8 37.37C9.88 36.21 12.48 35.45 14.6 34.73C16.72 34.02 18.3 33.3 19 32.1C19.69 30.9 19.52 29.17 19.08 26.98C18.64 24.79 18 22.15 17.96 19.77C17.92 17.39 18.53 15.32 19.92 14.15C21.31 12.98 23.45 12.75 25.79 13.2C28.14 13.65 30.62 14.74 32.7 15.55C34.78 16.37 36.45 16.83 37.76 16.36C39.06 15.88 40.04 14.45 41.11 12.49C42.18 10.53 43.38 8.1 44.89 6.25C46.39 4.4 48.18 3.2 50 3.2Z" fill="#FF5A1F" stroke="#F7F7F5" stroke-width="5.21" stroke-linejoin="round" style="paint-order: stroke"></path><g transform="translate(26 26) scale(2)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+    <div style="width: 36px; flex: none; text-align: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:42</div>
+    <button aria-label="More actions" aria-haspopup="menu" style="width: 48px; height: 56px; flex: none; margin: 0 -2px; padding: 0; border: 0; background: transparent; color: #9AA3B8; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button>
+    <button aria-label="Done, finish and insert" style="width: 48px; height: 56px; flex: none; margin: 0 -2px; padding: 0; border: 0; background: transparent; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><span style="width: 44px; height: 44px; box-sizing: border-box; border: 2px solid #F7F7F5; border-radius: 22px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg></span></button>
+  </div>
+
+  <!-- Live text: over the top of the keyboard area, only while the microphone is open. Settled words are Porcelain; words still being heard are Slate Light. -->
+  <div role="group" aria-label="Live text" style="position: absolute; left: 8px; right: 8px; top: 552px; box-sizing: border-box; padding: 11px 13px; border: 1px solid #2E3A59; border-radius: 18px; background: #101728; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #F7F7F5">Pick up the cake at ten, then swing by the hardware store for <span style="color: #9AA3B8">two bags of soil and</span></div>
+    <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">
+        <div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #9AA3B8"></div>
+        <div>On this phone</div>
+      </div>
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">Note</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

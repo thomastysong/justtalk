@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run, your first dictation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- First-run header: back, the step's name, and Not now where the step can be left for later. No counter. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Welcome.dc.html" aria-label="Back to the welcome screen" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Try it</div>
+    <a href="Home.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
+  </div>
+
+  <!-- Headline -->
+  <div style="margin: 12px 20px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">
+    <div>Tap the Bead and</div>
+    <div>say something.</div>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 15px; line-height: 22px; color: #5A6275">It works with only the microphone allowed.</div>
+
+  <!-- Practice box: what the user just said, typed in, with the Done Bead and Undo. The language comes from the phone and can be changed here. -->
+  <div style="margin: 8px 20px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600">Practice box</div>
+    <a href="Languages.dc.html" aria-label="Language: English, from your phone. Change" style="height: 44px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275; text-decoration: none">
+      <div>English, from your phone</div>
+      <div style="font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Change</div>
+    </a>
+  </div>
+  <div style="margin: 0 20px; height: 168px; box-sizing: border-box; padding: 15px; border-radius: 14px; background: #FFFFFF; border: 1px solid #5A6275; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Testing, one two three. This is my first dictation.<span aria-hidden="true" style="display: inline-block; width: 2px; height: 20px; margin-left: 3px; vertical-align: -4px; background: #101728"></span></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px">
+      <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"></path><path d="M4 9h10a5 5 0 0 1 0 10h-3"></path></svg>
+        <div>Undo</div>
+      </button>
+      <button aria-label="Just Talk, dictate. Inserted." style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#101728"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- What just happened, in two plain lines -->
+  <div style="margin: 20px 20px 0; padding: 0 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="font-size: 15px; line-height: 22px">Heard you with the microphone</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="font-size: 15px; line-height: 22px">Recognised on this phone in 0.4 s, offline</div>
+    </div>
+  </div>
+
+  <!-- The better model downloads in the background and never blocks dictation -->
+  <div style="margin: 20px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #ECEEF2; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"></path></svg>
+      <div style="min-width: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600"><div>A better model for English</div><div>is downloading</div></div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275">You never have to wait for it.</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Needs about 1 GB of memory while it runs.</div>
+      </div>
+    </div>
+    <div role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="671" aria-valuenow="212" aria-valuetext="212 of 671 MB" style="height: 8px; border-radius: 4px; background: #D5D9E2">
+      <div style="width: 32%; height: 8px; border-radius: 4px; background: #101728"></div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">212 of 671 MB</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">On Wi-Fi</div>
+    </div>
+  </div>
+
+  <!-- Actions: one main button, always at the same height, and one quiet line under it -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <a href="WaysIn.dc.html" style="align-self: stretch; height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Use it in other apps</a>
+    <button style="height: 44px; padding: 0 16px; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Try again</button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

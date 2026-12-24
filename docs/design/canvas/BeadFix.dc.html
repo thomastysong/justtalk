@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, tap a doubtful word to fix it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's messaging app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Maya</div>
+      <div style="font-size: 12px; color: #5A6275">Messages</div>
+    </div>
+  </div>
+
+  <!-- The last message, just above the text box. Older ones are under the card. -->
+  <div style="position: absolute; left: 16px; top: 407px; display: flex">
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Anything I should tell Priya?</div>
+  </div>
+
+  <!-- Host app input row, grown to two lines. The fixed text is already in the text box, in the host's own type. -->
+  <div style="position: absolute; left: 0; right: 0; top: 464px; height: 80px; box-sizing: border-box; padding: 7px 12px 8px; display: flex; align-items: flex-end; gap: 8px; background: #F7F7F5; border-top: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; flex-basis: 0; height: 64px; box-sizing: border-box; padding: 10px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; font-size: 15px; line-height: 21px; color: #3A4254">Tell Priya the review moved to Thursday and Okonkwo is joining<span style="display: inline-block; width: 2px; height: 20px; margin-left: 2px; vertical-align: -4px; background: #101728"></span></div>
+    <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- Just Talk: the Bead where it stood after the dictation, in its Done look. Opening the card has not moved it. No orange: the microphone is closed. -->
+  <button aria-label="Just Talk, dictate. Inserted." style="position: absolute; right: 8px; top: 360px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))"><circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="6" style="paint-order: stroke"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+
+  <!-- The Fix card, opened from More on the Undo strip. It ends 8 above the Bead. -->
+  <div role="dialog" aria-label="What you said" style="position: absolute; left: 8px; right: 8px; bottom: 492px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+
+      <!-- 1. Header -->
+      <div style="height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">What you said</div>
+        <button aria-label="Close" style="width: 44px; height: 44px; flex: none; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+
+      <!-- 2. The user's words, with the clean-up visible. A touch goes to the nearest tappable word; the boxes reach away from each other, so they do not overlap. -->
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728">
+        <button aria-label="um, removed. Put it back." style="display: inline-flex; align-items: flex-end; justify-content: center; height: 44px; margin: -21px -12px 0; padding: 0 12px; border: 0; background: transparent; font: inherit; color: #5A6275; cursor: pointer"><span style="text-decoration: line-through">um</span></button> Tell Priya the <button aria-label="the, removed. Put it back." style="display: inline-flex; align-items: flex-end; justify-content: center; height: 44px; margin: -21px -12px 0; padding: 0 12px; border: 0; background: transparent; font: inherit; color: #5A6275; cursor: pointer"><span style="text-decoration: line-through">the</span></button> review moved to Thursday and <button aria-pressed="true" aria-label="Okonkwo, doubtful. Its choices are open." style="display: inline-flex; align-items: flex-start; justify-content: center; height: 44px; margin: 0 -12px -21px; padding: 0 12px; border: 0; background: transparent; font: inherit; color: #101728; cursor: pointer"><span style="padding: 0 4px 4px; border-radius: 4px; background: #ECEEF2; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px">Okonkwo</span></button> is joining
+      </div>
+
+      <!-- 3. The open word's choices, and nothing else: Original, Try another Mode and Copy come back when the word closes. Opening it has just played its slice of the recording. -->
+      <div style="position: relative; margin-top: 14px; padding: 12px; border-radius: 20px; background: #ECEEF2; display: flex; flex-direction: column; gap: 12px">
+        <svg width="20" height="8" viewBox="0 0 20 8" aria-hidden="true" style="position: absolute; left: 54px; top: -8px; display: block"><path d="M0 8L8.600 0.900Q10 -0.200 11.400 0.900L20 8Z" fill="#ECEEF2"></path></svg>
+        <div role="radiogroup" aria-label="Or one of these" style="display: flex; align-items: center; gap: 8px">
+          <button role="radio" aria-checked="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; font-weight: 400; white-space: nowrap; cursor: pointer">Okonkwo</button>
+          <button role="radio" aria-checked="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; font-weight: 400; white-space: nowrap; cursor: pointer">Okonko</button>
+          <button role="radio" aria-checked="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; font-weight: 400; white-space: nowrap; cursor: pointer">a conquer</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button aria-label="Hear this word" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></button>
+          <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Say it again</span></button>
+          <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Spell it</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #5A6275">Tap a struck-through word to put it back.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

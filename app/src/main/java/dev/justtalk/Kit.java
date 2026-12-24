@@ -71,6 +71,11 @@ abstract class Kit extends Activity {
     TextView button(String s,boolean filled,Runnable action) {
         TextView t=centered(s,15,650,filled?INK:ink);
         pad(t,14,11);t.setMinHeight(d(50));t.setBackground(press(this,filled?accent:soft,26));click(t,action);
+        t.setAccessibilityDelegate(new View.AccessibilityDelegate(){
+            @Override public void onInitializeAccessibilityNodeInfo(View host,android.view.accessibility.AccessibilityNodeInfo info){
+                super.onInitializeAccessibilityNodeInfo(host,info);info.setClassName(Button.class.getName());
+            }
+        });
         return t;
     }
     TextView hint(LinearLayout l,String s) {
@@ -130,11 +135,20 @@ abstract class Kit extends Activity {
             public void afterTextChanged(Editable e){}
         });
     }
-    void closeSheet(){if(sheet!=null){sheet.dismiss();sheet=null;}}
+    /** Runs once when the open sheet closes for any reason, before it is gone. */
+    Runnable leaving;
+    void closeSheet(){
+        Runnable last=leaving;leaving=null;
+        if(sheet!=null){
+            if(last!=null)last.run();
+            sheet.dismiss();sheet=null;
+        }
+    }
     LinearLayout sheet(String title) {
         closeSheet();
         Dialog dialog=new Dialog(this,android.R.style.Theme_Material_Light_NoActionBar);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setOnCancelListener(x->{if(sheet==dialog)closeSheet();});
         sheet=dialog;
         LinearLayout outer=col();outer.setGravity(Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);
         outer.setBackgroundColor(0x800b0907);
@@ -158,7 +172,7 @@ abstract class Kit extends Activity {
         Window win=dialog.getWindow();
         win.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));win.setDecorFitsSystemWindows(false);
         win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        win.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        win.addFlags(secure(this));
         win.setWindowAnimations(android.R.style.Animation_Dialog);
         dialog.show();win.setLayout(F,F);
         return content;

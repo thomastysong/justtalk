@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, switch Mode or language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's work chat, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254"># launch-plan</div>
+      <div style="font-size: 12px; color: #5A6275">Work chat</div>
+    </div>
+  </div>
+
+  <!-- The channel: three short messages -->
+  <div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Priya</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Where are we on the launch checklist?</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Marcus</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Pricing page is live on staging.</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <div style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 14px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #3A4254">Priya</div>
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">Good. Talk us through the rest?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrim over the whole host -->
+  <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: rgba(16,23,40,0.32)"></div>
+
+  <!-- Sheet: opened by tapping the Mode chip. It covers the keyboard. -->
+  <div role="dialog" aria-label="Mode and language" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 24px 20px 24px; border-radius: 28px 28px 0 0; background: #F7F7F5; box-shadow: 0 -8px 24px rgba(16,23,40,0.28)">
+    <div style="position: absolute; left: 177px; top: 8px; width: 36px; height: 4px; border-radius: 2px; background: #C9CED8"></div>
+
+    <div style="margin: -8px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Mode and language</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+
+    <!-- 1. Mode: the pinned Modes, then the way to all of them -->
+    <div style="margin-top: 16px; font-size: 17px; line-height: 24px; font-weight: 600">Mode</div>
+    <div role="group" aria-label="Mode" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px">
+      <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h6"></path></svg>
+        <span>Everyday</span>
+      </button>
+      <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+        <span>Message</span>
+      </button>
+      <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 8l9 6 9-6"></path></svg>
+        <span>Email</span>
+      </button>
+      <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h6M9 16h4"></path></svg>
+        <span>Note</span>
+      </button>
+      <button aria-pressed="false" aria-label="Translate. Sends text to Groq." style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8.500 4v2M6 6c0 4 3 7 6 8M11 6c0 4-3 7-7 8"></path><path d="M13 20l4-9 4 9M14.500 17h5"></path></svg>
+        <span>Translate</span><span style="display: flex; align-items: center; flex: none; margin-left: 2px"><span style="width: 7px; height: 7px; border-radius: 4px; background: currentColor"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -3px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></span>
+      </button>
+      <a href="Modes.dc.html" style="height: 48px; margin: -2px 0; padding: 0 8px; display: inline-flex; align-items: center; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">All Modes</a>
+    </div>
+
+    <!-- 2. Language: up to three active, or let it detect -->
+    <div style="margin-top: 24px; font-size: 17px; line-height: 24px; font-weight: 600">Language</div>
+    <div role="group" aria-label="Language" style="margin-top: 10px; display: flex; flex-wrap: nowrap; gap: 8px">
+      <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">English</button>
+      <button aria-pressed="false" lang="de" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Deutsch</button>
+      <button aria-pressed="false" aria-label="Auto: detect which of these I am speaking" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5A6275; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Auto</button>
+    </div>
+
+    <!-- 3. What the selected Mode does, and where it runs -->
+    <div style="margin-top: 16px; box-sizing: border-box; padding: 12px 16px; border-radius: 20px; background: #ECEEF2; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+        <div>Message: Tidy, no full stop at the end.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="width: 16px; height: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div>
+        </div>
+        <div>On this phone</div>
+      </div>
+    </div>
+
+    <!-- 4. How long the choice lasts -->
+    <div style="margin-top: 24px; font-size: 17px; line-height: 24px; font-weight: 600">Keep this choice in Work chat</div>
+    <div role="radiogroup" aria-label="Keep this choice in Work chat" style="margin-top: 10px; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+      <button role="radio" aria-checked="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">This once</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Until I leave</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Always</span></button>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

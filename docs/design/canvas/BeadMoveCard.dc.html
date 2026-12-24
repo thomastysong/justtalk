@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, move it without dragging</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's mail app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">New message</div>
+      <div style="font-size: 12px; color: #5A6275">Mail</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- Host compose sheet: two filled rows and an empty body with the caret on its first line. Nothing had been said, so nothing was typed in. -->
+  <div style="height: 480px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">
+    <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #DDE0E6">
+      <div style="width: 72px; color: #5A6275">To</div>
+      <div>Priya Nair</div>
+    </div>
+    <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #DDE0E6">
+      <div style="width: 72px; color: #5A6275">Subject</div>
+      <div>Thursday review</div>
+    </div>
+    <div style="padding: 18px 16px 0; display: flex; align-items: center; gap: 2px; color: #5A6275">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+      <div>Write your message</div>
+    </div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- Where the Bead stood when this card opened: a dashed outline, as in Moving it -->
+  <div role="img" aria-label="Where the Bead started" style="position: absolute; right: 8px; top: 480px; width: 56px; height: 56px">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="none" stroke="#101728" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9" opacity="0.6"></path></svg>
+  </div>
+
+  <!-- Move, opened from More. Every tap moves the Bead at once; nothing here needs a drag. The card stands in the half of the screen away from the Bead and stays there while the Bead moves, so no button shifts under a finger that presses several times. "Back to where it started" is there from the start for the same reason. -->
+  <div role="dialog" aria-label="Move the Bead" style="position: absolute; left: 8px; right: 8px; top: 72px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28); display: flex; flex-direction: column">
+
+    <div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">Move the Bead</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <!-- The new place, in words; also what a screen reader says after each tap -->
+    <div aria-live="polite" style="margin-top: -4px; font-size: 13px; line-height: 18px; color: #5A6275">Now: right edge, half way down</div>
+
+    <!-- The pad. The two edges are a pair, and the one it is on has the outline and the check; up and down go one step a tap. -->
+    <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button aria-pressed="false" style="border: 0; background: #ECEEF2; height: 104px; box-sizing: border-box; padding: 0; border-radius: 16px; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14M20 12H8M13 7l-5 5 5 5"></path></svg><span>Left edge</span></button>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button style="height: 48px; box-sizing: border-box; padding: 0; border: 0; border-radius: 16px; background: #ECEEF2; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg><span>Up</span></button>
+        <button style="height: 48px; box-sizing: border-box; padding: 0; border: 0; border-radius: 16px; background: #ECEEF2; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg><span>Down</span></button>
+      </div>
+      <button aria-pressed="true" style="position: relative; border: 2px solid #101728; background: #FFFFFF; height: 104px; box-sizing: border-box; padding: 0; border-radius: 16px; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v14M4 12h12M11 7l5 5-5 5"></path></svg><span>Right edge</span><span style="position: absolute; right: 8px; top: 8px; width: 20px; height: 20px; border-radius: 10px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></button>
+    </div>
+
+    <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Keep it here in this app</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Otherwise it moves in every app.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Keep it here in this app" style="width: 52px; height: 48px; flex-shrink: 0; padding: 8px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+
+    <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px">
+      <button style="height: 44px; flex-shrink: 0; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer">Back to where it started</button>
+      <button style="height: 44px; flex-grow: 1; padding: 0 12px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Done</button>
+    </div>
+  </div>
+
+  <!-- The Bead, Ready, moved up from where it stood. No orange: the microphone is closed. -->
+  <button aria-label="Just Talk, dictate. Ready." style="position: absolute; right: 8px; top: 400px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+      <path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#101728" stroke="#F7F7F5" stroke-width="6" stroke-linejoin="round" style="paint-order: stroke"></path>
+      <g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g>
+    </svg>
+  </button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

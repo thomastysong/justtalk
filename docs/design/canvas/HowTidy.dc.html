@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run, how tidy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- First-run header: back, the step's name, and Not now where the step can be left for later. No counter. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Practice.dc.html" aria-label="Back to practice" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Clean-up</div>
+    <a href="HomeFirstDay.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
+  </div>
+
+  <!-- Headline -->
+  <div id="howtidy-title" style="margin: 12px 20px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">
+    <div>How tidy should it be?</div>
+  </div>
+
+  <!-- One spoken sentence, exactly as it came out -->
+  <div style="margin: 20px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #ECEEF2">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">You say</div>
+    <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">um so can we meet at two, no, at three, and, and bring the, uh, the new draft</div>
+  </div>
+
+  <!-- The same sentence, written two ways. Tidy is already chosen and stays on the phone. -->
+  <div role="radiogroup" aria-labelledby="howtidy-title" style="margin: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+    <!-- 1. Tidy (selected) -->
+    <button role="radio" aria-checked="true" style="width: 100%; margin: 0; box-sizing: border-box; padding: 15px; border: 2px solid #101728; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; text-align: left; font-family: inherit; font-size: 15px; color: #101728; cursor: pointer">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">Tidy</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap"><div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div>On this phone</div>
+        <div style="flex-grow: 1"></div>
+        <div style="width: 24px; height: 24px; flex: none; box-sizing: border-box; border-radius: 12px; border: 2px solid #101728; display: flex; align-items: center; justify-content: center"><div style="width: 12px; height: 12px; border-radius: 6px; background: #101728"></div></div>
+      </div>
+      <div style="margin-top: 12px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px"><div>So can we meet at three,</div><div>and bring the new draft?</div></div>
+      <div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Takes out ums, repeats and quick corrections.</div><div>Never writes a word you did not say.</div></div>
+    </button>
+
+    <!-- 2. Rewrite, with your own key -->
+    <button role="radio" aria-checked="false" style="width: 100%; margin: 0; box-sizing: border-box; padding: 16px; border: 1px solid #DDE0E6; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; text-align: left; font-family: inherit; font-size: 15px; color: #101728; cursor: pointer">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">Rewrite</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap"><div role="img" aria-label="Sent off the phone" style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div>Your key</div>
+        <div style="flex-grow: 1"></div>
+        <div style="width: 24px; height: 24px; flex: none; box-sizing: border-box; border-radius: 12px; border: 2px solid #5A6275"></div>
+      </div>
+      <div style="margin-top: 12px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px"><div>Can we meet at three?</div><div>Please bring the new draft.</div></div>
+      <div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Rewords it to read better, and can add words.</div><div>Text goes to a service you choose, with your own key.</div></div>
+    </button>
+
+  </div>
+
+  <!-- The honest difference between the two -->
+  <div style="margin: 12px 20px 0; padding: 0 16px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Tidy does not follow longer changes of mind.</div><div>A rewrite can.</div></div>
+
+  <!-- Actions: one main button, always at the same height, and one quiet line under it -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <a href="HomeFirstDay.dc.html" style="align-self: stretch; height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Use Tidy</a>
+    <div style="height: 44px; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; text-align: center">Change it per app later. The original is always kept.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

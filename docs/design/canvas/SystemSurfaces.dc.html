@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Other ways in: tile and notifications from the beta, widget and live update later</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 912px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- What this board shows: the ways to start, follow or finish a dictation without the Bead, grouped by when they arrive -->
+  <div style="padding: 22px 20px 0">
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">More ways to start</div>
+    <div style="margin-top: 8px; font-size: 15px; line-height: 22px; color: #5A6275">Each one works without the Bead. If the Bead is off, your words go to the clipboard and History.</div>
+  </div>
+
+  <!-- From the beta: the tile and the notifications -->
+  <div role="group" aria-labelledby="from-the-beta" style="margin: 20px 20px 0">
+    <div id="from-the-beta" style="font-size: 17px; line-height: 24px; font-weight: 600">From the beta</div>
+
+    <!-- One Quick Settings tile, in four of its states -->
+    <div style="margin-top: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275">
+      <div style="font-weight: 600">Quick Settings tile</div>
+      <div>One tile, in four of its states</div>
+    </div>
+    <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button aria-label="Just Talk tile. Ready. Tap to dictate." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #101728; color: #F7F7F5">
+        <svg width="24" height="24" viewBox="6 6 88 88" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#F7F7F5"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+        <div style="min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
+          <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Ready</div>
+        </div>
+      </button>
+      <button aria-label="Just Talk tile. Hidden until 19:45. Hold to bring the Bead back." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 4l16 16"></path><path d="M6.5 7.5C4.5 9 3 12 3 12s3.5 6 9 6c1.500 0 2.800-.4 4-1M10 6.200c.6-.1 1.300-.2 2-.2 5.500 0 9 6 9 6s-.8 1.400-2.200 2.800"></path></svg>
+        <div style="min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
+          <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Hidden until 19:45</div>
+        </div>
+      </button>
+      <a href="BankMode.dc.html" aria-label="Just Talk tile. Off for your bank. Tap to go back." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728; text-decoration: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg>
+        <div style="min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
+          <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Off for your bank</div>
+        </div>
+      </a>
+      <a href="BeadOffApp.dc.html" aria-label="Just Talk tile. Off, tap to fix." style="height: 72px; box-sizing: border-box; padding: 0 8px 0 17px; border: 0; border-radius: 24px; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; cursor: pointer; background: #ECEEF2; color: #101728; text-decoration: none">
+        <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M38.97 6.58C45.06 0.49 54.94 0.49 61.03 6.58L93.42 38.97C99.51 45.06 99.51 54.94 93.42 61.03L61.03 93.42C54.94 99.51 45.06 99.51 38.97 93.42L6.58 61.03C0.49 54.94 0.49 45.06 6.58 38.97Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+        <div style="min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
+          <div style="font-size: 13px; line-height: 18px; white-space: nowrap">Off, tap to fix</div>
+        </div>
+      </a>
+    </div>
+    <div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #5A6275"><div>In Bank mode a tap leads back. If the Bead is off,</div><div>a tap opens the fix, with “Dictate to clipboard” beside it.</div></div>
+
+    <!-- Two notifications: while the microphone is open, and when the text could not be typed in -->
+    <div style="margin-top: 16px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Notifications</div>
+    <div style="margin-top: 8px; box-sizing: border-box; padding: 16px 16px 4px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div data-mic-open role="img" aria-label="The microphone is open" style="width: 28px; height: 28px; flex-shrink: 0; margin: 7px -2px 0"><svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M50 3.2C51.82 3.2 53.61 4.4 55.11 6.25C56.62 8.1 57.82 10.53 58.89 12.49C59.96 14.45 60.94 15.88 62.24 16.36C63.55 16.83 65.22 16.37 67.3 15.55C69.38 14.74 71.86 13.65 74.21 13.2C76.55 12.75 78.69 12.98 80.08 14.15C81.47 15.32 82.08 17.39 82.04 19.77C82 22.15 81.36 24.79 80.92 26.98C80.48 29.17 80.31 30.9 81 32.1C81.7 33.3 83.28 34.02 85.4 34.73C87.52 35.45 90.12 36.21 92.2 37.37C94.28 38.53 95.77 40.09 96.09 41.87C96.4 43.66 95.54 45.64 93.98 47.44C92.41 49.24 90.23 50.85 88.48 52.24C86.74 53.64 85.5 54.85 85.26 56.22C85.02 57.58 85.77 59.15 86.93 61.06C88.09 62.97 89.6 65.22 90.45 67.45C91.3 69.67 91.44 71.83 90.53 73.4C89.62 74.97 87.69 75.93 85.33 76.3C82.98 76.68 80.28 76.51 78.04 76.45C75.8 76.4 74.08 76.53 73.01 77.42C71.95 78.32 71.52 80 71.18 82.21C70.85 84.42 70.55 87.11 69.77 89.36C68.99 91.62 67.71 93.36 66.01 93.98C64.3 94.6 62.2 94.09 60.16 92.86C58.11 91.64 56.15 89.77 54.48 88.29C52.8 86.81 51.39 85.8 50 85.8C48.61 85.8 47.2 86.81 45.52 88.29C43.85 89.77 41.89 91.64 39.84 92.86C37.8 94.09 35.7 94.6 33.99 93.98C32.29 93.36 31.01 91.62 30.23 89.36C29.45 87.11 29.15 84.42 28.82 82.21C28.48 80 28.05 78.32 26.99 77.42C25.92 76.53 24.2 76.4 21.96 76.45C19.72 76.51 17.02 76.68 14.67 76.3C12.31 75.93 10.38 74.97 9.47 73.4C8.56 71.83 8.7 69.67 9.55 67.45C10.4 65.22 11.91 62.97 13.07 61.06C14.23 59.15 14.98 57.58 14.74 56.22C14.5 54.85 13.26 53.64 11.52 52.24C9.77 50.85 7.59 49.24 6.02 47.44C4.46 45.64 3.6 43.66 3.91 41.87C4.23 40.09 5.72 38.53 7.8 37.37C9.88 36.21 12.48 35.45 14.6 34.73C16.72 34.02 18.3 33.3 19 32.1C19.69 30.9 19.52 29.17 19.08 26.98C18.64 24.79 18 22.15 17.96 19.77C17.92 17.39 18.53 15.32 19.92 14.15C21.31 12.98 23.45 12.75 25.79 13.2C28.14 13.65 30.62 14.74 32.7 15.55C34.78 16.37 36.45 16.83 37.76 16.36C39.06 15.88 40.04 14.45 41.11 12.49C42.18 10.53 43.38 8.1 44.89 6.25C46.39 4.4 48.18 3.2 50 3.2Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path></svg></div>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <div style="font-size: 16px; line-height: 22px; font-weight: 600">Listening</div>
+            <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">0:12</div>
+          </div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Messages <span style="margin: 0 2px">·</span> On this phone</div>
+        </div>
+      </div>
+      <div style="margin: 4px 0 0 36px; display: flex; align-items: center; gap: 20px">
+        <button style="height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Stop</button>
+        <button style="height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Cancel</button>
+      </div>
+    </div>
+    <div style="margin-top: 8px; box-sizing: border-box; padding: 16px 16px 4px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: -1px"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Kept for you</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">This page did not accept the text.</div>
+        </div>
+      </div>
+      <div style="margin: 4px 0 0 36px; display: flex; align-items: center; gap: 20px">
+        <button style="height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Insert</button>
+        <button style="height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Later: the widget and the live update -->
+  <div role="group" aria-labelledby="later" style="margin: 24px 20px 0">
+    <div id="later" style="font-size: 17px; line-height: 24px; font-weight: 600">Later</div>
+
+    <!-- The home screen widget. A widget cannot type into another app, so it copies. -->
+    <div style="margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Home screen widget</div>
+    <div style="margin-top: 8px; height: 72px; box-sizing: border-box; padding: 0 16px; border-radius: 28px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 12px">
+      <button style="flex-grow: 1; min-width: 0; height: 56px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <svg width="44" height="44" viewBox="6 6 88 88" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Dictate a note</div>
+      </button>
+      <button style="height: 44px; flex-shrink: 0; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Copy last</button>
+    </div>
+
+    <!-- The live update chip -->
+    <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Live update</div>
+    <div style="margin-top: 6px; display: flex; align-items: center; gap: 16px">
+      <button aria-label="Just Talk is listening, 12 seconds. Open the dictation." style="height: 44px; flex-shrink: 0; padding: 2px 0; border: 0; background: transparent; font-family: inherit; cursor: pointer">
+        <div style="height: 40px; box-sizing: border-box; padding: 0 14px 0 8px; border-radius: 20px; background: #101728; display: flex; align-items: center; gap: 8px">
+          <div style="width: 24px; height: 24px"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M50 3.2C51.82 3.2 53.61 4.4 55.11 6.25C56.62 8.1 57.82 10.53 58.89 12.49C59.96 14.45 60.94 15.88 62.24 16.36C63.55 16.83 65.22 16.37 67.3 15.55C69.38 14.74 71.86 13.65 74.21 13.2C76.55 12.75 78.69 12.98 80.08 14.15C81.47 15.32 82.08 17.39 82.04 19.77C82 22.15 81.36 24.79 80.92 26.98C80.48 29.17 80.31 30.9 81 32.1C81.7 33.3 83.28 34.02 85.4 34.73C87.52 35.45 90.12 36.21 92.2 37.37C94.28 38.53 95.77 40.09 96.09 41.87C96.4 43.66 95.54 45.64 93.98 47.44C92.41 49.24 90.23 50.85 88.48 52.24C86.74 53.64 85.5 54.85 85.26 56.22C85.02 57.58 85.77 59.15 86.93 61.06C88.09 62.97 89.6 65.22 90.45 67.45C91.3 69.67 91.44 71.83 90.53 73.4C89.62 74.97 87.69 75.93 85.33 76.3C82.98 76.68 80.28 76.51 78.04 76.45C75.8 76.4 74.08 76.53 73.01 77.42C71.95 78.32 71.52 80 71.18 82.21C70.85 84.42 70.55 87.11 69.77 89.36C68.99 91.62 67.71 93.36 66.01 93.98C64.3 94.6 62.2 94.09 60.16 92.86C58.11 91.64 56.15 89.77 54.48 88.29C52.8 86.81 51.39 85.8 50 85.8C48.61 85.8 47.2 86.81 45.52 88.29C43.85 89.77 41.89 91.64 39.84 92.86C37.8 94.09 35.7 94.6 33.99 93.98C32.29 93.36 31.01 91.62 30.23 89.36C29.45 87.11 29.15 84.42 28.82 82.21C28.48 80 28.05 78.32 26.99 77.42C25.92 76.53 24.2 76.4 21.96 76.45C19.72 76.51 17.02 76.68 14.67 76.3C12.31 75.93 10.38 74.97 9.47 73.4C8.56 71.83 8.7 69.67 9.55 67.45C10.4 65.22 11.91 62.97 13.07 61.06C14.23 59.15 14.98 57.58 14.74 56.22C14.5 54.85 13.26 53.64 11.52 52.24C9.77 50.85 7.59 49.24 6.02 47.44C4.46 45.64 3.6 43.66 3.91 41.87C4.23 40.09 5.72 38.53 7.8 37.37C9.88 36.21 12.48 35.45 14.6 34.73C16.72 34.02 18.3 33.3 19 32.1C19.69 30.9 19.52 29.17 19.08 26.98C18.64 24.79 18 22.15 17.96 19.77C17.92 17.39 18.53 15.32 19.92 14.15C21.31 12.98 23.45 12.75 25.79 13.2C28.14 13.65 30.62 14.74 32.7 15.55C34.78 16.37 36.45 16.83 37.76 16.36C39.06 15.88 40.04 14.45 41.11 12.49C42.18 10.53 43.38 8.1 44.89 6.25C46.39 4.4 48.18 3.2 50 3.2Z" fill="#F7F7F5" stroke="#F7F7F5" stroke-width="10.42" stroke-linejoin="round" style="paint-order: stroke"></path></svg></div>
+          <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:12</div>
+        </div>
+      </button>
+      <div style="flex-grow: 1; min-width: 0; font-size: 13px; line-height: 18px; color: #5A6275">Only while you dictate without the Bead. Android 16 and later.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":912}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

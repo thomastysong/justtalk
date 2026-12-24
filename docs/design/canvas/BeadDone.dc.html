@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, inserted with Undo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's messaging app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Maya</div>
+      <div style="font-size: 12px; color: #5A6275">Messages</div>
+    </div>
+  </div>
+
+  <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Are you still coming tonight?</div>
+    <div style="align-self: flex-end; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #D5D9E2; font-size: 15px; line-height: 21px; color: #3A4254">Yes, leaving the office now</div>
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Table is at 7:30. Shall I order for you?</div>
+  </div>
+
+  <!-- Host app input row, grown to two lines. The dictated words are host text now, so they are drawn in the host's style. -->
+  <div style="position: absolute; left: 0; right: 0; top: 464px; height: 80px; box-sizing: border-box; padding: 7px 12px 8px; display: flex; align-items: flex-end; gap: 8px; background: #F7F7F5; border-top: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; flex-basis: 0; height: 64px; box-sizing: border-box; padding: 10px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; font-size: 15px; line-height: 21px; color: #3A4254">Yes please, I'm running ten minutes late so just get me the usual<span style="display: inline-block; width: 2px; height: 20px; margin-left: 2px; vertical-align: -4px; background: #101728"></span></div>
+    <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- After Inserted: Undo beside the Bead. One button, plus More (Original, Try another Mode, Copy). It goes away on the next touch in the app. -->
+  <div style="position: absolute; right: 72px; top: 364px; height: 48px; border-radius: 24px; background: #101728; display: flex; align-items: center; box-shadow: 0 0 0 1.5px #F7F7F5, 0 8px 24px rgba(16,23,40,0.28)">
+    <button aria-label="Undo last insertion" style="height: 48px; min-width: 44px; padding: 0 10px 0 16px; border: 0; border-radius: 24px 0 0 24px; background: transparent; display: flex; align-items: center; gap: 8px; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"></path><path d="M4 9h10a5 5 0 0 1 0 10h-3"></path></svg>
+      <div>Undo</div>
+    </button>
+    <div style="width: 1px; height: 24px; flex: none; margin: 0 3.5px; background: #2E3A59"></div>
+    <button aria-label="More actions" aria-haspopup="menu" style="width: 48px; height: 48px; box-sizing: border-box; padding: 0 4px 0 0; border: 0; border-radius: 0 24px 24px 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #9AA3B8; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+    </button>
+  </div>
+
+  <!-- The Bead in its Done look: a circle with a check. No hue: the microphone closed the moment the finger lifted. -->
+  <button aria-label="Just Talk, dictate. Inserted." style="position: absolute; right: 8px; top: 360px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+      <circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="6" style="paint-order: stroke"></circle>
+      <path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </button>
+
+  <!-- One quiet line under Undo: where the speech was handled, and nothing else -->
+  <div style="position: absolute; right: 72px; top: 420px; height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; white-space: nowrap; box-shadow: 0 6px 14px rgba(16,23,40,0.12)">
+    <div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div>
+    <div>On this phone</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

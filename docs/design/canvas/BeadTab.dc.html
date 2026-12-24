@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, the small tab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: a browser, drawn muted on purpose. Its address bar is focused and holds a search. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 8px 0 12px; display: flex; align-items: center; gap: 4px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 8px; color: #5A6275">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+      <div style="display: flex; align-items: center; gap: 2px">
+        <div style="font-size: 15px; line-height: 21px; color: #3A4254">weather tomorrow</div>
+        <div style="width: 2px; height: 20px; background: #101728"></div>
+      </div>
+    </div>
+    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #5A6275">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+    </div>
+  </div>
+
+  <!-- Host web page: the page that was already open, in muted blocks -->
+  <div style="height: 480px; box-sizing: border-box; padding: 16px 16px 0; background: #FFFFFF">
+    <div style="height: 32px; display: flex; align-items: center; gap: 10px">
+      <div style="width: 28px; height: 28px; border-radius: 14px; background: #C9CED8"></div>
+      <div style="width: 104px; height: 12px; border-radius: 6px; background: #D5D9E2"></div>
+      <div style="flex-grow: 1"></div>
+      <div style="width: 56px; height: 28px; border-radius: 14px; background: #ECEEF2"></div>
+    </div>
+    <div style="margin-top: 16px; height: 148px; border-radius: 16px; background: #ECEEF2"></div>
+    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="width: 300px; height: 16px; border-radius: 8px; background: #C9CED8"></div>
+      <div style="width: 208px; height: 16px; border-radius: 8px; background: #C9CED8"></div>
+    </div>
+    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="width: 358px; height: 10px; border-radius: 5px; background: #D5D9E2"></div>
+      <div style="width: 336px; height: 10px; border-radius: 5px; background: #D5D9E2"></div>
+      <div style="width: 348px; height: 10px; border-radius: 5px; background: #D5D9E2"></div>
+      <div style="width: 232px; height: 10px; border-radius: 5px; background: #D5D9E2"></div>
+    </div>
+  </div>
+
+  <!-- The user's own keyboard: blank keys, never a copy of a real one -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
+
+  <!-- First-time label: shown the first time a search box gets the tab. It is not a control. -->
+  <div style="position: absolute; right: 26px; top: 478px; height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #101728; display: flex; flex-direction: column; justify-content: center; pointer-events: none; box-shadow: 0 0 0 1.5px #F7F7F5; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.18))">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5; white-space: nowrap">Search boxes get the small tab.</div>
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5; white-space: nowrap">Tap it to talk.</div>
+    <svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true" style="position: absolute; right: -6px; top: 19px; display: block; overflow: visible"><path d="M3 1.88L8 5.6Q9 7 8 8.4L3 12.12" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linejoin="round"></path><path d="M0 0L8 5.600Q9 7 8 8.400L0 14Z" fill="#101728"></path></svg>
+  </div>
+
+  <!-- The Bead, Ready, as a tab: a slim Ink tab hugging the right edge, just above the keyboard. The whole 48 x 56 box takes the tap. -->
+  <button aria-label="Just Talk, dictate. Ready, small tab." style="position: absolute; right: 0; top: 476px; width: 48px; height: 56px; padding: 0; border: 0; background: transparent; display: flex; justify-content: flex-end; font-family: inherit; cursor: pointer">
+    <div style="width: 16px; height: 56px; border-radius: 10px 0 0 10px; background: #101728; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.7px #F7F7F5, 0 6px 14px rgba(16,23,40,0.30)">
+      <div style="width: 3px; height: 20px; border-radius: 2px; background: #F7F7F5"></div>
+    </div>
+  </button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

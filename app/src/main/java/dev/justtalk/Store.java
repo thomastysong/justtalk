@@ -136,8 +136,30 @@ final class Store {
             return write("history",out.toString());
         } catch(Exception ex) {warn("History unavailable. Keep this draft open.");return false;}
     }
+    /** One encrypted draft for a take that is still under review, so a killed process loses nothing. */
+    static final String RUN=UUID.randomUUID().toString();
+    void pending(String pkg,String raw,String text,String style) {
+        if(pkg==null||text==null||text.isBlank()||!keep(pkg)){if(p.contains("pending"))put("pending",null);return;}
+        try {
+            write("pending",new JSONObject().put("run",RUN).put("pkg",pkg).put("raw",raw).put("text",text)
+                .put("style",style).toString());
+        } catch(JSONException ignored) {}
+    }
+    /** Moves a draft left behind by an earlier process into history. */
+    boolean recover() {
+        if(!p.contains("pending"))return false;
+        try {
+            JSONObject o=new JSONObject(read("pending","{}"));
+            if(RUN.equals(o.optString("run")))return false;
+            put("pending",null);
+            String text=o.optString("text");
+            if(text.isBlank())return false;
+            if(!save(o.optString("pkg"),o.optString("raw"),text,o.optString("style"),0,"Recovered"))rescue=text;
+            return true;
+        } catch(Exception ex) {put("pending",null);return false;}
+    }
     void remove(long time) {
-        if(time<0) { put("history",null); rescue="";return; }
+        if(time<0) { put("history",null); put("pending",null); rescue="";return; }
         try {
             JSONArray old=recent();
             for(int x=old.length()-1;x>=0;x--) if(old.getJSONObject(x).optLong("time")==time) old.remove(x);

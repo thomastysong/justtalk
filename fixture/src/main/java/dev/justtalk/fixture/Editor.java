@@ -20,7 +20,7 @@ public final class Editor extends Activity {
             public void beforeTextChanged(CharSequence s,int i,int n,int j){}
             public void onTextChanged(CharSequence s,int i,int n,int j){
                 Intent result=new Intent("dev.justtalk.fixture.DELIVERED")
-                    .setPackage("dev.justtalk").putExtra("correct",s.toString().equals("Meet at 3 pm."));
+                    .setPackage("dev.justtalk").putExtra("correct",s.toString().equals("Meet at 3 pm.")).putExtra("text",s.toString());
                 sendBroadcast(result);
             }
             public void afterTextChanged(Editable value){}

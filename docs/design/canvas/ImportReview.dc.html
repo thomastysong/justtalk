@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review a shared pack before adding it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Underneath: the Modes tab, faded, drawn as a few muted blocks -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0">
+    <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 20px; display: flex; align-items: center; justify-content: space-between; color: #3A4254">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">Modes</div>
+      <div style="display: flex; align-items: center">
+        <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </div>
+        <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.45 5.28L10.45 2.7L13.55 2.7L13.55 5.28A6.9 6.9 0 0 1 15.66 6.15L17.48 4.33L19.67 6.52L17.85 8.34A6.9 6.9 0 0 1 18.72 10.45L21.3 10.45L21.3 13.55L18.72 13.55A6.9 6.9 0 0 1 17.85 15.66L19.67 17.48L17.48 19.67L15.66 17.85A6.9 6.9 0 0 1 13.55 18.72L13.55 21.3L10.45 21.3L10.45 18.72A6.9 6.9 0 0 1 8.34 17.85L6.52 19.67L4.33 17.48L6.15 15.66A6.9 6.9 0 0 1 5.28 13.55L2.7 13.55L2.7 10.45L5.28 10.45A6.9 6.9 0 0 1 6.15 8.34L4.33 6.52L6.52 4.33L8.34 6.15A6.9 6.9 0 0 1 10.45 5.28Z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+        </div>
+      </div>
+    </div>
+    <div style="margin: 12px 20px 0; height: 48px; box-sizing: border-box; padding: 4px; border-radius: 24px; background: #ECEEF2; display: flex">
+      <div style="width: 171px; height: 40px; border-radius: 20px; background: #101728"></div>
+    </div>
+    <div style="margin: 16px 20px 0; height: 196px; box-sizing: border-box; padding: 12px 14px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #ECEEF2"></div>
+        <div style="width: 132px; height: 14px; border-radius: 7px; background: #D5D9E2"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #ECEEF2"></div>
+        <div style="width: 176px; height: 14px; border-radius: 7px; background: #D5D9E2"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #ECEEF2"></div>
+        <div style="width: 108px; height: 14px; border-radius: 7px; background: #D5D9E2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrim over the whole Modes screen -->
+  <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: rgba(16,23,40,0.32)"></div>
+
+  <!-- Review sheet: every import opens here. Nothing is added until the main button is pressed. -->
+  <div role="dialog" aria-modal="true" aria-label="Add this pack?" style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; box-sizing: border-box; padding: 24px 20px 24px; border-radius: 28px 28px 0 0; background: #F7F7F5; display: flex; flex-direction: column">
+    <div style="position: absolute; left: 177px; top: 8px; width: 36px; height: 4px; border-radius: 2px; background: #C9CED8"></div>
+
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Add this pack?</div>
+    <div style="margin-top: 4px; font-size: 13px; line-height: 18px; color: #5A6275">
+      <div>“Support desk setup” <span style="margin: 0 2px">·</span> a file you opened <span style="margin: 0 2px">·</span> 5 items</div>
+      <div>The file says it is by Dana. Just Talk cannot check that.</div>
+    </div>
+
+    <!-- 1. The checklist. Ordinary items arrive ticked; a name clash carries its own choice. -->
+    <div style="margin-top: 24px; font-size: 17px; line-height: 24px; font-weight: 600">What is in it</div>
+    <div role="group" aria-label="What is in it" style="margin-top: 8px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <button role="checkbox" aria-checked="true" style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; border-radius: 6px; background: #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Support reply</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mode</div>
+        </div>
+      </button>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <div style="display: flex; align-items: center; padding-right: 16px">
+      <button role="checkbox" aria-checked="true" style="flex: 1 1 0; min-width: 0; min-height: 64px; box-sizing: border-box; padding: 0 8px 0 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; border-radius: 6px; background: #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Bug report</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mode <span style="margin: 0 2px">·</span> you have one too</div>
+        </div>
+      </button>
+      <button aria-haspopup="menu" aria-label="You already have a Mode called Bug report. Keep both. Change" style="height: 44px; flex: none; margin-right: -4px; padding: 0 4px 0 8px; border: 0; background: transparent; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; white-space: nowrap; cursor: pointer">
+        <span>Keep both</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      </div>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <button role="checkbox" aria-checked="true" aria-label="App Rule: in Help desk, use Support reply" style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; border-radius: 6px; background: #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 22px; font-weight: 600"><div>Help desk</div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><div>Support reply</div></div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">App Rule</div>
+        </div>
+      </button>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <button role="checkbox" aria-checked="true" style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; border-radius: 6px; background: #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">38 product terms</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Words</div>
+        </div>
+      </button>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <button role="checkbox" aria-checked="false" style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid #5A6275"></div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Double-tap starts Translate</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Gesture <span style="margin: 0 2px">·</span> adds a short wait to every tap</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- 2. What the pack wants. Every one arrives unticked, and each tick is a decision. -->
+    <div style="margin-top: 24px; font-size: 17px; line-height: 24px; font-weight: 600">It asks for</div>
+    <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275">These arrive unticked. Tick only what you want.</div>
+    <div role="group" aria-label="It asks for" style="margin-top: 10px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <button role="checkbox" aria-checked="false" style="width: 100%; box-sizing: border-box; padding: 12px 16px 12px 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid #5A6275"></div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 22px; font-weight: 600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M8 16L16 8M9 8h7v7"></path></svg>
+            <div>Send text to a remote engine</div>
+          </div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Support reply would send your text off this phone to be rewritten.</div>
+        </div>
+      </button>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <button role="checkbox" aria-checked="false" style="width: 100%; box-sizing: border-box; padding: 12px 16px 12px 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid #5A6275"></div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 22px; font-weight: 600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+            <div>Press send in Help desk</div>
+          </div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Each message would be shown first with a short countdown, so you can stop it.</div>
+        </div>
+      </button>
+      <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+      <button role="checkbox" aria-checked="false" style="width: 100%; box-sizing: border-box; padding: 12px 16px 12px 12px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <div style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+          <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid #5A6275"></div>
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 22px; font-weight: 600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg>
+            <div>Read names on screen</div>
+          </div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Used on this phone to spell them right.</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- The way back, then the two actions -->
+    <div style="margin-top: auto; display: flex; flex-direction: column; align-items: center">
+      <div style="align-self: stretch; display: flex; align-items: center; gap: 11px; font-size: 13px; line-height: 18px; color: #5A6275">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-left: -3px"><path d="M8 5L4 9l4 4"></path><path d="M4 9h10a5 5 0 0 1 0 10h-3"></path></svg>
+        <div style="display: flex; flex-direction: column">
+          <div>A restore point is saved first.</div>
+          <div>One tap undoes the whole import.</div>
+        </div>
+      </div>
+      <a href="Modes.dc.html" style="margin-top: 16px; align-self: stretch; height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Add 4 items</a>
+      <a href="Modes.dc.html" style="margin-top: 4px; height: 44px; box-sizing: border-box; padding: 0 16px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Cancel</a>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

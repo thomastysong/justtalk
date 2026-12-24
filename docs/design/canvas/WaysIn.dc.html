@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run, choose your way in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 924px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- First-run header: back, the step's name, and Not now where the step can be left for later. No counter. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="TryFirst.dc.html" aria-label="Back to your first dictation" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Ways in</div>
+    <a href="Practice.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
+  </div>
+
+  <!-- Headline -->
+  <div id="waysin-title" style="margin: 12px 20px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">
+    <div>How should</div>
+    <div>Just Talk appear?</div>
+  </div>
+
+  <!-- The two ways in. Each scene is the same phone; only the keyboard area differs. -->
+  <div role="group" aria-labelledby="waysin-title" style="margin: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+    <!-- 1. The Bead (selected) -->
+    <button role="checkbox" aria-checked="true" style="width: 100%; margin: 0; box-sizing: border-box; padding: 15px; border: 2px solid #101728; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; text-align: left; font-family: inherit; font-size: 15px; color: #101728; cursor: pointer">
+      <div role="img" aria-label="The Bead floating at the edge of an app, just above your own keyboard" style="height: 100px; border-radius: 12px; background: #ECEEF2; position: relative; overflow: hidden">
+        <div style="position: absolute; left: 14px; top: 12px; width: 148px; height: 8px; border-radius: 4px; background: #C9CED8"></div>
+        <div style="position: absolute; left: 14px; top: 28px; width: 96px; height: 8px; border-radius: 4px; background: #C9CED8"></div>
+        <div style="position: absolute; left: 114px; top: 24px; width: 2px; height: 16px; background: #101728"></div>
+        <div style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; background: #D9DCE3"><svg width="316" height="52" viewBox="0 0 316 52" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="6" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M9.48 10h19.93v10h-19.93zM40.27 10h19.93v10h-19.93zM71.06 10h19.93v10h-19.93zM101.85 10h19.93v10h-19.93zM132.64 10h19.93v10h-19.93zM163.43 10h19.93v10h-19.93zM194.22 10h19.93v10h-19.93zM225.01 10h19.93v10h-19.93zM255.8 10h19.93v10h-19.93zM286.59 10h19.93v10h-19.93zM24.88 32h19.93v10h-19.93zM55.67 32h19.93v10h-19.93zM86.46 32h19.93v10h-19.93zM117.25 32h19.93v10h-19.93zM148.04 32h19.93v10h-19.93zM178.83 32h19.93v10h-19.93zM209.62 32h19.93v10h-19.93zM240.41 32h19.93v10h-19.93zM271.19 32h19.93v10h-19.93z"></path></svg></div>
+        <div style="position: absolute; right: 8px; top: 4px; width: 40px; height: 40px"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 3px 7px rgba(16,23,40,0.30))"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#101728" stroke="#F7F7F5" stroke-width="7.5" stroke-linejoin="round" style="paint-order: stroke"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+      </div>
+      <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">The Bead</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Recommended</div>
+        <div style="flex-grow: 1"></div>
+        <div style="width: 24px; height: 24px; border-radius: 6px; background: #101728; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+      </div>
+      <div style="margin-top: 4px; font-size: 15px; line-height: 22px; color: #5A6275"><div>A floating mic button</div><div>beside your own keyboard.</div></div>
+      <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Needs</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Microphone</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Accessibility access</div>
+      </div>
+    </button>
+
+    <!-- 2. The Just Talk keyboard -->
+    <button role="checkbox" aria-checked="false" style="width: 100%; margin: 0; box-sizing: border-box; padding: 16px; border: 1px solid #DDE0E6; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; text-align: left; font-family: inherit; font-size: 15px; color: #101728; cursor: pointer">
+      <div role="img" aria-label="The Just Talk keyboard in place of your keyboard, with a large microphone button in its centre" style="height: 100px; border-radius: 12px; background: #ECEEF2; position: relative; overflow: hidden">
+        <div style="position: absolute; left: 14px; top: 12px; width: 148px; height: 8px; border-radius: 4px; background: #C9CED8"></div>
+        <div style="position: absolute; left: 14px; top: 28px; width: 96px; height: 8px; border-radius: 4px; background: #C9CED8"></div>
+        <div style="position: absolute; left: 114px; top: 24px; width: 2px; height: 16px; background: #101728"></div>
+        <div style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; box-sizing: border-box; border: 1px solid #DDE0E6; border-radius: 0 0 12px 12px; background: #F7F7F5; display: flex; align-items: center; justify-content: center; gap: 28px">
+          <div style="width: 52px; height: 24px; border-radius: 8px; background: #ECEEF2"></div>
+          <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M50 6C52.88 6 55.76 6 58.75 6.01C61.74 6.02 64.85 6.04 68.14 6.2C71.43 6.37 74.93 6.67 78.37 7.54C81.81 8.41 85.13 9.95 87.59 12.41C90.05 14.87 91.59 18.19 92.46 21.63C93.33 25.07 93.63 28.57 93.8 31.86C93.96 35.15 93.98 38.26 93.99 41.25C94 44.24 94 47.12 94 50C94 52.88 94 55.76 93.99 58.75C93.98 61.74 93.96 64.85 93.8 68.14C93.63 71.43 93.33 74.93 92.46 78.37C91.59 81.81 90.05 85.13 87.59 87.59C85.13 90.05 81.81 91.59 78.37 92.46C74.93 93.33 71.43 93.63 68.14 93.8C64.85 93.96 61.74 93.98 58.75 93.99C55.76 94 52.88 94 50 94C47.12 94 44.24 94 41.25 93.99C38.26 93.98 35.15 93.96 31.86 93.8C28.57 93.63 25.07 93.33 21.63 92.46C18.19 91.59 14.87 90.05 12.41 87.59C9.95 85.13 8.41 81.81 7.54 78.37C6.67 74.93 6.37 71.43 6.2 68.14C6.04 64.85 6.02 61.74 6.01 58.75C6 55.76 6 52.88 6 50C6 47.12 6 44.24 6.01 41.25C6.02 38.26 6.04 35.15 6.2 31.86C6.37 28.57 6.67 25.07 7.54 21.63C8.41 18.19 9.95 14.87 12.41 12.41C14.87 9.95 18.19 8.41 21.63 7.54C25.07 6.67 28.57 6.37 31.86 6.2C35.15 6.04 38.26 6.02 41.25 6.01C44.24 6 47.12 6 50 6Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+          <div style="width: 52px; height: 24px; border-radius: 8px; background: #ECEEF2"></div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">The Just Talk keyboard</div>
+        <div style="flex-grow: 1"></div>
+        <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 2px solid #5A6275"></div>
+      </div>
+      <div style="margin-top: 4px; font-size: 15px; line-height: 22px; color: #5A6275"><div>A voice keyboard you switch to when you</div><div>want to talk. Yours comes back by itself.</div></div>
+      <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px">
+        <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Needs</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Microphone</div>
+        <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Adding as a keyboard</div>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- The one honest exception, said before the choice and not after it -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 12px 16px; border-radius: 20px; background: #ECEEF2; display: flex; align-items: flex-start; gap: 12px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: -1px"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <div style="font-size: 13px; line-height: 18px">Some bank apps refuse to open while the Bead's access is on. If you use one, the keyboard is the better choice.</div>
+  </div>
+
+  <!-- Actions: one main button, always at the same height, and one quiet line under it -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <a href="Disclosure.dc.html" style="align-self: stretch; height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Continue</a>
+    <div style="height: 44px; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; text-align: center">You can use both, and change this any time.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":924}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

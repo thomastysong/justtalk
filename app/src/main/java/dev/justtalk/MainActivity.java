@@ -23,9 +23,13 @@ public final class MainActivity extends Options {
     private TextView prompt,subprompt;
     private LinearLayout hero;
     private boolean configure,holdDown,pending;
-    private String draft="",lastStatus="";
+    private String draft="",lastStatus="",take="";
+    private long spoken;
+    private int silences;
     private long began;
     private final Handler main=new Handler(Looper.getMainLooper());
+    // The speech service needs a moment to let go of one session before it accepts the next.
+    private final Runnable again=()->{if(voice==null)listen();};
     private final Runnable hold=()->{if(pending){holdDown=true;start();}};
     private final BroadcastReceiver changed=new BroadcastReceiver(){
         public void onReceive(Context c,Intent i) {
@@ -56,24 +60,27 @@ public final class MainActivity extends Options {
         if((page==1||page==0)&&voice==null&&(sheet==null||!sheet.isShowing()))show(page);
     }
     @Override protected void onStop(){
-        if(voice!=null){
-            if(!draft.isBlank()&&!db.save("",draft,draft,db.style(""),SystemClock.elapsedRealtime()-began,"Partial"))Store.rescue=draft;
-            cancel();
-        }
+        keepDraft();cancel();
         super.onStop();
     }
     @Override protected void onDestroy(){
         unregisterReceiver(changed);cancel();closeSheet();main.removeCallbacksAndMessages(null);super.onDestroy();
     }
+    /** Whatever interrupts a running dictation, the words heard so far are kept. */
+    private void keepDraft(){
+        if(voice==null&&take.isEmpty())return;
+        String words=take.isEmpty()?draft:draft.isBlank()?take:take+" "+draft;
+        if(words.isBlank())return;
+        if(!db.save("",words,words,db.style(""),SystemClock.elapsedRealtime()-began,"Partial"))Store.rescue=words;
+        toast("Dictation stopped. Draft kept.");
+    }
     void back(){
-        if(voice!=null){cancel();show(0);return;}
+        if(voice!=null||!take.isEmpty()){keepDraft();cancel();show(0);return;}
         if(page==0)finish();
         else show(switch(page){case 4,5->previous;case 6->5;case 7,8->2;default->0;});
     }
     void show(int to){
-        if(voice!=null && page!=to) {
-            if(!draft.isBlank()&&!db.save("",draft,draft,db.style(""),SystemClock.elapsedRealtime()-began,"Partial"))Store.rescue=draft;
-        }
+        keepDraft();
         cancel();closeSheet();
         if((to==4||to==5)&&page<4)previous=page;
         switch(to){
@@ -119,6 +126,7 @@ public final class MainActivity extends Options {
         }
     }
     private void home(){
+        if(db.recover())toast("Recovered a draft from an interrupted dictation.");
         chrome(0,"Just Talk",0);
         boolean expanded=getResources().getConfiguration().screenWidthDp>720;
         LinearLayout a=body,b=body;
@@ -190,60 +198,85 @@ public final class MainActivity extends Options {
         switch(e.getActionMasked()){
             case MotionEvent.ACTION_DOWN -> {
                 pending=true;holdDown=false;v.setPressed(true);
+                // A drifting thumb must not hand the touch to the scrolling page.
+                v.getParent().requestDisallowInterceptTouchEvent(true);
                 if(voice==null && db.b("hold",true) && Voice.allowed(this))main.postDelayed(hold,db.i("threshold",320));
             }
             case MotionEvent.ACTION_UP -> {
                 main.removeCallbacks(hold);v.setPressed(false);
                 if(!pending)return true;
                 pending=false;
-                if(holdDown){if(voice!=null)voice.finish();holdDown=false;}
+                if(holdDown){
+                    holdDown=false;
+                    // Released between two segments: there is no recogniser to finish.
+                    boolean between=main.hasCallbacks(again);main.removeCallbacks(again);
+                    if(voice!=null)voice.finish();else if(!take.isEmpty())finished(false);
+                    else if(between){cancel();show(0);}
+                }
                 else v.performClick();
             }
             case MotionEvent.ACTION_CANCEL -> {
                 main.removeCallbacks(hold);v.setPressed(false);
-                if(holdDown){cancel();show(0);}pending=false;
+                // An interrupted hold carries on hands-free. Tap stop to finish.
+                holdDown=false;pending=false;
             }
         }
         return true;
     }
     private void cancel(){
-        pending=holdDown=false;draft="";lastStatus="";main.removeCallbacks(hold);
+        pending=holdDown=false;draft="";lastStatus="";take="";spoken=0;silences=0;main.removeCallbacks(hold);main.removeCallbacks(again);
         if(voice!=null){voice.cancel();voice=null;}
     }
     private void start(){
         if(voice!=null){voice.finish();return;}
         if(!Voice.allowed(this)){permission(false);return;}
         if(!Voice.available(this,db.b("local",true))) {engine();return;}
-        String style=db.style(""), lang=db.lang();
-        Format formatter=db.formatter();
         mic.glyph="stop";mic.setContentDescription("Finish dictation");mic.invalidate();
         began=SystemClock.elapsedRealtime();
         TextView stop=centered("Discard",14,600,Color.WHITE);click(stop,()->{cancel();show(0);});
         stop.setBackground(press(this,0x11ffffff,26));add(hero,stop,F,48);
+        listen();
+    }
+    private void listen(){
+        String lang=db.lang();
+        lastStatus="";draft="";
         voice=new Voice(this,new Voice.Events(){
             public void status(String state,String words,float level){
                 draft=words;
                 if(!lastStatus.equals(state)){
                     prompt.setText(state);lastStatus=state;
-                    if(state.equals("Listening")&&db.b("haptics",true))mic.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                    if(state.equals("Listening")&&take.isEmpty()&&db.b("haptics",true))mic.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
                 }
-                String visible=words.isEmpty()?"Tap stop when you’re done":words;
+                String heard=take.isEmpty()?words:words.isEmpty()?take:take+" "+words;
+                String visible=heard.isEmpty()?"Tap stop when you’re done":heard;
                 if(!visible.contentEquals(subprompt.getText()))subprompt.setText(visible);
                 waves.sound(level);
             }
             public void result(String words,long duration,boolean incomplete) {
-                voice=null;String result=formatter.render(words,style,lang);
-                boolean stored=db.save("",words,result,style,duration,incomplete?"Partial":"Note");
-                if(!stored)Store.rescue=result;
-                show(0);review(words,result,incomplete?"Partial draft":"Your dictation",false,!stored);
+                voice=null;draft="";silences=0;
+                take=take.isEmpty()?words:take+" "+words;spoken+=duration;
+                // The recogniser often stops at a pause. While the finger is down, keep listening.
+                if(holdDown&&pending&&!incomplete){main.postDelayed(again,250);return;}
+                finished(incomplete);
             }
-            public void failure(String why){
-                voice=null;show(0);LinearLayout l=sheet("Couldn’t dictate");hint(l,why);
+            public void failure(String why,boolean silence){
+                voice=null;
+                if(silence&&holdDown&&pending&&++silences<=12){main.postDelayed(again,250);return;}
+                if(!take.isEmpty()){finished(true);return;}
+                show(0);LinearLayout l=sheet("Couldn’t dictate");hint(l,why);
                 wide(l,button("Try again",true,()->{closeSheet();start();}));space(l,8);
                 wide(l,button("Speech engine",false,MainActivity.this::engine));
             }
         });
         voice.begin(lang);
+    }
+    private void finished(boolean incomplete){
+        String words=take,style=db.style(""),lang=db.lang();long duration=spoken;
+        take="";spoken=0;main.removeCallbacks(again);
+        String result=db.formatter().render(words,style,lang);
+        boolean stored=db.save("",words,result,style,duration,incomplete?"Partial":"Note");
+        if(!stored)Store.rescue=result;
+        show(0);review(words,result,incomplete?"Partial draft":"Your dictation",false,!stored);
     }
     void sample(){
         String raw="um let’s meet at 4 pm, actually 3 pm comma by the front desk";
@@ -259,6 +292,14 @@ public final class MainActivity extends Options {
         TextView original=text(raw,15,450,sub);original.setTextIsSelectable(true);wide(l,original);
         space(l,8);hint(l,"Ready to use");
         EditText output=wide(l,field("Your draft",cleaned,false));
+        String[] kept={cleaned};
+        if(!sample)leaving=()->{
+            // Closing the sheet by a tap outside, Back or a rotation must not lose an edit.
+            String now=output.getText().toString();
+            if(now.isBlank()||now.equals(kept[0])||now.equals(raw)||now.equals(cleaned))return;
+            Store.rescue=now;toast("Edits kept as a temporary draft on Talk.");
+            if(!isChangingConfigurations()&&!isFinishing())main.post(()->{if(page==0&&voice==null&&sheet==null)show(0);});
+        };
         space(l,9);LinearLayout actions=wide(l,row());
         TextView plain=button("Original",false,()->output.setText(raw));
         TextView clean=button("Cleaned",false,()->output.setText(cleaned));
@@ -273,9 +314,9 @@ public final class MainActivity extends Options {
         }),W);
         if(!sample&&db.keep("")){space(l,10);wide(l,button("Save edits as new note",false,()->{
             String val=output.getText().toString().trim();
-            if(db.save("",raw,val,"Edited",0,"Edited")){if(temporary)Store.rescue="";show(page);}
+            if(db.save("",raw,val,"Edited",0,"Edited")){kept[0]=output.getText().toString();if(temporary)Store.rescue="";show(page);}
         }));}
-        if(temporary){space(l,9);wide(l,button("Dismiss temporary draft",false,()->{Store.rescue="";show(page);}));}
+        if(temporary){space(l,9);wide(l,button("Dismiss temporary draft",false,()->{leaving=null;Store.rescue="";show(page);}));}
     }
     void history(){
         chrome(3,"History",3);

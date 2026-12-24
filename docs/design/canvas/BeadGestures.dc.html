@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, gestures and keys</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1270px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Bead, title, reset -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Bead.dc.html" aria-label="Back to Bead" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Gestures</div>
+    <button aria-label="Reset gestures and keys" style="height: 48px; min-width: 48px; flex: none; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Reset</button>
+  </div>
+
+  <div style="margin: 4px 20px 0; font-size: 15px; line-height: 22px">Three gestures are on from the start.<br>Everything else waits until you switch it on.</div>
+
+  <!-- On: the three default gestures -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">On</div>
+
+  <div style="margin: 8px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Tap</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Tap again to finish</div>
+      </div>
+      <button aria-label="Tap: Hands-free. Change" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Hands-free</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Hold</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Let go to finish</div>
+      </div>
+      <button aria-label="Hold: Hold to talk. Change" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Hold to talk</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 16px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Drag</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Drop on Hide… to put it away</div>
+      </div>
+      <div style="flex: none; font-size: 13px; line-height: 18px; color: #5A6275">Always moves it</div>
+    </div>
+  </div>
+
+  <!-- Hold threshold: 250 ms on a 150 to 1,000 ms range -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 8px 16px 14px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="min-height: 48px; margin-right: -6px; display: flex; align-items: center">
+      <div id="hold-after-label" style="flex-grow: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600">Hold starts after</div>
+      <button aria-label="Hold starts after, shorter" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 18px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg></span></button>
+      <div style="width: 48px; flex: none; text-align: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap">250 ms</div>
+      <button aria-label="Hold starts after, longer" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 18px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+    </div>
+    <div role="slider" tabindex="0" aria-labelledby="hold-after-label" aria-valuemin="150" aria-valuemax="1000" aria-valuenow="250" aria-valuetext="250 milliseconds" style="height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">
+      <div style="width: 35px; flex: none; height: 16px; border-radius: 8px; background: #101728"></div>
+      <div style="width: 4px; height: 36px; flex: none; border-radius: 2px; background: #101728"></div>
+      <div style="flex-grow: 1; height: 16px; border-radius: 8px; background: #D5D9E2"></div>
+    </div>
+    <div style="font-size: 13px; line-height: 18px; color: #5A6275">Let go sooner and it counts as a tap.</div>
+  </div>
+
+  <!-- Off until switched on -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Off until you switch them on</div>
+
+  <div style="margin: 8px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Double-tap</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Adds a 0.3 s wait to every tap</div>
+      </div>
+      <button aria-label="Double-tap: Off. Switch on" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #5A6275; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Off</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Flick up</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Replaces a quick drag up</div>
+      </div>
+      <button aria-label="Flick up: Off. Switch on" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #5A6275; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Off</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Flick down</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Replaces a quick drag down</div>
+      </div>
+      <button aria-label="Flick down: Off. Switch on" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #5A6275; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Off</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Shake to bring it back</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Only while the Bead is hidden</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Shake to bring it back" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+  </div>
+
+  <!-- Keys and buttons -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Keys and buttons</div>
+
+  <div style="margin: 8px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">External keyboard</div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #5A6275">Ctrl + Space</div>
+      </div>
+      <button aria-label="External keyboard, Control and Space: Hands-free. Change" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Hands-free</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Headset button</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Wired headsets only</div>
+      </div>
+      <button aria-label="Headset button: Off. Switch on" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #5A6275; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Off</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Volume key</div>
+          <div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Experimental</div>
+        </div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Hold volume down</div>
+      </div>
+      <button aria-label="Volume key, hold volume down: Off. Switch on" style="flex: none; height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #5A6275; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <div>Off</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Android's own shortcut is on and off, not a dictation trigger -->
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Android's accessibility shortcut turns Just Talk on and off.<br>It never starts a dictation.</div>
+
+  <!-- The way back if an experiment goes wrong -->
+  <div style="margin: 24px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #ECEEF2; display: flex; align-items: flex-start; gap: 12px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 15px; line-height: 22px; font-weight: 600">Lost the Bead after an experiment?</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Reset it in Health, or hold the Just&nbsp;Talk tile and choose “Reset the Bead”.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1270}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

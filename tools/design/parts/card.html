@@ -1,0 +1,44 @@
+<!--
+WHERE A CARD GOES. Opening a card never moves the Bead: it stands where it stood after the dictation, T from the top of the artboard, in a 56 box, 8 from the edge.
+H is the height of the artboard. Every distance is from the 56 box, not from the drawn outline.
+  Wide card     left 8, right 8, lower edge 8 above the highest of these: the Bead, the caret line, the text the card is about.
+                bottom = H - T + 8 when the Bead is the highest.
+  No room       if it would pass the top of the screen, it starts 8 below the lowest of the three, over the keyboard: top = lowest edge + 8.
+                If it fits nowhere, the user's text in it is cut to 4 lines, then 2.
+  Narrow card   (More, Move) beside the Bead: right 72 (8 + 56 + 8), at most 310 wide, its lower edge level with the Bead's, clear of the caret line and the text.
+                bottom = H - T - 56. Docked left, mirror it: left 72.
+  A strip       right 72, 48 high, centred on the Bead: top = T + 4.
+Never put a card between the Bead and the thumb's way back to it, and never a second panel at the same time.
+Dark theme: Ink Raised #1B2540 with a 1 px Ink Line border, Porcelain words, the same shadow. The Bead stays as it is.
+The examples: H = 844, T = 424 (the host's text box starts at 488).
+-->
+
+<!-- The Bead -->
+  <button aria-label="Just Talk, dictate. Inserted." style="position: absolute; right: 8px; top: 424px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))"><circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="6" style="paint-order: stroke"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+
+<!-- 1. Wide, above the Bead -->
+  <div role="dialog" aria-label="What you said" style="position: absolute; left: 8px; right: 8px; bottom: 428px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">What you said</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; flex: none; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div style="height: 120px"></div><!-- the content; the card takes its height -->
+  </div>
+
+<!-- 2. Wide, no room above: under the text box (it ends at 544), over the keyboard -->
+  <div role="dialog" aria-label="What you said" style="position: absolute; left: 8px; right: 8px; top: 552px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">What you said</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; flex: none; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div style="height: 120px"></div><!-- the content; the card takes its height -->
+  </div>
+
+<!-- 3. Narrow, beside the Bead -->
+  <div role="dialog" aria-label="More" style="position: absolute; right: 72px; width: 310px; bottom: 364px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">More</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; flex: none; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div style="height: 120px"></div><!-- the content; the card takes its height -->
+  </div>
