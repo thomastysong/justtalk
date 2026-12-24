@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bead Lab · Just Talk</title>
+<title>The Bead, a working model</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ── Tokens (Beacon kit) ─────────────────────────────────── */
@@ -123,10 +123,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .state dt { font: 400 13px/18px var(--f-ui); color: var(--slate); }
 .state dd { margin: 2px 0 0; min-height: 22px; display: flex; align-items: center; gap: 8px; font: 600 16px/22px var(--f-ui); }
 .state dd.mono { font: 500 13px/18px var(--f-mono); }
-.stmini { flex: none; width: 20px; height: 20px; border-radius: 5px; }
+.stmini { flex: none; width: 20px; height: 20px; }
 .stmini svg { display: block; width: 20px; height: 20px; overflow: visible; }
-.stmini[data-mic-open][data-skin=tally] { padding: 3px; background: #15171A; }   /* its green is made for graphite */
-.stmini[data-mic-open][data-skin=tally] svg { width: 14px; height: 14px; }
 .hidden-row { margin: 0 -16px; padding: 12px 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; }
 
 /* narrow column: the control goes under its label, full width */
@@ -157,16 +155,16 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   --ov-bg: #101728; --ov-fg: #F7F7F5; --ov-dim: #9AA3B8; --ov-line: #2E3A59; --ov-raised: #1B2540; --ov-edge: transparent;
   --ov-r: 28px; --ov-r2: 24px; --ov-r3: 20px; --r-chip: 16px; --r-ring: 24px; --r-hide: 36px; --r-live: 18px; --r-card: 20px; --r-btn: 22px; --r-tag: 12px; --r-badge: 9px;
   --tg-bg: #F7F7F5; --tg-fg: #101728; --lb-bg: #F7F7F5;
-  --kc-bg: #F7F7F5; --kc-fg: #101728; --kc-dim: #5A6275; --kc-line: #DDE0E6; --kc-tonal: #ECEEF2;
+  --kc-bg: #F7F7F5; --kc-fg: #101728; --kc-dim: #5A6275; --kc-line: #DDE0E6; --kc-tonal: #ECEEF2; --kc-sel: #FFFFFF;
 }
 .stage[data-skin=tally] {
   --ov-bg: #15171A; --ov-fg: #E6E8EB; --ov-line: #2C3038; --ov-raised: #2C3038; --ov-r: 14px; --ov-r2: 12px; --ov-r3: 12px;
   --r-chip: 8px; --r-ring: 12px; --r-hide: 18px; --r-live: 12px; --r-card: 14px; --r-btn: 10px; --r-tag: 6px; --r-badge: 5px;   /* nothing on this skin is round */
-  --tg-bg: #E6E8EB; --tg-fg: #15171A; --kc-bg: #15171A; --kc-fg: #E6E8EB; --kc-dim: #9AA3B8; --kc-line: #2C3038; --kc-tonal: #2C3038;
+  --tg-bg: #E6E8EB; --tg-fg: #15171A; --kc-bg: #15171A; --kc-fg: #E6E8EB; --kc-dim: #9AA3B8; --kc-line: #2C3038; --kc-tonal: #2C3038; --kc-sel: #15171A;
 }
 .stage[data-skin=blend] {
   --ov-bg: #F4F5F7; --ov-fg: #121417; --ov-dim: #5A6275; --ov-line: #C9D6CF; --ov-raised: #C9D6CF; --ov-edge: #121417; --nub: #121417;
-  --tg-bg: #F4F5F7; --tg-fg: #121417; --lb-bg: #F4F5F7; --kc-bg: #F4F5F7; --kc-fg: #121417; --kc-line: #121417; --kc-tonal: #C9D6CF;
+  --tg-bg: #F4F5F7; --tg-fg: #121417; --lb-bg: #F4F5F7; --kc-bg: #F4F5F7; --kc-fg: #121417; --kc-line: #121417; --kc-tonal: #C9D6CF; --kc-sel: #F4F5F7;
 }
 .stage::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 28px; pointer-events: none; z-index: 30; }
 .stage button:focus-visible { outline-color: var(--ov-fg); outline-offset: -4px; }
@@ -268,7 +266,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .bead.drag .art svg { rotate: 6deg; filter: drop-shadow(0 16px 22px rgba(16,23,40,.42)); }
 .bead.mini .art svg { filter: none; }
 /* plain fades for colour; the microphone colour alone switches without one (see styleView) */
-.b-body, .b-halo, .b-trace, .g { transition: fill .18s linear, stroke .18s linear, fill-opacity .25s linear, stroke-opacity .25s linear, stroke-width .18s linear, opacity .18s linear, color .18s linear; }
+.b-body, .b-edge path, .g { transition: fill .18s linear, stroke .18s linear, fill-opacity .25s linear, stroke-width .18s linear, opacity .18s linear, color .18s linear; }
 .g { opacity: 0; }
 .g.on { opacity: 1; }
 .g-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s linear .2s; }
@@ -302,14 +300,19 @@ svg.instant * { transition: none !important; }
 .menu .mrow > :first-child { flex: 1; }
 .menu .mrow > :last-child { width: 44px; padding: 0; justify-content: center; }
 .menu .mrow > i { flex: none; width: 1px; height: 24px; background: var(--ov-line); }
-.more-card { width: 248px; }
+.more-card .sep { margin: 4px 12px; }
+.more-card .two { display: grid; grid: repeat(2, 44px) / auto-flow minmax(0, 1fr); }
+.more-card .two.flat { grid-template-rows: 44px; }
+.more-card .two button { padding: 0 8px 0 12px; white-space: nowrap; }
+.more-card.slim .two button { gap: 8px; padding: 0 4px 0 8px; font-size: 14px; }
 .menu button em { font: 400 13px/18px var(--f-ui); color: var(--ov-dim); }
 .menu button .yes { display: none; }
 .menu button[aria-pressed=true] { background: var(--ov-raised); }
 .menu button[aria-pressed=true] .yes { display: inline-flex; }
-/* what happened, said plainly, above a strip */
+/* one line on Porcelain: what happened, above a strip, or where the speech was handled, under it */
 .fact { position: absolute; z-index: 10; height: 28px; padding: 0 12px; border-radius: min(14px, var(--r-chip)); display: flex; align-items: center; white-space: nowrap; pointer-events: none;
   font: 400 13px/18px var(--f-ui); background: var(--kc-bg); color: var(--kc-dim); border: 1px solid var(--kc-line); box-shadow: 0 6px 14px rgba(16,23,40,.12); }
+.fact.place { gap: 6px; padding: 0 10px; font-weight: 600; color: var(--kc-fg); }
 .kcard { position: absolute; z-index: 10; padding: 16px; border-radius: var(--r-card); background: var(--kc-bg); color: var(--kc-fg); border: 1px solid var(--kc-line); box-shadow: 0 8px 24px rgba(16,23,40,.28); display: flex; flex-direction: column; }
 .ktag { align-self: flex-start; height: 24px; padding: 0 10px 0 8px; border-radius: var(--r-tag); background: var(--kc-tonal); display: flex; align-items: center; gap: 4px; font: 600 12px/16px var(--f-ui); }
 .kreason { margin-top: 8px; font: 400 13px/18px var(--f-ui); color: var(--kc-dim); }
@@ -318,6 +321,30 @@ svg.instant * { transition: none !important; }
 .kbtns button { height: 44px; min-width: 64px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: var(--kc-tonal); color: var(--kc-fg); font: 600 14px/20px var(--f-ui); white-space: nowrap; }
 .kbtns .pri { flex: 1; background: var(--kc-fg); color: var(--kc-bg); }
 .stage .kcard button:focus-visible { outline-color: var(--kc-fg); outline-offset: 2px; }
+/* Move: every tap moves the Bead at once, so nothing here needs a drag */
+.mcard { padding: 4px 16px 16px; }
+.mhead { height: 44px; display: flex; align-items: center; justify-content: space-between; font: 600 16px/22px var(--f-ui); }
+.mhead button { width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: var(--r-btn); background: none; display: flex; align-items: center; justify-content: center; }
+.mnow { margin-top: -4px; font: 400 13px/18px var(--f-ui); color: var(--kc-dim); }
+.mpad { margin-top: 12px; display: grid; grid: repeat(2, 48px) / repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mpad button { grid-column: 2; padding: 0; border: 0; border-radius: min(16px, var(--r-card)); background: var(--kc-tonal); color: var(--kc-fg); display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font: 600 13px/18px var(--f-ui); }
+.mpad .edge { grid-row: 1 / 3; flex-direction: column; }
+.mpad .edge:first-child { grid-column: 1; }
+.mpad .edge:last-child { grid-column: 3; }
+.mpad .edge[aria-pressed=true] { background: var(--kc-sel); box-shadow: inset 0 0 0 2px var(--kc-fg); }
+.mkeep { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mkeep b { display: block; font: 600 16px/22px var(--f-ui); }
+.mkeep span { font: 400 13px/18px var(--f-ui); color: var(--kc-dim); }
+.mkeep .sw { flex: none; }
+.mkeep .sw i { border-color: var(--kc-dim); }
+.mkeep .sw i::after { background: var(--kc-dim); }
+.mkeep .sw[aria-checked=true] i { background: var(--kc-fg); border-color: var(--kc-fg); }
+.mkeep .sw[aria-checked=true] i::after { background: var(--kc-bg); }
+.mcard .kbtns { margin-top: 16px; }
+.mcard .kbtns .pri { flex: 1 0 auto; }
+.mcard.slim .kbtns { flex-wrap: wrap; }
+.mcard.slim .kbtns button { flex: 1 0 100%; }
+.stage .mcard [aria-disabled=true] { opacity: .5; cursor: default; }
 .kalso { margin-top: 10px; font: 400 13px/18px var(--f-ui); color: var(--kc-dim); }
 
 /* the sheet a drop on Hide… opens */
@@ -347,7 +374,7 @@ svg.instant * { transition: none !important; }
       <span class="wordmark">Just Talk</span>
     </div>
     <div class="title">
-      <h1>Bead Lab</h1>
+      <h1>The Bead, a working model</h1>
       <p>Use the Bead the way it works on a phone, then change anything.</p>
     </div>
   </header>
@@ -390,7 +417,7 @@ svg.instant * { transition: none !important; }
 
           <!-- Hold to talk: readout and two labelled targets. A target acts only if the pointer is released on it. -->
           <div class="readout ov fl" id="readout">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><path id="readoutMini" stroke-linejoin="round"></path></svg>
+            <svg id="readoutMini"></svg>
             <span class="mono" id="holdTime">0:00</span><span class="hint" id="holdHint">Let go to insert</span>
           </div>
           <div class="target keep fd" id="tKeep" aria-hidden="true"><div class="tlabel">Keep listening</div><div class="ring"><span data-icon="keep:20"></span></div></div>
@@ -426,17 +453,42 @@ svg.instant * { transition: none !important; }
             <div class="mrow" id="cUndoRow"><button type="button" id="cUndo"><i data-icon="undo:20"></i><span>Undo</span></button><i></i>
               <button type="button" id="cUndoMore" aria-label="More for your last dictation"><i data-icon="more:20:2.6"></i></button></div>
             <div class="sep" id="cSep"></div>
-            <button type="button" id="cMode"><i data-icon="modes:20"></i><span>Mode and language</span></button>
             <button type="button" id="cInsert"><i data-icon="insert:20"></i><span>Insert last</span></button>
-            <button type="button" id="cHistory"><i data-icon="history:20"></i><span>History</span></button>
-            <button type="button" id="cEdit"><i data-icon="pencil:20"></i><span>Edit by voice</span></button>
-            <button type="button" id="cHide"><i data-icon="hide:20"></i><span>Hide…</span></button>
+            <button type="button" id="cMode"><i data-icon="modes:20"></i><span>Mode and language</span></button>
+            <div class="sep"></div>
+            <div class="two">
+              <button type="button" id="cEdit"><i data-icon="pencil:20"></i><span>Edit by voice</span></button>
+              <button type="button" id="cAsk"><i data-icon="message:20"></i><span>Ask</span></button>
+              <button type="button" id="cNotes"><i data-icon="note:20"></i><span>Open Notes</span></button>
+              <button type="button" id="cHistory"><i data-icon="history:20"></i><span>History</span></button>
+            </div>
+            <div class="sep"></div>
+            <div class="two flat">
+              <button type="button" id="cMove"><i data-icon="move:20"></i><span>Move…</span></button>
+              <button type="button" id="cHide"><i data-icon="hide:20"></i><span>Hide…</span></button>
+            </div>
             <button type="button" id="cApp"><i data-icon="settings:20"></i><span>Settings for this app</span></button>
+          </div>
+          <!-- Move, opened from More. The card keeps still while the Bead goes up or down. -->
+          <div class="kcard mcard fl" id="moveCard" role="group" aria-label="Move the Bead">
+            <div class="mhead"><span>Move the Bead</span><button type="button" id="mvClose" aria-label="Close"><span data-icon="close:24"></span></button></div>
+            <div class="mnow" id="mvNow">Now: right edge, half way down</div>
+            <div class="mpad">
+              <button type="button" class="edge" data-nudge="left"><span data-icon="toLeft:24"></span><span>Left edge</span></button>
+              <button type="button" data-nudge="up"><span data-icon="send:20"></span><span>Up</span></button>
+              <button type="button" data-nudge="down"><span data-icon="down:20"></span><span>Down</span></button>
+              <button type="button" class="edge" data-nudge="right"><span data-icon="toRight:24"></span><span>Right edge</span></button>
+            </div>
+            <div class="mkeep"><div><b id="l-keep">Keep it here in this app</b><span>Otherwise it moves in every app.</span></div>
+              <button type="button" class="sw" id="mvKeep" role="switch" aria-checked="false" aria-labelledby="l-keep"><i></i></button></div>
+            <div class="kbtns"><button type="button" id="mvBack">Back to where it started</button><button type="button" class="pri" id="mvDone">Done</button></div>
           </div>
           <div class="chip ov fl" id="undoPill">
             <button type="button" id="undoBtn"><span data-icon="undo:18"></span>Undo</button><i class="div"></i>
+            <button type="button" id="origBtn">Original</button><i class="div" id="origDiv"></i>
             <button type="button" id="moreBtn" aria-label="More" aria-expanded="false"><span data-icon="more:20:2.6"></span></button>
           </div>
+          <div class="fact place fl" id="whereFact"><i class="pipdot"></i><span id="whereText">On this phone</span></div>
           <div class="menu ov fl" id="lastPanel" role="group" aria-label="More for your last dictation">
             <button type="button" id="mOriginal" aria-pressed="false"><span>Original</span><i class="yes" data-icon="check:16:2.6"></i></button>
             <button type="button" id="mMode"><span>Try another Mode</span><em id="mModeName"></em></button>
@@ -449,6 +501,7 @@ svg.instant * { transition: none !important; }
             <button type="button" id="checkCopy">Copy</button>
           </div>
           <div class="chip ov fl" id="cancelChip"><span class="ctext" id="cancelText">Cancelled</span><i class="div" id="cancelDiv"></i><button type="button" id="recoverBtn">Recover</button></div>
+          <div class="chip ov fl" id="wordsChip"><span class="ctext">No words found</span><i class="div"></i><button type="button" id="tryBtn">Try again</button></div>
           <div class="chip ov fl" id="offerChip">
             <button type="button" id="useLocalBtn">Use the on-device result now</button><i class="div"></i>
             <button type="button" id="workCancel" aria-label="Cancel"><span data-icon="close:20"></span></button>
@@ -489,7 +542,7 @@ svg.instant * { transition: none !important; }
         <div class="cc">
           <dl class="state">
             <div><dt>Look</dt><dd id="stLook">Ready</dd></div>
-            <div><dt>Microphone</dt><dd><span class="stmini" id="stMini"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke-linejoin="round"></path></svg></span><span id="stMic">Closed</span></dd></div>
+            <div><dt>Microphone</dt><dd><span class="stmini" id="stMini"><svg></svg></span><span id="stMic">Closed</span></dd></div>
             <div><dt>Time</dt><dd class="mono" id="stTime">0:00</dd></div>
           </dl>
           <div class="hidden-row" id="hiddenRow" hidden>
@@ -513,7 +566,7 @@ svg.instant * { transition: none !important; }
           <div class="row"><div class="lbl" id="l-side">Side</div><div class="seg" data-seg="side" data-opts="left=Left|right=Right" aria-labelledby="l-side"></div></div>
           <div class="row"><div><div class="lbl" id="l-idle">When idle</div><p class="cap">After 4 seconds without a touch.</p></div>
             <div class="seg" data-seg="idle" data-opts="stay=Stay|shrink=Shrink|tab=Tab" aria-labelledby="l-idle"></div></div>
-          <div class="row sw-row" data-switch="strong" data-label="Stronger outline" data-cap="A two-tone edge that shows on any background."></div>
+          <div class="row sw-row" data-switch="strong" data-label="Stronger outline" data-cap="Doubles the light and dark edge that shows on any background."></div>
         </div>
       </section>
 
@@ -539,10 +592,11 @@ svg.instant * { transition: none !important; }
             <tbody>
               <tr><th scope="row">Tap</th><td>Start talking, hands-free. Tap the same spot to finish.</td></tr>
               <tr><th scope="row">Hold</th><td id="holdCell"></td></tr>
-              <tr><th scope="row">Drag</th><td>Move it. Drop it on Hide… to hide it.</td></tr>
+              <tr><th scope="row">Drag</th><td>Slide it straight away to move it. Drop it on Hide… to hide it.</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="cap aside">The microphone opens 0.1 s into a press that has not moved, so your first word is kept. A second press within 0.5 s is ignored, unless double-tap is on.</p>
         <p class="cap aside">With a keyboard: Enter or Space starts, Escape cancels, and the arrow keys move it.</p>
         <h3 class="sub">Off until you switch them on</h3>
         <div class="cc">
@@ -555,7 +609,8 @@ svg.instant * { transition: none !important; }
       <section aria-labelledby="h-voice">
         <div class="sec-head"><h2 id="h-voice">Voice</h2></div>
         <div class="cc">
-          <div class="row sw-row" data-switch="simVoice" data-label="Simulated voice" data-cap="Speaks a sample sentence. Switch it off to see what silence does."></div>
+          <div class="row"><div><div class="lbl" id="l-voice">Simulated voice</div><p class="cap" id="voiceCap"></p></div>
+            <div class="seg" data-seg="voice" data-opts="words=Words|sounds=No words|silence=Silence" aria-labelledby="l-voice"></div></div>
           <div class="row sw-row" data-switch="useMic" data-label="Use my microphone for the meter" data-cap="Your voice moves the Bead’s edge. Nothing is recorded or kept."></div>
         </div>
         <p class="cap aside" id="micNote" hidden></p>
@@ -573,7 +628,9 @@ svg.instant * { transition: none !important; }
 const W = 390, H = 760, KB_TOP = 460;   // the stage, in its own units
 const SLOP = 12;                         // px a pointer may wander and still count as staying put
 const PASSING = 10000;                   // ms an Undo, Check it or Cancelled strip stays before it folds away
-const N = 240, TAU = Math.PI * 2;        // samples around the Bead's outline: a whole number for every 8, 10, 12 or 16 waves, so they come out even
+const PRESS = 100;                       // ms: this long into a press that has not moved, the microphone opens
+const SECOND = 500;                      // ms from one press to the next: a second one sooner than this is a slip, and ignored
+const N = 252, TAU = Math.PI * 2;        // samples around the Bead's outline: a whole number for each of 9, 12 or 14 waves, so they come out even
 const INK = '#101728', PORCELAIN = '#F7F7F5';
 
 const $ = id => document.getElementById(id);
@@ -581,12 +638,6 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = reduceQuery.matches;
-
-// colour maths for the adaptive outline (WCAG relative luminance and contrast)
-const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const over = (fg, bg, a) => fg.map((v, i) => v * a + bg[i] * (1 - a));   // fg at alpha a, as seen over bg
 
 const ICONS = {   // inner markup from the kit's icon set, keyed by what each one means here
   close: '<path d="M6 6l12 12M18 6L6 18"></path>',
@@ -608,7 +659,12 @@ const ICONS = {   // inner markup from the kit's icon set, keyed by what each on
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 8l9 6 9-6"></path>',
   note: '<path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h6M9 16h4"></path>',
   quote: '<path d="M9 8H6a1 1 0 0 0-1 1v3h4v1c0 1.500-1 2.500-2.500 3M18 8h-3a1 1 0 0 0-1 1v3h4v1c0 1.500-1 2.500-2.500 3"></path>',
-  send: '<path d="M12 19V5M6 11l6-6 6 6"></path>'
+  send: '<path d="M12 19V5M6 11l6-6 6 6"></path>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"></path>',
+  toLeft: '<path d="M4 5v14M20 12H8M13 7l-5 5 5 5"></path>',
+  toRight: '<path d="M20 5v14M4 12h12M11 7l5 5-5 5"></path>',
+  move: '<path d="M12 3v18M3 12h18"></path><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"></path>',
+  full: '<path d="M5 6h14M5 10h14M5 14h14M5 18h9"></path>'
 };
 const icon = (name, size = 20, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -616,7 +672,7 @@ const icon = (name, size = 20, sw = 2) => `<svg width="${size}" height="${size}"
 const DEFAULTS = {
   preset: 'standard', skin: 'beacon', size: 56, idleOpacity: 100, side: 'right', dockY: 346, idle: 'stay', strong: false,
   live: 'handsfree', holdMs: 250, firstLabels: true, labelsAlways: false, outcome: 'accept', engine: 'local',
-  doubleTap: false, flickUp: false, tapOnly: false, simVoice: true, useMic: false, mode: 'message'
+  doubleTap: false, flickUp: false, tapOnly: false, voice: 'words', useMic: false, mode: 'message', keepHere: false
 };
 // A preset is the Standard value of every key presets manage, plus its own differences.
 // Presets never change the engine: sending audio off the phone is always chosen by hand.
@@ -630,8 +686,9 @@ const PRESETS = {
 };
 const MODES = {
   everyday: { name: 'Everyday', icon: 'lines' },
-  message: { name: 'Message', icon: 'message', casual: true },
-  email: { name: 'Email', icon: 'mail' },
+  clear: { name: 'Clear', icon: 'full', rewrites: true },   // rewrites: Original then stands on the strip, beside Undo
+  message: { name: 'Message', icon: 'message', casual: true, rewrites: true },
+  email: { name: 'Email', icon: 'mail', rewrites: true },
   note: { name: 'Note', icon: 'note' },
   exact: { name: 'Word for word', icon: 'quote', fillers: true }
 };
@@ -641,18 +698,25 @@ const OUTCOME_NOTES = {
   refuse: 'Ends as Kept: nothing is typed in. The Bead warns you before you speak.'
 };
 
+const VOICE_NOTES = {
+  words: 'Speaks a sample sentence.',
+  sounds: 'Coughs and hums, so there is sound but nothing to type in.',
+  silence: 'Says nothing at all.'
+};
+
 let settings = { ...DEFAULTS }, restore = null;
 const learn = { count: 0, holdTold: false, dragged: false };
 const st = {
-  phase: 'ready',   // ready | hold | handsfree | paused | working | done | needs | dragging | hidden
+  phase: 'ready',   // ready | press | hold | handsfree | paused | working | done | needs | dragging | hidden
   idle: 'full',     // full | shrunk | tab: the resting form of the Ready Bead
-  chip: '', note: '',
-  panel: '',        // mode | more (the card) | last (more for the last dictation) | hide
+  chip: '',         // cancelled | nowords: the strip beside a Ready Bead
+  note: '',
+  panel: '',        // mode | more (the card) | move | last (more for the last dictation) | hide
   ask: false, offer: false, still: 0, hover: false, holdTip: false, again: false,
-  sentence: 0, session: null, pending: [], cancelled: [], later: false, last: null, canUndo: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0
+  sentence: 0, session: null, pending: [], cancelled: [], later: false, last: null, canUndo: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0, from: null, flipAt: 0
 };
 const field = { before: '', last: '' };   // the host's text box: what was there, and the last insertion
-const micOpen = () => st.phase === 'hold' || st.phase === 'handsfree';
+const micOpen = () => st.phase === 'press' || st.phase === 'hold' || st.phase === 'handsfree';   // press: open, but not yet known to be a tap or a hold
 const paused = () => !!(st.session && st.session.paused);   // words are waiting, with the microphone closed
 
 // named one-shot timers, so every one of them can be cancelled
@@ -661,14 +725,14 @@ function after(name, ms, fn) { clearTimeout(timers[name]); timers[name] = setTim
 function stop(...names) { for (const n of names) { clearTimeout(timers[n]); delete timers[n]; } }
 
 /* ── The words: a sample script, and how each Mode writes it ─────── */
-// "~" marks a filler. Punctuation on a word is how a tidy Mode would write it.
+// "~" marks a filler. Punctuation on a word is how a tidy Mode would write it; after "=" is how Clear words it.
 const SCRIPT = [
-  "um~ yes please, I'm running ten minutes late so um~ just get me the usual.",
-  "can you ask them to um~ keep the table until quarter to eight?",
-  "on my way now, um~ see you in ten."
+  "um~ yes please,=please. I'm running ten minutes late=late, so um~ just get me the usual.",
+  "can=could you ask them to um~ keep the table until quarter to eight?",
+  "on=I'm_on my way now,=now. um~ see you in ten.=ten_minutes."
 ].map(line => line.split(' ').map(w => {
-  const text = w.replace('~', '');
-  return { text, filler: w.endsWith('~'), end: /[.?!]$/.test(text), syl: (text.match(/[aeiouy]+/gi) || ['']).length };
+  const [text, clear] = w.replace('~', '').split('=');
+  return { text, clear: clear && clear.replace('_', ' '), filler: w.endsWith('~'), end: /[.?!]$/.test(text), syl: (text.match(/[aeiouy]+/gi) || ['']).length };
 }));
 
 function write(tokens, modeKey, live) {
@@ -676,8 +740,9 @@ function write(tokens, modeKey, live) {
   let start = true;
   for (const tk of tokens) {
     if (tk.filler && !mode.fillers) continue;            // tidying only removes; it never adds a word
-    out.push(start && !mode.casual ? tk.text[0].toUpperCase() + tk.text.slice(1) : tk.text);
-    start = tk.end;
+    const word = modeKey === 'clear' && !live && tk.clear || tk.text;
+    out.push(start && !mode.casual ? word[0].toUpperCase() + word.slice(1) : word);
+    start = /[.?!]$/.test(word);
   }
   let s = out.join(' ');
   if (!s || live) return s;
@@ -691,16 +756,16 @@ const wordCount = text => text.trim().split(/\s+/).length;
 const joined = () => [field.before, field.last].filter(Boolean).join(' ');
 
 /* ── The voice: simulated by default, optionally your own microphone ─ */
-const voice = { at: 0, clock: 0, voiced: 0, i: 0, heard: 0, level: 0, lastHeard: 0, signal: false };
+const voice = { at: 0, clock: 0, voiced: 0, i: 0, heard: 0, level: 0, lastHeard: 0, signal: false, sound: false };
 const mic = { stream: null, ctx: null, an: null, buf: null, asking: null };
 const hash = n => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
 
 // Lay the script out in time: a burst per syllable, a breath at commas and fillers, a pause between sentences.
 // t is the word's start on the simulated timeline; v is how much voiced time comes before it (used with a real microphone).
-// A hold starts talking almost at once; after a tap people take a breath first, which also leaves time to reach for More.
+// A press starts talking about half a second after the microphone opens; after a tap people take a breath first, which also leaves time to reach for More.
 function buildPlan(first, kind) {
   const plan = [];
-  let t = kind === 'hold' ? 450 : 1200, v = 0;
+  let t = kind === 'handsfree' ? 1200 : 560, v = 0;
   for (let s = 0; s < 30; s++) {
     for (const tk of SCRIPT[(first + s) % SCRIPT.length]) {
       const dur = tk.filler ? 280 : 60 + 150 * tk.syl;
@@ -717,6 +782,10 @@ function simLevel(plan, clock) {
   if (local < 0 || local >= w.dur) return 0.03;
   const each = w.dur / w.syl, k = Math.floor(local / each);
   return (0.5 + 0.5 * hash(voice.i * 7 + k)) * Math.pow(Math.sin(Math.PI * (local - k * each) / each), 0.6);
+}
+function noiseLevel(clock) {                               // two coughs and a hum, over and over: loud enough to hear, nothing to write down
+  const c = (clock - 560) % 2600, burst = (from, to, loud) => c > from && c < to ? loud * Math.pow(Math.sin(Math.PI * (c - from) / (to - from)), 0.6) : 0;
+  return Math.max(0.03, burst(0, 220, 0.95), burst(330, 560, 0.7), burst(1300, 2200, 0.4));
 }
 function micLevel() {
   mic.an.getByteTimeDomainData(mic.buf);
@@ -737,11 +806,15 @@ function hear(now) {
     voice.level = micLevel();
     if (voice.level > 0.15) voice.voiced += dt;
     while (heard < s.plan.length && s.plan[heard].v + 120 <= voice.voiced) heard++;
-  } else if (settings.simVoice) {
+  } else if (settings.voice === 'words') {
     voice.clock += dt;
     voice.level = simLevel(s.plan, voice.clock);
     while (heard < s.plan.length && s.plan[heard].t + 90 <= voice.clock) heard++;
+  } else if (settings.voice === 'sounds') {
+    voice.clock += dt;
+    voice.level = noiseLevel(voice.clock);
   } else voice.level = 0;
+  if (voice.level > 0.15) voice.sound = true;
   if (heard !== voice.heard) { voice.heard = heard; voice.lastHeard = now; renderLive(); }
 }
 const heardTokens = () => st.session ? st.session.plan.slice(0, voice.heard) : [];
@@ -767,7 +840,7 @@ async function micOn() {
     if (mic.asking !== ask) return;
     micOff();
     settings.useMic = false;
-    settings.simVoice = true;
+    settings.voice = 'words';
     syncControls();
     micNote('The microphone could not be used here, so the simulated voice is on instead.');
   }
@@ -785,9 +858,32 @@ function micNote(text) { $('micNote').textContent = text; $('micNote').hidden = 
    Changing look keeps a snapshot of the radii on screen and springs from that snapshot to the
    new function, so silhouettes morph into one another instead of cross-fading. */
 const TH = Float32Array.from({ length: N }, (_, i) => i / N * TAU), COS = TH.map(Math.cos), SIN = TH.map(Math.sin);
-const rect = (th, a, b, n) => 1 / Math.pow(Math.pow(Math.abs(Math.cos(th)) / a, n) + Math.pow(Math.abs(Math.sin(th)) / b, n), 1 / n);
-const superellipse = (a, b, n) => th => rect(th, a, b, n);   // n 4.5: soft square, 1.5: soft diamond, 10: rounded rectangle
-const breath = t => 1 + 0.025 * Math.sin(t * 3.4);
+const superellipse = (a, n) => th => a / Math.pow(Math.pow(Math.abs(Math.cos(th)), n) + Math.pow(Math.abs(Math.sin(th)), n), 1 / n);
+const lobes = (th, mean, depth, count, turn = 0) => mean + depth * Math.cos(count * (th + Math.PI / 2 - turn));   // one lobe points up
+// A polygon with round corners, as radii. Each corner is [x, y, radius], measured from the centre.
+function cut(...corners) {
+  const pts = [], count = corners.length;
+  corners.forEach(([x, y, r], i) => {
+    const toward = c => { const l = Math.hypot(c[0] - x, c[1] - y); return [(c[0] - x) / l, (c[1] - y) / l]; };
+    const u = toward(corners[(i + count - 1) % count]), v = toward(corners[(i + 1) % count]), mid = Math.hypot(u[0] + v[0], u[1] + v[1]);
+    const half = Math.acos(u[0] * v[0] + u[1] * v[1]) / 2, reach = r / Math.tan(half), far = r / Math.sin(half) / mid;
+    const cx = x + (u[0] + v[0]) * far, cy = y + (u[1] + v[1]) * far;
+    const a = Math.atan2(y + u[1] * reach - cy, x + u[0] * reach - cx), b = Math.atan2(y + v[1] * reach - cy, x + v[0] * reach - cx);
+    const turn = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    for (let k = 0; k <= 24; k++) pts.push([cx + r * Math.cos(a + turn * k / 24), cy + r * Math.sin(a + turn * k / 24)]);
+  });
+  const radii = TH.map((_, i) => {                         // where a ray from the centre leaves the shape
+    let best = 0;
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k], q = pts[(k + 1) % pts.length], dx = q[0] - p[0], dy = q[1] - p[1], det = SIN[i] * dx - COS[i] * dy;
+      if (!det) continue;
+      const along = (COS[i] * p[1] - SIN[i] * p[0]) / det, r = (dx * p[1] - dy * p[0]) / det;
+      if (along >= -1e-6 && along <= 1.000001 && r > best) best = r;
+    }
+    return best;
+  });
+  return th => radii[Math.round((th / TAU + 1) * N) % N];
+}
 const round1 = v => Math.round(v * 10) / 10, round2 = v => Math.round(v * 100) / 100;
 function sample(fn, lv, t, out) { for (let i = 0; i < N; i++) out[i] = fn(TH[i], lv, t); return out; }
 function pathFrom(r) {
@@ -803,12 +899,6 @@ function pathFrom(r) {
   return d + 'Z';
 }
 
-// A tiny ladder as one path: five segments, lit ones thick and the rest thin.
-function ladderPath(lv) {
-  let d = '';
-  for (let i = 0; i < 5; i++) { const h = i < Math.round(lv * 5) ? 14 : 5; d += `M14 ${90 - i * 20 - h / 2}h72v${h}h-72Z`; }
-  return d;
-}
 // The outline's own corner (sx, sy = -1 or 1 choose which), where a small badge sits.
 function corner(fn, sx, sy) {
   const ex = fn(0, 0, 0), ey = fn(Math.PI / 2, 0, 0);
@@ -821,137 +911,145 @@ function corner(fn, sx, sy) {
 }
 
 /* ── Skins ───────────────────────────────────────────────────────────
-   A skin gives colour roles and one silhouette per look. Each has exactly one microphone-open
-   colour (mic), used for nothing else. Looks, gestures and the timing of that colour are not skinnable. */
+   A skin gives two tones, one silhouette per look and one level meter. Each has exactly one microphone-open
+   colour (mic), used for nothing else. Looks, gestures and the timing of that colour are not skinnable.
+   Any two looks of a skin differ by at least 10% of area, so they can be told apart without colour or glyph. */
+const SOFT = superellipse(44, 4.4), DIAMOND = cut([0, -54.45, 15.6], [54.45, 0, 15.6], [0, 54.45, 15.6], [-54.45, 0, 15.6]);
+const WAVY = (th, lv, t) => lobes(th, 41.5, 2, 14, t * TAU / 1.6);        // the waves travel once round in 1.6 s
+const CIRCLE = () => 44;
+const TAB = cut([-28.6, -50, 17.9], [28.6, -50, 17.9], [28.6, 50, 17.9], [-28.6, 50, 17.9]);   // 32 x 56, half of it beyond the edge of the screen
 const SKINS = {
   beacon: {
-    name: 'Beacon', note: 'The default', bgs: ['#ECEEF2'], dark: INK, light: PORCELAIN, mic: '#FF5A1F', mini: { stroke: PORCELAIN, sw: 5 },
+    name: 'Beacon', note: 'The default', dark: INK, light: PORCELAIN, rim: PORCELAIN, mic: '#FF5A1F',
     looks: {
       ready: { fill: INK, glyph: PORCELAIN },
-      listening: { fill: '#FF5A1F', glyph: INK, stroke: INK, sw: 3 },
-      working: { fill: PORCELAIN, glyph: INK, stroke: INK, sw: 6 },
+      listening: { fill: '#FF5A1F', glyph: INK },
+      working: { fill: PORCELAIN, glyph: INK },
       done: { fill: INK, glyph: PORCELAIN },
       needs: { fill: INK, glyph: PORCELAIN }
     },
     shapes: {
-      ready: superellipse(44, 44, 4.5), tab: superellipse(28.6, 50, 6),
-      listening: (th, lv, t) => 43 * breath(t) * (1 + (0.03 + 0.08 * lv) * Math.cos(12 * th)),   // the edge is the meter
-      working: (th, lv, t) => 42 * (1 + 0.045 * Math.cos(16 * (th - t * 0.7))),
-      done: () => 44, needs: superellipse(47, 47, 1.5)
+      ready: SOFT, tab: TAB, working: WAVY, done: CIRCLE, needs: DIAMOND,
+      listening: (th, lv) => lobes(th, 42 - lv, 3.4 + 3.1 * lv, 9)        // the edge is the meter: the louder, the deeper
     }
   },
   tally: {
-    name: 'Tally Light', note: 'Studio meter', bgs: ['#ECEEF2'], dark: '#15171A', light: '#E6E8EB', mic: '#3DDC84', hair: '#2C3038', mini: { fill: '#15171A', stroke: '#3DDC84', sw: 7, ladder: true },
+    name: 'Tally Light', note: 'Studio meter', dark: '#15171A', light: '#E6E8EB', rim: '#E6E8EB', mic: '#3DDC84',
+    meter: { kind: 'lamps', core: 28, inset: 6.6, width: 5.6, off: '#454A52' },              // twelve lamps, one in each lobe, lit from the foot
     looks: {
-      ready: { fill: '#15171A', glyph: '#E6E8EB', stroke: '#2C3038', sw: 3 },
-      listening: { fill: '#15171A', glyph: '#3DDC84', stroke: '#3DDC84', sw: 4, ladder: true },
-      working: { fill: '#15171A', glyph: '#E6E8EB', stroke: '#2C3038', sw: 4, trace: true },
-      done: { fill: '#15171A', glyph: '#E6E8EB', stroke: '#2C3038', sw: 3 },
-      needs: { fill: '#15171A', glyph: '#E6E8EB', stroke: '#2C3038', sw: 3 }
+      ready: { fill: '#15171A', glyph: '#E6E8EB' },
+      listening: { fill: '#15171A', glyph: '#15171A' },
+      working: { fill: '#E6E8EB', glyph: '#15171A' },
+      done: { fill: '#15171A', glyph: '#E6E8EB' },
+      needs: { fill: '#15171A', glyph: '#E6E8EB' }
     },
-    shapes: {   // rounded rectangles: a slim fader cap, a tall panel, a strip, a square key, a plate
-      ready: superellipse(26, 44, 10), tab: superellipse(28.6, 50, 10), listening: superellipse(34, 47, 10),
-      working: superellipse(46, 25, 10), done: superellipse(42, 42, 10), needs: superellipse(46, 36, 10)
+    shapes: {
+      ready: cut([-41, -44, 41], [41, -44, 41], [41, 43, 9], [-41, 43, 9]),                  // an arch: round top, flat foot
+      tab: TAB, working: WAVY, done: CIRCLE,
+      listening: th => lobes(th, 42, 3.4, 12),
+      needs: cut([-27, -43, 6], [27, -43, 6], [44, -15, 7], [11, 45, 6], [-11, 45, 6], [-44, -15, 7])   // a cut gem
     }
   },
   blend: {
-    name: 'Blend', note: 'Wallpaper tint', bgs: ['#F4F5F7', '#C9D6CF'], dark: '#121417', light: '#F4F5F7', mic: '#8A5F00', mini: { stroke: '#121417', sw: 5 },
+    name: 'Blend', note: 'Wallpaper tint', dark: '#121417', light: '#F4F5F7', rim: '#121417', mic: '#F2B134',
+    meter: { kind: 'ring', core: 0, coreInset: 11, inset: 5, width: 4.4, off: '#4B4E54' },   // a ring that closes round the edge from the foot
     looks: {
-      ready: { fill: '#C9D6CF', glyph: '#121417', stroke: '#121417', sw: 3 },
-      listening: { fill: '#8A5F00', glyph: '#F4F5F7', stroke: '#121417', sw: 3 },
-      working: { fill: '#F4F5F7', glyph: '#121417', stroke: '#121417', sw: 5 },
-      done: { fill: '#F4F5F7', glyph: '#121417', stroke: '#121417', sw: 3 },
-      needs: { fill: '#F4F5F7', glyph: '#121417', stroke: '#121417', sw: 3 }
+      ready: { fill: '#C9D6CF', glyph: '#121417' },
+      listening: { fill: '#121417', glyph: '#121417' },
+      working: { fill: '#F4F5F7', glyph: '#121417' },
+      done: { fill: '#F4F5F7', glyph: '#121417' },
+      needs: { fill: '#F4F5F7', glyph: '#121417' }
     },
-    shapes: {
-      ready: th => rect(th, 46, 39, 2.6) * (1 + 0.04 * Math.cos(th + 2.4)),   // a pebble
-      tab: superellipse(28.6, 50, 3.5),
-      listening: (th, lv, t) => 43 * breath(t) * (1 + (0.02 + 0.07 * lv) * Math.cos(8 * th)),
-      working: (th, lv, t) => 42 * (1 + 0.04 * Math.cos(10 * (th - t * 0.6))),
-      done: () => 44, needs: superellipse(47, 47, 1.5)
-    }
+    shapes: { ready: SOFT, tab: TAB, listening: th => lobes(th, 42, 3.4, 9), working: WAVY, done: CIRCLE, needs: DIAMOND }
   }
 };
 const shapeOf = (skin, key) => skin.shapes[key] || skin.shapes.listening;
+// With reduced motion the edge keeps still, and every skin shows the level as a ring in five steps.
+const meterOf = skin => skin.meter || (reduce ? { kind: 'ring', inset: 7, width: 4, off: 'rgba(16,23,40,.25)', on: INK } : null);
 
-/* ── Drawing one Bead (the real one, and the three skin previews) ──── */
+/* ── Drawing one Bead: the real one, its miniatures, and the three skin previews ──── */
+let views = 0;
 function makeView(svg) {
+  const cutId = 'cut-' + (++views);
   svg.setAttribute('viewBox', '0 0 100 100');
   svg.setAttribute('aria-hidden', 'true');
-  let rungs = '';
-  for (let i = 0; i < 8; i++) rungs += `<rect x="32" y="${81.6 - i * 10}" width="36" height="6.8" rx="2"></rect>`;
+  // the edge is two rings drawn outward from the silhouette, dark then light, so it shows on any background
   // the glyphs are the kit's own paths; they cross-fade, and the check draws itself in
+  const mic = '<rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path>';
   svg.innerHTML = `
-    <path class="b-halo" fill="none" stroke-linejoin="round"></path>
-    <path class="b-body" stroke-linejoin="round"></path>
-    <path class="b-trace" fill="none" pathLength="100" stroke-dasharray="20 80" stroke-width="5" stroke-linecap="round"></path>
-    <g class="g g-mic" transform="translate(29 29) scale(1.75)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g>
+    <mask id="${cutId}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="160" height="160"><rect x="-30" y="-30" width="160" height="160" fill="#fff"></rect><path class="b-line" fill="#000"></path></mask>
+    <g class="b-edge" fill="none" stroke-linejoin="round"><path class="b-line b-outer"></path><path class="b-line b-inner"></path></g>
+    <path class="b-line b-body"></path>
+    <g class="b-meter"><path class="b-core"></path><path class="b-track" fill="none"></path><path class="b-level" fill="none" stroke-linecap="round"></path></g>
+    <g class="g g-mic" transform="translate(29 29) scale(1.75)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="b-halo">${mic}</g><g stroke="currentColor" stroke-width="2.4">${mic}</g></g>
     <g class="g g-check"><path pathLength="1" d="M32 51l12 12 24-26" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></g>
     <g class="g g-ask"><path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="71" r="4.6" fill="currentColor"></circle></g>
     <g class="g g-bang"><path d="M50 30v24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="currentColor"></circle></g>
     <g class="g g-dot"><circle cx="50" cy="50" r="8" fill="currentColor"></circle></g>
-    <g class="g g-bar"><rect y="32" width="5.4" height="36" rx="2.7" fill="currentColor"></rect></g>
-    <g class="g g-ladder">${rungs}</g>`;
-  const q = sel => svg.querySelector(sel);
+    <g class="g g-bar"><rect class="b-halo" y="32" width="5.4" height="36" rx="2.7"></rect><rect y="32" width="5.4" height="36" rx="2.7" fill="currentColor"></rect></g>`;
+  const q = sel => svg.querySelector(sel), all = sel => [...svg.querySelectorAll(sel)];
   return {
-    svg, body: q('.b-body'), halo: q('.b-halo'), trace: q('.b-trace'), bar: q('.g-bar rect'), rungs: [...svg.querySelectorAll('.g-ladder rect')],
-    g: { mic: q('.g-mic'), check: q('.g-check'), ask: q('.g-ask'), bang: q('.g-bang'), dot: q('.g-dot'), bar: q('.g-bar'), ladder: q('.g-ladder') },
-    d: '', lit: -1, open: false
+    svg, mask: `url(#${cutId})`, lines: all('.b-line'), edge: q('.b-edge'), outer: q('.b-outer'), inner: q('.b-inner'), body: q('.b-body'),
+    meter: q('.b-meter'), core: q('.b-core'), track: q('.b-track'), level: q('.b-level'), halos: all('.b-halo'), bars: all('.g-bar rect'),
+    g: { mic: q('.g-mic'), check: q('.g-check'), ask: q('.g-ask'), bang: q('.g-bang'), dot: q('.g-dot'), bar: q('.g-bar') },
+    d: '', lit: '', how: null, open: false
   };
 }
 
-// Colours, outline and glyph for a look. o: { mini, tab, ask, opacity, strong, open }
+// Colours, edge and glyph for a look. o: { size, open, opacity, strong, tab, ask } and, for a miniature, { mini, rim, hollow }.
 function styleView(v, skin, look, o) {
-  const spec = !o.mini ? skin.looks[look] : o.open ? { fill: skin.mic, ...skin.mini }
-    : { fill: 'transparent', stroke: 'var(--ov-dim)', sw: 7 };   // paused: the pill's meter is hollow, because the microphone is closed
-  const fo = look === 'ready' ? o.opacity : 1;            // idle opacity belongs to the resting Bead only
-  let stroke = spec.stroke || null, sw = spec.sw || 3, so = 1, glyph = spec.glyph, halo = null;
-  if (!o.mini) {
-    // Adaptive outline: work out the fill as it is actually seen over the stage. If that alone is under
-    // 3:1 against any stage colour, draw an edge, just opaque enough to reach 3:1 and never fainter than the fill.
-    const bgs = skin.bgs.map(rgb), fill = rgb(spec.fill);
-    const edgeAlpha = c => { for (let a = Math.max(fo, 0.3); a < 1; a += 0.05) if (bgs.every(bg => contrast(over(c, bg, a), bg) >= 3.1)) return a; return 1; };
-    if (bgs.some(bg => contrast(over(fill, bg, fo), bg) < 3)) stroke = stroke || skin.dark;
-    if (stroke && fo < 1) so = edgeAlpha(rgb(stroke));
-    if (fo < 1) {                                          // a faded fill may need the other glyph tone
-      const seen = over(fill, bgs[0], fo);
-      if (contrast(rgb(skin.dark), seen) > contrast(rgb(spec.glyph), seen)) glyph = skin.dark;
-    }
-    if (o.strong) {                                        // stronger outline: a thick edge plus a ring in the opposite tone
-      stroke = stroke || (lum(fill) < 0.3 ? skin.light : skin.dark);
-      sw = Math.max(sw, 5); so = 1;
-      halo = lum(rgb(stroke)) < 0.3 ? skin.light : skin.dark;
-    }
-  }
-  const show = o.mini ? (spec.ladder ? 'ladder' : '') : o.tab ? 'bar' : look === 'working' ? 'dot' : look === 'done' ? (o.ask ? 'ask' : 'check')
-    : look === 'needs' ? 'bang' : look === 'listening' && spec.ladder ? 'ladder' : 'mic';
+  const spec = skin.looks[look], fo = look === 'ready' && o.opacity || 1, dp = 100 / o.size;   // dp: one unit of the stage, in the drawing's own
+  const w = Math.max(3, 1.5 * dp) * (o.strong ? 2 : 1);
+  let fill = spec.fill, inner = look === 'working' ? 6 : fill === skin.dark && fo === 1 ? 0 : w, outer = w, dark = skin.dark, light = skin.light;
+  if (o.mini && o.open) { inner = 1.25 * dp; outer = 0; dark = o.rim; }
+  else if (o.mini) { fill = 'transparent'; inner = 1.9 * dp; outer = 0; dark = o.hollow; }     // the microphone is closed: a hollow outline, and no hue
+  const show = o.mini ? '' : o.tab ? 'bar' : look === 'working' ? 'dot' : look === 'done' ? (o.ask ? 'ask' : 'check') : look === 'needs' ? 'bang' : 'mic';
+  const meter = o.open ? meterOf(skin) : null;
   const apply = () => {
-    Object.assign(v.body.style, { fill: spec.fill, fillOpacity: fo, stroke: stroke || 'none', strokeWidth: stroke ? sw : 0, strokeOpacity: so });
-    Object.assign(v.halo.style, { stroke: halo || 'none', strokeWidth: halo ? sw + 7 : 0 });
-    v.trace.style.stroke = spec.trace ? glyph : 'none';
-    for (const k in v.g) {
-      v.g[k].classList.toggle('on', k === show);
-      v.g[k].style.color = glyph || 'transparent';
-      v.g[k].style.opacity = k === show && fo < 1 ? Math.max(fo, 0.75) : '';
-    }
+    Object.assign(v.body.style, { fill, fillOpacity: fo });
+    Object.assign(v.inner.style, { stroke: inner ? dark : 'none', strokeWidth: 2 * inner });
+    Object.assign(v.outer.style, { stroke: outer ? light : 'none', strokeWidth: 2 * (inner + outer) });
+    v.edge.setAttribute('mask', fo < 1 || o.mini && !o.open ? v.mask : 'none');           // under a see-through fill the rings must not show inside
+    v.meter.style.display = meter ? '' : 'none';
+    v.core.style.fill = o.open && skin.meter ? skin.mic : 'none';
+    Object.assign(v.track.style, { stroke: meter ? meter.off : 'none', strokeWidth: meter ? meter.width : 0 });
+    Object.assign(v.level.style, { stroke: meter ? meter.on || skin.mic : 'none', strokeWidth: meter ? meter.width : 0 });
+    for (const k in v.g) { v.g[k].classList.toggle('on', k === show); v.g[k].style.color = spec.glyph; }
+    // idle opacity fades the fill only: the glyph stays whole, and takes a thin line of the other tone round it
+    for (const h of v.halos) Object.assign(h.style, { fill: h.localName === 'rect' && fo < 1 ? skin.dark : 'none', stroke: fo < 1 ? (spec.glyph === skin.dark ? skin.light : skin.dark) : 'none', strokeWidth: h.localName === 'rect' ? 2 * dp : 2.4 + 2 * dp / 1.75 });
   };
-  v.lit = -1;
-  if (!spec.ladder) for (const el of v.rungs) el.style.fill = '';   // no microphone colour is left behind on parts out of sight
+  v.how = meter; v.lit = '';
   if (o.open !== v.open && !reduce) {
     // The microphone colour arrives and leaves in one frame: apply with transitions off, flush, switch them back on.
     v.svg.classList.add('instant'); apply(); void getComputedStyle(v.body).fill; v.svg.classList.remove('instant');
   } else apply();
   v.open = o.open;
 }
-// The outline itself, plus the two moving details some looks carry.
-function shapeView(v, skin, look, r, lv, t) {
-  const d = pathFrom(r), spec = skin.looks[look];
-  if (d !== v.d) { v.d = d; v.body.setAttribute('d', d); v.halo.setAttribute('d', d); if (spec.trace) v.trace.setAttribute('d', d); }
-  if (spec.trace) v.trace.style.strokeDashoffset = round1(-(t * 40) % 100);       // a dash travelling round the edge
-  if (spec.ladder) {                                                              // eight segments lit by level
-    const lit = Math.round(lv * 8);
-    if (lit !== v.lit) { v.lit = lit; v.rungs.forEach((el, i) => { el.style.fill = i < lit ? skin.mic : skin.hair; }); }
+// The outline itself, and the level meter some skins carry along it.
+const inside = new Float32Array(N);
+const inset = (r, by) => { for (let i = 0; i < N; i++) inside[i] = r[i] - by; return pathFrom(inside); };
+function shapeView(v, r, lv) {
+  const d = pathFrom(r), m = v.how;
+  if (d !== v.d) { v.d = d; v.moved = true; for (const p of v.lines) p.setAttribute('d', d); }
+  if (!m) return;
+  if (v.moved || !v.lit) {
+    v.moved = false;
+    v.core.setAttribute('d', m.core ? `M50 ${50 - m.core}a${m.core} ${m.core} 0 1 0 .01 0Z` : m.coreInset ? inset(r, m.coreInset) : '');
+    const line = inset(r, m.inset);
+    for (const p of [v.track, v.level]) p.setAttribute('d', line);
   }
+  // both kinds fill from the foot: lamps one by one, the ring up both sides at once
+  let dash, from, track = '';
+  if (m.kind === 'lamps') {
+    const lit = Math.round(lv * 12);
+    dash = lit ? '5 5 '.repeat(lit - 1) + `5 ${125 - 10 * lit}` : '0 120'; from = -27.5; track = '5 5';
+  } else { const p = Math.round(6 + 94 * lv); dash = `${p} ${100 - p}`; from = p / 2 - 25; }
+  if (dash === v.lit) return;
+  v.lit = dash;
+  v.level.style.display = dash === '0 120' ? 'none' : '';
+  for (const p of [v.track, v.level]) { p.setAttribute('pathLength', m.kind === 'lamps' ? 120 : 100); p.setAttribute('stroke-dashoffset', from); p.setAttribute('stroke-linecap', m.kind === 'lamps' || p === v.level ? 'round' : 'butt'); }
+  if (track) v.track.setAttribute('stroke-dasharray', track); else v.track.removeAttribute('stroke-dasharray');
+  v.level.setAttribute('stroke-dasharray', dash);
 }
 
 /* ── Springs and the frame loop ──────────────────────────────────────
@@ -967,8 +1065,8 @@ function step(s, dt, eps) {
 }
 const pos = { x: spring(354, 300, 22), y: spring(346, 300, 22), size: spring(56, 320, 22) };
 const morph = spring(1, 240, 19);                          // 0 = the snapshot, 1 = the new look; it overshoots a little
-const bd = { shape: 'ready', look: 'ready', level: 0, tick: -1, from: new Float32Array(N), to: new Float32Array(N), cur: new Float32Array(N), tmp: new Float32Array(N) };
-let raf = 0, lastFrame = 0, clockId = 0, view, previews = {}, pvDirty = true;
+const bd = { shape: 'ready', look: 'ready', level: 0, tick: 0, from: new Float32Array(N), to: new Float32Array(N), cur: new Float32Array(N), tmp: new Float32Array(N) };
+let raf = 0, lastFrame = 0, clockId = 0, view, previews = {}, minis = [], pvDirty = true;
 
 function morphTo(shape) {
   bd.from.set(bd.cur);                                     // start from whatever is on screen, even mid-morph
@@ -986,19 +1084,19 @@ function frame(now) {
   busy = step(pos.y, dt, 0.05) || busy;
   busy = step(pos.size, dt, 0.05) || busy;
   busy = step(morph, dt, 0.002) || busy;
-  // The meter rises quickly and falls more slowly. With reduced motion it moves in steps, at most four a second.
+  // The meter rises quickly and falls more slowly. With reduced motion it moves in five steps, at most three times a second.
   const open = micOpen(), target = open ? voice.level : 0;
   if (!open && reduce) bd.level = 0;
-  else if (reduce) { const q = Math.floor(now / 250); if (q !== bd.tick) { bd.tick = q; bd.level = Math.round(target * 3) / 3; } }
+  else if (reduce) { if (now - bd.tick > 340) { bd.tick = now; bd.level = Math.round(target * 5) / 5; } }
   else bd.level += (target - bd.level) * (1 - Math.exp(-dt * (target > bd.level ? 28 : 8)));
-  draw(reduce ? 0 : now / 1000);                           // t = 0 means no breathing and no turning
+  draw(reduce ? 0 : now / 1000);                           // t = 0 means the waves stand still
   if (busy || open || (st.phase === 'working' && !reduce)) loop();
 }
 function draw(t) {
-  const skin = SKINS[settings.skin], lv = bd.level, open = micOpen();
-  sample(shapeOf(skin, bd.shape), lv, t, bd.to);
+  const skin = SKINS[settings.skin], lv = bd.level, still = reduce ? 0 : lv, open = micOpen();
+  sample(shapeOf(skin, bd.shape), still, t, bd.to);
   for (let i = 0; i < N; i++) bd.cur[i] = bd.from[i] + (bd.to[i] - bd.from[i]) * morph.x;
-  shapeView(view, skin, bd.look, bd.cur, lv, t);
+  shapeView(view, bd.cur, lv);
 
   // Place it. The hit area never drops under 48 px, whatever the drawn size (a tab's is 48 x 56), and it stays on the screen.
   const s = Math.max(6, pos.size.x), x = pos.x.x, y = pos.y.x, tab = st.phase === 'ready' && st.idle === 'tab';
@@ -1010,16 +1108,12 @@ function draw(t) {
   art.style.left = round1(x - hx + w / 2 - s / 2) + 'px'; art.style.top = round1(h / 2 - s / 2) + 'px';
 
   // the miniatures that mirror the open microphone: in the hold readout and on the State card
-  if (open) {
-    const d = skin.mini.ladder ? ladderPath(lv) : pathFrom(sample(skin.shapes.listening, lv, t, bd.tmp));
-    $('readoutMini').setAttribute('d', d);
-    $('stMini').firstElementChild.firstElementChild.setAttribute('d', d);
-  }
+  if (open || pvDirty) for (const m of minis) shapeView(m, sample(open ? skin.shapes.listening : () => 38, still, t, bd.tmp), lv);
   // the three skin cards show the same look, live, each in its own skin
   if (pvDirty || open || st.phase === 'working') {
     pvDirty = false;
     const key = bd.shape === 'tab' ? 'ready' : bd.shape !== 'mini' ? bd.shape : open ? 'listening' : 'ready';
-    for (const k in previews) shapeView(previews[k], SKINS[k], bd.look, sample(shapeOf(SKINS[k], key), lv, t, bd.tmp), lv, t);
+    for (const k in previews) shapeView(previews[k], sample(shapeOf(SKINS[k], key), still, t, bd.tmp), lv);
   }
 }
 
@@ -1031,8 +1125,8 @@ function geo() {
   const inputTop = KB_TOP - $('inputRow').offsetHeight;
   const at = (size, gap) => edge + dir * (gap + size / 2); // centre x of something that size, docked with that gap
   // never over the input row or the keyboard, and low enough that Keep listening fits straight above
-  const by = clamp(settings.dockY, L / 2 + 124, inputTop - 10 - L / 2);
-  return { S, L, dir, edge, inputTop, at, by, bx: at(S, 8), hx: at(L, 6) };
+  const top = L / 2 + 124, foot = inputTop - 10 - L / 2;
+  return { S, L, dir, edge, inputTop, at, top, foot, by: clamp(settings.dockY, top, foot), bx: at(S, 8), hx: at(L, 6) };
 }
 function toStage(e) {                                      // pointer position in stage units, whatever the page scale
   const r = $('stage').getBoundingClientRect(), s = r.width / W;
@@ -1049,7 +1143,7 @@ function say(text) {                                       // spoken feedback, n
 }
 function beadLabel() {
   switch (st.phase) {
-    case 'hold': case 'handsfree': return 'Just Talk is listening.';
+    case 'press': case 'hold': case 'handsfree': return 'Just Talk is listening.';
     case 'paused': return 'Just Talk is paused. The microphone is closed. Press to resume.';
     case 'working': return 'Just Talk is working. The microphone is closed. Press to cancel.';
     case 'done': return st.ask ? 'Just Talk. Sent, but this app did not confirm it. Press to dictate again.' : 'Just Talk. Inserted. Press to dictate again.';
@@ -1059,6 +1153,7 @@ function beadLabel() {
 }
 function lookWords() {
   switch (st.phase) {
+    case 'press': return 'Listening';
     case 'hold': return 'Listening, hold to talk';
     case 'handsfree': return 'Listening, hands-free';
     case 'paused': return 'Paused, words kept';
@@ -1068,7 +1163,7 @@ function lookWords() {
     case 'dragging': return 'Ready, being moved';
     case 'hidden': return st.hiddenHow === 'hour' ? 'Hidden until ' + new Date(st.hiddenUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       : st.hiddenHow === 'app' ? 'Hidden in this app' : 'Hidden until you turn it back on';
-    default: return st.idle === 'tab' ? 'Ready, as a tab' : st.idle === 'shrunk' ? 'Ready, shrunk' : st.chip ? 'Ready, after Cancelled' : 'Ready';
+    default: return st.idle === 'tab' ? 'Ready, as a tab' : st.idle === 'shrunk' ? 'Ready, shrunk' : st.chip ? (st.chip === 'nowords' ? 'Ready, no words found' : 'Ready, after Cancelled') : 'Ready';
   }
 }
 const NUB = '<svg class="nub" viewBox="0 0 8 16" aria-hidden="true"><path d="M0 0C1.2 4 4 5.6 6.6 7.1Q7.8 8 6.6 8.9C4 10.4 1.2 12 0 16"></path></svg>';   // the pointer on a label
@@ -1126,7 +1221,7 @@ function render() {
   const pillOn = ph === 'handsfree' || (ph === 'paused' && !st.panel && !press);   // paused keeps the pill, without the hue
   const look = open ? 'listening' : ph === 'working' || ph === 'done' || ph === 'needs' ? ph : 'ready';
   let x = g.bx, size = g.S, shape = look;
-  if (ph === 'hold') { x = g.hx; size = g.L; }
+  if (ph === 'hold' || ph === 'press') { x = g.hx; size = g.L; }
   else if (pillOn) { x = pill.offsetLeft + $('slot').offsetLeft + 16; size = 32; shape = 'mini'; }   // it becomes the pill's own meter
   else if (ph === 'ready' && st.idle === 'tab') { x = g.edge; size = 56; shape = 'tab'; }                       // half of it lies beyond the edge
   else if (ph === 'ready' && st.idle === 'shrunk') { size = Math.max(28, Math.round(g.S * 0.62)); x = g.at(size, 8); }
@@ -1135,12 +1230,12 @@ function render() {
   pos.size.to = size;
   if (shape !== bd.shape) morphTo(shape);
   bd.look = look;
-  view.bar.setAttribute('x', 50 + g.dir * 14.3 - 2.7);
+  for (const bar of view.bars) bar.setAttribute('x', 50 + g.dir * 14.3 - 2.7);
 
   const resting = ph === 'ready' && !st.hover && !press && !st.chip && !st.panel && !st.note && !bead.matches(':focus-visible');
   const fade = resting ? settings.idleOpacity / 100 : 1;
   $('art').style.setProperty('--sh', (0.3 * fade).toFixed(2));
-  styleView(view, skin, look, { mini: pillOn, tab: shape === 'tab', ask: st.ask, opacity: fade, strong: settings.strong, open });
+  styleView(view, skin, look, { size, mini: pillOn, rim: skin.rim, hollow: 'var(--ov-dim)', tab: shape === 'tab', ask: st.ask, opacity: fade, strong: settings.strong, open });
   bead.classList.toggle('mini', pillOn);
   bead.classList.toggle('drag', ph === 'dragging');
   bead.classList.toggle('gone', ph === 'hidden');
@@ -1151,7 +1246,7 @@ function render() {
   if (pillOn) bead.setAttribute('aria-hidden', 'true'); else bead.removeAttribute('aria-hidden');
   const remote = settings.engine === 'remote', full = ph === 'ready' && st.idle === 'full';
   show('badge', full && settings.outcome === 'refuse');     // warn first: text will be kept here
-  show('pip', remote && (ph === 'hold' || ph === 'working'));
+  show('pip', remote && (ph === 'press' || ph === 'hold' || ph === 'working'));
   for (const [id, sy] of [['badge', -1], ['pip', 1]]) {     // on the corner of the outline, and never over the glyph of a small Bead
     const [cx, cy] = corner(shapeOf(skin, shape === 'tab' ? 'ready' : shape), g.dir, sy);
     $(id).style.left = `calc(50% + ${g.dir} * max(${round1(cx)}%, 13px) - 9px)`;
@@ -1171,9 +1266,8 @@ function render() {
   near(readout, g.hx + g.dir * (g.L / 2 + 14)); readout.style.top = g.by - (g.L / 2 + 48) - 20 + 'px';
   for (const id of ['readout', 'tKeep', 'tCancel', 'cKeep', 'cCancel']) show(id, ph === 'hold');
   if (ph !== 'hold') arm(null);
-  const mini = $('readoutMini'), stMini = $('stMini').firstElementChild.firstElementChild;
-  Object.assign(mini.style, { fill: open ? skin.mic : 'none', stroke: open ? skin.mini.stroke : 'none', strokeWidth: skin.mini.ladder ? 0 : 5 });
-  mini.parentNode.toggleAttribute('data-mic-open', open);
+  styleView(minis[0], skin, 'listening', { size: 24, mini: true, rim: skin.rim, hollow: 'none', open });
+  $('readoutMini').toggleAttribute('data-mic-open', open);
 
   // 3. Hands-free: the pill, a countdown if nothing is heard, and Live text over the top of the keyboard area
   show('pill', pillOn);
@@ -1184,7 +1278,7 @@ function render() {
   show('pausedChip', ph === 'paused' && pillOn);
   $('stillText').textContent = mic.an && !voice.signal ? 'No sound from the microphone' : 'Still there?';
   $('stillN').textContent = st.still || '';
-  show('live', open && (settings.live === 'always' || (settings.live === 'handsfree' && ph === 'handsfree')));
+  show('live', open && ph !== 'press' && (settings.live === 'always' || (settings.live === 'handsfree' && ph === 'handsfree')));
   $('liveMode').textContent = MODES[settings.mode].name;
   $('liveWhere').textContent = remote ? 'Sent to your provider' : 'On this phone';
   $('livePip').classList.toggle('sent', remote);
@@ -1218,20 +1312,48 @@ function render() {
   $('cSep').hidden = $('cResume').hidden && $('cUndoRow').hidden;
   show('moreCard', st.panel === 'more');
   // level with the Bead's foot, clear of the caret line, and as far up as it needs to go
+  const room = (g.dir < 0 ? beside : W - beside) - 8, moveCard = $('moveCard');
+  moreCard.style.width = Math.min(310, room) + 'px';
+  for (const el of [moreCard, moveCard]) el.classList.toggle('slim', room < 300);
   for (const el of [modePanel, moreCard, lastPanel]) { near(el, beside); el.style.top = clamp(g.by + g.S / 2 - el.offsetHeight, 8, g.inputTop - 8 - el.offsetHeight) + 'px'; }
 
-  for (const id of ['undoPill', 'checkChip', 'cancelChip', 'offerChip', 'noteChip']) { near($(id), beside); $(id).style.top = g.by - 24 + 'px'; }
-  show('undoPill', ph === 'done' && !st.ask);
+  // Move: the card fills the side away from the Bead, above the text box, and a dashed outline marks where the Bead started
+  moveCard.style.left = (g.dir < 0 ? 8 : beside) + 'px'; moveCard.style.right = (g.dir < 0 ? W - beside : 8) + 'px';
+  moveCard.style.top = g.inputTop - 8 - moveCard.offsetHeight + 'px';
+  $('mvNow').textContent = 'Now: ' + placeWords(g);
+  for (const b of moveCard.querySelectorAll('.edge')) b.setAttribute('aria-pressed', b.dataset.nudge === settings.side);
+  moveCard.querySelector('[data-nudge=up]').setAttribute('aria-disabled', g.by <= g.top);
+  moveCard.querySelector('[data-nudge=down]').setAttribute('aria-disabled', g.by >= g.foot);
+  $('mvBack').setAttribute('aria-disabled', !hasMoved(g));
+  $('mvKeep').setAttribute('aria-checked', settings.keepHere);
+  show('moveCard', st.panel === 'move');
+
+  for (const id of ['checkChip', 'cancelChip', 'wordsChip', 'offerChip', 'noteChip']) { near($(id), beside); $(id).style.top = g.by - 24 + 'px'; }
+  // The Undo strip keeps room for the line under it: where the speech was handled.
+  const strip = Math.min(g.by - 24, g.inputTop - 90), under = ph === 'done' && !st.ask;
+  for (const [id, y] of [['undoPill', strip], ['whereFact', strip + 48 + 6]]) { near($(id), beside); $(id).style.top = y + 'px'; }
+  const onStrip = under && !!MODES[st.last.mode].rewrites;   // where the words were rewritten, Original stands on the strip itself
+  if (under) {
+    $('origBtn').hidden = $('origDiv').hidden = !onStrip;
+    $('origBtn').textContent = st.last.original ? 'Tidied' : 'Original';
+    $('whereText').textContent = st.last.remote ? 'Sent to your provider' : 'On this phone';
+    $('whereFact').firstElementChild.classList.toggle('sent', !!st.last.remote);
+  }
+  if (st.panel === 'last') $('mOriginal').hidden = onStrip;
+  show('undoPill', under);
   show('checkChip', ph === 'done' && st.ask);
   near($('checkFact'), beside); $('checkFact').style.top = g.by - 24 - 8 - 28 + 'px';
   show('checkFact', ph === 'done' && st.ask);
   show('cancelChip', ph === 'ready' && st.chip === 'cancelled');
+  show('wordsChip', ph === 'ready' && st.chip === 'nowords');
   $('recoverBtn').hidden = $('cancelDiv').hidden = !st.cancelled.length;   // nothing was said, so there is nothing to recover
   $('cancelText').classList.toggle('solo', !st.cancelled.length);
   show('offerChip', ph === 'working' && st.offer);
   show('noteChip', ph === 'ready' && !st.chip && st.note);
   $('noteText').textContent = st.note;
-  if (ph === 'done') lastPanel.style.top = (g.by - 32 - lastPanel.offsetHeight >= 68 ? g.by - 32 - lastPanel.offsetHeight : g.by + 32) + 'px';   // above the Undo strip, or below it when there is no room
+  const above = strip - 8 - lastPanel.offsetHeight;
+  if (ph === 'done') lastPanel.style.top = (above >= 68 ? above : strip + 56) + 'px';   // above the Undo strip, or below it when there is no room
+  show('whereFact', under && (st.panel !== 'last' || above >= 68));
   show('lastPanel', st.panel === 'last');
   $('moreBtn').setAttribute('aria-expanded', st.panel === 'last');
   $('mOriginal').setAttribute('aria-pressed', !!(st.last && st.last.original));
@@ -1245,10 +1367,12 @@ function render() {
   show('keptCard', ph === 'needs');
 
   // 5. Dragging and hiding
-  const ghost = $('ghost');
-  ghost.style.width = ghost.style.height = g.S + 'px'; ghost.style.left = g.bx - g.S / 2 + 'px'; ghost.style.top = g.by - g.S / 2 + 'px';
+  const ghost = $('ghost'), moving = st.panel === 'move';
+  const was = moving ? st.from : { side: settings.side, dockY: g.by };
+  ghost.style.width = ghost.style.height = g.S + 'px'; ghost.style.left = (was.side === 'left' ? 8 : W - 8 - g.S) + 'px'; ghost.style.top = was.dockY - g.S / 2 + 'px';
   ghost.firstElementChild.setAttribute('d', pathFrom(sample(skin.shapes.ready, 0, 0, bd.tmp)));
-  for (const id of ['scrim', 'ghost', 'hideTarget']) show(id, ph === 'dragging');
+  for (const id of ['scrim', 'hideTarget']) show(id, ph === 'dragging');
+  show('ghost', ph === 'dragging' || (moving && hasMoved(g)));
   show('dragTip', ph === 'dragging' && !learn.dragged && settings.firstLabels);
   show('sheetScrim', st.panel === 'hide');
   show('sheet', st.panel === 'hide');
@@ -1256,15 +1380,13 @@ function render() {
   // 6. The State card, in words
   $('stLook').textContent = lookWords();
   $('stMic').textContent = open ? 'Open' : 'Closed';
+  styleView(minis[1], skin, 'listening', { size: 20, mini: true, rim: skin.dark, hollow: '#5A6275', open });
   $('stMini').toggleAttribute('data-mic-open', open);
-  $('stMini').dataset.skin = settings.skin;
-  if (open) Object.assign(stMini.style, { fill: skin.mic, stroke: skin.dark, strokeWidth: skin.mini.ladder ? 0 : 5 });
-  else { Object.assign(stMini.style, { fill: 'none', stroke: '#5A6275', strokeWidth: 8 }); stMini.setAttribute('d', 'M50 12a38 38 0 1 0 .01 0Z'); }
   $('hiddenRow').hidden = ph !== 'hidden';
   renderClock();
 
   for (const k in previews) {
-    styleView(previews[k], SKINS[k], look, { ask: st.ask, opacity: 1, strong: settings.strong, open });
+    styleView(previews[k], SKINS[k], look, { size: 48, ask: st.ask, strong: settings.strong, open });
     previews[k].svg.parentNode.toggleAttribute('data-mic-open', open);
   }
   pvDirty = true;
@@ -1284,21 +1406,23 @@ function restSoon() {                                      // after 4 s without 
 }
 function wake() { const was = st.idle; st.idle = 'full'; restSoon(); if (was !== 'full') render(); }
 
-function listen(kind) {                                    // kind: 'hold' | 'handsfree'. This is the moment the microphone opens.
+function listen(kind) {                                    // kind: 'press' | 'hold' | 'handsfree'. The first call opens the microphone; later ones carry the same session on.
   const now = performance.now(), fresh = !micOpen(), hadFocus = $('stage').contains(document.activeElement);
   stop('rest', 'chip', 'idle', 'holdTip', 'note');
   pageNote('');
-  if (fresh) {                                             // Keep listening arrives here with the session, and its timer, intact
+  if (fresh) {
     if (paused()) st.session.paused = false;               // Resume: the same words, and the timer goes on from where it stopped
     else {
-      st.session = { plan: buildPlan(st.sentence++, kind), paused: false };
+      st.session = { first: st.sentence, plan: buildPlan(st.sentence++, kind), paused: false };
       st.elapsed = 0;
-      Object.assign(voice, { clock: 0, voiced: 0, i: 0, heard: 0 });
+      Object.assign(voice, { clock: 0, voiced: 0, i: 0, heard: 0, sound: false });
     }
     st.session.t0 = now - st.elapsed;
-    st.openedAt = now;
     Object.assign(voice, { at: now, level: 0, lastHeard: now, signal: false });
     clockId = setInterval(tick, 250);
+  } else if (kind === 'handsfree' && !voice.heard && !voice.sound) {   // the press was a tap: the same session, and the sample voice takes its breath now
+    st.session.plan = buildPlan(st.session.first, kind);
+    voice.clock = 0;
   }
   Object.assign(st, { phase: kind, chip: '', panel: '', note: '', holdTip: false, idle: 'full', ask: false, still: 0 });
   renderLive();
@@ -1337,40 +1461,50 @@ function finish() {
   if (!micOpen() && !paused()) return;
   const tokens = heardTokens(), inPill = closeMic();
   st.session.paused = false;
-  if (said(tokens)) work(tokens); else toReady();          // an empty transcript never inserts and never shows an error
+  if (said(tokens)) work(tokens);
+  else if (voice.sound) work(tokens, false, true);         // there was sound, so look for words in it
+  else { toReady(); say('Stopped. Nothing was heard.'); }  // an empty transcript never inserts and never shows an error
   if (inPill) focusIf($('bead'));
+}
+function drop() {                                          // a session with nothing said goes without a trace
+  closeMic();
+  st.sentence--;
+  Object.assign(st, { phase: 'ready', session: null, elapsed: 0, idle: 'full' });
 }
 // More on the pill. Opening it closes the microphone: a session with nothing said is dropped without a trace, one with speech is paused.
 function openMore() {
   const wasOpen = micOpen();
   if (!wasOpen && !paused()) return;
   if (wasOpen && said(heardTokens())) pause();
-  else if (wasOpen) {
-    closeMic();
-    st.sentence--;
-    Object.assign(st, { phase: 'ready', session: null, elapsed: 0, idle: 'full' });
-    say('The microphone is closed.');
-  }
+  else if (wasOpen) { drop(); say('The microphone is closed.'); }
   st.panel = 'more';
   st.moreAt = performance.now();
   render();
   focusIf($('moreCard').querySelector('button:not([hidden])'));
 }
-function work(tokens, again) {                             // Working: the microphone is closed, so the hue is already gone
+function work(tokens, again, wordless) {                   // Working: the microphone is closed, so the hue is already gone
   stop('rest', 'chip');
   st.workAt = performance.now();
   Object.assign(st, { phase: 'working', pending: tokens, offer: false, chip: '', panel: '', again: !!again, canUndo: false });
-  const remote = settings.engine === 'remote';
-  after('work', remote ? 3500 : 700, () => land(tokens));
+  const remote = settings.engine === 'remote' && !wordless;
+  after('work', remote ? 3500 : 700, () => wordless ? noWords(tokens) : land(tokens));
   if (remote) after('offer', 2000, () => { st.offer = true; render(); });
   render();
 }
+function noWords(tokens) {                                 // sound but no words: one line, one button, and nothing is typed in
+  const had = document.activeElement === $('bead');
+  Object.assign(st, { phase: 'ready', chip: 'nowords', idle: 'full', pending: tokens });
+  after('chip', PASSING, foldChip);
+  say('No words found. Try again is available.');
+  render();
+  if (had) focusIf($('tryBtn'));
+}
 // Every insertion ends as Inserted, Check it or Kept. "again" is an earlier dictation, typed in as it was last written.
-function land(tokens, again) {
+function land(tokens, again, local) {                      // local: the on-device result was taken, whatever the engine
   stop('work', 'offer');
   const hadFocus = $('offerChip').contains(document.activeElement);
   Object.assign(st, { offer: false, panel: '', chip: '' });
-  st.last = again || { tokens, mode: settings.mode, text: write(tokens, settings.mode), original: false };
+  st.last = again || { tokens, mode: settings.mode, text: write(tokens, settings.mode), original: false, remote: settings.engine === 'remote' && !local };
   learn.count++;
   if (settings.outcome === 'refuse') {
     st.phase = 'needs';
@@ -1410,7 +1544,7 @@ function showCancelled() {
   render();
 }
 function foldChip() {
-  const had = $('cancelChip').contains(document.activeElement);
+  const had = $('cancelChip').contains(document.activeElement) || $('wordsChip').contains(document.activeElement);
   stop('chip');
   st.chip = '';
   render();
@@ -1474,59 +1608,105 @@ function bringBack() {
   if (st.later) showCancelled(); else toReady();
   focusIf($('bead'));
 }
+// Move, from More: the Bead goes at once, one step a tap, and what was there can always be put back.
+const hasMoved = g => !!st.from && (settings.side !== st.from.side || Math.abs(g.by - st.from.dockY) > 0.5);
+function placeWords(g) {
+  const down = (g.by - g.top) / (g.foot - g.top);
+  return settings.side + ' edge, ' + (down < 0.13 ? 'at the top' : down < 0.38 ? 'a quarter of the way down' : down <= 0.62 ? 'half way down' : down <= 0.87 ? 'three quarters of the way down' : 'above the text box');
+}
+function openMove() {
+  st.from = { side: settings.side, dockY: geo().by };
+  st.panel = 'move';
+  render();
+  focusIf($('moveCard').querySelector('[aria-pressed=true]'));
+}
+function moveBead(side, y) {
+  const g = geo();
+  if (!hasMoved(g)) remember();
+  if (side !== settings.side) st.flipAt = performance.now();   // the card changes sides with it, so a quick second tap lands on nothing
+  Object.assign(settings, { side, preset: '', dockY: clamp(y, g.top, g.foot) });
+  syncControls();
+  render();
+  const words = placeWords(geo());
+  say(words[0].toUpperCase() + words.slice(1) + '.');
+}
 function openSheet() { st.panel = 'hide'; render(); $('sheet').querySelector('.opt').focus({ preventScroll: true }); }
 function closeSheet() { st.panel = ''; render(); restSoon(); focusIf(home()); }
 
 /* ── Reading a press ─────────────────────────────────────────────────
-   pointerdown starts nothing you can hear or see in colour. Then exactly one of three things happens:
-     · the pointer leaves the slop radius before the hold threshold  → DRAG (the microphone never opens)
-     · it is still inside the slop radius when the threshold passes  → HOLD (the microphone opens then)
-     · it lifts before the threshold                                 → TAP
+   A finger comes down on the Bead, and exactly one of three things happens:
+     · it leaves the slop radius within the first 100 ms → DRAG. The microphone never opens.
+     · it stays: at 100 ms the microphone opens, whatever the press turns out to be, and keeps that sound.
+         · it lifts before the hold threshold  → TAP: the same session goes on, hands-free
+         · it is still down at the threshold   → HOLD: the readout and the two targets join it
+     · it lifts within the first 100 ms → TAP, and the microphone opens as it lifts.
+   Once the microphone is open, moving only aims at a target; the Bead no longer moves.
    Pointer capture keeps every later move and the release coming to the Bead, wherever the pointer goes. */
-let press = null, tapWait = 0, lastPointerEnd = 0;
+let press = null, tapWait = 0, lastPointerEnd = -1e4, endedAt = -1e4;
+let lastPress = -1e4, downOk = null;                       // when the Bead or Done was last pressed, and whether the press under way counts
 let keys = false;                                          // true while the last input was a key, not a pointer
 const focusIf = el => { if (keys) el.focus(); };           // focus follows the action for keys; a pointer keeps its place
-const canPress = () => ['ready', 'done', 'needs', 'working', 'paused'].includes(st.phase) && st.panel !== 'hide';
+const canPress = () => (['ready', 'done', 'needs', 'working', 'paused'].includes(st.phase) || (st.phase === 'press' && tapWait > 0)) && st.panel !== 'hide';
+
+// The second-press rule: on the Bead or on Done, a press within 500 ms of the one before is a slip of the finger, so it does nothing.
+// It is counted from touch-down to touch-down. With double-tap on, a second press means something, so the rule rests.
+function pressed() {
+  const now = performance.now(), ok = settings.doubleTap || now - lastPress >= SECOND;
+  lastPress = now;
+  return ok;
+}
+function counts() { const ok = downOk === null ? pressed() : downOk; downOk = null; return ok; }   // for a click: judged when it went down, or now if nothing did
 
 function onDown(e) {
   if (press || !canPress() || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  if (st.phase === 'working' && performance.now() - st.workAt < 300) { lastPointerEnd = performance.now(); return; }   // the second half of a double click on Done
-  const bead = $('bead'), p = toStage(e);
+  const now = performance.now();
+  if (!pressed() || now - st.flipAt < SECOND) return;
+  if (st.phase === 'working' && now - st.workAt < 300) return;   // with double-tap on: the second half of a double click on Done
+  const bead = $('bead'), p = toStage(e), second = tapWait > 0;
+  clearTimeout(tapWait); tapWait = 0;
   try { bead.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer cannot be captured */ }
-  press = { id: e.pointerId, kind: 'undecided', working: st.phase === 'working', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), dx: p.x - pos.x.x, dy: p.y - pos.y.x, armed: null, timer: 0 };
+  press = { id: e.pointerId, kind: 'undecided', second, working: st.phase === 'working', resumes: paused(), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: now, dx: p.x - pos.x.x, dy: p.y - pos.y.x, armed: null, opens: 0, timer: 0 };
   if (st.panel) st.panel = '';
-  wake();
-  // Tap only, or Working (where the one thing a press can do is cancel): no threshold, so however long it is held, lifting is a tap.
+  if (micOpen()) press.kind = 'open'; else wake();
+  // Working: the one thing a press can do is cancel. Needs you: a tap closes its card, so the microphone waits for the hold.
+  if (!press.working && st.phase !== 'needs') press.opens = setTimeout(onOpen, PRESS);
+  // Tap only: no threshold, so however long it is held, lifting is a tap.
   if (!settings.tapOnly && !press.working) press.timer = setTimeout(onHoldThreshold, settings.holdMs);
   render();
 }
-function onHoldThreshold() {
+function onOpen() {
   if (!press || press.kind !== 'undecided') return;
+  press.kind = 'open';
+  listen('press');
+}
+function onHoldThreshold() {
+  if (!press || (press.kind === 'open' ? st.phase !== 'press' : press.kind !== 'undecided')) return;   // (Escape may already have ended it)
   press.kind = 'hold';
-  press.heldAt = performance.now();
   listen('hold');
+  aim();
+}
+function aim() {                                           // is the finger on a target? It may have slid there before the targets came
+  const p = toStage({ clientX: press.x, clientY: press.y }), near = (c, r) => Math.hypot(p.x - c[0], p.y - c[1]) < r;
+  arm(near(st.targets.keep, 36) ? 'keep' : near(st.targets.cancel, 36) ? 'cancel' : null);
 }
 function onMove(e) {
   if (!press || e.pointerId !== press.id) return;
   press.x = e.clientX; press.y = e.clientY;
   if (press.kind === 'undecided' && Math.hypot(e.clientX - press.x0, e.clientY - press.y0) > SLOP) {
-    clearTimeout(press.timer);
+    clearTimeout(press.opens); clearTimeout(press.timer);
     if (press.working) { press.kind = 'none'; return; }    // a Working Bead does not move, and sliding off it cancels nothing
     press.kind = 'drag';
     stop('rest', 'chip', 'idle', 'holdTip', 'note');
     Object.assign(st, { phase: 'dragging', chip: '', panel: '', note: '', holdTip: false, idle: 'full', ask: false });
     render();
   }
-  const p = toStage(e);
   if (press.kind === 'drag') {                             // the Bead follows the pointer exactly; springs take over on release
+    const p = toStage(e);
     pos.x.x = pos.x.to = clamp(p.x - press.dx, 16, W - 16); pos.x.v = 0;
     pos.y.x = pos.y.to = clamp(p.y - press.dy, 24, H - 24); pos.y.v = 0;
     $('hideTarget').classList.toggle('armed', Math.hypot(p.x - W / 2, p.y - 682) < 52);
     loop();
-  } else if (press.kind === 'hold') {
-    const t = st.targets, near = (c, r) => Math.hypot(p.x - c[0], p.y - c[1]) < r;
-    arm(near(t.keep, 36) ? 'keep' : near(t.cancel, 36) ? 'cancel' : null);
-  }
+  } else if (press.kind === 'hold' && st.phase === 'hold') aim();
 }
 function arm(which) {                                      // a target shows it is armed; it acts only on release
   if (press) press.armed = which;
@@ -1538,30 +1718,32 @@ function onUp(e, cancelled) {
   if (!press || e.pointerId !== press.id) return;
   const p = press, bead = $('bead');
   press = null;
-  clearTimeout(p.timer);
+  clearTimeout(p.opens); clearTimeout(p.timer);
   lastPointerEnd = performance.now();
   try { bead.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
   if (p.kind === 'none' || (p.kind === 'undecided' && cancelled)) render();
   else if (p.kind === 'undecided') tap(p);
-  else if (p.kind === 'drag') drop(p, cancelled);
-  else if (st.phase === 'hold') {                          // (Escape may already have ended the hold)
+  else if (p.kind === 'drag') settleDrag(p, cancelled);
+  else if (p.kind === 'open' && st.phase === 'press') { if (cancelled) listen('handsfree'); else tap(p); }
+  else if (st.phase === 'hold') {                          // (Escape may already have ended it)
+    const at = toStage(e), onBead = Math.hypot(at.x - pos.x.to, at.y - pos.y.to) <= pos.size.to / 2 + SLOP;
     if (cancelled) listen('handsfree');                    // the system took the touch away: carry on, so nothing said is lost
     else if (p.armed === 'cancel') cancel();
     else if (p.armed === 'keep') listen('handsfree');
-    // A hold let go within 600 ms with nothing said was a slow tap: carry on hands-free.
-    else if (lastPointerEnd - p.heldAt < 600 && !said(heardTokens())) listen('handsfree');
+    // The forgiving press: let go on the Bead soon after it went down, with nothing said, it was a slow tap. Carry on hands-free.
+    else if (onBead && !voice.sound && !voice.heard && lastPointerEnd - p.t0 < Math.max(600, settings.holdMs + 350)) listen('handsfree');
     else finish();
-  }
+  } else render();
 }
 function tap(p) {
   if (p.working) { if (st.phase === 'working') cancel(); else render(); return; }   // it may have landed while the finger was down: then Undo is the way back
   if (st.phase === 'needs') return toReady();              // the diamond closes its card; the text is in History
-  if (!settings.doubleTap || paused()) return listen('handsfree');
-  // Double-tap is on, so every tap waits 0.3 s to see whether a second one follows.
-  if (tapWait) { clearTimeout(tapWait); tapWait = 0; insertLast(); }
-  else { render(); tapWait = setTimeout(() => { tapWait = 0; if (canPress() && !press) listen('handsfree'); }, 300); }
+  if (!settings.doubleTap || p.resumes) return listen('handsfree');
+  // Double-tap is on, so every tap waits 0.3 s to see whether a second one follows. If the microphone is already open it goes on listening.
+  if (p.second) { if (micOpen()) drop(); insertLast(); }
+  else { render(); tapWait = setTimeout(() => { tapWait = 0; if (canPress() || micOpen()) listen('handsfree'); }, 300); }
 }
-function drop(p, cancelled) {
+function settleDrag(p, cancelled) {
   const target = $('hideTarget'), onHide = target.classList.contains('armed') && !cancelled;
   const up = p.y - p.y0, flick = settings.flickUp && !cancelled && lastPointerEnd - p.t0 < 350 && up < -24 && -up > 1.5 * Math.abs(p.x - p.x0);
   target.classList.remove('armed');
@@ -1610,7 +1792,7 @@ function applyPreset(name) {                               // a restore point is
 }
 function resetBead() {                                     // stand-in for the tile's long-press reset: every default, and the Bead back
   remember();
-  if (press) { clearTimeout(press.timer); press.kind = 'none'; }   // a finger still down no longer holds or drags anything
+  if (press) { clearTimeout(press.opens); clearTimeout(press.timer); press.kind = 'none'; }   // a finger still down no longer holds or drags anything
   arm(null);
   $('hideTarget').classList.remove('armed');
   if (micOpen()) closeMic();
@@ -1619,7 +1801,7 @@ function resetBead() {                                     // stand-in for the t
   clearTimeout(tapWait); tapWait = 0;
   settings = { ...DEFAULTS };
   Object.assign(learn, { count: 0, holdTold: false, dragged: false });
-  Object.assign(st, { phase: 'ready', idle: 'full', chip: '', panel: '', note: '', ask: false, offer: false, still: 0, holdTip: false, session: null, elapsed: 0, cancelled: [], later: false });
+  Object.assign(st, { phase: 'ready', idle: 'full', chip: '', panel: '', note: '', ask: false, offer: false, still: 0, holdTip: false, session: null, elapsed: 0, cancelled: [], later: false, from: null });
   settle();
 }
 function syncControls() {
@@ -1643,6 +1825,7 @@ function syncControls() {
   $('outcomeCap').textContent = OUTCOME_NOTES[settings.outcome];
   $('engineCap').textContent = settings.engine === 'remote'
     ? 'Audio is sent to your provider.' : 'Nothing leaves the phone.';
+  $('voiceCap').textContent = VOICE_NOTES[settings.voice];
 }
 function build() {
   document.querySelectorAll('[data-icon]').forEach(n => { const [name, size, sw] = n.dataset.icon.split(':'); n.innerHTML = icon(name, +size || 20, +sw || 2); });
@@ -1707,8 +1890,8 @@ function wire() {
   bead.addEventListener('focus', () => { wake(); render(); });
   bead.addEventListener('blur', render);
   // Keys and assistive technology arrive as a click with no pointer press before it: Enter or Space starts hands-free.
-  bead.addEventListener('click', () => {
-    if (press || performance.now() - lastPointerEnd < 400) return;
+  bead.addEventListener('click', e => {
+    if (press || (e.detail && performance.now() - endedAt < 700) || !counts()) return;
     keys = true;
     if (st.phase === 'needs') toReady(); else if (st.phase === 'working') cancel(); else if (canPress()) listen('handsfree');
   });
@@ -1720,7 +1903,7 @@ function wire() {
     settings.dockY = geo().by;
   });
 
-  on('pillDone', () => { if (performance.now() - st.openedAt >= 300) finish(); });   // it appears under the finger: a double tap must not close what it opened
+  on('pillDone', () => { if (counts()) finish(); });       // it appears under the finger, so a second press this soon must not close what the first one opened
   on('pillCancel', cancel);
   on('pillMore', openMore);
   const resume = () => { if (paused()) listen('handsfree'); };
@@ -1728,7 +1911,15 @@ function wire() {
   on('stillKeep', () => { voice.lastHeard = performance.now(); st.still = 0; render(); focusIf($('pillDone')); });
   on('undoBtn', undo);
   on('moreBtn', () => openPanel('last'));
-  on('mOriginal', () => { st.last.original = !st.last.original; typeIn(lastText(), false); render(); });
+  const swap = () => {                                     // Original: the words as they were recognised. The same button then leads back.
+    st.last.original = !st.last.original;
+    typeIn(lastText(), false);
+    if (st.phase === 'done' && !st.panel) after('rest', PASSING, toReady);
+    say(st.last.original ? 'Original.' : 'Tidied.');
+    render();
+  };
+  on('mOriginal', swap);
+  on('origBtn', swap);
   on('mMode', () => {                                      // for this dictation only: your own Mode does not change
     const mode = modeAfter(st.last.mode);
     Object.assign(st.last, { mode, text: write(st.last.tokens, mode), original: false });
@@ -1747,6 +1938,9 @@ function wire() {
   on('cMode', () => { openPanel('mode'); focusIf($('modePanel').querySelector('[aria-pressed=true]')); });
   leave('cInsert', insertLast);
   on('cHide', openSheet);
+  on('cMove', openMove);
+  leave('cAsk', () => pageNote('On a phone you would now ask a question, and the answer opens in a card.'));
+  leave('cNotes', () => pageNote('On a phone this opens your Notes.'));
   leave('cHistory', () => pageNote('On a phone this opens every dictation you have made.'));
   leave('cEdit', () => pageNote('On a phone you would now say the change you want.'));
   leave('cApp', () => pageNote('On a phone this opens the App Rule for Messages.'));
@@ -1756,8 +1950,15 @@ function wire() {
     flash(e.currentTarget, 'Sent again');
   });
   on('checkCopy', e => copy(st.last.text, e.currentTarget));
+  // Move
+  const steps = { left: g => ['left', g.by], right: g => ['right', g.by], up: g => [settings.side, g.by - (g.foot - g.top) / 10], down: g => [settings.side, g.by + (g.foot - g.top) / 10] };
+  document.querySelectorAll('[data-nudge]').forEach(b => b.addEventListener('click', () => moveBead(...steps[b.dataset.nudge](geo()))));
+  on('mvBack', () => { if (hasMoved(geo())) moveBead(st.from.side, st.from.dockY); });
+  on('mvKeep', () => { settings.keepHere = !settings.keepHere; render(); });
+  for (const id of ['mvClose', 'mvDone']) on(id, () => { closePanel(); focusIf(home()); });
   on('recoverBtn', recover);
-  on('useLocalBtn', () => { if (st.phase === 'working') land(st.pending); });
+  on('tryBtn', () => { if (st.chip === 'nowords') { work(st.pending, false, true); focusIf($('bead')); } });   // looks for words in the same sound once more
+  on('useLocalBtn', () => { if (st.phase === 'working') land(st.pending, null, true); });
   on('workCancel', cancel);
   const again = () => { if (st.phase === 'needs') { work(st.last.tokens, true); focusIf($('bead')); } };
   on('kInsert', again);
@@ -1785,16 +1986,19 @@ function wire() {
   });
   // a touch anywhere else in the app closes whatever Just Talk had open
   stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.bead, .menu, .chip, .kcard, .pill, .sheet, .sheet-scrim, .modechip, .send')) return;
+    if (performance.now() - st.flipAt < SECOND || e.target.closest('.bead, .menu, .chip, .kcard, .pill, .sheet, .sheet-scrim, .modechip, .send')) return;
     if (st.panel) closePanel();
     else if (st.phase === 'needs' || st.phase === 'done') toReady();
     else if (st.chip) foldChip();
   });
   // On a touch screen the click is aimed only when the finger lifts, and by then something else may be there: Done appears
   // exactly where the Bead was. So a click in the stage counts only if the press began on the same thing.
-  let began = null, endedAt = 0;
+  let began = null;
   const unit = n => n.closest('button') || n;
-  document.addEventListener('pointerdown', e => { keys = false; began = unit(e.target); }, true);
+  document.addEventListener('pointerdown', e => {
+    keys = false; began = unit(e.target);
+    downOk = began === $('pillDone') && e.button === 0 ? pressed() : null;
+  }, true);
   document.addEventListener('pointerup', () => { endedAt = performance.now(); }, true);
   stage.addEventListener('click', e => {
     if (e.detail && began && performance.now() - endedAt < 700 && unit(e.target) !== began && !e.target.contains(began)) e.stopPropagation();
@@ -1802,6 +2006,7 @@ function wire() {
   document.addEventListener('keydown', e => {
     keys = true;
     if (e.key === 'Enter' && e.repeat && stage.contains(e.target)) e.preventDefault();   // a held Enter must not start, finish and start again
+    if (!e.repeat) downOk = (e.key === 'Enter' || e.key === ' ') && [bead, $('pillDone')].includes(e.target) ? pressed() : null;
     if (e.key !== 'Escape') return;
     if (st.panel === 'hide') closeSheet();
     else if (st.panel) { const back = st.phase === 'done' ? $('moreBtn') : home(); closePanel(); back.focus(); }
@@ -1831,6 +2036,7 @@ function wire() {
 
 /* ── Start ───────────────────────────────────────────────────────── */
 view = makeView($('beadSvg'));
+minis = [makeView($('readoutMini')), makeView($('stMini').firstElementChild)];
 build();
 wire();
 fit();
