@@ -158,7 +158,7 @@ One append-only file per session, in app-private storage that opens only after f
 | Session | Kept |
 |---|---|
 | Normal | Audio 7 days, text until deleted (user's setting) |
-| Cancelled, or an empty result (§2.3) | 24 hours († for an empty result), so a whisper an engine missed can be re-run. Exception: opening More when neither detector heard speech drops the session at once (brief §6.3) |
+| Cancelled, or an empty result, with or without sound (§2.3) | 24 hours († for an empty result), so a whisper an engine missed can be re-run. Exception: opening More when neither detector heard speech drops the session at once (brief §6.3) |
 | "Keep nothing" on, or an app or text box kept out of History (brief §6.4, §8) | Until the result is dismissed or the next dictation starts; Cancel deletes at once. Words recovered after a kill are offered once before their file is deleted |
 
 At 30 minutes a day, seven days of raw audio is about 400 MB. The file may be compressed later, while the phone is charging; a lossless codec is worth testing, and none has been chosen.
@@ -239,7 +239,7 @@ Step 2 needs word times. An engine without them cuts only at pauses and cannot p
 
 Streaming engines need no segments; they are finalised at long pauses and at release.
 
-**Live text** is always local, so a language that no engine on the phone covers has none (§5). A phone under strain sheds it (§9.2). The final engine's words replace it segment by segment, and settled text does not change again. "Stop listening" works only where there is live text; elsewhere Done, a key or auto-finish ends the dictation.
+**Live text** is always local, so a language that no engine on the phone covers has none (§5). A phone under strain sheds it (§9.2). The final engine's words replace it segment by segment, and settled text does not change again. "Stop listening" is matched on live text, shown or not, so it works only where there is some; elsewhere Done, a key or auto-finish ends the dictation.
 
 **Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3) use this same path.
 
