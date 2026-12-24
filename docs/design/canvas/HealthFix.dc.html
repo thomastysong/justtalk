@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Health, one thing to fix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1372px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Settings, title -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Settings.dc.html" aria-label="Back to Settings" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Health</div>
+  </div>
+
+  <!-- The answer first: how many things need you -->
+  <div style="margin: 8px 20px 0; box-sizing: border-box; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5; display: flex; align-items: center; gap: 16px">
+    <div style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: #1B2540; display: flex; align-items: center; justify-content: center; color: #FF4F8B">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"></path><path d="M12 8v5M12 16h.01"></path></svg>
+    </div>
+    <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">1 thing to fix</div>
+      <div style="font-size: 13px; line-height: 18px; color: #9AA3B8">Checked just now</div>
+    </div>
+  </div>
+
+  <!-- The failed check, before everything else: what it is, one sentence, one button -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 17px 15px 15px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">Microphone</div>
+      <div style="flex: none; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 14px; background: #FCE4EC; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #C2185B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"></path><path d="M12 8v5M12 16h.01"></path></svg><div>Not allowed</div></div>
+    </div>
+    <div style="margin-top: 6px; font-size: 15px; line-height: 22px; color: #5A6275">Allow the microphone for Just Talk.</div>
+    <button style="display: block; width: 100%; height: 52px; margin: 16px 0 0; padding: 0 24px; border: 0; border-radius: 26px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer">Open permission settings</button>
+  </div>
+
+  <!-- What passes, in one group -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Everything else works</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+    <div style="min-height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600">Accessibility access</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">On</div>
+    </div>
+    <div style="height: 1px; margin-left: 52px; background: #DDE0E6"></div>
+    <div style="min-height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600">Background running</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Not restricted</div>
+    </div>
+    <div style="height: 1px; margin-left: 52px; background: #DDE0E6"></div>
+    <div style="min-height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600">Notifications</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Allowed</div>
+    </div>
+    <div style="height: 1px; margin-left: 52px; background: #DDE0E6"></div>
+    <div style="min-height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div style="flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600">Speech engine</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Parakeet ready</div>
+    </div>
+  </div>
+
+  <!-- Two things you set up once, checked like the rest: the battery settings, and the way back from Bank mode -->
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden; display: flex; flex-direction: column">
+    <a href="KeepAwake.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="8" rx="2"></rect><path d="M21 11v2"></path></svg>
+      </div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Keep Just Talk awake</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          <div>1 checked, 1 marked by you</div>
+        </div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+    <a href="BankMode.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg>
+      </div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Bank mode shortcut</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          <div>Set up <span style="margin: 0 1px">·</span> hold both volume keys</div>
+        </div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; padding: 12px 12px 12px 16px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C18.8 3.5 20.5 5.2 20.5 12S18.8 20.5 12 20.5 3.5 18.8 3.5 12 5.2 3.5 12 3.5Z"></path><circle cx="12" cy="12" r="1"></circle></svg></div>
+      <div style="flex-grow: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600">Reset the Bead's look and position</div>
+    </button>
+  </div>
+
+  <!-- The user's own outcome counts, built like the three figures on Stats -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Your last 30 days</div>
+  <div style="margin: 10px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: stretch">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">1,204</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Inserted</div>
+    </div>
+    <div style="width: 1px; flex: none; background: #DDE0E6"></div>
+    <div style="flex: 1 1 0; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">9</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Check it</div>
+    </div>
+    <div style="width: 1px; flex: none; background: #DDE0E6"></div>
+    <div style="flex: 1 1 0; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">3</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Kept</div>
+    </div>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">All of them are in History.</div>
+
+  <!-- What the phone did to Just Talk, and how long Just Talk listened. Android gives no figure for an app's own battery share, so none is shown. -->
+  <div style="margin: 16px 20px 0; box-sizing: border-box; padding: 16px 17px; border-radius: 20px; background: #ECEEF2; display: flex; align-items: stretch">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">Never</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">stopped by the phone</div>
+    </div>
+    <div style="width: 1px; flex: none; background: #C9CED8"></div>
+    <div style="flex: 1 1 0; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">2 min</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">of microphone, today</div>
+    </div>
+  </div>
+
+  <!-- Prove it end to end: microphone, engine, typing in -->
+  <button style="display: block; margin: 24px 20px 0; width: 350px; height: 52px; padding: 0 24px; border: 1.5px solid #101728; border-radius: 26px; background: transparent; color: #101728; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer">Run a full test</button>
+  <div style="margin: 8px auto 0; width: 270px; text-align: center; font-size: 13px; line-height: 18px; color: #5A6275">Records three seconds, recognises it and types it into a test box.</div>
+
+  <!-- Help. Practice can be repeated from here. No screen is drawn for the report yet, so that row is a button. -->
+  <div style="margin: 24px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden; display: flex; flex-direction: column">
+    <a href="Practice.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 8.4A8.4 8.4 0 1 0 20.4 12.6"></path><path d="M20 3.8v4.8h-4.8"></path></svg>
+      </div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Practise again</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Go through the first steps once more</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; padding: 12px 12px 12px 16px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+      </div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Report a problem</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">You see everything before it is sent</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

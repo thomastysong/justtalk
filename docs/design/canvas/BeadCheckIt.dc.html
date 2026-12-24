@@ -51,31 +51,26 @@ a{color:#101728}a:hover{color:#1B2540}
   <!-- The user's own keyboard: blank keys, never a copy of a real one -->
   <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3"><svg width="390" height="300" viewBox="0 0 390 300" fill="#ECEEF2" stroke="#ECEEF2" stroke-width="12" stroke-linejoin="round" style="display: block"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
 
-  <!-- Check it: the text was sent once and the app would not confirm it. Nothing is retried by itself; the two actions are the user's to take. -->
-  <!-- What happened, said plainly -->
-  <div role="status" style="position: absolute; z-index: 1; right: 12px; bottom: 492px; height: 28px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap; box-shadow: 0 6px 14px rgba(16,23,40,0.12)">Sent to this page. It did not confirm.</div>
-
-  <div style="position: absolute; right: 8px; bottom: 428px; display: flex; align-items: center; gap: 8px">
-
-    <!-- The Check it chip -->
-    <div style="height: 48px; border-radius: 24px; background: #101728; display: flex; align-items: center; box-shadow: 0 0 0 1.5px #F7F7F5, 0 8px 24px rgba(16,23,40,0.28)">
-      <div style="padding: 0 14px 0 20px; font-size: 13px; line-height: 18px; font-weight: 500; color: #9AA3B8; white-space: nowrap">Not there?</div>
-      <div style="width: 1px; height: 24px; flex-shrink: 0; background: #2E3A59"></div>
-      <button style="height: 48px; min-width: 44px; padding: 0 14px; border: 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Insert again</button>
-      <div style="width: 1px; height: 24px; flex-shrink: 0; background: #2E3A59"></div>
-      <button style="height: 48px; min-width: 44px; padding: 0 20px 0 14px; border: 0; border-radius: 0 24px 24px 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Copy</button>
-    </div>
-
-    <!-- The Bead in its Check it look: the Done circle with a question mark. Ink and Porcelain only; the microphone is closed. -->
-    <button aria-label="Just Talk, dictate. Check it: sent, not confirmed." style="width: 56px; height: 56px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
-      <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
-        <circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="6" style="paint-order: stroke"></circle>
-        <path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="#F7F7F5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
-        <circle cx="50" cy="71" r="4.6" fill="#F7F7F5"></circle>
-      </svg>
-    </button>
-
+  <!-- Check it: the text was sent once and the app would not confirm it. Nothing is retried by itself; the two actions are the user's to take. 8 between them, because a slip on Insert again would type the text twice. -->
+  <div style="position: absolute; right: 72px; top: 344px; height: 48px; border-radius: 24px; background: #101728; display: flex; align-items: center; box-shadow: 0 0 0 1.5px #F7F7F5, 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="padding: 0 12px 0 18px; font-size: 13px; line-height: 18px; font-weight: 500; color: #9AA3B8; white-space: nowrap">Not there?</div>
+    <div style="width: 1px; height: 24px; flex: none; background: #2E3A59"></div>
+    <button style="height: 48px; padding: 0 10px 0 12px; border: 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Insert again</button>
+    <div style="width: 1px; height: 24px; flex: none; margin: 0 3.5px; background: #2E3A59"></div>
+    <button style="height: 48px; min-width: 60px; padding: 0 18px 0 10px; border-radius: 0 24px 24px 0; border: 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Copy</button>
   </div>
+
+  <!-- The Bead in its Check it look: the Done circle with a question mark. Ink and Porcelain only; the microphone is closed. -->
+  <button aria-label="Just Talk, dictate. Check it. Sent, not confirmed." style="position: absolute; right: 8px; top: 340px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+      <circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="6" style="paint-order: stroke"></circle>
+      <path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="#F7F7F5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="50" cy="71" r="4.6" fill="#F7F7F5"></circle>
+    </svg>
+  </button>
+
+  <!-- One line under the strip: what happened, said plainly -->
+  <div role="status" style="position: absolute; right: 72px; top: 400px; height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap; box-shadow: 0 6px 14px rgba(16,23,40,0.12)">Sent to this page. It did not confirm.</div>
 
 </div>
 </x-dc>
