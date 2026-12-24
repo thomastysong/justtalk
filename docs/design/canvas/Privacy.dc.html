@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings, privacy and data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1260px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Settings, title -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Settings.dc.html" aria-label="Back to Settings" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Privacy and data</div>
+  </div>
+
+  <!-- The answer first: what has left this phone today, then the honest count for the month. The filled pip and arrow mark what was sent off the phone. -->
+  <div style="margin: 8px 20px 0; box-sizing: border-box; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5">
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px"><div>Nothing has left</div><div>this phone today</div></div>
+    <div style="margin-top: 8px; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #9AA3B8">
+      <div style="display: flex; align-items: center; flex-shrink: 0">
+        <div style="width: 8px; height: 8px; border-radius: 4px; background: #F7F7F5"></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg>
+      </div>
+      <div style="margin-left: 1px">Last 30 days: 41 of 1,216 sent to Groq</div>
+    </div>
+  </div>
+
+  <!-- What may leave the phone: the one switch that stops it, context per app, and the full list. The list has no screen drawn yet, so it is a button. -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Leaving this phone</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden; display: flex; flex-direction: column">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Offline only</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Blocks every remote engine.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Offline only" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; padding: 12px 12px 12px 16px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Share context with remote engines</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Off until you turn it on, app by app.</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; padding: 12px 12px 12px 16px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Everything that can leave this phone</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">One list, with a control for each.</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+
+  <!-- What it reads. The explanation lives on the page people agreed to, so it is one row here; the controls, the proof and Pause stay. -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Reading your screen</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden; display: flex; flex-direction: column">
+    <a href="Disclosure.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">What Just Talk can read, and when</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">The page you agreed to at the start.</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <a href="AccessLog.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Access log</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Every time it looked, and why.</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Use names on screen for spelling</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Stays on this phone.</div>
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Use names on screen for spelling" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Learn from corrections</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">For up to 30 seconds after a dictation.</div>
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Learn from corrections" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Pause Just Talk</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">It notices nothing until you resume.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Pause Just Talk" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+    <a href="BankMode.dc.html" style="min-height: 44px; box-sizing: border-box; padding: 0 16px 10px; margin-top: -10px; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; text-decoration: none">
+      <div>Banks still see it as on. Use <span style="font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">Bank mode</span> for that.</div>
+    </a>
+  </div>
+
+  <!-- What stays on the phone, for how long, and the lock on it -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Kept on this phone</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden; display: flex; flex-direction: column">
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; padding: 12px 12px 12px 16px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">How long to keep History</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Audio 7 days. Text until you delete it.</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Keep nothing</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">No audio or text stays after a dictation.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Keep nothing" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Lock what is kept</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">History, Notes and the Access log.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Lock History, Notes and the Access log with fingerprint, face or PIN" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+  </div>
+
+  <!-- A promise with no switch, because there is nothing to switch -->
+  <div style="margin: 12px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Just Talk never uses your words to train models. A provider you choose has its own policy, shown on its page.</div>
+
+  <!-- Take it with you, or remove it all -->
+  <div style="margin: 16px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Export everything</button>
+    <button style="height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #C2185B; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Delete everything</button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

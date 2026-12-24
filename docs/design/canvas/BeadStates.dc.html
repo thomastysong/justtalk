@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, five looks and one hue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 1400px; height: 900px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Heading and the one rule -->
+  <div style="margin: 60px 60px 0; display: flex; align-items: flex-start; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 34px; line-height: 36px; font-weight: 700; letter-spacing: -0.6px">Five looks. One hue.</div>
+      <div style="font-size: 15px; line-height: 22px; color: #5A6275">Each look has its own outline, so it reads without colour. Orange means one thing: the microphone is open.</div>
+    </div>
+    <div style="height: 36px; display: flex; align-items: center; gap: 10px">
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><circle cx="50" cy="50" r="9" fill="#F7F7F5"></circle></svg>
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Just Talk</div>
+    </div>
+  </div>
+
+  <!-- The five looks, each at 96 px -->
+  <div style="margin: 36px 60px 0; display: grid; grid-template-columns: repeat(5, 240px); column-gap: 20px">
+    <div style="box-sizing: border-box; height: 250px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 96px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Ready: a soft square with a microphone" style="width: 96px; height: 96px; margin-left: -6px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+      </div>
+      <div style="margin-top: 28px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Ready</div>
+      <div style="margin-top: 6px; font-size: 13px; line-height: 18px; color: #5A6275">A text box is active.</div>
+    </div>
+    <div style="box-sizing: border-box; height: 250px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 96px; display: flex; align-items: center; gap: 16px">
+        <div data-mic-open role="img" aria-label="Listening: a scalloped bead with a microphone, and a timer" style="width: 96px; height: 96px; margin-left: -2px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+        <div style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 14px; background: #101728; display: flex; align-items: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:04</div>
+      </div>
+      <div style="margin-top: 28px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Listening</div>
+      <div style="margin-top: 6px; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: #5A6275"><div>The microphone is open.</div><div>The edge follows your voice.</div></div>
+    </div>
+    <div style="box-sizing: border-box; height: 250px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 96px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Working: a wavy ring with a dot" style="width: 96px; height: 96px; margin-left: -4px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M45.6 8.5Q50.0 5.4 54.4 8.5Q58.8 11.6 64.1 10.7Q69.4 9.8 72.0 14.5Q74.6 19.2 79.7 20.7Q84.9 22.2 85.2 27.5Q85.5 32.9 89.5 36.5Q93.5 40.1 91.4 45.0Q89.4 50.0 91.4 55.0Q93.5 59.9 89.5 63.5Q85.5 67.1 85.2 72.5Q84.9 77.8 79.7 79.3Q74.6 80.8 72.0 85.5Q69.4 90.2 64.1 89.3Q58.8 88.4 54.4 91.5Q50.0 94.6 45.6 91.5Q41.2 88.4 35.9 89.3Q30.6 90.2 28.0 85.5Q25.4 80.8 20.3 79.3Q15.1 77.8 14.8 72.5Q14.5 67.1 10.5 63.5Q6.5 59.9 8.6 55.0Q10.6 50.0 8.6 45.0Q6.5 40.1 10.5 36.5Q14.5 32.9 14.8 27.5Q15.1 22.2 20.3 20.7Q25.4 19.2 28.0 14.5Q30.6 9.8 35.9 10.7Q41.2 11.6 45.6 8.5Z" fill="#F7F7F5" stroke="#101728" stroke-width="6" stroke-linejoin="round"></path><circle cx="50" cy="50" r="8" fill="#101728"></circle></svg></div>
+      </div>
+      <div style="margin-top: 28px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Working</div>
+      <div style="margin-top: 6px; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: #5A6275"><div>Microphone closed.</div><div>Turning speech into text.</div></div>
+    </div>
+    <div style="box-sizing: border-box; height: 250px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 96px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Done: a circle with a check" style="width: 96px; height: 96px; margin-left: -6px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><circle cx="50" cy="50" r="44" fill="#101728"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </div>
+      <div style="margin-top: 28px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Done</div>
+      <div style="margin-top: 6px; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: #5A6275"><div>Inserted. The app showed it.</div><div>Undo is one tap.</div></div>
+    </div>
+    <div style="box-sizing: border-box; height: 250px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; flex-direction: column">
+      <div style="height: 96px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Needs you: a soft diamond with an exclamation mark" style="width: 96px; height: 96px; margin-left: -3px"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg></div>
+      </div>
+      <div style="margin-top: 28px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Needs you</div>
+      <div style="margin-top: 6px; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: #5A6275"><div>Kept, blocked or failed.</div><div>One sentence, one button.</div></div>
+    </div>
+  </div>
+
+  <!-- Smaller variants and the two badges, each at 56 px -->
+  <div style="margin: 40px 60px 0; font-size: 17px; line-height: 24px; font-weight: 600">Variants and badges</div>
+  <div style="margin: 12px 60px 0; display: grid; grid-template-columns: repeat(6, max-content); justify-content: space-between">
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Ready, as a tab at the edge of the screen" style="position: relative; box-sizing: border-box; width: 64px; height: 72px; border-radius: 12px 0 0 12px; background: #ECEEF2; border: 1px solid #DDE0E6; border-right: 2px solid #C9CED8">
+          <div style="position: absolute; right: 0; top: 7px; width: 16px; height: 56px; border-radius: 10px 0 0 10px; background: #101728; display: flex; align-items: center; justify-content: center">
+            <div style="width: 3px; height: 20px; border-radius: 2px; background: #F7F7F5"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">Out of the way</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Ready, as a tab</div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div data-mic-open role="img" aria-label="Listening, quiet voice" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M42.7 7.3Q50.0 4.5 57.3 7.3Q64.5 10.1 71.9 12.6Q79.2 15.1 83.0 21.9Q86.8 28.8 90.8 35.4Q94.8 42.1 93.3 49.7Q91.9 57.4 90.6 65.1Q89.4 72.8 83.4 77.7Q77.3 82.6 71.4 87.7Q65.6 92.8 57.8 92.6Q50.0 92.5 42.2 92.6Q34.4 92.8 28.6 87.7Q22.7 82.6 16.6 77.7Q10.6 72.8 9.4 65.1Q8.1 57.4 6.7 49.7Q5.2 42.1 9.2 35.4Q13.2 28.8 17.0 21.9Q20.8 15.1 28.1 12.6Q35.5 10.1 42.7 7.3Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+        <div data-mic-open role="img" aria-label="Listening, normal voice" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+        <div data-mic-open role="img" aria-label="Listening, loud voice" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M44.4 9.0Q50.0 -1.0 55.6 9.0Q61.3 19.0 72.0 15.0Q82.8 10.9 80.7 22.2Q78.6 33.5 89.4 37.3Q100.2 41.1 91.4 48.4Q82.5 55.7 88.3 65.6Q94.2 75.5 82.7 75.4Q71.2 75.3 69.3 86.6Q67.4 97.9 58.7 90.5Q50.0 83.0 41.3 90.5Q32.6 97.9 30.7 86.6Q28.8 75.3 17.3 75.4Q5.8 75.5 11.7 65.6Q17.5 55.7 8.6 48.4Q-0.2 41.1 10.6 37.3Q21.4 33.5 19.3 22.2Q17.2 10.9 28.0 15.0Q38.7 19.0 44.4 9.0Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">The shape is the meter</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Listening, from quiet to loud</div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Listening, hands-free: Cancel, the open microphone, a timer, More and Done" style="height: 56px; box-sizing: border-box; padding: 0 6px; border-radius: 28px; background: #101728; display: flex; align-items: center; gap: 4px">
+          <div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #9AA3B8">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </div>
+          <div data-mic-open style="width: 32px; height: 32px"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#F7F7F5" stroke-width="4" stroke-linejoin="round"></path></svg></div>
+          <div style="padding: 0 0 0 6px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:42</div>
+          <div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #9AA3B8">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+          </div>
+          <div style="width: 44px; height: 44px; border-radius: 22px; background: #F7F7F5; display: flex; align-items: center; justify-content: center; color: #101728">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">Tap once, tap the same spot to finish</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Listening, hands-free</div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Done, as Check it: a circle with a question mark" style="width: 56px; height: 56px; margin-left: -3px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><circle cx="50" cy="50" r="44" fill="#101728"></circle><path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="#F7F7F5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="71" r="4.6" fill="#F7F7F5"></circle></svg></div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">Sent, not confirmed</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Done, as Check it</div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Ready, with the sending pip at its lower-left corner" style="position: relative; width: 56px; height: 56px">
+          <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+          <div style="position: absolute; left: -4px; bottom: -4px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; background: #F7F7F5; border: 2px solid #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">Leaving this phone</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Ready, sending pip</div>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 72px; display: flex; align-items: center; gap: 16px">
+        <div role="img" aria-label="Ready, with the will-be-kept badge at its upper-left corner" style="position: relative; width: 56px; height: 56px">
+          <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+          <div style="position: absolute; left: -4px; top: -4px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; background: #F7F7F5; border: 2px solid #101728; display: flex; align-items: center; justify-content: center">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600">Will be kept here</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Ready, will-be-kept badge</div>
+    </div>
+  </div>
+
+  <!-- The five looks twice more, at their sizes on a phone: on Ink, and with colour removed -->
+  <div style="margin: 40px 60px 0; display: grid; grid-template-columns: repeat(2, 630px); column-gap: 20px">
+    <div style="box-sizing: border-box; height: 192px; padding: 24px 28px; border-radius: 28px; background: #101728; color: #F7F7F5">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">On a dark screen</div>
+        <div style="font-size: 13px; line-height: 18px; color: #9AA3B8">A light outline keeps each look clear.</div>
+      </div>
+      <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Ready, on dark" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728" stroke="#F7F7F5" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Ready</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div data-mic-open role="img" aria-label="Listening, on dark" style="width: 76px; height: 76px"><svg width="76" height="76" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#F7F7F5" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Listening</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Working, on dark" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M45.6 8.5Q50.0 5.4 54.4 8.5Q58.8 11.6 64.1 10.7Q69.4 9.8 72.0 14.5Q74.6 19.2 79.7 20.7Q84.9 22.2 85.2 27.5Q85.5 32.9 89.5 36.5Q93.5 40.1 91.4 45.0Q89.4 50.0 91.4 55.0Q93.5 59.9 89.5 63.5Q85.5 67.1 85.2 72.5Q84.9 77.8 79.7 79.3Q74.6 80.8 72.0 85.5Q69.4 90.2 64.1 89.3Q58.8 88.4 54.4 91.5Q50.0 94.6 45.6 91.5Q41.2 88.4 35.9 89.3Q30.6 90.2 28.0 85.5Q25.4 80.8 20.3 79.3Q15.1 77.8 14.8 72.5Q14.5 67.1 10.5 63.5Q6.5 59.9 8.6 55.0Q10.6 50.0 8.6 45.0Q6.5 40.1 10.5 36.5Q14.5 32.9 14.8 27.5Q15.1 22.2 20.3 20.7Q25.4 19.2 28.0 14.5Q30.6 9.8 35.9 10.7Q41.2 11.6 45.6 8.5Z" fill="none" stroke="#F7F7F5" stroke-width="12" stroke-linejoin="round"></path><path d="M45.6 8.5Q50.0 5.4 54.4 8.5Q58.8 11.6 64.1 10.7Q69.4 9.8 72.0 14.5Q74.6 19.2 79.7 20.7Q84.9 22.2 85.2 27.5Q85.5 32.9 89.5 36.5Q93.5 40.1 91.4 45.0Q89.4 50.0 91.4 55.0Q93.5 59.9 89.5 63.5Q85.5 67.1 85.2 72.5Q84.9 77.8 79.7 79.3Q74.6 80.8 72.0 85.5Q69.4 90.2 64.1 89.3Q58.8 88.4 54.4 91.5Q50.0 94.6 45.6 91.5Q41.2 88.4 35.9 89.3Q30.6 90.2 28.0 85.5Q25.4 80.8 20.3 79.3Q15.1 77.8 14.8 72.5Q14.5 67.1 10.5 63.5Q6.5 59.9 8.6 55.0Q10.6 50.0 8.6 45.0Q6.5 40.1 10.5 36.5Q14.5 32.9 14.8 27.5Q15.1 22.2 20.3 20.7Q25.4 19.2 28.0 14.5Q30.6 9.8 35.9 10.7Q41.2 11.6 45.6 8.5Z" fill="#F7F7F5" stroke="#101728" stroke-width="6" stroke-linejoin="round"></path><circle cx="50" cy="50" r="8" fill="#101728"></circle></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Working</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Done, on dark" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><circle cx="50" cy="50" r="44" fill="#101728" stroke="#F7F7F5" stroke-width="3"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Done</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Needs you, on dark" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728" stroke="#F7F7F5" stroke-width="3" stroke-linejoin="round"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Needs you</div>
+        </div>
+      </div>
+    </div>
+    <div style="box-sizing: border-box; height: 192px; padding: 24px 28px; border-radius: 28px; background: #ECEEF2; filter: grayscale(1)">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+        <div style="font-size: 17px; line-height: 24px; font-weight: 600">Without colour</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Outline and size still tell them apart.</div>
+      </div>
+      <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Ready, without colour" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Ready</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div data-mic-open role="img" aria-label="Listening, without colour" style="width: 76px; height: 76px"><svg width="76" height="76" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#101728" stroke-width="3" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Listening</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Working, without colour" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M45.6 8.5Q50.0 5.4 54.4 8.5Q58.8 11.6 64.1 10.7Q69.4 9.8 72.0 14.5Q74.6 19.2 79.7 20.7Q84.9 22.2 85.2 27.5Q85.5 32.9 89.5 36.5Q93.5 40.1 91.4 45.0Q89.4 50.0 91.4 55.0Q93.5 59.9 89.5 63.5Q85.5 67.1 85.2 72.5Q84.9 77.8 79.7 79.3Q74.6 80.8 72.0 85.5Q69.4 90.2 64.1 89.3Q58.8 88.4 54.4 91.5Q50.0 94.6 45.6 91.5Q41.2 88.4 35.9 89.3Q30.6 90.2 28.0 85.5Q25.4 80.8 20.3 79.3Q15.1 77.8 14.8 72.5Q14.5 67.1 10.5 63.5Q6.5 59.9 8.6 55.0Q10.6 50.0 8.6 45.0Q6.5 40.1 10.5 36.5Q14.5 32.9 14.8 27.5Q15.1 22.2 20.3 20.7Q25.4 19.2 28.0 14.5Q30.6 9.8 35.9 10.7Q41.2 11.6 45.6 8.5Z" fill="#F7F7F5" stroke="#101728" stroke-width="6" stroke-linejoin="round"></path><circle cx="50" cy="50" r="8" fill="#101728"></circle></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Working</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Done, without colour" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><circle cx="50" cy="50" r="44" fill="#101728"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Done</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="height: 80px; display: flex; align-items: center; justify-content: center"><div role="img" aria-label="Needs you, without colour" style="width: 56px; height: 56px"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg></div></div>
+          <div style="font-size: 12px; line-height: 16px; font-weight: 600">Needs you</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, working and never stuck</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+@keyframes jt-travel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.jt-ring{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's mail app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">New message</div>
+      <div style="font-size: 12px; color: #5A6275">Mail</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #FFFFFF; border-bottom: 1px solid #DDE0E6; font-size: 15px; line-height: 21px">
+    <div style="width: 72px; color: #5A6275">To</div>
+    <div style="color: #3A4254">Priya Nair</div>
+  </div>
+  <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #FFFFFF; border-bottom: 1px solid #DDE0E6; font-size: 15px; line-height: 21px">
+    <div style="width: 72px; color: #5A6275">Subject</div>
+    <div style="color: #3A4254">Thursday review</div>
+  </div>
+
+  <!-- Host body: two paragraphs already written, caret waiting on the next line -->
+  <div style="height: 384px; box-sizing: border-box; padding: 18px 16px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 21px; font-size: 15px; line-height: 21px; color: #3A4254">
+    <div>Hi Priya, thanks for moving the review to Thursday. One more day on the numbers will help.</div>
+    <div>The first draft of the deck is ready. I will send it tonight so you have time to read it before we meet.</div>
+    <div style="width: 2px; height: 20px; background: #101728"></div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- One quiet line: where the audio went, said plainly while it is away, and for how long -->
+  <div style="position: absolute; z-index: 1; right: 12px; top: 440px; height: 28px; box-sizing: border-box; padding: 0 12px 0 10px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap; box-shadow: 0 6px 14px rgba(16,23,40,0.12)">
+    <div role="img" aria-label="Sent off the phone" style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div>
+    <div><span style="font-weight: 600; color: #101728">Sent to Groq</span> with your key <span style="padding: 0 2px">·</span> 2 s</div>
+  </div>
+
+  <!-- The way out: after a few seconds on a remote engine, the on-device result is one tap away -->
+  <div style="position: absolute; left: 8px; right: 72px; top: 480px; height: 48px; border-radius: 24px; background: #101728; display: flex; align-items: center; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="flex-grow: 1; padding: 0 8px 0 16px; font-size: 13px; line-height: 18px; font-weight: 500; color: #9AA3B8; white-space: nowrap">Groq is slow</div>
+    <div style="width: 1px; height: 24px; flex-shrink: 0; background: #2E3A59"></div>
+    <button style="height: 48px; min-width: 44px; flex-shrink: 0; padding: 0 14px 0 8px; border: 0; border-radius: 0 24px 24px 0; background: transparent; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Use the on-device result now</button>
+  </div>
+
+  <!-- The Bead, Working: a ring with a travelling wavy edge. No hue, because the microphone is already closed. -->
+  <button aria-label="Just Talk is working. The microphone is closed. Sent to Groq with your key. Tap to cancel." style="position: absolute; right: 8px; top: 476px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+      <path class="jt-ring" style="transform-origin: 50px 50px; animation: jt-travel 4s linear infinite" d="M45.6 8.5Q50.0 5.4 54.4 8.5Q58.8 11.6 64.1 10.7Q69.4 9.8 72.0 14.5Q74.6 19.2 79.7 20.7Q84.9 22.2 85.2 27.5Q85.5 32.9 89.5 36.5Q93.5 40.1 91.4 45.0Q89.4 50.0 91.4 55.0Q93.5 59.9 89.5 63.5Q85.5 67.1 85.2 72.5Q84.9 77.8 79.7 79.3Q74.6 80.8 72.0 85.5Q69.4 90.2 64.1 89.3Q58.8 88.4 54.4 91.5Q50.0 94.6 45.6 91.5Q41.2 88.4 35.9 89.3Q30.6 90.2 28.0 85.5Q25.4 80.8 20.3 79.3Q15.1 77.8 14.8 72.5Q14.5 67.1 10.5 63.5Q6.5 59.9 8.6 55.0Q10.6 50.0 8.6 45.0Q6.5 40.1 10.5 36.5Q14.5 32.9 14.8 27.5Q15.1 22.2 20.3 20.7Q25.4 19.2 28.0 14.5Q30.6 9.8 35.9 10.7Q41.2 11.6 45.6 8.5Z" fill="#F7F7F5" stroke="#101728" stroke-width="6" stroke-linejoin="round"></path>
+      <circle cx="50" cy="50" r="8" fill="#101728"></circle>
+    </svg>
+    <!-- Sending pip: this dictation left the phone -->
+    <div style="position: absolute; left: 1px; bottom: -1px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; background: #F7F7F5; border: 2px solid #101728; display: flex; align-items: center; justify-content: center">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"></path></svg>
+    </div>
+  </button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead look, with a live preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to the Bead tab, title, reset -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Bead.dc.html" aria-label="Back to Bead" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Look</div>
+    <button aria-label="Reset look" style="height: 48px; min-width: 48px; flex: none; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Reset</button>
+  </div>
+
+  <!-- Live preview: a miniature host with the Ready Bead at the chosen size and place -->
+  <div style="margin: 8px 20px 0; height: 200px; position: relative; overflow: hidden; border-radius: 20px; background: #ECEEF2">
+    <div style="position: absolute; left: 16px; top: 16px; width: 184px; box-sizing: border-box; padding: 16px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+      <div style="height: 6px; border-radius: 3px; background: #D5D9E2"></div>
+      <div style="width: 96px; height: 6px; border-radius: 3px; background: #D5D9E2"></div>
+    </div>
+    <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; height: 40px; display: flex; align-items: center; gap: 8px">
+      <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 2px; font-size: 13px; line-height: 18px; color: #5A6275">
+        <div style="width: 2px; height: 18px; background: #101728"></div>
+        <div>Message</div>
+      </div>
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 20px; background: #C9CED8"></div>
+    </div>
+    <button aria-label="Bead preview, Ready, 56 dp. Drag to place it, pinch to resize." style="position: absolute; right: 8px; top: 84px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: grab">
+      <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+    </button>
+  </div>
+  <!-- How to place it, with a button for anyone who cannot drag -->
+  <div style="margin: 8px 20px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="font-size: 13px; line-height: 18px; color: #5A6275">Drag the Bead to move it.<br>Pinch it to resize.</div>
+    <button style="height: 44px; flex: none; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Move to left edge</button>
+  </div>
+
+  <!-- Skin -->
+  <div style="margin: 24px 20px 0">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">Skin</div>
+    <div role="radiogroup" aria-label="Skin" style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+
+      <!-- Beacon (selected): the Ready soft square and the Listening scallop, in Ink only -->
+      <button role="radio" aria-checked="true" style="height: 92px; box-sizing: border-box; padding: 6px 6px 0; border: 2px solid #101728; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: left; font-family: inherit; color: #101728; cursor: pointer">
+        <span style="height: 48px; flex: none; border-radius: 8px; background: #ECEEF2; display: flex; align-items: center; justify-content: center; gap: 8px">
+          <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+          <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="none" stroke="#101728" stroke-width="7" stroke-linejoin="round"></path></svg>
+        </span>
+        <span style="height: 20px; padding: 0 2px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">Beacon</span>
+          <span style="width: 20px; height: 20px; flex: none; border-radius: 10px; background: #101728; display: flex; align-items: center; justify-content: center; color: #F7F7F5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- Tally Light: its Ready look, a fader cap on graphite -->
+      <button role="radio" aria-checked="false" style="height: 92px; box-sizing: border-box; padding: 7px 7px 0; border: 1px solid #DDE0E6; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: left; font-family: inherit; color: #101728; cursor: pointer">
+        <span style="height: 48px; flex: none; border-radius: 8px; background: #15171A; display: flex; align-items: center; justify-content: center">
+          <span style="width: 26px; height: 32px; box-sizing: border-box; border-radius: 6px; border: 1px solid #2C3038; background: #1E2126; display: flex; align-items: center; justify-content: center"><span style="width: 4px; height: 22px; border-radius: 2px; background: #E6E8EB"></span></span>
+        </span>
+        <span style="height: 20px; padding: 0 4px; display: flex; align-items: center">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">Tally Light</span>
+        </span>
+      </button>
+
+      <!-- Blend: its Ready look, a pebble in the wallpaper tint with a dark outline -->
+      <button role="radio" aria-checked="false" style="height: 92px; box-sizing: border-box; padding: 7px 7px 0; border: 1px solid #DDE0E6; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: left; font-family: inherit; color: #101728; cursor: pointer">
+        <span style="height: 48px; flex: none; border-radius: 8px; background: #C9D6CF; display: flex; align-items: center; justify-content: center">
+          <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#C9D6CF" stroke="#121417" stroke-width="5" stroke-linejoin="round"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#121417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+        </span>
+        <span style="height: 20px; padding: 0 4px; display: flex; align-items: center">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">Blend</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Size: 28 to 96 dp -->
+  <div style="margin: 24px 20px 0">
+    <div style="height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">Size</div>
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">56 dp</div>
+    </div>
+    <div role="slider" tabindex="0" aria-label="Size" aria-valuemin="28" aria-valuemax="96" aria-valuenow="56" aria-valuetext="56 dp" style="height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">
+      <div style="flex: 0 0 136px; height: 16px; border-radius: 8px; background: #101728"></div>
+      <div style="flex: 0 0 4px; height: 36px; border-radius: 2px; background: #101728"></div>
+      <div style="flex: 1 1 0; height: 16px; border-radius: 8px; background: #D5D9E2"></div>
+    </div>
+  </div>
+
+  <!-- Opacity when idle: 20 to 100% -->
+  <div style="margin: 12px 20px 0">
+    <div style="height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">Opacity when idle</div>
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">100%</div>
+    </div>
+    <div role="slider" tabindex="0" aria-label="Opacity when idle" aria-valuemin="20" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%" style="height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">
+      <div style="flex: 1 1 0; height: 16px; border-radius: 8px; background: #101728"></div>
+      <div style="flex: 0 0 4px; height: 36px; border-radius: 2px; background: #101728"></div>
+    </div>
+  </div>
+
+  <!-- When idle -->
+  <div style="margin: 20px 20px 0">
+    <div style="height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">When idle</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Stays full size</div>
+    </div>
+    <div role="radiogroup" aria-label="When idle" style="margin-top: 8px; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+      <button role="radio" aria-checked="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Stay</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Shrink</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Tab</span></button>
+    </div>
+  </div>
+
+  <!-- Meter -->
+  <div style="margin: 24px 20px 0">
+    <div style="height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 17px; line-height: 24px; font-weight: 600">Meter</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">The edge follows your voice</div>
+    </div>
+    <div role="radiogroup" aria-label="Meter" style="margin-top: 8px; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+      <button role="radio" aria-checked="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Edge</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Ring</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Segments</span></button>
+    </div>
+  </div>
+
+  <!-- Stronger outline -->
+  <div style="margin: 24px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Stronger outline</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">A double edge that is easier to spot</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Stronger outline" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+  </div>
+
+  <!-- Edit this skin: the skin editor, a Pro item -->
+  <a href="SkinEditor.dc.html" style="margin: 12px 20px 0; width: 350px; box-sizing: border-box; padding: 12px 12px 12px 17px; border-radius: 20px; background: #ECEEF2; display: flex; align-items: center; gap: 12px; color: #101728; text-decoration: none">
+    <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 16px; line-height: 22px; font-weight: 600">Edit this skin</span>
+        <span style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</span>
+      </span>
+      <span style="font-size: 13px; line-height: 18px; color: #5A6275">Shapes, colours, sounds.</span>
+      <span style="font-size: 13px; line-height: 18px; color: #5A6275">Checked for contrast before it saves.</span>
+    </span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

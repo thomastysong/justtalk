@@ -13,7 +13,7 @@ A dictation can lose its engine, its network, its text box or its whole process 
 1. Audio and session state go to encrypted storage on the phone as they are captured. Engines are fed the same samples. A crash, kill or lost network costs at most the last second.
 2. The journal is one append-only file per session, not a database table, so a press never waits for a database. The finished file becomes the History audio.
 3. "Send issued" and the finished text are flushed before any write to another app.
-4. After a crash the session appears in History, recognised by an engine on the phone, never a remote one. It is never inserted by itself.
+4. After a crash the session appears in History, recognised and tidied on the phone. Nothing remote runs, and nothing is inserted, until the user taps.
 5. "Keep nothing" still journals, until the result is dismissed or the next dictation starts. Words recovered after a kill are offered once first. Cancel deletes at once.
 
 Format, encryption and flush interval (0.5 s, a starting value): [speech pipeline](../speech-pipeline.md) §3.

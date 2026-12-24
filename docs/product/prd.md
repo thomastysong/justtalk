@@ -1423,7 +1423,7 @@ Every read of another app belongs to one of the four classes, with the defaults 
 
 **(a) Placement**
 
-1. With the other three off, an instrumented run shows no request for any box's text during a dictation, and that text Android hands over unasked is dropped unread. The Receipt lists Placement only.
+1. With the other three off, an instrumented run shows no request for any box's text during a dictation, and text that Android hands over unasked is dropped unread. The Receipt lists Placement only.
 2. With the Bead off or paused (JT-PRIV-08) no Placement read occurs.
 3. App Rules and offers that depend only on the app work with Context off.
 
@@ -1732,7 +1732,7 @@ One screen says whether Just Talk is working and walks the user through the fix.
 
 *P5 · Free · M1b · Android 10+*
 
-1. Seven checks show pass or fail with an icon and a word: accessibility access on and connected, microphone, notifications, battery restrictions, Advanced Protection, work profile, last recorded stop. Each failure has one main action, with guided steps and a direct link where the phone offers one.
+1. At least these seven checks show pass or fail with an icon and a word: accessibility access on and connected, microphone, notifications, battery restrictions, Advanced Protection, work profile, last recorded stop. Each failure has one main action, with guided steps and a direct link where the phone offers one.
 2. After a fix, the check re-runs by itself.
 3. The self-test proves microphone → engine → insertion in one pass and names the link that failed.
 4. Health shows the counts of JT-QA-03, and Home shows one status line from Health.
@@ -1745,6 +1745,7 @@ Where Android recorded a cause, Health states it: "Just Talk was stopped on Tues
 
 1. After a force stop, the next Just Talk screen states that it was stopped, with the day and time where Android recorded them, and that access was switched off. The button opens the right settings screen.
 2. Where Android recorded no cause, Health says so and does not guess.
+3. No screen or message advises reinstalling the app.
 
 What Android records on each maker's phones: **[spike]** (R08 §13).
 
@@ -1759,7 +1760,7 @@ Just Talk runs no permanent foreground service and shows no permanent notificati
 
 #### JT-REL-04 "Bead is off" on everything that can still run
 
-The app's first screen always says so; other surfaces do where Android still runs them after a stop.
+The app's first screen always says so, unless the user said "I don't need the Bead"; other surfaces do where Android still runs them after a stop.
 
 *P5 · Free · M1b; M3 (widget) · Android 13+*
 
@@ -1797,7 +1798,7 @@ When the service is unbound or destroyed while the app is still alive, it posts 
 1. After the user switches access off in Settings with the app alive, the notice is posted within 2 s† with a link to the fix.
 2. With notifications denied, the next surface the user opens says it (JT-REL-04).
 3. Choosing Bank mode, an app update and a reboot never post it.
-4. If the accessibility shortcut is set up, the wording is neutral, because a deliberate press cannot be told from a revocation: "Just Talk is off. Hold both volume keys to turn it back on."
+4. If the accessibility shortcut is set up, the notice is silent and neutral, because a deliberate press cannot be told from a revocation. It names the shortcut the user set up: "Just Talk is off. Hold both volume keys to turn it back on."
 
 #### JT-REL-08 Prevention
 
@@ -1805,9 +1806,9 @@ A card for this phone's maker helps the user stop the phone switching Just Talk 
 
 *P5 · Free · M1b · Android 13+*
 
-1. It appears only after the first *Inserted* dictation and lists only settings that exist on that maker's phones: unrestricted battery, never-sleeping apps, autostart, lock in Recents.
-2. Each item shows a detected done state where Android offers one, and "You marked this done" where it does not.
-3. After a system update the items are checked again, and the card returns once if any has changed.
+1. It appears only after the first *Inserted* dictation and lists only settings that exist on that maker's phones: unrestricted battery, never-sleeping apps, autostart, lock in Recents. There are cards for Samsung, Xiaomi, Oppo, OnePlus, vivo and Honor; any other maker gets Android's own battery step.
+2. Each item shows one of four states: Detected, where Android offers that; You marked this done, where it does not; To do; Check again after the update.
+3. After a system update the items are checked again. If any has changed, one notice says "A system update changed a battery setting", with Open Health.
 
 Maker settings come from a community source, parts of it years old **[reported]** (R08 log 23).
 
@@ -1817,7 +1818,7 @@ Some banking and payment apps refuse to run while any app's accessibility servic
 
 *P5, P6 · Free · M1b; M2 (App Rule card) · Android 13+*
 
-1. One tap in the tile's panel, on the app shortcut or on the App Rule card switches the service off. "Open ‹your bank› without Just Talk" does that and then opens the bank, in that order.
+1. One tap in the tile's panel, on the app shortcut, in Health or on the App Rule card switches the service off. "Open ‹your bank› without Just Talk" does that and then opens the bank, in that order.
 2. The first use offers to set up the accessibility shortcut (both volume keys, or a gesture). So do the "Bead is off" guide and Health. With it set up, and Android's one-time dialog accepted, using the shortcut switches the service back on and the Bead returns. Without it, a guided path leads through Settings.
 3. Bank mode never triggers "Just Talk was switched off". A silent "Bead is paused for your bank" notification shows the way back.
 4. While it is on, the Just Talk keyboard, the tile and Notes work.
@@ -1832,8 +1833,9 @@ The Bead returns by itself.
 *P5 · Free · M1b · Android 13+*
 
 1. With access still granted, the Bead appears on the first focused text box after a reboot and unlock, with no need to open the app.
-2. The same after an app update.
-3. Position, Modes and rules are unchanged by either.
+2. The same after an app update, and after a swipe from Recents.
+3. Position, Modes and rules are unchanged by any of these.
+4. After three crashes in ten minutes the Bead returns with the default look and position until the user asks for theirs (safe start).
 
 After an ordinary process kill the service stays enabled and Android binds it again **[source]** (R04 log 12); makers' builds **[spike]**.
 
@@ -1897,7 +1899,7 @@ At most one passing element follows a dictation, and nothing interrupts the user
 **(a) After a dictation**
 
 1. After each of the five outcomes, at most one passing element is on screen at any moment.
-2. Undo is Bead-sized and expands only on a tap.
+2. The Undo strip is small. Undo acts at once, and only More opens the rest.
 
 **(b) Proposals**
 
@@ -1925,13 +1927,13 @@ After the rival's free cap arrived in September 2026, 157 Android complaints wer
 
 The user can buy, report and complain without an account, and always knows who is responsible.
 
-*P5, P4 · Free · M1a (billing boundary, Report a problem, licences screen); M1b (tracker, changelog, known issues, compatibility page); M3 (purchases) · Android 10+*
+*P5, P4 · Free · M1a (billing boundary, Report a problem, licences screen); M1b (tracker, changelog, known issues, compatibility page, official page); M3 (purchases) · Android 10+*
 
 **(a) Billing**
 
 1. Pro is bought, restored and refunded through Google Play only, and the app states the terms before purchase.
 2. A restored purchase unlocks Pro on a new phone with no Just Talk account.
-3. Every Pro feature is marked Pro, item by item, from the first build it appears in.
+3. Every Pro feature is marked Pro, item by item, from the first build it appears in, and opens on a sample before purchase. There is no timed trial.
 4. Buying, restoring, refunds and licences are in Settings › Pro and about, two taps from Home. Settings opens from all five tabs.
 5. The app checks Google Play for purchases only on that page, after a purchase, or when the user chooses Restore.
 
@@ -1939,12 +1941,14 @@ The user can buy, report and complain without an account, and always knows who i
 
 1. It builds a diagnostics bundle, shows its full contents and shares it only when the user confirms.
 2. A bundle built after dictating seeded phrases holds none of them.
+3. The user can add one dictation by hand, to show a wrong transcript. It is never ticked for them.
 
 **(c) Public record**
 
 1. A public issue tracker, a changelog and a known-issues list are linked from Health.
-2. A reply target is published. Its value is **[not established]** (D11).
+2. A reply target is published. Proposed: a person answers within three working days (D11). An automated reply says that it is one, and how to reach a person.
 3. A public compatibility page, also linked from Health, lists the apps and banks tested, with date and result. "This app refused" in Report a problem feeds it.
+4. An official page lists the genuine links, the package id and the signing fingerprint, as soon as D0 fixes the id. Pro and about and the store listing repeat them, so a fake can be spotted.
 
 **(d) Who is responsible**
 
@@ -1953,7 +1957,7 @@ The user can buy, report and complain without an account, and always knows who i
 
 **(e) Licences**
 
-1. An offline "Licences and credits" screen, generated from [`licence-register.md`](../architecture/licence-register.md), lists every shipped or downloadable component. A build with a component missing from the register fails.
+1. An offline "Licences and credits" screen, generated from [`licence-register.md`](../architecture/licence-register.md), lists every shipped or downloadable component. A model's credit line says who converted and quantised the file. A build with a component missing from the register fails.
 
 ### 7.24 Work and teams (JT-TEAM)
 
@@ -1961,7 +1965,7 @@ The user can buy, report and complain without an account, and always knows who i
 
 Just Talk works inside a work profile through the keyboard and tile, lets a team share words, Modes and rules as a signed pack, and can be set by managed configuration. There is no hosted administration.
 
-*P4, P6 · Free to subscribe and to obey managed configuration; Pro to author a pack · M3 (work-profile detection M1b) · Android 10+*
+*P4, P6 · Free to subscribe and to obey managed configuration; Pro to author a pack, with no recurring charge · M3 (work-profile detection M1b) · Android 10+*
 
 **(a) Work profile**
 
@@ -1974,23 +1978,24 @@ Just Talk works inside a work profile through the keyboard and tile, lets a team
 2. An update shows a diff before anything is applied.
 3. Where a personal entry and a pack entry clash, the personal entry wins.
 4. The sharing contract applies: red-list items arrive unticked, and a pack cannot add an endpoint.
+5. The publisher signs the pack with a key made on their phone (Ed25519). The first import shows the publisher's name and a short fingerprint to accept. Later updates must carry the same key; a changed key is refused with the reason.
 
 **(c) Managed configuration**
 
-1. Each key takes effect when an administrator sets it: on-device only, allowed engines, context off, retention, clipboard rung off, automation off (output targets included), pinned packs.
+1. Each key takes effect when an administrator sets it: on-device only, allowed engines, context off, retention, clipboard rung off, automation off (with output targets, except the share sheet, and the config folder), Notes off, pinned packs.
 2. A managed setting is shown as managed, and the user cannot change it.
 
 ### 7.25 Customisation (JT-STU)
 
 Three depths keep defaults simple: **Presets**, then the **Bead** sections (Look · Feel · Behaviour · Gestures) and per-surface settings, then **Advanced**. Four contracts keep "maximum" safe: the settings registry, red switches, restore points and published limits. [`modes-and-customization.md`](modes-and-customization.md) owns the detail.
 
-**Red switches** never change through a preset or an import and always confirm: press send and "send it", remote engines, reading context, the clipboard rung, key filtering, live typing, guard profile, hidden-app rules, retention.
+**Red switches** never change through a preset or an import and always confirm when switched on. Switching one off needs no confirmation. They are: press send and "send it", remote engines, reading context, the clipboard rung, key filtering, live typing, guard profile, hidden-app rules, retention.
 
 **Published limits** only go up:
 
 | Setting | Range or limit |
 |---|---|
-| Bead size | 28–96 dp, 56 dp by default (touch target always at least 48 dp) |
+| Bead size | 28–96 dp, 56 dp by default, 1.36 times larger while listening (touch target always at least 48 dp) |
 | Idle opacity | 20–100%, 100% by default |
 | Hide | 1 min–24 h, or until turned back on |
 | Hold threshold | 150–1,000 ms |
@@ -2007,13 +2012,13 @@ Three depths keep defaults simple: **Presets**, then the **Bead** sections (Look
 
 #### JT-STU-11 Settings registry
 
-Every setting is declared once: id, type, range, default, depth, allowed scopes (global · Mode · App Rule · this dictation), whether it is a red switch, whether it exports. Screens, search, "changed from default", reset, export files and the automation "set" action are generated from it.
+Every setting is declared once: id, type, range, default, depth, allowed scopes (global · Mode · App Rule · this dictation), whether it is a red switch, whether it exports, and its tier (`free`, `pro`, `credit` or `team`). Screens, search, "changed from default", reset, export files and the automation "set" action are generated from it.
 
 *P6, P4 · Free · M1a · Android 10+*
 
 1. A dummy setting added to the registry, and nowhere else, appears in its screen, search, the "changed from default" filter, reset, export files and (M3) the automation "set" action.
 2. A value outside its range is refused by the screen, by import and by automation.
-3. For each red switch, a preset does not change it, an import leaves it off unless the user ticks it on the review sheet, and a change by hand asks for confirmation.
+3. For each red switch, a preset does not change it, an import leaves it off unless the user ticks it on the review sheet, and switching it on by hand asks for confirmation.
 4. The published limits table is generated from the registry and equals what the app enforces.
 
 #### JT-STU-10 Restore points
@@ -2030,7 +2035,7 @@ Any preset, import or reset can be undone.
 
 One table maps trigger → action (+ argument), globally or per App Rule, from closed lists.
 
-*P6 · Free · M1b (up to three keys); M2 (gestures); M3 (other hardware) · Android 10+ (Bead and hardware triggers 13+)*
+*P6 · Free · M1b (up to three keys); M2 (gestures); M3 (other hardware, shake) · Android 10+ (Bead and hardware triggers 13+)*
 
 1. Any listed trigger can be bound to any listed action, and nothing outside the lists can be bound.
 2. Drag to move, Cancel and Done on the pill, and the reset cannot be rebound.
@@ -2044,7 +2049,7 @@ One table maps trigger → action (+ argument), globally or per App Rule, from c
 
 #### JT-STU-01 Skins
 
-A skin is one text file: colour roles for light and dark or from the wallpaper, one silhouette per look, meter style, glyph set, sizes and opacities, motion amount, pill order, Live text style, optional sound and haptic sets. Each skin has exactly one microphone-open colour, used for nothing else in that skin.
+A skin is one text file: colour roles for light and dark or from the wallpaper, one silhouette per look, meter style, glyph set, sizes and opacities, motion amount, pill order, Live text style, optional sound and haptic sets. Each skin has exactly one microphone-open colour, the same in light and dark, used for nothing else in that skin.
 
 *P6 · Free for the three built-in skins; Pro for the skin editor · M1b (Beacon); M2 (Tally Light, Blend); M3 (editor) · Android 13+*
 
@@ -2052,7 +2057,7 @@ A skin is one text file: colour roles for light and dark or from the wallpaper, 
 2. The validator refuses a skin whose microphone-open colour is too close to any other fill (a colour difference under ΔE00 25†), whose edge contrast is under 3:1, whose looks share a silhouette, or whose reduced-motion rendering loses the listening cue.
 3. Beacon, Tally Light and Blend pass it in an automated test.
 4. In Beacon the hue `#FF5A1F` appears only while the microphone is open and nowhere else in the product. A truthful picture of a listening Bead (store listing, help) may show it.
-5. Theme (the phone's, Light or Dark) is a setting of its own. No skin changes it.
+5. Theme (the phone's, Light or Dark) is a setting of its own, from M1a. No skin changes it.
 
 #### JT-STU-09 Sharing contract
 
@@ -2062,7 +2067,7 @@ An *item* is one Mode, rule, skin, bindings set, snippet set, word list, templat
 
 1. No item or pack contains keys, History, audio or the Access log. The user's own full export is JT-SYNC-02.
 2. Items name engines by role ("my speech engine"), never by address. Importing a crafted pack cannot add an endpoint.
-3. On the review sheet ordinary items arrive ticked. Anything that reads context, sends to a network, presses send, runs automation, weakens a guard or sets any other red switch arrives **unticked**, with a plain sentence saying what it wants.
+3. On the review sheet ordinary items arrive ticked. Anything that reads context, sends to a network, presses send, runs automation, weakens a guard, replaces a common word, a number or a negation, or sets any other red switch arrives **unticked**, with a plain sentence saying what it wants.
 4. The sheet offers clash choices (keep mine · take theirs · keep both) and creates a restore point.
 5. Transports are a file, always, and a link or QR code only with the data inside it (one item, up to 1,200 bytes compressed†). No server is involved. A team pack's address (JT-TEAM (b)) is the one exception.
 
@@ -2085,7 +2090,7 @@ The entry points are JT-SRF-12. [`automation-api.md`](../architecture/automation
 
 A closed, published API lets other apps start, stop and steer dictation and receive events, under three separate grants per calling app. Automation can start and stop capture; it cannot act inside other apps.
 
-*P6 · Free for the Control grant (start, stop, cancel, toggle, pause, show, hide, set Mode or language) and for what assistive technology needs; Pro for the rest · M3 · Android 10+*
+*P6 · Free for the Control grant (start, stop, cancel, toggle, pause, resume, show, hide, set Mode or language) and for what assistive technology needs; Pro for the rest · M3 · Android 10+*
 
 **(a) Actions and events**
 
@@ -2101,7 +2106,7 @@ A closed, published API lets other apps start, stop and steer dictation and rece
 
 **(c) Transform hook** (Advanced, Pro)
 
-1. A hook sends the text to a chosen task or app before inserting and inserts what comes back.
+1. A hook sends the text to a chosen task or app before inserting and inserts what comes back. It has its own consent, separate from Read text.
 2. On timeout (default 3 s†, range 1–10 s†) the text is inserted as it was, and the Receipt says so.
 3. The Guard does not check a hook's output. The Receipt says that a hook changed the text.
 
@@ -2112,7 +2117,7 @@ A closed, published API lets other apps start, stop and steer dictation and rece
 
 **(e) Output targets** (Pro, except the share sheet)
 
-1. A Mode has one main destination. The share sheet is free. Sending by itself to an intent, a file or a webhook is Pro, and so is adding deliveries to the main one.
+1. A Mode has one main destination. The share sheet is free. Sending by itself to a named app, a file or a webhook is Pro, and so is adding deliveries to the main one.
 2. A webhook must be https, is absent from the offline edition, shows on the Receipt and is never switched on by an import.
 
 **(f) Config folder** (Pro)
@@ -2122,7 +2127,7 @@ A closed, published API lets other apps start, stop and steer dictation and rece
 
 ## 8. Traceability
 
-One row per entry, in catalogue order. † marks an area for which the brief names no spec; the nearest one is shown.
+One row per entry, in catalogue order. First run, History, Notes, Stats and the support screens belong to `flows.md`, and team packs to `modes-and-customization.md`. † marks any other area for which the brief names no spec; the nearest one is shown.
 
 Specs: [accessibility](../ux/accessibility.md) · [android](../architecture/android-integration.md) · [automation](../architecture/automation-api.md) · [bead](../ux/bead-spec.md) · [copy](../ux/copy.md) · [design](../design/design-language.md) · [flows](../ux/flows.md) · [insertion](../architecture/insertion-engine.md) · [modes](modes-and-customization.md) · [pricing](pricing-and-packaging.md) · [privacy](../architecture/data-privacy-security.md) · [reliability](../architecture/reliability-health.md) · [speech](../architecture/speech-pipeline.md) · [test](../architecture/test-strategy.md) · [text](../architecture/text-pipeline.md). Strings are in `copy.md`. Brief §18 puts the parity and complaint ledgers in `parity-matrix.md` and `complaint-resolution.md`, in this folder.
 
@@ -2139,13 +2144,13 @@ Specs: [accessibility](../ux/accessibility.md) · [android](../architecture/andr
 | JT-SRF-09 | System speech recogniser | P5 | M3 | android † |
 | JT-SRF-10 | Live update | P5 | M3 | android † |
 | JT-SRF-12 | Automation entry points | P6 | M3 | automation |
-| JT-ONB-01 | First dictation within 60 seconds | P6, P4 | M1a | flows † |
-| JT-ONB-02 | Language choice | P1 | M1a | flows † |
-| JT-ONB-03 | Grants in stages | P6, P4 | M1a (microphone, keyboard); M1b (Bead) | flows † |
-| JT-ONB-04 | Practice box | P6 | M1a (practice box); M1b (Bead lessons) | flows † |
-| JT-ONB-05 | Trap guards | P5 | M1b | flows † |
-| JT-ONB-06 | Disclosure and the timing of asks | P4, P5 | M1b | flows; privacy † |
-| JT-ONB-07 | Three optional steps | P3, P1 | M2 | flows † |
+| JT-ONB-01 | First dictation within 60 seconds | P6, P4 | M1a | flows |
+| JT-ONB-02 | Language choice | P1 | M1a | flows |
+| JT-ONB-03 | Grants in stages | P6, P4 | M1a (microphone, keyboard); M1b (Bead) | flows |
+| JT-ONB-04 | Practice box | P6 | M1a (practice box); M1b (Bead lessons) | flows |
+| JT-ONB-05 | Trap guards | P5 | M1b | flows |
+| JT-ONB-06 | Disclosure and the timing of asks | P4, P5 | M1b | flows; privacy |
+| JT-ONB-07 | Three optional steps | P3, P1 | M2 | flows |
 | JT-BEAD-01 | How a touch is read | P2, P1 | M1b | bead |
 | JT-BEAD-02 | Session manners | P2 | M1b | bead |
 | JT-BEAD-03 | When it shows | P5, P6 | M1b | bead |
@@ -2219,12 +2224,12 @@ Specs: [accessibility](../ux/accessibility.md) · [android](../architecture/andr
 | JT-LANG-05 | Translate Mode | P6 | M2 | text; modes † |
 | JT-LANG-06 | The app's own languages | P6 | M1a (English); M2 (the other four) | copy † |
 | JT-CTX | What may be read | P4 | M1a (the keyboard's Landing check); M1b (Placement, the Bead's Landing check); M2 (Learning window, Context) | privacy † |
-| JT-HIST | History | P2, P4 | M1a (basic); M2 (full) | privacy † |
-| JT-NOTE-01 | Notes card | P2, P5 | M2 | privacy † |
-| JT-NOTE-02 | Managing notes | P4 | M1a (a note from Home); M2 | privacy † |
-| JT-NOTE-03 | Modes and Edit by voice on a note | P6 | M2 | privacy † |
-| JT-NOTE-04 | Long capture with the screen off | P2 | M3 | speech † |
-| JT-STAT | Stats | P4, P6 | M2; M3 (trends, CSV export) | privacy † |
+| JT-HIST | History | P2, P4 | M1a (basic); M2 (full) | flows; privacy |
+| JT-NOTE-01 | Notes card | P2, P5 | M2 | flows |
+| JT-NOTE-02 | Managing notes | P4 | M1a (a note from Home); M2 | flows |
+| JT-NOTE-03 | Modes and Edit by voice on a note | P6 | M2 | flows |
+| JT-NOTE-04 | Long capture with the screen off | P2 | M3 | flows; speech |
+| JT-STAT | Stats | P4, P6 | M2; M3 (trends, CSV export) | flows |
 | JT-SYNC-01 | Android backup and transfer | P4, P5 | M2 | privacy † |
 | JT-SYNC-02 | One-file export and import | P4, P5 | M2 | privacy † |
 | JT-SYNC-03 | Live sync | P4, P5 | Later | privacy † |
@@ -2254,11 +2259,11 @@ Specs: [accessibility](../ux/accessibility.md) · [android](../architecture/andr
 | JT-REL-11 | Idle budget | P5 | M1b | reliability |
 | JT-ACC | Accessibility | P5, P6 | M1b | accessibility |
 | JT-QUIET | Quiet by default | P6 | M1b; M2 (proposals, review step) | bead † |
-| JT-SUP | Support and billing | P5, P4 | M1a (billing boundary, Report a problem, licences screen); M1b (tracker, changelog, known issues, compatibility page); M3 (purchases) | pricing † |
-| JT-TEAM | Work and teams | P4, P6 | M3 (work-profile detection M1b) | modes; privacy † |
+| JT-SUP | Support and billing | P5, P4 | M1a (billing boundary, Report a problem, licences screen); M1b (tracker, changelog, known issues, compatibility page, official page); M3 (purchases) | flows; pricing |
+| JT-TEAM | Work and teams | P4, P6 | M3 (work-profile detection M1b) | modes; privacy |
 | JT-STU-11 | Settings registry | P6, P4 | M1a | modes |
 | JT-STU-10 | Restore points | P6 | M1a | modes |
-| JT-STU-04 | Bindings | P6 | M1b (up to three keys); M2 (gestures); M3 (other hardware) | modes |
+| JT-STU-04 | Bindings | P6 | M1b (up to three keys); M2 (gestures); M3 (other hardware, shake) | modes |
 | JT-STU-01 | Skins | P6 | M1b (Beacon); M2 (Tally Light, Blend); M3 (editor) | modes; design |
 | JT-STU-09 | Sharing contract | P6, P4 | M2; M3 (authoring packs) | modes |
 | JT-STU | Presets and the three depths | P6 | M1b (size, side, opacity, Accessible set-up); M2 (presets) | modes |
@@ -2271,7 +2276,13 @@ Specs: [accessibility](../ux/accessibility.md) · [android](../architecture/andr
 | Not kept (D7) | Conflicts with |
 |---|---|
 | Leaderboards and referral rewards | JT-STAT: never uploaded, compares the user with nobody |
-| Mandatory sign-in | JT-PRIV-01 |
+| Mandatory sign-in and everything that follows from an account: account e-mail settings, switching accounts, seats and one bill for a team | JT-PRIV-01 |
+| Live sync through an account | JT-PRIV-01. Backup and files replace it until JT-SYNC-03 ships |
+| The meeting assistant: call recording, summaries, briefs, questions across meetings, links to other tools | §2.2: not a meeting recorder |
+| Recalling past dictations or reading the calendar by command | JT-CTX, JT-PRIV-02: it would read the calendar and send History to a language model. History search finds past dictations (JT-HIST) |
+| A voice profile (persona, catch phrase) | JT-STAT: Stats count; they do not characterise the user |
+| A healthcare agreement and security certificates | Neither is claimed or hinted at, because no Just Talk server receives dictations |
+| Nudge cards for limits, streaks and tips | JT-QUIET (a) |
 | Screenshot context | JT-CTX (e) |
 | Review prompts that pop up or steer by rating | JT-QUIET (d) |
 | Forced updates | §3, "no surprises" |
@@ -2340,7 +2351,9 @@ Entries that depend on a row below cannot be closed until it is settled. [`roadm
 | Do TalkBack, Switch Access and Voice Access work on the overlay? | JT-ACC, T9 | Untested |
 | Which keyboards hand over to the Just Talk keyboard and back? | JT-SRF-02, D17 | One secondary source (R08 §5) |
 | Which banking apps refuse to run, with the service on or the keyboard enabled or selected, and does the shortcut bring the service back on each maker's phones? | JT-REL-09, JT-ONB-03 | Reports; the shortcut read in open-source Android only (R11 §5) |
-| Do surfaces marked sensitive vanish from screen shares, and does the Bead hide in the shade on each maker's phones? | JT-BEAD-04 | Not covered by the research |
+| Do surfaces marked sensitive vanish from screen shares, can the same display be recognised again, and does the Bead hide in the shade on each maker's phones? | JT-BEAD-04 | Not covered by the research |
+| Does holding the tile open its panel on each maker's phones? | JT-SRF-03, JT-REL-09, JT-ACC | Untested |
+| Is the open sound or a haptic heard in the recording? | JT-BEAD (f), JT-CAP-02 | Untested |
 | Does the Bead keep clear of the caret, the send button and the back gesture in the 50 apps, without jitter? | JT-BEAD-04 | Untested |
 | What do typing delay and battery use become with the service on and unused? | JT-REL-11, JT-CAP-01, T12 | Unmeasured |
 | How often is a doubtful-word mark right? | JT-FIX-01 | Unmeasured |
@@ -2361,10 +2374,7 @@ Values marked † in the entries are proposals until measured. These have none:
 |---|---|---|
 | Battery limit between dictations | JT-REL-11, T12 | The on-device benchmark |
 | Memory threshold for offering a model | JT-ENG-03 | The on-device benchmark |
-| How a team pack is signed and checked | JT-TEAM | [`modes-and-customization.md`](modes-and-customization.md) |
-| Support reply target | JT-SUP | The owner (D11) |
 
 ## 11. Open questions for the brief
 
-1. **Numbering:** will the brief number the items of the areas that have none (JT-SNIP, JT-CTX, JT-HIST, JT-STAT, JT-ACC, JT-QUIET, JT-SUP, JT-TEAM, JT-AUTO, the Bead's looks and panels, the text stages, presets), or may the owning specs?
-2. **Owners:** which document owns first run, Notes, History, Stats, support and teams, for which the brief names none?
+None at revision 4.

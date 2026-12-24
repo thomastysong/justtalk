@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run, what accessibility access is used for</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1260px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- First-run header: back and the step's name. No counter, and no Skip: declining has its own button. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="WaysIn.dc.html" aria-label="Back to choosing your way in" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Permission</div>
+  </div>
+
+  <!-- Headline -->
+  <div style="margin: 4px 20px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">
+    <div>Accessibility access,</div>
+    <div>in plain words</div>
+  </div>
+
+  <!-- The short version: what it does, what it reads, what it never does. The cards below hold the same truth in full. -->
+  <div style="margin: 14px 20px 0; box-sizing: border-box; padding: 16px 20px; border-radius: 28px; background: #101728; color: #F7F7F5; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <div style="width: 52px; flex: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px">Types</div>
+      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">your words into the text box.</div>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <div style="width: 52px; flex: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px">Reads</div>
+      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">which app you are in, and the text around the cursor.</div>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <div style="width: 52px; flex: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px">Never</div>
+      <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: pretty">takes screenshots or works in password boxes.</div>
+    </div>
+  </div>
+
+  <!-- Each use, and exactly what is read for it. The proof sits at the foot: every read is logged, and the log is one tap away. -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 15px 15px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">Just Talk uses it to</div>
+    <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600">Show the Bead when a text box is active</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Sees your taps, which app is in front, where the text box is and what kind. Android can send the box's text along with that; Just Talk drops it unread.</div>
+      </div>
+      <div>
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600">Get spacing and capitals right</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads up to 40 characters each side of the cursor, on this phone, then discards them.</div>
+      </div>
+      <div>
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600">Type your words in, and check they arrived</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">If the app gives no sign, reads the whole text box once, and keeps only those 40 each side.</div>
+        <div style="margin-top: 4px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Android also reports your typing. Just Talk keeps only the time, window and count of added characters.</div>
+      </div>
+      <div>
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600">Replace, edit or undo text when you ask</div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275; text-wrap: pretty">Reads what it typed, or the text you selected, and holds it until your next dictation so Undo works.</div>
+      </div>
+    </div>
+    <a href="AccessLog.dc.html" style="margin-top: 12px; height: 48px; box-sizing: border-box; border-top: 1px solid #DDE0E6; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg>
+      <div>Every read is written to the <span style="font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">Access log</span>.</div>
+    </a>
+  </div>
+
+  <!-- What it never does -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 15px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">It never</div>
+    <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Takes screenshots</div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Works in password or code boxes</div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Reads your screen when no text box is active</div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <div style="flex: 1; min-width: 0; font-size: 15px; line-height: 22px; text-wrap: balance">Sends what it reads, unless you switch that on for an app or use Edit by voice</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The seven uses that are off. Each brings its own notice when it is switched on, so here they are one closed row. -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+    <button aria-expanded="false" aria-controls="seven-more" style="width: 100%; min-height: 62px; box-sizing: border-box; margin: 0; padding: 10px 11px 10px 15px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 15px; line-height: 22px; font-weight: 600">Seven more uses are off</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Each asks you first.</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px">
+        <div style="font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">See the list</div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
+      </div>
+    </button>
+    <!-- Opens under the row -->
+    <ul id="seven-more" style="display: none; margin: 0; padding: 0 16px 16px 32px; font-size: 15px; line-height: 22px">
+      <li>Reading names on screen, to spell them</li>
+      <li>Watching a text box for up to 30 seconds, to learn a word you correct</li>
+      <li>Sharing what it reads with a remote engine</li>
+      <li>Rules for websites</li>
+      <li>Typing while you speak</li>
+      <li>Pressing send</li>
+      <li>Starting from a hardware key</li>
+    </ul>
+  </div>
+
+  <!-- Actions: agreeing and declining carry the same size, so declining is a real choice -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; flex-direction: column">
+    <a href="FindSwitch.dc.html" style="height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Agree and continue</a>
+    <a href="Keyboard.dc.html" style="margin-top: 8px; height: 52px; box-sizing: border-box; padding: 0 24px; border: 1.5px solid #101728; border-radius: 26px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Use the keyboard instead</a>
+    <div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #5A6275; text-align: center">Android will show its own warning next. That is expected.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

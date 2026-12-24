@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Words, dictionary and snippets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: tab title, search, settings -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">Words</div>
+    <div style="display: flex; align-items: center">
+      <button aria-label="Search your words" style="width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center; font-family: inherit; color: #101728; cursor: pointer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+      </button>
+      <a href="Settings.dc.html" aria-label="Settings" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="6.5"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.700l2.1-2.1M16.6 7.400l2.1-2.1"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Dictionary or Snippets -->
+  <div role="group" aria-label="Dictionary or snippets" style="margin: 12px 20px 0; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+    <button aria-pressed="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Dictionary</span></button>
+    <button aria-pressed="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Snippets</span></button>
+  </div>
+
+  <!-- Suggestion: Just Talk proposes a word. It never adds one silently. -->
+  <div style="margin: 16px 20px 0; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #ECEEF2">
+    <div style="height: 22px; font-size: 16px; line-height: 22px; font-weight: 600">Add <span style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 400">“Okonkwo”</span><span style="font-weight: 400">?</span></div>
+    <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275">You fixed it twice this week.</div>
+    <div style="margin-top: 12px; display: flex; align-items: center; gap: 16px">
+      <button aria-label="Add Okonkwo to your dictionary" style="height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Add</button>
+      <button style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Not now</button>
+    </div>
+  </div>
+
+  <!-- The dictionary: your words in the Transcript face, each with its kind -->
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
+
+    <button aria-label="Priya Nair, a name. Edit." style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 13px 16px; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Priya Nair</div>
+      <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Name</div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+
+    <button aria-label="When you say jay son, write JSON. A replacement. Edit." style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 13px 16px; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">
+        <div style="display: flex; align-items: center; gap: 8px; color: #5A6275">
+          <div>jay son</div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </div>
+        <div>JSON</div>
+      </div>
+      <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Replace</div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+
+    <button aria-label="Kubernetes, a term. Edit." style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 13px 16px; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Kubernetes</div>
+      <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Term</div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+
+    <button aria-label="When you say my address, write 14 Alder Lane, Flat 3. A replacement. Edit." style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 13px 16px; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">
+        <div style="display: flex; align-items: center; gap: 8px; color: #5A6275">
+          <div>my address</div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </div>
+        <div>14 Alder Lane, Flat 3</div>
+      </div>
+      <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Replace</div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+
+    <button aria-label="Q3, a term. Edit." style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 13px 16px; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Q3</div>
+      <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Term</div>
+    </button>
+  </div>
+
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">214 entries. No limit.</div>
+
+  <!-- Actions, pinned above the navigation -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 96px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 52px; padding: 0 16px; border: 0; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      <div>Add a word</div>
+    </button>
+    <a href="TeachFromText.dc.html" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 26px; background: #ECEEF2; color: #101728; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Learn from text</a>
+  </div>
+
+  <!-- Bottom navigation -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; box-sizing: border-box; padding: 8px 8px 0; background: #FFFFFF; border-top: 1px solid #DDE0E6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0">
+    <a href="Home.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Home</div>
+    </a>
+    <a href="History.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M3 20h18"></path><rect x="6" y="4" width="4" height="6" rx="1"></rect><rect x="12" y="6" width="5" height="4" rx="1"></rect><rect x="8" y="14" width="6" height="6" rx="1"></rect></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">History</div>
+    </a>
+    <a href="Modes.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Modes</div>
+    </a>
+    <a href="Words.dc.html" aria-current="page" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #101728">
+      <div style="width: 56px; height: 32px; border-radius: 16px; background: #101728; display: flex; align-items: center; justify-content: center; color: #F7F7F5">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M9 9h6M9 13h4"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 600">Words</div>
+    </a>
+    <a href="Bead.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v9M19 17v3"></path><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="8" r="2"></circle><circle cx="19" cy="15" r="2"></circle></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Bead</div>
+    </a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

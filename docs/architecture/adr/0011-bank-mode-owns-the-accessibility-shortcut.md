@@ -6,7 +6,7 @@
 
 ## Context
 
-Some banking apps reportedly refuse to run while any app's accessibility service is on. Any app can read the list of enabled services, so hiding the Bead changes nothing **[source]** (research 11 §2). A service can switch itself off with `disableSelf()`; no app can switch its own service on. Android's accessibility shortcut can, if the app targets above API 29 and does not request the accessibility button **[source]** (research 11 §5). With the button requested it calls into the service instead, so it can resume Just Talk or start dictation, never both.
+Some banking apps reportedly refuse to run while any accessibility service is on. Any app can read the list of enabled services, so hiding the Bead changes nothing **[source]** (research 11 §2). A service can switch itself off with `disableSelf()`; no app can switch its own service on. Android's accessibility shortcut can, if the app targets above API 29 and does not request the accessibility button **[source]** (research 11 §5). With the button requested it calls into the service instead, so it can resume Just Talk or start dictation, never both.
 
 ## Decision
 
@@ -14,7 +14,7 @@ Some banking apps reportedly refuse to run while any app's accessibility service
 2. The manifest never sets `flagRequestAccessibilityButton`, and the target API level is never below 30. The build checks both.
 3. Bank mode calls `disableSelf()` in one tap, from the tile's panel, an app shortcut, Health or the App Rule card. *Open ‹your bank› without Just Talk* opens the bank once the service is off.
 4. Just Talk offers the shortcut when Bank mode is first used, in the "Bead is off" guide and in Health, not in first run (JT-ONB-05). Without it, a guided path in Settings leads back.
-5. When first run finds a finance app known to refuse such services, it names the app and its known limits, and recommends the keyboard.
+5. First run names any finance app known to refuse such services, states the limits below, and recommends the keyboard.
 
 Sequence: [Android integration](../android-integration.md) §3.4.
 

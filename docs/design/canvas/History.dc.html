@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: tab title, settings -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">History</div>
+    <a href="Settings.dc.html" aria-label="Settings" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="6.5"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.700l2.1-2.1M16.6 7.400l2.1-2.1"></path></svg>
+    </a>
+  </div>
+
+  <!-- Dictations or Notes -->
+  <div role="navigation" aria-label="History views" style="margin: 12px 20px 0; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+    <a href="History.dc.html" aria-current="page" style="height: 48px; box-sizing: border-box; padding: 4px 0; display: flex; text-decoration: none"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Dictations</span></a>
+    <a href="Notes.dc.html" style="height: 48px; box-sizing: border-box; padding: 4px 0; display: flex; text-decoration: none"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Notes</span></a>
+  </div>
+
+  <!-- Search: the label sits where a placeholder would -->
+  <div style="margin: 16px 20px 0; height: 48px; position: relative">
+    <input id="history-search" type="search" autocomplete="off" style="display: block; width: 100%; height: 48px; box-sizing: border-box; margin: 0; padding: 0 16px 0 48px; border: 0; border-radius: 14px; background: #ECEEF2; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; color: #101728; -webkit-appearance: none; appearance: none">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 16px; top: 14px; pointer-events: none"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+    <label for="history-search" style="position: absolute; left: 48px; top: 13px; font-size: 15px; line-height: 22px; color: #5A6275; pointer-events: none">Search what you said</label>
+  </div>
+
+  <!-- Filter by outcome -->
+  <div role="group" aria-label="Filter by outcome" style="margin: 12px 20px 0; display: flex; gap: 8px">
+    <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">All</button>
+    <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DDE0E6; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Kept</button>
+    <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DDE0E6; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Cancelled</button>
+    <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DDE0E6; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Problems</button>
+  </div>
+
+  <!-- Today -->
+  <div style="margin: 16px 20px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Today</div>
+
+  <div style="margin: 8px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="position: relative; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #101728">
+        <div style="padding-right: 28px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Yes please, I'm running ten minutes late so just get me the usual</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Messages · 2 min ago</div>
+          <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #E3F6EC; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0B7A4B">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <div>Inserted</div>
+          </div>
+        </div>
+      </a>
+      <button aria-label="Copy this dictation" style="position: absolute; right: 0; top: 0; width: 48px; height: 48px; box-sizing: border-box; padding: 3px 0 0 1px; border: 0; border-radius: 20px; background: transparent; display: flex; align-items: center; justify-content: center; color: #5A6275; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+      </button>
+    </div>
+
+    <div style="position: relative; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #101728">
+        <div style="padding-right: 28px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Can we move the review to Thursday? I&nbsp;need one more day on the numbers.</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Work chat · 09:14</div>
+          <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #101728">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
+            <div>Kept for you</div>
+          </div>
+        </div>
+      </a>
+      <button aria-label="Copy this dictation" style="position: absolute; right: 0; top: 0; width: 48px; height: 48px; box-sizing: border-box; padding: 3px 0 0 1px; border: 0; border-radius: 20px; background: transparent; display: flex; align-items: center; justify-content: center; color: #5A6275; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+      </button>
+    </div>
+
+    <!-- Cancelled: the words are still here, and Recover brings them back -->
+    <div style="position: relative; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 17px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #101728">
+        <div style="padding-right: 28px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Hi Priya, sorry for the late reply.</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 66px">
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mail · 08:47</div>
+          <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #5A6275">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            <div>Cancelled</div>
+          </div>
+        </div>
+      </a>
+      <button aria-label="Copy this dictation" style="position: absolute; right: 0; top: 0; width: 48px; height: 48px; box-sizing: border-box; padding: 3px 0 0 1px; border: 0; border-radius: 20px; background: transparent; display: flex; align-items: center; justify-content: center; color: #5A6275; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+      </button>
+      <button aria-label="Recover this cancelled dictation" style="position: absolute; right: 16px; bottom: 0; width: 60px; height: 44px; box-sizing: border-box; padding: 0 0 8px; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Recover</button>
+    </div>
+  </div>
+
+  <!-- Yesterday -->
+  <div style="margin: 16px 20px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Yesterday</div>
+
+  <div style="margin: 8px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="position: relative; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #101728">
+        <div style="padding-right: 28px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Thanks Priya, that agenda works for me.</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mail · 17:20</div>
+            <!-- A filled pip and the arrow: this one was sent off the phone -->
+            <div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">
+              <div style="display: flex; align-items: center; gap: 0; flex-shrink: 0">
+                <div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg>
+              </div>
+              <div style="margin-left: 1px">Sent to Groq</div>
+            </div>
+          </div>
+          <div style="height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #E3F6EC; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0B7A4B">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <div>Inserted</div>
+          </div>
+        </div>
+      </a>
+      <button aria-label="Copy this dictation" style="position: absolute; right: 0; top: 0; width: 48px; height: 48px; box-sizing: border-box; padding: 3px 0 0 1px; border: 0; border-radius: 20px; background: transparent; display: flex; align-items: center; justify-content: center; color: #5A6275; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom navigation -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; box-sizing: border-box; padding: 8px 8px 0; background: #FFFFFF; border-top: 1px solid #DDE0E6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0">
+    <a href="Home.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Home</div>
+    </a>
+    <a href="History.dc.html" aria-current="page" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #101728">
+      <div style="width: 56px; height: 32px; border-radius: 16px; background: #101728; display: flex; align-items: center; justify-content: center; color: #F7F7F5">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M3 20h18"></path><rect x="6" y="4" width="4" height="6" rx="1"></rect><rect x="12" y="6" width="5" height="4" rx="1"></rect><rect x="8" y="14" width="6" height="6" rx="1"></rect></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 600">History</div>
+    </a>
+    <a href="Modes.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Modes</div>
+    </a>
+    <a href="Words.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M9 9h6M9 13h4"></path></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Words</div>
+    </a>
+    <a href="Bead.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #5A6275">
+      <div style="width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v9M19 17v3"></path><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="8" r="2"></circle><circle cx="19" cy="15" r="2"></circle></svg>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 500">Bead</div>
+    </a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

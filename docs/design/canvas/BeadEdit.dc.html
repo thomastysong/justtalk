@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, Edit by voice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 964px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's mail app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">New message</div>
+      <div style="font-size: 12px; color: #5A6275">Mail</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #FFFFFF; border-bottom: 1px solid #DDE0E6; font-size: 15px; line-height: 21px">
+    <div style="width: 72px; color: #5A6275">To</div>
+    <div style="color: #3A4254">Priya Nair</div>
+  </div>
+  <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; background: #FFFFFF; border-bottom: 1px solid #DDE0E6; font-size: 15px; line-height: 21px">
+    <div style="width: 72px; color: #5A6275">Subject</div>
+    <div style="color: #3A4254">Thursday review</div>
+  </div>
+
+  <!-- Host body: a written paragraph. One sentence is selected, so there is a highlight and no caret. -->
+  <div style="height: 504px; box-sizing: border-box; padding: 18px 16px 0; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">
+    <div>Hi Priya, thanks for the agenda. <span style="background: #C9CED8; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone">I regret to inform you that the figures will not be ready in time.</span> Could we move the review to Friday morning?</div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 664px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- Just Talk: the Edit by voice card. Nothing changes in the email until Apply. Ink and Porcelain only. -->
+  <div role="dialog" aria-label="Edit by voice" style="position: absolute; left: 8px; right: 8px; bottom: 308px; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28); display: flex; flex-direction: column">
+
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 7l3 3"></path></svg>
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">Edit by voice</div>
+    </div>
+
+    <!-- What they said, in their own words -->
+    <div style="margin-top: 12px; align-self: flex-start; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 20px; background: #ECEEF2; display: flex; align-items: center; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728">make this shorter and a bit warmer</div>
+
+    <!-- Before: the selected sentence, with the words that go struck through -->
+    <div style="margin-top: 16px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Before</div>
+    <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728"><del style="text-decoration: line-through; color: #5A6275">I regret to inform you that</del> the figures <del style="text-decoration: line-through; color: #5A6275">will not</del> be ready in time.</div>
+
+    <!-- After: the new sentence, with the new words marked -->
+    <div style="margin-top: 16px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">After</div>
+    <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728"><ins style="margin-left: -3px; background: #ECEEF2; color: #101728; border-radius: 4px; padding: 0 3px; font-weight: 600; text-decoration: none">Sorry,</ins> the figures <ins style="background: #ECEEF2; color: #101728; border-radius: 4px; padding: 0 3px; font-weight: 600; text-decoration: none">won't</ins> be ready in time.</div>
+
+    <div style="margin-top: 20px; display: flex; align-items: center; gap: 8px">
+      <button style="flex-grow: 1; height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Apply</button>
+      <button style="width: 100px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Try again</button>
+      <button style="width: 84px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
+    </div>
+
+    <!-- Make it stick -->
+    <button style="margin-top: 4px; align-self: flex-start; height: 44px; padding: 0; border: 0; background: transparent; display: inline-flex; align-items: center; font-family: inherit; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Always do this in Email, my way</button>
+
+    <!-- Where the edit ran: a filled pip and the arrow mean it left the phone -->
+    <div style="display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: #5A6275">
+      <div role="img" aria-label="Sent off the phone" style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div>
+      <div>Sent to Groq with your key</div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":964}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

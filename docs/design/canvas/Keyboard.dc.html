@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Just Talk keyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 864px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's messaging app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Maya</div>
+      <div style="font-size: 12px; color: #5A6275">Messages</div>
+    </div>
+  </div>
+
+  <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Are you still coming tonight?</div>
+    <div style="align-self: flex-end; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #D5D9E2; font-size: 15px; line-height: 21px; color: #3A4254">Yes, leaving the office now</div>
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Table is at 7:30. Shall I order for you?</div>
+  </div>
+
+  <!-- Host app input row -->
+  <div style="position: absolute; left: 0; right: 0; top: 488px; height: 56px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; gap: 8px; background: #F7F7F5; border-top: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 2px; font-size: 15px; color: #5A6275">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+      <div>Message</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- The Just Talk keyboard: Just Talk's own panel, in place of the user's keyboard. Not a letter keyboard. Idle, so no orange. -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 320px; box-sizing: border-box; padding: 7px 12px 16px; background: #F7F7F5; border-top: 1px solid #DDE0E6; display: flex; flex-direction: column">
+
+    <!-- Top row: the way back, and what this dictation will use -->
+    <div style="height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between">
+      <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"></path></svg>
+        <div>Back to your keyboard</div>
+      </button>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <button aria-label="Mode: Message. Change Mode." style="height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; font-family: inherit; cursor: pointer">
+          <div style="height: 32px; box-sizing: border-box; padding: 0 12px 0 10px; border-radius: 16px; background: #ECEEF2; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+            <div>Message</div>
+          </div>
+        </button>
+        <button aria-label="Language: English. Change language." style="min-width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; font-family: inherit; cursor: pointer">
+          <div style="min-width: 44px; height: 32px; box-sizing: border-box; padding: 0 12px; border-radius: 16px; background: #ECEEF2; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">EN</div>
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: 6px; flex-shrink: 0; text-align: center; font-size: 13px; line-height: 18px; color: #5A6275">Your keyboard comes back by itself after you finish.</div>
+
+    <!-- Middle: the Bead in its Ready look, large. Tap for hands-free, hold for hold to talk. Undo, delete and the cursor keys sit either side. -->
+    <div style="flex-grow: 1; padding-bottom: 8px; display: flex; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button aria-label="Undo" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"></path><path d="M4 9h10a5 5 0 0 1 0 10h-3"></path></svg></button>
+        <button aria-label="Move the cursor left" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+      </div>
+      <button aria-label="Just Talk, dictate. Ready. Tap to talk, or hold for a quick one." style="width: 200px; padding: 0 0 4px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; font-family: inherit; color: #101728; cursor: pointer">
+        <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path><g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g></svg>
+        <div style="margin-top: 4px; font-size: 16px; line-height: 22px; font-weight: 600">Tap to talk</div>
+        <div style="font-size: 13px; line-height: 18px; font-weight: 400; color: #5A6275">Hold for a quick one</div>
+      </button>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button aria-label="Delete" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"></path><path d="M12 9.500l5 5M17 9.500l-5 5"></path></svg></button>
+        <button aria-label="Move the cursor right" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+
+    <!-- Bottom row: punctuation, space and a new line, for the small fixes that do not need a letter keyboard -->
+    <div style="height: 56px; flex-shrink: 0; display: flex; gap: 8px">
+      <button aria-label="Comma" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><div style="font-size: 22px; line-height: 28px; font-weight: 600">,</div></button>
+      <button style="flex-grow: 1; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728; font-size: 14px; font-weight: 600">Space</button>
+      <button aria-label="Full stop" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><div style="font-size: 22px; line-height: 28px; font-weight: 600">.</div></button>
+      <button aria-label="Question mark" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #ECEEF2; color: #101728"><div style="font-size: 22px; line-height: 28px; font-weight: 600">?</div></button>
+      <button aria-label="New line" style="width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #101728; color: #F7F7F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5"></path><path d="M9 11l-4 4 4 4"></path></svg></button>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":864}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

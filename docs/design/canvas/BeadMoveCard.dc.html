@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, move it without dragging</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's mail app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">New message</div>
+      <div style="font-size: 12px; color: #5A6275">Mail</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- Host compose sheet: two filled rows and an empty body with the caret on its first line. Nothing had been said, so nothing was typed in. -->
+  <div style="height: 480px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">
+    <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #DDE0E6">
+      <div style="width: 72px; color: #5A6275">To</div>
+      <div>Priya Nair</div>
+    </div>
+    <div style="height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #DDE0E6">
+      <div style="width: 72px; color: #5A6275">Subject</div>
+      <div>Thursday review</div>
+    </div>
+    <div style="padding: 18px 16px 0; display: flex; align-items: center; gap: 2px; color: #5A6275">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+      <div>Write your message</div>
+    </div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- Where the Bead stood when this card opened: a dashed outline, as in Moving it -->
+  <div role="img" aria-label="Where the Bead started" style="position: absolute; right: 8px; top: 476px; width: 56px; height: 56px">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="none" stroke="#101728" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9" opacity="0.6"></path></svg>
+  </div>
+
+  <!-- Move, opened from More. Every tap moves the Bead at once; nothing here needs a drag. The card keeps still while the Bead moves, below the caret line and above the keyboard. -->
+  <div role="dialog" aria-label="Move the Bead" style="position: absolute; left: 8px; right: 72px; bottom: 308px; box-sizing: border-box; padding: 4px 16px 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28); display: flex; flex-direction: column">
+
+    <div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">Move the Bead</div>
+      <button aria-label="Close" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <!-- The new place, in words; also what a screen reader says after each tap -->
+    <div aria-live="polite" style="margin-top: -4px; font-size: 13px; line-height: 18px; color: #5A6275">Now: right edge, half way down</div>
+
+    <!-- The pad. The two edges are a pair, and the one it is on is outlined; up and down go one step a tap. -->
+    <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button aria-pressed="false" style="border: 0; background: #ECEEF2; height: 104px; box-sizing: border-box; padding: 0; border-radius: 16px; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14M20 12H8M13 7l-5 5 5 5"></path></svg><span>Left edge</span></button>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button style="height: 48px; box-sizing: border-box; padding: 0; border: 0; border-radius: 16px; background: #ECEEF2; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg><span>Up</span></button>
+        <button style="height: 48px; box-sizing: border-box; padding: 0; border: 0; border-radius: 16px; background: #ECEEF2; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg><span>Down</span></button>
+      </div>
+      <button aria-pressed="true" style="border: 2px solid #101728; background: #FFFFFF; height: 104px; box-sizing: border-box; padding: 0; border-radius: 16px; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #101728; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v14M4 12h12M11 7l5 5-5 5"></path></svg><span>Right edge</span></button>
+    </div>
+
+    <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Keep it here in this app</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Otherwise it moves in every app.</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Keep it here in this app" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 8px">
+      <button style="height: 44px; flex-shrink: 0; padding: 0 14px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer">Back to where it started</button>
+      <button style="height: 44px; flex-grow: 1; padding: 0 12px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Done</button>
+    </div>
+  </div>
+
+  <!-- The Bead, Ready, four steps up from where it stood. No orange: the microphone is closed. -->
+  <button aria-label="Just Talk, dictate. Ready. The microphone is closed. Right edge, half way down." style="position: absolute; right: 8px; top: 284px; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+    <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))">
+      <path d="M94.0 50.0L93.8 68.9L93.0 75.8L91.8 80.7L90.0 84.6L87.6 87.6L84.6 90.0L80.7 91.8L75.8 93.0L68.9 93.8L50.0 94.0L31.1 93.8L24.2 93.0L19.3 91.8L15.4 90.0L12.4 87.6L10.0 84.6L8.2 80.7L7.0 75.8L6.2 68.9L6.0 50.0L6.2 31.1L7.0 24.2L8.2 19.3L10.0 15.4L12.4 12.4L15.4 10.0L19.3 8.2L24.2 7.0L31.1 6.2L50.0 6.0L68.9 6.2L75.8 7.0L80.7 8.2L84.6 10.0L87.6 12.4L90.0 15.4L91.8 19.3L93.0 24.2L93.8 31.1Z" fill="#101728"></path>
+      <g transform="translate(29 29) scale(1.75)" fill="none" stroke="#F7F7F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></g>
+    </svg>
+  </button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

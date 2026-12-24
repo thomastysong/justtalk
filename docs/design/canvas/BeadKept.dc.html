@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, kept when an app refuses the text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: a browser, drawn muted on purpose. Address bar. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 8px 0 12px; display: flex; align-items: center; gap: 4px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 8px; color: #5A6275">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4c2.500 2.500 2.500 13.500 0 16M12 4c-2.500 2.500-2.500 13.500 0 16"></path></svg>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">support.example/contact</div>
+    </div>
+    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #5A6275">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+    </div>
+  </div>
+
+  <!-- The web page: a support form whose text area stayed empty -->
+  <div style="padding: 20px 16px 0; display: flex; flex-direction: column; align-items: flex-start">
+    <div style="font-size: 16px; line-height: 22px; font-weight: 600; color: #3A4254">Contact support</div>
+    <div style="margin-top: 12px; font-size: 15px; line-height: 21px; color: #3A4254">Describe the problem</div>
+    <div style="margin-top: 8px; align-self: stretch; height: 80px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+    </div>
+    <div style="margin-top: 12px; height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: #C9CED8; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #3A4254">Send</div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- Just Talk: the Bead in its Needs you look, and the Kept card it opened. Ink and Porcelain only. -->
+  <div style="position: absolute; left: 8px; right: 8px; bottom: 308px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+
+    <button aria-label="Just Talk needs you. Your text was kept." style="width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+      <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+    </button>
+
+    <!-- Kept card: nothing was sent, nothing is lost -->
+    <div role="dialog" aria-label="Kept for you" style="align-self: stretch; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28); display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="flex-shrink: 0; height: 24px; box-sizing: border-box; padding: 0 9px 0 7px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h5a3 3 0 0 0 6 0h5"></path></svg>
+          <div>Kept for you</div>
+        </div>
+        <div style="flex-grow: 1; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">This page did not accept the text.</div>
+        <button aria-label="More: Keep talking, Original, Try another Mode, Save to Notes" style="width: 44px; height: 44px; flex-shrink: 0; margin: -10px -12px -10px -8px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+        </button>
+      </div>
+
+      <div style="margin-top: 12px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #101728">The internet has dropped out every evening since Monday. I restarted the router twice and it still cuts out around eight.</div>
+
+      <div style="margin-top: 16px; display: flex; align-items: center; gap: 8px">
+        <button style="flex-grow: 1; height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Insert here</button>
+        <button style="width: 80px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Copy</button>
+        <button style="width: 80px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Retry</button>
+      </div>
+
+      <div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #5A6275">Also in History.</div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

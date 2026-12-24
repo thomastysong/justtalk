@@ -126,7 +126,7 @@ In *Waiting*, access is still on but no code of ours runs. The states that Healt
 
 | Moment | Code that can run | What Just Talk does |
 |---|---|---|
-| `onServiceConnected` | All | Checks grants, clears any "off" state, looks for a text box that is already active. During first run, brings the set-up screen back within 2 s (JT-ONB-05). No model |
+| `onServiceConnected` | All | Checks grants, clears any "off" state, looks for a text box that is already active. During first run, brings the set-up screen back within 2 s (JT-ONB-05) **[spike]**. No model |
 | Text box active | All | Shows the Bead; loads the starter model, and the default model too in apps where the user dictated recently (JT-CAP-01) |
 | `onInterrupt` | All | Nothing. It is meant for services that speak; a recording must not end because of it **[spike S4]** |
 | `onUnbind` | Briefly | Records the time, ends the session and leaves it to recovery, removes windows. Posts "Just Talk was switched off" (JT-REL-07) only if the service has left Android's enabled setting and Bank mode did not ask for it; if the accessibility shortcut is set up, the notice is silent and neutral, and names that shortcut. The second look that keeps an app update from raising a false alarm is in reliability-health §4.2 |
@@ -254,7 +254,7 @@ flowchart TD
   F -- no --> B["Full Bead"]
 ```
 
-- The chart shows the platform checks only. Hiding by choice, the "Presenting" rule, Rest as a tab, App Rules and full screen come from the bead spec (§4, §10); the last question is a Field Rule (JT-MODE-06).
+- The chart shows the platform checks only. Hiding by choice, the "Presenting" rule, Rest as a tab, App Rules and full screen come from bead spec §10; the last question is a Field Rule (JT-MODE-06).
 - The input session decides; events only prompt a new look. A focused editable node with no session gets no Bead (JT-BEAD-03). A dictation started there another way ends *Kept* (insertion engine §4.4).
 - Never search a window for "some editable box". A project that did wrote into the browser's address bar (R14 §3.1).
 - A reply typed in a notification belongs to System UI's package, not the messaging app's. App Rules therefore treat notification replies as a place of their own (brief §8).

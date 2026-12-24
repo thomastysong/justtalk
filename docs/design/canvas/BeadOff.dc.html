@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the phone switches the Bead off</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- What this board shows: a switched-off service cannot draw a Bead. Opening the app always says so; the notification and the tile only where Android still lets them run. -->
+  <div style="padding: 36px 20px 0">
+    <div style="width: 270px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">If the Bead is gone, the app tells you</div>
+    <div style="margin-top: 10px; font-size: 15px; line-height: 22px; color: #5A6275">Android or your phone's maker can switch Just Talk off. A notification or the tile may tell you. Opening the app always does.</div>
+  </div>
+
+  <!-- Specimen 1: the notification, posted only when access is removed while the app is alive. It says what happened, not who did it. -->
+  <div style="margin: 24px 20px 0">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Notification, if Just Talk is still running</div>
+    <div style="margin-top: 8px; box-sizing: border-box; padding: 16px 16px 4px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+        <div style="flex-grow: 1; min-width: 0; padding-top: 3px; display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600">Just Talk was switched off</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275">Tuesday 14:02 <span style="padding: 0 2px">·</span> Its accessibility access was switched off.</div>
+        </div>
+      </div>
+      <div style="margin: 4px 0 0 40px; display: flex; align-items: center; gap: 20px">
+        <a href="Health.dc.html" style="height: 44px; min-width: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Fix it</a>
+        <a href="Keyboard.dc.html" style="height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Use the keyboard instead</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specimen 2: the Quick Settings tile, where Android still runs it. After a force stop it may not update. -->
+  <div style="margin: 24px 20px 0">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Quick Settings tile, if Android still runs it</div>
+    <div style="margin-top: 8px; display: flex; align-items: center; gap: 16px">
+      <button aria-label="Just Talk tile. Off, tap to fix." style="width: 168px; height: 72px; flex-shrink: 0; box-sizing: border-box; padding: 0 15px 0 17px; border: 0; border-radius: 24px; background: #ECEEF2; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #101728; text-align: left; cursor: pointer">
+        <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+        <div style="display: flex; flex-direction: column">
+          <div style="font-size: 15px; line-height: 21px; font-weight: 600">Just Talk</div>
+          <div style="font-size: 13px; line-height: 18px">Off, tap to fix</div>
+        </div>
+      </button>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: #5A6275">
+        <div>After a force stop,</div>
+        <div>Android may not update it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specimen 3: the first screen of the app. The one place that always tells you, so it carries the Ink border. -->
+  <div style="margin: 24px 20px 0">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">In the app, every time you open it</div>
+    <div style="margin-top: 8px; box-sizing: border-box; padding: 15px 15px 3px; border-radius: 20px; background: #FFFFFF; border: 2px solid #101728">
+      <div style="font-size: 16px; line-height: 22px; font-weight: 600">The Bead is off</div>
+      <div style="margin-top: 4px; font-size: 15px; line-height: 22px; color: #5A6275">Nothing you said was lost.</div>
+      <div style="font-size: 15px; line-height: 22px; color: #5A6275">Two steps bring it back.</div>
+
+      <div style="margin-top: 8px; min-height: 64px; display: flex; align-items: center; gap: 16px">
+        <div style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600">1</div>
+        <div style="flex-grow: 1; min-width: 0; font-size: 15px; line-height: 21px; font-weight: 600">Turn accessibility access back on</div>
+        <button style="width: 126px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Open settings</button>
+      </div>
+      <div style="height: 1px; margin-left: 40px; background: #DDE0E6"></div>
+      <div style="min-height: 64px; display: flex; align-items: center; gap: 16px">
+        <div style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600">2</div>
+        <div style="flex-grow: 1; min-width: 0; font-size: 15px; line-height: 21px; font-weight: 600">Let Just Talk run in the background</div>
+        <a href="KeepAwake.dc.html" style="width: 126px; height: 44px; flex-shrink: 0; box-sizing: border-box; padding: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Show me how</a>
+      </div>
+      <div style="height: 1px; margin-left: 40px; background: #DDE0E6"></div>
+
+      <a href="Health.dc.html" style="height: 44px; margin-left: 40px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Why did this happen?</a>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

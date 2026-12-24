@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, needs you: the microphone is switched off</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's messaging app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Maya</div>
+      <div style="font-size: 12px; color: #5A6275">Messages</div>
+    </div>
+  </div>
+
+  <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="align-self: flex-start; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font-size: 15px; line-height: 21px; color: #3A4254">Are you still coming tonight?</div>
+    <div style="align-self: flex-end; max-width: 250px; padding: 10px 14px; border-radius: 18px; background: #D5D9E2; font-size: 15px; line-height: 21px; color: #3A4254">Yes, leaving the office now</div>
+  </div>
+
+  <!-- Host app input row: still empty, because nothing was recorded -->
+  <div style="position: absolute; left: 0; right: 0; top: 488px; height: 56px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; gap: 8px; background: #F7F7F5; border-top: 1px solid #DDE0E6">
+    <div style="flex-grow: 1; height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; display: flex; align-items: center; gap: 2px; font-size: 15px; color: #5A6275">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+      <div>Message</div>
+    </div>
+    <div style="width: 40px; height: 40px; border-radius: 20px; background: #C9CED8"></div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- Just Talk: the Bead stays at its dock in the Needs you look, and its card grows up and toward the screen centre. Ink and Porcelain only. -->
+  <div style="position: absolute; right: 8px; bottom: 372px; width: 330px; display: flex; flex-direction: column; gap: 8px">
+
+    <!-- Needs-you card: what is wrong in plain words, one main button, one way to leave -->
+    <div style="box-sizing: border-box; padding: 16px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28); display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600; color: #101728">The microphone is switched off</div>
+      </div>
+
+      <div style="margin-top: 8px; font-size: 15px; line-height: 22px; color: #5A6275">Your phone's Quick Settings are blocking the microphone for every app.</div>
+      <div style="margin-top: 4px; font-size: 15px; line-height: 22px; color: #101728">Nothing was recorded.</div>
+
+      <div style="margin-top: 16px; display: flex; align-items: center; gap: 8px">
+        <button style="flex-grow: 1; height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Open Quick Settings</button>
+        <button style="height: 44px; min-width: 44px; padding: 0 0 0 12px; border: 0; background: transparent; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Not now</button>
+      </div>
+    </div>
+
+    <!-- Under the card: one quiet line, and the Bead at its usual dock above the input row -->
+    <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <div style="height: 28px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: #F7F7F5; border: 1px solid #DDE0E6; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; box-shadow: 0 6px 14px rgba(16,23,40,0.12)">Your last dictation is in History.</div>
+
+      <button aria-label="Just Talk needs you. The microphone is switched off." style="flex-shrink: 0; width: 56px; height: 56px; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" style="display: block; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))"><path d="M97.0 50.0L96.5 53.4L94.9 58.2L92.4 63.6L89.0 69.2L84.9 74.8L80.1 80.1L74.8 84.9L69.2 89.0L63.6 92.4L58.2 94.9L53.4 96.5L50.0 97.0L46.6 96.5L41.8 94.9L36.4 92.4L30.8 89.0L25.2 84.9L19.9 80.1L15.1 74.8L11.0 69.2L7.6 63.6L5.1 58.2L3.5 53.4L3.0 50.0L3.5 46.6L5.1 41.8L7.6 36.4L11.0 30.8L15.1 25.2L19.9 19.9L25.2 15.1L30.8 11.0L36.4 7.6L41.8 5.1L46.6 3.5L50.0 3.0L53.4 3.5L58.2 5.1L63.6 7.6L69.2 11.0L74.8 15.1L80.1 19.9L84.9 25.2L89.0 30.8L92.4 36.4L94.9 41.8L96.5 46.6Z" fill="#101728"></path><path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#F7F7F5"></circle></svg>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

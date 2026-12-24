@@ -187,7 +187,7 @@ This is the complete list. If an item is not here, it is Free. The last column i
 | 12 | Config folder | JT-AUTO | running | M3 | As 7 |
 | 13 | Audio files longer than 15 minutes | JT-SRF-07 | running | M3 | None; the session-cap complaint is about live dictation, which is unlimited |
 | 14 | Subtitles export | JT-SRF-07 | running | M3 | None |
-| 15 | Live sync of everything except words, snippets, Modes and App Rules | JT-SYNC-03 | running | Later | None; what Wispr Flow syncs free on Android syncs free here |
+| 15 | Live sync of everything except words, snippets, Modes and App Rules | JT-SYNC-03 | running | Later | None; Android backup, transfer and one-file export are free |
 
 Two things for the owner.
 
@@ -247,9 +247,9 @@ A price, a Buy button or an invitation to get Pro may appear on these surfaces a
 
 The Pro list is collapsed and expands on tap, so that Buy and the switch fit in the first screenful.
 
-**JT-PKG-24, a sample before buying.** Until Pro is unlocked, a Pro tool opens on a sample, with `pro.sample` at the top. Everything in it can be tried; nothing can be saved, exported or run on the user's own data. An item with nothing to show, such as a grant or a longer audio file, opens the Pro sheet. There is no timed trial.
-
 JT-PKG-23, never: on the Bead, a strip or card, the Just Talk keyboard, the tile, a widget, a notification or a Live update; on Home, apart from the notice under JT-PKG-14; while a dictation is in progress or its Undo is showing; in first run; as a full-screen interruption; as a countdown, a "sale ends" timer or a badge count. The Pro page lists only features in the installed build; planned ones belong in the public changelog.
+
+JT-PKG-24, a sample before buying: until Pro is unlocked, a Pro tool opens on a sample, with `pro.sample` at the top. Everything in it can be tried; nothing can be saved, exported or run on the user's own data. An item with nothing to show, such as a grant or a longer audio file, opens the Pro sheet. There is no timed trial.
 
 ## 6. Billing, restore and refunds through Google Play
 

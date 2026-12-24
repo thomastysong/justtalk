@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editing your own Mode, made from Email</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1440px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Modes, the person's own name for it, where it came from. More holds Share and Duplicate. -->
+  <div style="height: 74px; box-sizing: border-box; padding: 14px 12px 0 4px; display: flex; align-items: flex-start; gap: 4px">
+    <a href="Modes.dc.html" aria-label="Back to Modes" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; min-width: 0; padding-top: 10px">
+      <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Email, my way</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Made from Email</div>
+    </div>
+    <button aria-label="More: share or duplicate this Mode" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 24px; background: transparent; display: flex; align-items: center; justify-content: center; color: #101728; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+    </button>
+  </div>
+
+  <!-- The example: one sentence as it is said, and what this Mode writes from it. Every setting below shows its effect here. -->
+  <div style="margin: 12px 20px 0; box-sizing: border-box; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9AA3B8">You say</div>
+    <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #9AA3B8">um hi Priya, so basically the figures, they won't be ready by Thursday, can we do Friday at nine instead, okay thanks bye</div>
+    <div style="margin-top: 16px; height: 1px; background: #2E3A59"></div>
+    <div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 13px; line-height: 18px; font-weight: 600">It writes</div>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #9AA3B8"><div style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #9AA3B8"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div><div>Sent to Groq</div></div>
+    </div>
+    <div style="margin-top: 4px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">
+      <div>Hi Priya,</div>
+      <div style="margin-top: 8px"><div>The figures won't be ready by Thursday.</div><div>Can we do Friday at 9 instead?</div></div>
+    </div>
+    <div style="margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="font-size: 13px; line-height: 18px; color: #9AA3B8"><div>Updates as you change</div><div>the settings below.</div></div>
+      <button style="flex: none; height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #F7F7F5; color: #101728; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        <span>Say your own</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. How it writes: the level, the rules, what rewrites and what checks it -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">How it writes</div>
+  <div role="radiogroup" aria-label="Clean-up level" style="margin: 10px 20px 0; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0">
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Exact</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Tidy</span></button>
+      <button role="radio" aria-checked="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Rewrite</span></button>
+      <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600">Custom</span></button>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">May change your wording. What you said is always kept.</div>
+  <div role="group" aria-label="Rules for rewriting" style="margin: 12px 20px 0; display: flex; flex-wrap: wrap; gap: 8px">
+      <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Keep my tone</button>
+      <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DDE0E6; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Shorter</button>
+      <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Clearer</button>
+      <button aria-pressed="true" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #101728; border-radius: 22px; background: #101728; color: #F7F7F5; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">No sign-off</button>
+      <button style="height: 44px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1.5px solid #101728; border-radius: 22px; background: transparent; color: #101728; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>Your own rule</span>
+      </button>
+  </div>
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <a href="Engines.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Clean-up engine</div>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div><div>Text only, with your key</div></div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Groq</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button aria-label="Checks: Faithful. Numbers, names and “not” must survive the rewrite. Change" style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Checks</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275">Numbers, names and “not” must match</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Faithful</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">If either fails, Tidy runs on this phone instead.</div>
+
+  <!-- 2. How it hears you: engine, languages, spelling -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">How it hears you</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <a href="Engines.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Speech engine</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone</div></div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div>Parakeet</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <a href="Languages.dc.html" style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #101728">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Languages</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div>English, <span lang="de">Deutsch</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Use names on screen for spelling</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Stays on this phone</div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Use names on screen for spelling" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+  </div>
+
+  <!-- 3. When it types: where this Mode is used, and what follows the text -->
+  <div style="margin: 14px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">When it types</div>
+    <a href="AppRules.dc.html" style="height: 44px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">App Rules</a>
+  </div>
+  <div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; margin: 0 20px 0">
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Use in place of Email</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Mail uses this one</div>
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Use in place of Email" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Add a space after</div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div>When needed</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600">Press send for me</div><div style="height: 24px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Asks first</div></div>
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Press send for me. Asks first." style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+    </div>
+  </div>
+
+  <!-- Remove it -->
+  <div style="margin: 24px 20px 0; height: 1px; background: #DDE0E6"></div>
+  <div style="margin: 8px 20px 0; display: flex">
+    <button style="height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #C2185B; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Delete this Mode</button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -190,7 +190,7 @@ Candidates: S5 picks. Accuracy is English word errors, clean / noisy; *load* is 
 |---|---|---|---|---|---|---|
 | **Moonshine v2 Tiny streaming** | **Starter**; live engine on High | English, Spanish, German, Arabic, Japanese, Mandarin, Tagalog, Vietnamese | 78 MB | 391–435 MB | 11.25% / 14.43%; final text 0–84 ms after speech; load 0.40–0.42 | MIT **[source]** |
 | **Moonshine v2 Small streaming** | **Default on Low**, from M2 | English, Spanish, German, Japanese | 224 MB English, 122 MB Spanish | 730 / 640 MB | 7.36% / 8.92%; 199–478 ms; load 0.70–0.73 | MIT **[source]** |
-| **Parakeet TDT 0.6b v3**, int8 | **Default on Mid and High** | 25 European, detected automatically | About 670 MB | 830–1,170 MB | 4.97% / 9.34%; Spanish 4.47%; load 0.59–0.61 when re-decoding for live text. Second author, Snapdragon 6 Gen 3: one decode takes 0.085–0.15 × the audio length, first load 4–7 s | CC BY 4.0, seen second-hand; one NVIDIA page names another licence. Not shippable yet |
+| **Parakeet TDT 0.6b v3**, int8 | **Default on Mid and High** | 25 European, detected automatically | 671 MB | 830–1,170 MB | 4.97% / 9.34%; Spanish 4.47%; load 0.59–0.61 when re-decoding for live text. Second author, Snapdragon 6 Gen 3: one decode takes 0.085–0.15 × the audio length, first load 4–7 s | CC BY 4.0, seen second-hand; one NVIDIA page names another licence. Not shippable yet |
 | Moonshine v2 Medium streaming | English alternative on Mid and High | English | 416 MB | 967 MB | 4.71% / 7.02%; 515–749 ms; load 0.78–0.81 | MIT **[source]** |
 | SenseVoiceSmall | Candidate | Mandarin, Cantonese, Japanese, Korean, English | 237 MB | Not measured | None | Not verified. Not shippable yet |
 | Nemotron 3.5 streaming 0.6b | Experimental | 19 "transcription-ready" locales, among them Hindi, Turkish, Korean, Arabic | 475 or 627 MB; sources differ | Not measured | None on a phone; slower than real time on one maintainer's desktop | OpenMDW-1.1, terms not read. Not shippable yet |
@@ -232,7 +232,7 @@ Step 2 needs word times. An engine without them cuts only at pauses and cannot p
 
 Streaming engines need no segments; they are finalised at long pauses and at release.
 
-**Live text** is always local; a language that no engine on the phone covers has none. The final engine's words replace it segment by segment, and settled text does not change again.
+**Live text** is always local, so a language that no engine on the phone covers has none (§5). The final engine's words replace it segment by segment, and settled text does not change again.
 
 **Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3) use this same path.
 
@@ -317,7 +317,7 @@ flowchart TD
 1. **One active language:** no detection. Force it where the engine allows.
 2. **Two or three inside one engine that detects for itself** (Parakeet): that engine decides per segment.
 3. **Two or three needing different engines:** identify the language on the first 3 s † of speech, or at release if sooner, choosing only among the active ones, while audio is buffered. If the best two are within 0.2 † in probability, use the language last used in this app. The only identifier the research shows taking a candidate list is Whisper's, in sherpa-onnx **[source]**; it is one more download, and its size, speed and accuracy on 3 s of speech are for S5.
-4. **Check the result.** Outside Translate, the result is in the language spoken. An identifier for text, not chosen yet, checks what the engine wrote. Outside the active set: re-run with the likeliest active language forced where the engine allows; otherwise mark the take doubtful. This check cannot see a mix-up between two active languages, so §10 measures how often each pair is mixed up. This matters most for Parakeet, which can drift into English on accented speech (research 06 §C.2).
+4. **Check the result.** Outside Translate, the result is in the language spoken. An identifier for text, not chosen yet, checks what the engine wrote. Outside the active set: re-run with the likeliest active language forced where the engine allows; otherwise mark the take doubtful. This matters most for Parakeet, which can drift into English on accented speech (research 06 §C.2). The check cannot see a mix-up between two active languages, so §10 measures how often each pair is mixed up.
 5. The Mode chip shows the language used. *Try another Mode* re-runs the take in another one (JT-MODE-03).
 
 Detection is never open-ended: in one project it turned accented English into Ukrainian (research 09 §5.5).

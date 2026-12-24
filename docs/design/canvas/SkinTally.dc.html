@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skin · Tally Light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+@keyframes jt-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion: reduce){.jt-dash{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 864px; position: relative; overflow: hidden; background: #15171A; font-family: 'Instrument Sans', system-ui, sans-serif; color: #E6E8EB">
+
+  <!-- Heading: same place and size on both skin sheets -->
+  <div style="position: absolute; left: 20px; top: 36px; width: 350px">
+    <div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">Tally Light</div>
+    <div style="margin-top: 8px; font-size: 15px; line-height: 22px; color: #8B929C"><div>The same five looks, dressed as a mixing desk.</div><div>Every readout visible.</div></div>
+  </div>
+
+  <!-- Five looks, one Panel card each. Every module has a Muted edge (5:1 on Panel) and its own proportions. Only the Listening card carries Phosphor. -->
+  <div style="position: absolute; left: 20px; top: 144px; width: 350px; display: flex; flex-direction: column; gap: 12px">
+
+    <!-- Ready: an upright module with a fader cap -->
+    <div style="height: 88px; box-sizing: border-box; padding: 0 15px; border-radius: 10px; background: #1E2126; border: 1px solid #2C3038; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 16px; line-height: 22px; font-weight: 500;">Ready</div>
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div>A text box is active.</div></div>
+      </div>
+      <div role="img" aria-label="Ready: an upright module with a fader cap" style="flex: none; width: 44px; height: 56px; box-sizing: border-box; border-radius: 10px; border: 1px solid #8B929C; background: #15171A; display: flex; align-items: center; justify-content: center"><div style="width: 6px; height: 40px; border-radius: 3px; background: #E6E8EB"></div></div>
+    </div>
+
+    <!-- Listening: the microphone is open, so Phosphor is on. One level ladder, the tally dot and a timer; then the same three on the hands-free pill. -->
+    <div style="height: 204px; box-sizing: border-box; padding: 15px; border-radius: 10px; background: #1E2126; border: 1px solid #2C3038; display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 16px; line-height: 22px; font-weight: 500;">Listening</div>
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div>The microphone is open.</div><div>The ladder follows your voice.</div></div>
+      </div>
+      <div role="img" aria-label="Listening: a larger module with a level ladder, five of eight segments lit, a tally dot and the timer 00:04" style="flex: none; height: 80px; box-sizing: border-box; padding: 0 11px; border-radius: 10px; border: 1px solid #8B929C; background: #15171A; display: flex; align-items: center; gap: 12px">
+        <div aria-hidden="true" style="flex: none; display: flex; flex-direction: column; gap: 3px">
+          <div style="width: 24px; height: 5px; border-radius: 2.5px; background: #2C3038"></div>
+          <div style="width: 24px; height: 5px; border-radius: 2.5px; background: #2C3038"></div>
+          <div style="width: 24px; height: 5px; border-radius: 2.5px; background: #2C3038"></div>
+          <div data-mic-open style="width: 24px; height: 5px; border-radius: 2.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 24px; height: 5px; border-radius: 2.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 24px; height: 5px; border-radius: 2.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 24px; height: 5px; border-radius: 2.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 24px; height: 5px; border-radius: 2.5px; background: #3DDC84"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px"><div data-mic-open aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 5px; background: #3DDC84"></div><div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">00:04</div></div>
+      </div>
+      </div>
+      <div style="height: 1px; background: #2C3038"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div style="font-weight: 600; color: #E6E8EB">Hands-free</div><div>Tap again</div><div>to finish.</div></div>
+        <!-- The pill: Cancel, level, timer, More, Done. The order never changes with the skin. -->
+        <div role="group" aria-label="Hands-free pill in the Tally Light skin" style="flex: none; height: 56px; box-sizing: border-box; padding: 0 5px; border-radius: 10px; border: 1px solid #8B929C; background: #15171A; display: flex; align-items: center; gap: 4px">
+          <button aria-label="Cancel" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8B929C; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          <div role="img" aria-label="The microphone is open" style="flex: none; display: flex; align-items: center; gap: 8px">
+        <div aria-hidden="true" style="flex: none; display: flex; flex-direction: column; gap: 2px">
+          <div style="width: 16px; height: 3px; border-radius: 1.5px; background: #2C3038"></div>
+          <div style="width: 16px; height: 3px; border-radius: 1.5px; background: #2C3038"></div>
+          <div style="width: 16px; height: 3px; border-radius: 1.5px; background: #2C3038"></div>
+          <div data-mic-open style="width: 16px; height: 3px; border-radius: 1.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 16px; height: 3px; border-radius: 1.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 16px; height: 3px; border-radius: 1.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 16px; height: 3px; border-radius: 1.5px; background: #3DDC84"></div>
+          <div data-mic-open style="width: 16px; height: 3px; border-radius: 1.5px; background: #3DDC84"></div>
+        </div>
+          <div data-mic-open aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 4px; background: #3DDC84"></div></div>
+          <div style="padding-left: 4px"><div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">00:42</div></div>
+          <button aria-label="More" aria-haspopup="menu" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8B929C; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button>
+          <button aria-label="Done. Finish and insert." style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: #E6E8EB; color: #15171A; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Working: a hollow block with one travelling dash. No Phosphor: the microphone is already closed. -->
+    <div style="height: 88px; box-sizing: border-box; padding: 0 15px; border-radius: 10px; background: #1E2126; border: 1px solid #2C3038; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 16px; line-height: 22px; font-weight: 500;">Working</div>
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div>Microphone closed.</div><div>Turning speech into text.</div></div>
+      </div>
+      <div role="img" aria-label="Working: a hollow block with a dash travelling round its edge" style="flex: none; position: relative; width: 98px; height: 58px; margin: 0 -1px; display: flex; align-items: center; justify-content: center">
+        <svg width="98" height="58" viewBox="0 0 98 58" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block"><rect x="1.5" y="1.5" width="95" height="55" rx="9.5" stroke="#8B929C" stroke-width="1"></rect><rect class="jt-dash" x="1.5" y="1.5" width="95" height="55" rx="9.5" pathLength="100" stroke="#E6E8EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="11 89" style="animation: jt-travel 2.8s linear infinite"></rect></svg>
+        <div style="position: relative; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">working</div>
+      </div>
+    </div>
+
+    <!-- Done: a flat strip with a check and what was written -->
+    <div style="height: 88px; box-sizing: border-box; padding: 0 15px; border-radius: 10px; background: #1E2126; border: 1px solid #2C3038; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 16px; line-height: 22px; font-weight: 500;">Done</div>
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div>Inserted.</div><div>The app showed it.</div></div>
+      </div>
+      <div role="img" aria-label="Done: a flat strip with a check and the readout 14 words, 0.6 seconds" style="flex: none; height: 36px; box-sizing: border-box; padding: 0 11px 0 9px; border-radius: 10px; border: 1px solid #8B929C; background: #15171A; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; word-spacing: -3px; white-space: nowrap">14 words · 0.6 s</div></div>
+    </div>
+
+    <!-- Needs you: a hollow square with an exclamation mark, and what to do -->
+    <div style="height: 88px; box-sizing: border-box; padding: 0 15px; border-radius: 10px; background: #1E2126; border: 1px solid #2C3038; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 16px; line-height: 22px; font-weight: 500; word-spacing: -3px">Needs you</div>
+        <div style="font-size: 13px; line-height: 18px; color: #8B929C; white-space: nowrap"><div>Kept, blocked or failed.</div><div>One sentence, one button.</div></div>
+      </div>
+      <div role="img" aria-label="Needs you: a hollow square with an exclamation mark and the readout kept, tap" style="flex: none; display: flex; align-items: center; gap: 12px"><div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; word-spacing: -3px; white-space: nowrap">kept · tap</div><div style="width: 48px; height: 48px; box-sizing: border-box; border-radius: 10px; border: 2px solid #E6E8EB; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><path d="M50 30v24" fill="none" stroke="#E6E8EB" stroke-width="7" stroke-linecap="round"></path><circle cx="50" cy="68" r="4.5" fill="#E6E8EB"></circle></svg></div></div>
+    </div>
+
+  </div>
+
+  <!-- The rule every skin keeps -->
+  <div style="position: absolute; left: 20px; top: 772px; width: 350px; font-size: 15px; line-height: 22px; color: #8B929C"><div>One colour is reserved for the</div><div>open microphone in every skin.</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":864}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

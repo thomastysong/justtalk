@@ -304,7 +304,7 @@ Strips and cards are two sizes of one component (brief §6.5). Every card and ha
 | **No words found** | Strip | B35 | "No words found" · Try again. Closes as Undo does | M1b |
 | **Cancelled** | Strip | B14, B19, B21 | "Cancelled" · Recover. With "keep nothing": "Cancelled and deleted", no button | M1b |
 | **Slow engine** | Strip | B33 | "‹Provider› is slow" · Use the on-device result now | M2 |
-| **Kept** | Card | B41 | "Kept for you" and one reason · the text · Insert here · Copy · Retry · More · "Also in History". More holds Keep talking and, from M2, Send to Notes (JT-NOTE-01) | M1b |
+| **Kept** | Card | B41 | "Kept for you" and one reason · the text · Insert here · Copy · Retry · More · "Also in History". More holds Keep talking and, from M2, Save to Notes (JT-NOTE-01) | M1b |
 | **Insert here?** | Card | B42 | The Kept card, with the question as its title | M1b |
 | **Needs you** | Card | B10, B27, B43 | What is wrong · one sentence, which says whether anything was recorded · one main button · at most one text button. Causes: copy.md §4.10 | M1b |
 | **Dictate here?** | Card | First tap where §10 row 11 applies | "‹App› asks keyboards not to learn from this text box" · "Dictations here stay out of History" · Dictate here · Not in this app | M1b |
@@ -396,7 +396,7 @@ These reads are of the *Placement* class: positions and kinds. Android can hand 
 | No speech | 8 s, a 3 s† countdown, then Cancelled; Recover stays, because a whisper can be missed (B17–B19). Hands-free only. | 5–60 s, off |
 | Long silence | 30 s after speech, then Paused (B20). | 5–300 s, off |
 | Auto-finish after a pause (JT-CAP-05) | Off by default. When on, 2 s of silence after speech → Working (B16). | 1–10 s, off |
-| Interruptions | A call, the screen turning off, a password box taking focus or another display being connected pauses (B26). Losing the text box in any other way or changing app does not (B28). During a call a new dictation is refused (B55). | — |
+| Interruptions | A call, the screen turning off, a password box taking focus or another display being connected (§10 row 3) pauses (B26). Losing the text box in any other way or changing app does not (B28). During a call a new dictation is refused (B55). | — |
 | Microphones | Connecting a new device changes nothing. Losing the one in use does not stop the dictation (B61). | — |
 | Forgotten pause | After 10 min, filed in History as *Kept*; never inserted (B30). | — |
 | Forgiving press; no words found | §5; B35. | 300–1,500 ms; — |
@@ -530,7 +530,7 @@ The brief's T3, T6 and T9 are also measured on this control.
 | JT-BEAD-02/A1 | A silent hands-free dictation is cancelled at 11 s and can be recovered. |
 | JT-BEAD-02/A2 | A 25 s pause after speech changes nothing. At 30 s the recorder is off and the hue is gone. |
 | JT-BEAD-02/A3 | More after speech pauses; More before speech leaves no History item. |
-| JT-BEAD-02/A4 | A call, the screen turning off, a password box taking focus or another display being connected pauses within 500 ms† with the words so far kept. Ending the call or unlocking does not open the microphone. |
+| JT-BEAD-02/A4 | A call, the screen turning off, a password box taking focus or another display being connected (§10 row 3) pauses within 500 ms† with the words so far kept. Ending the call or unlocking does not open the microphone. |
 | JT-BEAD-02/A5 | With auto-finish at 2 s, a 1.5 s pause changes nothing and 2 s of silence goes to Working. |
 | JT-BEAD-02/A6 | A paused dictation left for 10 minutes is in History as *Kept* and in no text box. |
 | JT-BEAD-03/A1 | Each row of §10, alone and with every later row true, gives its own result and reason. |

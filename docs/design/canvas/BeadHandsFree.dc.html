@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bead, hands-free with Live text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+@keyframes jt-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.jt-bead{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's notes app, drawn muted on purpose -->
+  <div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="width: 36px; height: 36px; border-radius: 10px; background: #C9CED8"></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 16px; font-weight: 600; color: #3A4254">Weekend list</div>
+      <div style="font-size: 12px; color: #5A6275">Notes app</div>
+    </div>
+  </div>
+
+  <!-- The note: a few lines already there, and the caret on the next line -->
+  <div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Farmers market before nine</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Return the library books</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="font-size: 15px; line-height: 21px; color: #3A4254">Call Dad about Sunday lunch</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #C9CED8"></div>
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+    </div>
+  </div>
+
+  <!-- The user's own keyboard: a placeholder, not a drawing of one -->
+  <div style="position: absolute; left: 0; right: 0; top: 544px; height: 300px; background: #D9DCE3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #3A4254">Your keyboard stays here</div>
+
+  <!-- Shown once: the same spot that started it also finishes it. A plain label, not a control; its nub points at Done. -->
+  <div style="position: absolute; right: 8px; top: 430px; height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #101728; display: flex; align-items: center; filter: drop-shadow(0 6px 14px rgba(16,23,40,0.18))">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5; white-space: nowrap">Tap here again to finish</div>
+    <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true" style="position: absolute; right: 21px; bottom: -6px; display: block"><path d="M0 0L5.6 8Q7 9 8.4 8L14 0Z" fill="#101728"></path></svg>
+  </div>
+
+  <!-- The pill: hands-free after a tap. Always Cancel, the open microphone, timer, More, Done. Done sits exactly where the Bead was; Cancel is furthest from it. -->
+  <div role="group" aria-label="Just Talk is listening, hands-free" style="position: absolute; right: 8px; top: 476px; height: 56px; box-sizing: border-box; padding: 0 6px; border-radius: 28px; background: #101728; display: flex; align-items: center; gap: 4px; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <button aria-label="Cancel" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #9AA3B8; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <div class="jt-bead" data-mic-open role="img" aria-label="The microphone is open" style="width: 32px; height: 32px; animation: jt-breathe 0.9s ease-in-out infinite alternate">
+      <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#F7F7F5" stroke-width="4" stroke-linejoin="round"></path></svg>
+    </div>
+    <div style="padding: 0 0 0 6px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:42</div>
+    <button aria-label="More" aria-haspopup="menu" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: #9AA3B8; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+    </button>
+    <button aria-label="Done. Finish and insert." style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: #F7F7F5; color: #101728; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </button>
+  </div>
+
+  <!-- Live text: over the top of the keyboard area, only while the microphone is open. Settled words are Porcelain; words still being heard are Slate Light. -->
+  <div role="group" aria-label="Live text" style="position: absolute; left: 8px; right: 8px; top: 552px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px; background: #101728; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+    <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #F7F7F5">Pick up the cake at ten, then swing by the hardware store for <span style="color: #9AA3B8">two bags of soil and</span></div>
+    <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">
+        <div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #9AA3B8"></div>
+        <div>On this phone</div>
+      </div>
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">Note</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

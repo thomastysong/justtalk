@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Header: back to Settings, title -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Settings.dc.html" aria-label="Back to Settings" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex-grow: 1; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px">Automation</div>
+  </div>
+
+  <!-- What this is for -->
+  <div style="margin: 8px 20px 0; font-size: 15px; line-height: 22px">
+    <div>Let other apps and buttons start Just Talk,</div>
+    <div>or use what it writes.</div>
+  </div>
+
+  <!-- Who may drive Just Talk. The Access log shows every call. -->
+  <div style="margin: 14px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">Apps you allow</div>
+    <a href="AccessLog.dc.html" aria-label="Access log: what these apps did" style="height: 44px; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Access log</a>
+  </div>
+
+  <!-- First caller, opened: three grants, each its own switch -->
+  <div style="margin: 0 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <button aria-expanded="true" aria-controls="task-runner-grants" style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 10px 12px 10px 16px">
+      <div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #D5D9E2; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 22px; font-weight: 600; color: #3A4254">T</div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Task runner</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Hid the Bead yesterday, 22:30</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M6 15l6-6 6 6"></path></svg>
+    </button>
+    <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
+    <div id="task-runner-grants" role="group" aria-label="What Task runner may do" style="padding: 6px 0">
+      <div style="min-height: 56px; box-sizing: border-box; padding: 6px 12px 6px 68px; display: flex; align-items: center; gap: 12px">
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Control</div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Start, stop, hide. Gets no text.</div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Task runner: Control" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+      </div>
+      <div style="min-height: 56px; box-sizing: border-box; padding: 6px 12px 6px 68px; display: flex; align-items: center; gap: 12px">
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Read text</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</div></div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Only dictations it starts.</div>
+        </div>
+        <button role="switch" aria-checked="false" aria-label="Task runner: Read text. Pro" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+      </div>
+      <div style="min-height: 56px; box-sizing: border-box; padding: 6px 12px 6px 68px; display: flex; align-items: center; gap: 12px">
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Change settings</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</div></div>
+          <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Sensitive ones still ask you.</div>
+        </div>
+        <button role="switch" aria-checked="false" aria-label="Task runner: Change settings. Pro" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second caller, closed: the tag says what it may do -->
+  <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <button aria-expanded="false" style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 10px 12px 10px 16px">
+      <div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #D5D9E2; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 22px; font-weight: 600; color: #3A4254">D</div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Desk button</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div>Control</div></div></div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Started a dictation today, 09:14</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">No app can type its own words or press send.</div>
+
+  <div style="margin: 16px 20px 0; display: flex">
+    <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      <div>Add an app</div>
+    </button>
+  </div>
+
+  <!-- Where the words go next, and who may change them first. Each one needs a file or an app picked, so rows, not switches. -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">After a dictation</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 10px 12px 10px 16px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Append Notes to a file</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</div></div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">ideas.md, on this phone</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; flex: none"><div style="font-size: 13px; line-height: 18px; color: #5A6275">On</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 12px 12px 12px 16px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Send text through another</div>
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">app first</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</div></div>
+        <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #5A6275">
+          <div>If it does not answer in 3 seconds,</div>
+          <div>your text goes in unchanged.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; flex: none"><div style="font-size: 13px; line-height: 18px; color: #5A6275">Off</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+
+  <!-- The set-up itself, as files -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Settings as files</div>
+  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 10px 12px 10px 16px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Mirror to a folder</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #101728; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728">Pro</div></div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Keeps a copy in a folder you pick</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; flex: none"><div style="font-size: 13px; line-height: 18px; color: #5A6275">Off</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
+    </button>
+  </div>
+
+  <!-- The published list, for people who build their own. No screen is drawn for it yet, so the row is a button. -->
+  <div style="margin: 24px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <button style="width: 100%; min-height: 64px; box-sizing: border-box; margin: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #101728; cursor: pointer; padding: 12px 12px 12px 16px">
+      <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 17h7"></path></svg>
+      </div>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Actions and events you can use</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">The full list, for building your own</div>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tablet with a hardware keyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+@keyframes jt-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.jt-bead{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1194px; height: 834px; position: relative; overflow: hidden; background: #ECEEF2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- Host app: someone else's document editor on a tablet, drawn muted on purpose -->
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 64px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: #F7F7F5; border-bottom: 1px solid #DDE0E6">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 36px; height: 36px; border-radius: 10px; background: #C9CED8"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 16px; font-weight: 600; color: #3A4254">Q3 plan</div>
+        <div style="font-size: 12px; color: #5A6275">Documents</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 76px; height: 36px; border-radius: 18px; background: #D5D9E2"></div>
+      <div style="width: 36px; height: 36px; border-radius: 18px; background: #C9CED8"></div>
+    </div>
+  </div>
+
+  <!-- Host toolbar: grey pills, no labels -->
+  <div style="position: absolute; left: 237px; width: 720px; top: 16px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 8px">
+    <div style="width: 104px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 56px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 1px; height: 20px; margin: 0 6px; background: #DDE0E6"></div>
+    <div style="width: 32px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 32px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 32px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 1px; height: 20px; margin: 0 6px; background: #DDE0E6"></div>
+    <div style="width: 32px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 32px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+    <div style="width: 1px; height: 20px; margin: 0 6px; background: #DDE0E6"></div>
+    <div style="width: 72px; height: 32px; border-radius: 16px; background: #D5D9E2"></div>
+  </div>
+
+  <!-- The page: 720 wide, centred. It carries on below the screen. -->
+  <div style="position: absolute; left: 237px; width: 720px; top: 88px; bottom: 0; box-sizing: border-box; padding: 44px 72px 0; background: #FFFFFF; border: 1px solid #DDE0E6; border-bottom: 0; border-radius: 4px 4px 0 0">
+    <div style="font-size: 28px; line-height: 34px; font-weight: 600; color: #3A4254">Q3 plan</div>
+    <div style="margin-top: 16px; font-size: 15px; line-height: 21px; color: #3A4254">This quarter we do two things well. We put the new onboarding in front of every customer, and we cut the time it takes support to answer a first message. Everything else waits until October.</div>
+    <div style="margin-top: 12px; font-size: 15px; line-height: 21px; color: #3A4254">Onboarding goes to one in ten new accounts on 14 July, and to everyone by the end of the month if sign-ups hold. Priya owns the rollout.</div>
+    <!-- The caret, on a new line: this is where the dictation will be typed in -->
+    <div style="margin-top: 12px; height: 21px; display: flex; align-items: center">
+      <div style="width: 2px; height: 20px; background: #101728"></div>
+    </div>
+  </div>
+
+  <!-- Live text and the pill, side by side at the right edge, vertically centred on the screen -->
+  <div style="position: absolute; right: 8px; top: 353px; height: 128px; display: flex; align-items: center; gap: 8px">
+
+    <!-- Live text: attached to the pill, because there is no on-screen keyboard to lie over. Settled words are Porcelain; words still being heard are Slate Light. -->
+    <div role="group" aria-label="Live text" style="width: 420px; box-sizing: border-box; padding: 12px 14px; border-radius: 18px; background: #101728; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+      <div style="font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px; color: #F7F7F5">For support, we hire two people in July and aim to answer every first message <span style="color: #9AA3B8">within four hours</span></div>
+      <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">
+            <div style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 4px; border: 2px solid #9AA3B8"></div>
+            <div>On this phone</div>
+          </div>
+          <div style="width: 1px; height: 12px; background: #2E3A59"></div>
+          <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8">Note</div>
+        </div>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA3B8"><span style="color: #F7F7F5">Ctrl + Space</span> to finish</div>
+      </div>
+    </div>
+
+    <!-- The pill: hands-free. Cancel is furthest from Done. -->
+    <div role="group" aria-label="Just Talk is listening, hands-free" style="height: 56px; box-sizing: border-box; padding: 0 6px; border-radius: 28px; background: #101728; display: flex; align-items: center; gap: 4px; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
+      <button aria-label="Cancel" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: transparent; color: #9AA3B8">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="jt-bead" data-mic-open role="img" aria-label="The microphone is open" style="width: 32px; height: 32px; animation: jt-breathe 0.9s ease-in-out infinite alternate">
+        <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M43.5 8.1Q50.0 2.0 56.5 8.1Q63.0 14.3 71.9 13.8Q80.9 13.2 81.9 22.1Q82.9 31.0 90.1 36.3Q97.3 41.7 92.3 49.1Q87.4 56.6 89.5 65.3Q91.6 74.0 83.0 76.6Q74.4 79.1 70.4 87.1Q66.4 95.1 58.2 91.6Q50.0 88.0 41.8 91.6Q33.6 95.1 29.6 87.1Q25.6 79.1 17.0 76.6Q8.4 74.0 10.5 65.3Q12.6 56.6 7.7 49.1Q2.7 41.7 9.9 36.3Q17.1 31.0 18.1 22.1Q19.1 13.2 28.1 13.8Q37.0 14.3 43.5 8.1Z" fill="#FF5A1F" stroke="#F7F7F5" stroke-width="4" stroke-linejoin="round"></path></svg>
+      </div>
+      <div style="padding: 0 0 0 6px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500; color: #F7F7F5">0:18</div>
+      <button aria-label="More" aria-haspopup="menu" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: transparent; color: #9AA3B8">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+      </button>
+      <button aria-label="Done. Finish and insert." style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-family: inherit; cursor: pointer; background: #F7F7F5; color: #101728">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

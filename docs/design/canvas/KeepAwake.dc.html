@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run, one more thing for this phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#101728}a:hover{color:#1B2540}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+
+  <!-- First-run header: back, the step's name, and Skip where the step can be skipped. No counter. -->
+  <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
+    <a href="HowTidy.dc.html" aria-label="Back to clean-up" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">This phone</div>
+    <a href="Home.dc.html" aria-label="Skip this step" style="flex: none; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Skip</a>
+  </div>
+
+  <!-- It worked: a check, and the word for it in the headline -->
+  <div style="margin: 12px 20px 0; width: 64px; height: 64px; border-radius: 32px; background: #E3F6EC; display: flex; align-items: center; justify-content: center">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+  </div>
+
+  <!-- Headline -->
+  <div style="margin: 16px 20px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px">
+    <div>It works.</div>
+    <div>Keep it that way.</div>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 15px; line-height: 22px"><div>Samsung phones can put apps to sleep in the</div><div>background. Two settings tell this phone to</div><div>leave Just Talk running.</div></div>
+
+  <!-- The two settings for this phone's maker. The first is already detected as done. -->
+  <div style="margin: 20px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
+      <div style="flex: none; margin-top: -1px"><div style="width: 24px; height: 24px; flex: none; border-radius: 12px; background: #101728; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5">1</div></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Battery: Unrestricted</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Checked just now</div>
+      </div>
+      <div style="align-self: center; flex: none; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 14px; background: #E3F6EC; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #0B7A4B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div>Done</div></div>
+    </div>
+    <div style="height: 1px; margin-left: 51px; background: #DDE0E6"></div>
+    <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
+      <div style="flex: none; margin-top: -1px"><div style="width: 24px; height: 24px; flex: none; border-radius: 12px; background: #101728; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5">2</div></div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600"><div>Never put Just Talk</div><div>to sleep</div></div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">To do</div>
+      </div>
+      <button aria-label="Open the setting: Never put Just Talk to sleep" style="align-self: center; flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Open</button>
+    </div>
+  </div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275"><div>We check these again after system updates</div><div>and tell you if they change.</div></div>
+
+  <!-- Notifications are asked for here, after the first success, with the reason -->
+  <div style="margin: 20px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+    <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: -1px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Notifications</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Can tell you if this phone switches Just Talk off. No tips, no offers.</div>
+      </div>
+      <button aria-label="Allow notifications" style="align-self: center; flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Allow</button>
+    </div>
+  </div>
+
+  <!-- Actions: one main button, always at the same height, and one quiet line under it -->
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <a href="Home.dc.html" style="align-self: stretch; height: 52px; box-sizing: border-box; padding: 0 24px; border-radius: 26px; background: #101728; color: #F7F7F5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Finish</a>
+    <div style="height: 44px; display: flex; align-items: center; font-size: 13px; line-height: 18px; color: #5A6275; text-align: center">You can come back to this from Health.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

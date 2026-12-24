@@ -132,7 +132,7 @@ With a live session but no editable node (a canvas editor), commit only if the s
 
 ### 3.5 Rung 5: Kept
 
-The text stays on the *Kept* card and in History. **Insert here** binds to the box focused now and runs the ladder from the top; so do **Insert last** and Insert in History. **Retry** repeats it in the original box and, once, ignores what the profile says does not work. **Copy** is the user's own act, so it works even with "Never touch my clipboard" on.
+The text stays on the *Kept* card and in History (§10 has the exceptions). **Insert here** binds to the box focused now and runs the ladder from the top; so do **Insert last** and Insert in History. **Retry** repeats it in the original box and, once, ignores what the profile says does not work. **Copy** is the user's own act, so it works even with "Never touch my clipboard" on.
 
 **Key events** are not in the ladder. Only the compatibility pack can name them, and its first version does not: no project the research read shows them working where a commit fails (research 14 §5).
 
@@ -363,7 +363,7 @@ In the Just Talk keyboard, live text is native (§3.1) and on from M1a. The rest
 | Asks keyboards not to learn, including "visible password", which is not masked | Input type; the "do not learn" flag is **not established [spike]** | Ask once per app. Out of History by default, so *Kept* text lives in the journal until it is dismissed or the next dictation starts, and the card says so. |
 | Marked sensitive for accessibility (Android 14+) | Node and events are withheld from a service not declared as an accessibility tool **[source]** (research 14 §2.3) | This rule is for the Bead path only; the Just Talk keyboard cannot see the mark. The box looks like a canvas editor, and only the editor's input type can show that it is masked. In apps of kind *banking and payments*, no box with hidden nodes is written to: *Kept*. Elsewhere one commit, which ends *Check it*. |
 
-In banking, payment and password-manager apps History keeps nothing (brief §6.4), so *Kept* text from there is held in the journal in the same way.
+History keeps nothing from banking, payment and password-manager apps (brief §6.4), so *Kept* text from them follows the same journal rule.
 
 **Press send** runs only after *Inserted*, while the binding holds, and where Mode and App Rule both allow it. Never after *Check it*, in a dictation another app started, or after a hook changed the text (brief §11.5).
 
@@ -459,7 +459,7 @@ Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to
 **Long runs,** part of T3 and counted apart from the cases, once per app on each reference phone:
 
 - 50 messages dictated and sent in one open chat, in each of the six chat apps the [complaint ledger](../research/00-complaint-ledger.md) names (C-01.R5): WhatsApp, Telegram, Messenger, Signal, Google Messages and Instagram. The fiftieth lands as the first did.
-- A 20-minute dictation, long enough to be written in parts (§7.2), in a multi-line box. All of it lands, once.
+- A 20-minute dictation, long enough to be written in parts (§7.2), in two multi-line boxes. In one with a standard editor (§4.4) all of it lands, once. In one that cannot confirm, the rest ends *Kept*.
 
 **Gates,** over the whole matrix and the long runs, against ground truth:
 

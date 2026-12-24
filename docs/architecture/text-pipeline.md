@@ -168,7 +168,7 @@ A correction seen in the learning window (JT-DICT-03) becomes a proposal only if
 | Digit string | room 304 · 555 0142 | Grouping as spoken |
 | Address | anna@example.com | Needs spoken "at" and "dot" plus a known ending |
 | Symbol, emoji | & · "thumbs up emoji" → 👍 | By name; emoji only with the pack's cue word |
-| Script, spelling | zh-Hans, zh-Hant; de-CH "ss" for "ß" | Conversion data not established. British and American spellings stay as the engine wrote them. |
+| Script, spelling | zh-Hans, zh-Hant; de-CH "ss" for "ß" | The script choice (JT-LANG-03) needs no pack. Conversion data not established. British and American spellings stay as the engine wrote them. |
 
 - **JT-TXT/F0** This stage runs at every level. Exact keeps every word as said, but still writes spoken numbers as digits, by the rules above. In Word for word the whole stage is off, symbols and emoji by name included (brief §8). Spoken punctuation belongs to stage 1 and still works.
 - **JT-TXT/F1** A phrase that parses two ways is left as the engine gave it.
