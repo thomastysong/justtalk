@@ -278,7 +278,7 @@ Dictating anyway is allowed. Only a rung on probation is tried; otherwise the re
 
 ### 7.1 What is read
 
-Every request is for up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too. One request is longer: Undo (§8.1) reads back all of the text Just Talk itself typed, and nothing else beyond the 40 characters.
+Every request but one is for up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too. The exception is the check before Undo (§8.1), which a replacement (§8.2) also runs: it reads back all of the text Just Talk itself typed, and nothing else beyond the 40 characters.
 
 If text is selected, the connection hands it over with the same request. A selection that the dictation replaces is held, up to 10,000 characters, until the next dictation, so that Undo can restore it. Just Talk's own text, read back or selected in §8, is compared and dropped. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion, Undo or replacement, with the number of reads.
 

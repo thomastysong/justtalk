@@ -4,7 +4,7 @@
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md) (§11.5, §11.2, §10.1, §10.6, §5 JT-SRF-12, §3, §15). Where the two disagree, the brief wins.
 **Read this if you are…** building `:surface:interop`; writing an app, a button mapper or an automation task that drives Just Talk; or reviewing what another app can make Just Talk do.
 
-This document owns the JT-AUTO namespace. Milestone M3, after spike L8 (§14); Android 10 and later. The Control grant is free; items marked **Pro** follow brief §15, and "I rely on voice input" unlocks them. Before that, the tools (hook, steps, targets, config folder) open on a sample.
+This document owns the JT-AUTO namespace. Milestone M3, after spike L8 (§14); Android 10 and later. The Control grant is free; items marked **Pro** follow brief §15, and "I rely on voice input" unlocks them. Until Pro is unlocked, its tools here (hook, steps, targets, config folder) open on a sample.
 
 **Placeholder names.** `com.example.justtalk` stands for the real namespace until the name is cleared (D0). So do `jt_` in plugin variables and the header names in §8.3. They change once, before the first public M3 build.
 
@@ -75,7 +75,7 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 | `SET_LANGUAGE` | `LANGUAGE`, from *My languages*; `LASTS` | Control | As above. |
 | `HIDE` | `MINUTES`: int, 1–1,440 (until shown again) | Control | Hides the Bead. "In this app" is not offered: only the user can choose it. |
 | `SHOW` | — | Control | Ends a hide. It does not override an App Rule or the user's own "In this app". |
-| `TRY_LAST` | `MODE`, `LANGUAGE` (both the dictation's); at least one is required | Read text (**Pro**) | Re-runs the last dictation this app started in another Mode or language and returns the text. History gains a version; nothing is inserted. |
+| `TRY_LAST` | `MODE` (the dictation's); `LANGUAGE` (the dictation's); at least one of the two is required | Read text (**Pro**) | Re-runs the last dictation this app started in another Mode or language and returns the text. History gains a version; nothing is inserted. |
 | `CLEAN_TEXT` | `TEXT`: up to 20,000 characters †; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Runs the text stages from clean-up onward and returns the text. Nothing is inserted or saved in History. |
 | `TRANSCRIBE_FILE` | `FILE`: a content address, with read permission given in the call; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Recognises and cleans an audio file, returns the text and saves a History item. |
 | `SET` | `SETTING`: id; `VALUE`: in the type the registry declares; `SCOPE`: `global` · `mode` · `app_rule` (`global`); `SCOPE_ID`: the Mode or rule | Change settings (**Pro**) | Changes one declared setting (§3.3). |

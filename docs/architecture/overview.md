@@ -438,7 +438,7 @@ Budgets are allocations † of the brief's targets, to be replaced by S2, S3 and
 
 **One session at a time.** `start` returns `Busy` while another session is Starting, Listening, Paused or Working, whichever surface asks; while it is Working, people read "Still writing the last one". A tap on the working Bead is not a start: it sends `Cancel`, which is reversible and works until the text has been sent (brief §6.2).
 
-**One exception, from M2:** a *hold* on the working Bead starts the next session. The microphone opens only when the hold is confirmed, because a shorter touch there is a cancel. "Start the next one", in the accessibility actions, does the same without a hold (brief §6.2). Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
+**One exception, from M2:** a *hold* on the working Bead starts the next session. The microphone opens only when the hold is confirmed, because a shorter touch there is a cancel. "Start the next one", in the accessibility actions and, in the Accessible set-up, under More, does the same without a hold (brief §6.2). Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
 
 ## 6. Between processes
 
@@ -485,7 +485,7 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 
 - The first load of the large model took 4–7 s on one mid-range phone (research 09 §2.2) **[spike S5]**. T4 is measured with the model loaded, so the first dictation in an app the user rarely uses is reported apart (brief §2.1); [`speech-pipeline.md`](speech-pipeline.md) §4.5 says when the starter model answers instead.
 - Where a phone cannot hold a live engine beside the large model **[spike S5]**, one engine does both jobs.
-- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and with nothing of ours on screen no timer except two one-shot ones: the engine unload above and the end of a timed Hide. A visible Bead may have one more, the 4 s † of "When idle" if it is set to Shrink or Tab (brief §6.2).
+- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and with nothing of ours on screen no timer except two one-shot ones: the engine unload above and the end of a timed Hide. What is on screen has its own short ones, such as the 4 s † after which "When idle" shrinks the Bead or folds it to the tab, if the user chose that (brief §6.2).
 
 ## 8. State: who owns it and where it lives
 
@@ -643,7 +643,7 @@ The design leans on these. Each has an owner; *(added)* marks a step the roadmap
 | ARC-3 | Killing the engine process once at a random moment in each of 100 dictations leaves the Bead on screen, and every session ends with its text or its audio in History | Fault injection (T2) |
 | ARC-4 | Killing the app process between "send issued" and the verdict never yields a second write | Fault injection |
 | ARC-5 | No write is sent before its text and the "send issued" mark are flushed to the journal | Order assertion in the inserter's tests |
-| ARC-6 | With no key set up, a network capture during dictation shows no traffic from Just Talk (T1 names apart Android's own backup and Google Play's); with "offline only" on, `:core:net` refuses every call | T1, unit test |
+| ARC-6 | With no key set up, a network capture during dictation shows no traffic from Just Talk (Android's own backup and Google Play's traffic are counted apart, as in T1); with "offline only" on, `:core:net` refuses every call | T1, unit test |
 | ARC-7 | The offline package has no internet permission and no HTTP library | Static check of the artefact |
 | ARC-8 | An event storm with no field focused causes no node read and no database write | Event replay in a test |
 | ARC-9 | Each latency step of §5.2 is recorded without content and reported per release | `:tools:bench` |

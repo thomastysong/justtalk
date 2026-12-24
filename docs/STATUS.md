@@ -11,22 +11,22 @@ Updated 24 December 2026. This page says where the design work stands, so that i
 
 ## In progress
 
-- Carrying the last decisions into every document: the gaps against Wispr Flow, the complaints that were only partly answered, and leftover contradictions. Until this is finished, some documents may differ from the brief in small points.
+- Carrying the last decisions from the brief into every other document. Until this is finished, some documents may differ from the brief in small points.
+- The fixes on the screens and the prototype listed below. Ten screens (More, Hide, Move, Review, the two Modes screens, Disclosure, Privacy, Health and the interactive Bead) were reviewed and are finished.
 
 ## Next
 
-1. Small fixes on the screens and the prototype, listed below.
-2. A full review of the package: parity, complaints, Android feasibility, consistency, visual design, accessibility, privacy, and fitness for the public.
-3. Fix what the review finds.
-4. Owner's decisions, brief [section 17](00-design-brief.md#17-decisions-for-the-owner). The name comes first (D0).
+1. A full review of the package: parity, complaints, Android feasibility, consistency, visual design, accessibility, privacy, and fitness for the public.
+2. Fix what the review finds.
+3. Owner's decisions, brief [section 17](00-design-brief.md#17-decisions-for-the-owner). The name comes first (D0).
 
 ## Known fixes still to make
 
 | Where | What |
 |---|---|
 | App Rules screen | Name password apps beside banks and payments |
-| Bead behaviour screen | Add the setting "Rest as a tab" |
-| First-run screens | A Back control on every step after the first, and a way to skip |
+| Bead look screen | The setting "When idle": Stay, Shrink or Tab |
+| First-run screens | A Back control on every step after the first, and "Not now" where a step can wait |
 | Model size on two screens | About 670 MB, not 640 MB |
 | Tally Light and Blend screens | Bring the drawn shapes and colours into line with the [design language](design/design-language.md), sections 13 and 15.3 |
 | History screens | A border on the search box, a way to Recently deleted, trash icons on delete buttons |

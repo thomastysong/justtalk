@@ -35,10 +35,10 @@ flowchart LR
 
 | Gate | Rule | How it is enforced |
 |---|---|---|
-| **Read gate** (`ReadGate`) | The only code that may read another app's nodes or an input connection. Each call names a class and a reason. The gate refuses while Pause is on, in a masked box or hidden app (once it knows that it is one), or when a setting denies the class. It trims to the bound in §6 and logs before it returns. | Port in `:core:contract`, implemented by the Bead and the keyboard. The build fails on a read outside it. |
+| **Read gate** (`ReadGate`) | The only code that may read another app's nodes or an input connection. Each call names a class and a reason. The gate refuses while Pause is on, in a masked box or hidden app (once it knows that it is one), or when a setting denies the class. The hidden-app rule binds the accessibility service only. It trims to the bound in §6 and logs before it returns. | Port in `:core:contract`, implemented by the Bead and the keyboard. The build fails on a read outside it. |
 | **Network gate** (`:core:net`) | The only code of ours that may open a connection. It checks "offline only", the destination and the kind of content, and counts the bytes of each request body. | The module rules of [`overview.md`](overview.md) §3; a network capture on every release (§8). |
 
-- **JT-PRIV-11/1 Content carries its origin:** dictation, Words, or Context read from the screen. The request builder refuses Context for a remote engine unless sharing is on for that app, so a name read under *Names on this phone* cannot leave as a spelling hint. It can still leave inside the text, if you said it. One exception: choosing Edit or Ask on a selection is consent to send that selection, unless "offline only", an App Rule or managed configuration forbids it (JT-EDIT-04).
+- **JT-PRIV-11/1 Content carries its origin:** dictation, Words, or Context read from the screen. The request builder refuses Context for a remote engine unless sharing is on for that app, so a name read under *Names on this phone* cannot leave as a spelling hint. It can still leave inside the text, if you said it. One exception: choosing Edit, Ask or Apply a Mode on a selection is consent to send that selection, unless "offline only", an App Rule or managed configuration forbids it (JT-EDIT-04).
 - **JT-PRIV-11/2 Google Play is the one door beside the gate.** It fetches model packs and handles purchases for us, through client libraries on the named exception list (brief §14). Our calls to it obey "offline only" and get a ledger line saying what was asked, without a byte count.
 
 ## 2. Data inventory
@@ -50,10 +50,10 @@ Everything is in app-private storage. "App" means code running as Just Talk; "yo
 | Audio being recorded | Journal folder, one per session | Yes, one key per session | Until the session closes; the file then becomes the History audio | App |
 | History audio | Files; one row per stretch | Yes, one key per recording | 7 days, inside a 1,000 MB † budget (100–20,000 †); a week at half an hour a day is about 400 MB raw | App, you ‡ |
 | Original, result, edits, doubtful words | Database | Yes | Until deleted | App, you ‡ |
-| Cancelled sessions, empty takes, and deleted dictations (*Recently deleted*, §11) | As above | Yes | 24 hours | App, you ‡ |
+| Cancelled sessions; the audio of a take with sound but no words (*No words found*); deleted dictations and notes (*Recently deleted*, §11) | As above | Yes | 24 hours | App, you ‡ |
 | Receipts and exact text requests | Database | Yes | With their dictation | App, you ‡ |
 | Access log, egress ledger (no words) | Database | Yes | 30 days (7–90 †) | App, you ‡ |
-| Notes | Database | Yes | Until deleted | App, you ‡ |
+| Notes | Database | Yes | Until deleted. The managed key *Notes off* (M3) hides them and keeps them for export | App, you ‡ |
 | Words, snippets, Modes, App Rules, skins, bindings, settings, restore points | Database | Yes | Until changed; last ten restore points | App, you |
 | Insertion profiles, learned-rule counters, Health totals, Stats | Database | Yes | Profiles until reset; counters 30 days without a repeat; Health 90 days †; Stats 13 months † | App, you |
 | Pro state; the "I rely on voice input" switch | Database | Yes | Until changed. The switch never leaves this phone in any file (D12) | App, you |
@@ -66,7 +66,7 @@ Everything is in app-private storage. "App" means code running as Just Talk; "yo
 
 - **JT-PRIV-06/1 Expiry without a timer.** Nothing wakes the phone to delete. Expired items are hidden at once and removed at process start, session end and the first text box of each day †. If Just Talk never runs again, the encrypted files stay until it is uninstalled.
 - **JT-PRIV-06/2 Budget.** Over budget, the oldest audio goes first; text is never dropped. A recording with no text shows its deletion date.
-- **JT-PRIV-06/3 "Keep nothing".** No History row, audio file or stored Receipt. The journal still protects the session while it runs. It goes, with the Receipt, when the result is dismissed or the next dictation starts, or at once on Cancel; words recovered after a kill are offered once first (JT-CAP-03). The Access log and egress ledger keep their lines, because they hold no words, and the Access log says so. Boxes that ask keyboards not to learn work this way by default, and an App Rule can say the same for one app ("Do not keep History here").
+- **JT-PRIV-06/3 "Keep nothing".** No History row, audio file or stored Receipt. The journal still protects the session while it runs. It goes, with the Receipt, when the result is dismissed or the next dictation starts, or at once on Cancel; words recovered after a kill are offered once first (JT-CAP-03). The Access log and egress ledger keep their lines, because they hold no words, and the Access log says so. Boxes that ask keyboards not to learn, and banking, payment and password-manager apps (§7), work this way by default, and an App Rule can say the same for any app ("Do not keep History here").
 - **JT-PRIV-06/4 Temporary files.** A file made for the share sheet is removed after one hour † or at the next start.
 - **JT-PRIV-06/9 The lock (M2).** Off by default. When on, opening or exporting † History, Notes or the Access log asks for the phone's own fingerprint, face or PIN check, and Home lists the latest dictations without their words †. It never blocks a dictation, its Undo or a *Kept* card, and *Insert last* and *Copy last* still work for the latest dictation on an unlocked phone. It guards screens; it is not a second key.
 
@@ -78,7 +78,7 @@ Room, opened only by the app process. Ids are random; times are UTC milliseconds
 
 | Table | Columns | Deleted with |
 |---|---|---|
-| `sessions` | id · started_at · ended_at · tz_offset · surface · trigger · caller → `automation_callers` · app_pkg · box_kind · mode_id · mode_version · languages · speech_ms · word_count · outcome · cause · failure_code · recovered · current_version · text_expires_at · audio_expires_at · deleted_at | Text expiry, or Delete (§11) |
+| `sessions` | id · started_at · ended_at · tz_offset · surface · trigger · caller → `automation_callers` · app_pkg · box_kind · mode_id · mode_version · languages · speech_ms · word_count · outcome (empty when no words were found) · cause · failure_code · recovered · current_version · text_expires_at · audio_expires_at · deleted_at | Text expiry, or Delete (§11) |
 | `audio_segments` | id · session → · seq · file · start_ms · length_ms · codec · bytes · wrapped_key · state (present, expired, deleted) | Audio expiry or Delete (the row stays, without file and key) |
 | `transcripts` | id · session → · version · cause (dictation, other Mode, late Rewrite, fix, edit, recovery) · mode_id · mode_version · original · result · rejected (a result the Guard refused) · tokens · edits · rules_version · engine_ids · created_at | Session |
 | `spans` | id · transcript → · start · end (UTF-16) · start_ms · end_ms · kind (doubtful, removed, replaced, marked number or name) · alternatives · confidence · resolved_by | Session |
@@ -103,7 +103,7 @@ Room, opened only by the app process. Ids are random; times are UTC milliseconds
 | `counters` | app_pkg · action · key · count (0–3) · last_dates · answer · answered_at | Switching the feature off |
 | `stats_daily` | day · app_pkg · mode_id · engine_id · dictations · words · speech_ms · outcome counts · undo_count · original_count | 13 months †, or Stats switched off or wiped |
 | `health_daily` | day · app_pkg (nullable) · measure (outcomes, time to confirm, losses, microphone and model minutes, processor time) · key · value | 90 days †, or cleared |
-| `notes`, `note_versions` | id · title · body · pinned · session (nullable) · created_at · updated_at | User |
+| `notes`, `note_versions` | id · title · body · pinned · session (nullable) · created_at · updated_at · deleted_at | Delete (§11) |
 | `automation_callers` (M3) | id · package · signing_digest · key_hash · control · read_text · change_settings (each with its date) · all_events · remote_engines · last_call_at | Revoke, or Delete everything |
 
 ```mermaid
@@ -184,11 +184,11 @@ Written from the first Bead (M1b), as a plain list; search, filters and export o
 | Class | Reads | Bound | Held |
 |---|---|---|---|
 | **Placement** | Which app and window, the box's kind and position, the caret line's position, the keyboard's bounds | No text. Android can hand over the box's text along with these; the gate drops it unread | While the box is active |
-| **Landing check** | Text around the caret for spacing, capitals, confirming and Undo; the selection a dictation replaces; if the app gives no sign that text arrived, one look at the whole box for that write | Up to 40 characters each side; from a look, also what Just Talk typed; selection up to 10,000 † ([`insertion-engine.md`](insertion-engine.md) §7.1) | Memory: characters until the verdict and Undo no longer need them, a selection until the next dictation |
-| **Context** | Text or names near the box; the kind of app, when a language model is told it; text for a template's Context placeholders; a selection handed to Edit by voice or Ask; the page address for website rules; the clipboard, when a snippet of yours asks (keyboard and app only) | Names: 200 nodes and 2,000 characters †. Template text: 500 characters each side (0–2,000) †, per Mode. Website: host only | Memory, until the dictation ends |
+| **Landing check** | Text around the caret, for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*; the selection a dictation replaces; if the app gives no sign that text arrived, one look at the whole box for that write | Up to 40 characters each side of the caret, text Just Talk has just typed included. Undo, and a change to what was inserted, read back all of that text and nothing else beyond the 40. Selection up to 10,000 † ([`insertion-engine.md`](insertion-engine.md) §7.1) | Memory: characters until the verdict and Undo no longer need them, a selection until the next dictation |
+| **Context** | Text or names near the box; the kind of app, when a language model is told it; text for a template's Context placeholders; a selection handed to Edit by voice, Ask or Apply a Mode; the page address for website rules; the clipboard, when a snippet of yours asks (keyboard and app only) | Names: 200 nodes and 2,000 characters †. Template text: 500 characters each side (0–2,000) †, per Mode. Website: host only | Memory, until the dictation ends |
 | **Learning window** | The inserted text, to see whether you corrected a word or removed the final full stop (JT-MODE-08) | One read †, at the end of a window of at most 30 s, marked on the Bead. It ends without a read if focus moves, the text is sent, Pause starts or a new dictation begins | Only a proposal of at most four words, or a count |
 
-A look hands Just Talk the **whole** text of the box; the gate keeps the bound and drops the rest at once. There is one look per write. Proving a box empty before set-text, and *Insert again*, may each take one more. The disclosure says what a look hands over (`disc.acc.use.4`).
+A look hands Just Talk the **whole** text of the box; the gate keeps the bound and drops the rest at once. There is at most one look per write, and none if the app gave its sign; only set-text is always looked at. Proving the box empty before set-text takes one more if nothing was written first; otherwise the look after the earlier write serves. *Insert again* also takes one more. The disclosure says what a look hands over (`disc.acc.use.4`).
 
 Knowing which app is in front is Placement, not Context, so rules for an app or kind of app, and their offers, work with Context off.
 
@@ -204,7 +204,7 @@ Knowing which app is in front is Placement, not Context, so rules for an app or 
 | `surface`, `session`, `caller` | Bead, a session id, none | Session is blanked when the dictation goes |
 | `left_phone_to` | none | A host, for shared Context |
 
-**Reasons.** Placement: `bead` · `keyboard`. Landing check: `spacing` · `confirm` · `look` (Android handed over the whole box) · `undo` · `replace` · `live_typing`. Context: `names` · `app_kind` · `template` · `selection` · `website` · `clipboard`. Learning window: `correction`.
+**Reasons.** Placement: `bead` · `keyboard`. Landing check: `spacing` · `confirm` (text arrived, or the box is unchanged before *Kept*) · `look` (Android handed over the whole box) · `undo` (nothing changed, with the text Just Talk typed read back) · `replace` · `live_typing`. Context: `names` · `app_kind` · `template` · `selection` · `website` · `clipboard`. Learning window: `correction`.
 
 **What makes an entry**
 
@@ -216,7 +216,7 @@ Knowing which app is in front is Placement, not Context, so rules for an app or 
 
 - **JT-PRIV-04/1 Written first.** The entry is queued before the read returns to its caller. If the queue is full, the read is refused.
 - **JT-PRIV-04/2 It is a diary of app use,** so it expires, can be cleared at any time and is never in the one-file export, a pack, a backup or a diagnostics bundle. You can export it on its own, from its own screen (M2); the sheet says what a list of apps can reveal †.
-- **JT-PRIV-04/3 Not reading makes no entry.** Hidden apps and Pause leave no row. Masked boxes add to one daily count without app or time; a list would show when and where the user signs in.
+- **JT-PRIV-04/3 Not reading makes no entry.** Pause leaves no row. A hidden app leaves none either, unless you use the Just Talk keyboard there. Masked boxes add to one daily count without app or time; a list would show when and where the user signs in.
 - **JT-PRIV-04/4** Text the user hands over (share target, selection menu) is not a read. It appears on the Receipt.
 
 ## 7. Every use of the accessibility API (JT-PRIV-12)
@@ -226,12 +226,12 @@ The source for the in-app disclosure, the store listing, the Play declaration an
 | # | Use | What is read | Events and calls | Default | Disclosed |
 |---|---|---|---|---|---|
 | U1 | Show the Bead beside an active text box, clear of the caret and keyboard | Placement | Input-session callbacks; focus, click, window-state, windows-changed events | On with the Bead (M1b) | `disc.acc` |
-| U2 | Choose or offer the rule for this app, kind of app and kind of box; stay out of masked boxes | Placement: package, input type, password flag | As U1 | On; the masked rule is fixed | `disc.acc` |
+| U2 | Choose or offer the rule for this app, kind of app and kind of box; hide in banking, payment and password-manager apps; stay out of masked boxes | Placement: package, input type, password flag | As U1 | On; the masked rule is fixed | `disc.acc` |
 | U3 | Hide on the lock screen, in the shade, in full screen | Placement: window list | Windows-changed event | On | `disc.acc` |
-| U4 | Type the dictation into the box | Nothing; before set-text, a Landing check: one look, to prove the box is empty | Commit; focus on the same box; paste or set-text where the ladder allows | On; paste can be switched off | `disc.acc` |
+| U4 | Type the dictation into the box | Nothing; before set-text, a Landing check, to prove the box is empty (looks: §6.1) | Commit; focus on the same box; paste or set-text where the ladder allows | On; paste can be switched off | `disc.acc` |
 | U5 | Spacing and capitals | Landing check | Read around the caret | On; can be switched off | `disc.acc` |
-| U6 | Confirm it arrived | From each text-changed event: time, window, count of added characters. If none comes: a Landing check, one look at the box per write | Text-changed event; caret callbacks; node read | On. The look can be switched off | `disc.acc` |
-| U7 | Undo, Original, fix a word, replace the last dictation | Landing check, with the selection it replaced | Read, set selection, delete, commit | On, at your tap | `disc.acc` |
+| U6 | Confirm it arrived | From each text-changed event: time, window, count of added characters. If none comes, and always after set-text: a Landing check, one look at the box per write | Text-changed event; caret callbacks; node read | On. The look can be switched off | `disc.acc` |
+| U7 | Undo, Original, fix a word, replace the last dictation | Landing check, with the text Just Talk typed and the selection it replaced | Read, set selection, delete, commit | On, at your tap | `disc.acc` |
 | U8 | Use names or text near the box to spell and to choose a Mode; tell a language model on this phone the kind of app | Context, on this phone | Node read | Off; offered once (M2) | `disc.names` |
 | U9 | Send Context with a dictation | Context | Node or caret read | Off, per app (M2) | `disc.share` |
 | U10 | Edit by voice, Ask, or a Mode, on a selection | Context: the selection | Read, then commit on Apply | At your command (M2) | The card names the destination |
@@ -246,6 +246,8 @@ The source for the in-app disclosure, the store listing, the Play declaration an
 **Never declared or used:** screenshots, gestures, touch exploration, window-content-changed and selection-changed events, view ids, the accessibility button.
 
 **Pause (JT-PRIV-08)**, in Privacy and on the tile's panel, removes the Bead, drops every event and stops all reads. It also closes the input channel where the phone allows that without reconnecting; elsewhere the channel's calls are dropped unread ([`android-integration.md`](android-integration.md) §3.3). Banks still see the service as on, so Pause links to Bank mode.
+
+**Banking, payment and password-manager apps.** From M1b the accessibility service reads nothing there, and types nothing into a box that the app has marked as sensitive to accessibility tools. The Just Talk keyboard cannot see that mark and, if you choose it there, works as in any app. Either way History keeps nothing from there. From M2 you can change this per app.
 
 **The Just Talk keyboard uses none of this.** It reads around the caret through its own connection, as a Landing check, logged the same way and disclosed in `disc.kbd`.
 
@@ -262,24 +264,28 @@ There is no account, and nothing is sent for training: no code path and no setti
 |---|---|---|---|---|---|---|
 | X1 | Model download | A request for a named file | Google Play's asset delivery first, our public mirror second (JT-ENG-03) | You accept a download or update | Offered at first run; Wi-Fi only | Per model; offline only |
 | X2 | Speech to your-key engine (M2) | That dictation's audio, language, and your pinned and recently used Words as spelling hints | The provider or server you set up | A Mode's chain names it | Off | Key, Mode, App Rule; hints: a switch per engine †; offline only |
-| X3 | Text to your-key language model (M2) | Text after Tidy, instructions, samples, and the Words that match this text as hints; for Edit by voice, the selection and your spoken request; for Ask, your question and any selection | Same | Rewrite, Custom, Edit or Ask, when a model is needed | Off | Same. Choosing Edit or Ask on a selection is consent; the card names the destination before each engine's first use |
+| X3 | Text to your-key language model (M2) | Text after Tidy, instructions, samples, and the Words that match, or nearly match, this text as hints; for Edit by voice, the selection and your spoken request; for Ask, your question and any selection; for Apply a Mode, the selection | Same | Rewrite, Custom, Edit, Ask or Apply a Mode, when a model is needed | Off | Same. Choosing Edit, Ask or Apply a Mode on a selection is consent; the card names the destination before each engine's first use |
 | X4 | Context with X2 or X3 (M2) | Names, text around the caret, a selection a template asks for, the app's name or kind | Same | In apps you enabled | Off, per app | Per app and Mode; offline only |
 | X5 | Hosted relay (only if D4 adds it) | Text only, credit key | Just Talk's relay | A Mode's Rewrite uses it | Off | Red switch; offline only |
 | X6 | Phone's recogniser (M2, if spike L6 passes) | Audio, language and, where the service takes them, the same Words as hints. Whether it uses the network cannot be seen | The phone's speech service | A Mode's chain names it | Off | Mode; unavailable while offline only is on, and absent from the offline edition |
-| X7 | Google Play billing (M3) | Purchase requests and ownership checks, no words; anything more is **[not established]** | Google Play | On the Pro page, after buying, or on Restore | Only then | Offline only |
+| X7 | Google Play billing (M3) | Purchase requests and ownership checks, no words; anything more is **[not established]** | Google Play | On the Pro page, after buying, on Restore, and when the app opens while a purchase is unfinished | Only then | Offline only |
 | X8 | Android backup and transfer (M2) | §10 | Your backup account or new phone | When Android runs it | On for what §10 marks Yes; History and Notes opt-in | Privacy and data. Not stopped by offline only, which says so and offers this switch |
 | X9 | Diagnostics, or Health's counts (D13) | §12 | Where you send it | You share a report | Never by itself | You see it first |
 | X10 | Items and packs you share | The items you tick | Whoever gets the file, link or code | You export | — | Export sheet |
 | X11 | Team pack updates (M3) | A request for the pack | The https address you entered | You subscribed | Off | Unsubscribe; offline only |
 | X12 | Output targets (M3) | The result | Webhook (https only), another app, a file | A Mode uses one | Off | Mode; the webhook also by offline only |
 | X13 | Automation and hooks (M3) | Text, to apps holding *Read text* or a hook you chose | That app | It starts a dictation, or the hook runs | Off | A grant per app; a hook by its own consent (§13.1) |
-| X14 | Full (M2), scheduled (M3) or config-folder (M3) export; the Access log, on its own (M2); Stats as CSV (M3) | §11; the log's rows; the totals | A folder you pick; another app may upload that folder | You export, or on schedule | Off | Backup; the log's own screen; Stats |
-| X15 | Insert, copy, share, search hand-off, Stats card, a link to the tracker, the compatibility page or a provider; the reply to an app that uses Just Talk as its speech recogniser (JT-SRF-09, M3) | That text, image or page visit | The app you chose, or the one that asked | Your action | — | — |
+| X14 | Full (M2), scheduled (M3) or config-folder (M3) export; the Access log, on its own (M2); Stats as CSV (M3); a publisher's pack signing key, on its own (M3) | §11; the log's rows; the totals; the key, under a passphrase | A folder you pick; another app may upload that folder | You export, or on schedule | Off | Backup; the log's own screen; Stats; pack authoring |
+| X15 | Insert, copy, share, search hand-off, Stats card, a link to the tracker, the changelog, the compatibility page, the official page or a provider; the reply to an app that uses Just Talk as its speech recogniser (JT-SRF-09, M3) | That text, image or page visit | The app you chose, or the one that asked | Your action | — | — |
 | X16 | Google Play's own install and crash statistics | Gathered by Google Play, not by Just Talk; what they hold is **[not established]**. Our crash records carry no words (§12) | Google | When Google Play gathers them | As the phone is set | The phone's settings; not stopped by offline only |
 
-Nothing else may connect: no analytics, crash upload, remote configuration or advertising library, no web view, no font or asset fetched at run time. A destination seen in the release capture and missing here blocks the release. Live sync (JT-SYNC-03, later) needs its own row first.
+Nothing else may connect: no analytics, crash upload, remote configuration or advertising library, no web view, no font or asset fetched at run time. Live sync (JT-SYNC-03, later) needs its own row first.
 
-Managed configuration (M3, brief §10.6) can force on-device only, limit engines, turn Context off, and turn automation off, output targets and the config folder included.
+**The release capture (T1)** runs with and without a VPN. In the default set-up it must show no audio, text or identifiers leaving Just Talk. It leaves out Android's own backup (X8) and Google Play's traffic (X7, X16 and its part of X1), which this table names instead. Any other destination seen in it and missing from the table blocks the release.
+
+**JT-PRIV-11/3 A recovered dictation waits for you.** After a crash or a kill, nothing of it goes to a remote engine, the phone's recogniser or a language model until you tap (JT-CAP-03).
+
+Managed configuration (M3, brief §10.6) can force on-device only, limit engines, turn Context off, and turn automation off, output targets and the config folder included, but not the share sheet.
 
 ### 8.1 Who may open a connection
 
@@ -329,7 +335,7 @@ Android's backup carries an export, not the database, because the database key i
 | History audio | Only if you opt in, separately | Separate choice |
 | Notes | With History text, if you opt in | Yes |
 | Provider keys, webhook secrets | Never | Never |
-| Team pack signing key (M3) | Never | Never † (question 1) |
+| Team pack signing key (M3) | Never | Never. It has an export of its own (§11) |
 | Access log, egress ledger | Never | Never |
 | The "I rely on voice input" switch (D12) | Never | Never |
 | Exact requests, profiles, counters, restore points, Health totals, Stats, automation grants, output target addresses, voice profile | No | No |
@@ -348,6 +354,7 @@ Android's backup carries an export, not the database, because the database key i
 - A passphrase is offered every time and suggested when History or Notes are included. It encrypts the whole file except a header with the format and key-derivation settings. The sheet says there is no recovery.
 - A scheduled export (JT-SYNC-04, Pro, M3) uses a passphrase stored under the secrets key. The sheet warns that another app may sync that folder elsewhere.
 - Import takes a restore point and obeys §9 and JT-PRIV-06/6.
+- A publisher can export the **pack signing key** (M3) on its own, always under a passphrase, to move to another phone.
 
 **Delete**
 
@@ -355,11 +362,13 @@ Android's backup carries an export, not the database, because the database key i
 |---|---|
 | Delete one dictation | Session, audio and its key, every version, Receipt, requests |
 | Delete many, by date or by app; Delete all History | The same for each. "All" also replaces the audio key (§4) |
+| Delete a note | The note and its versions |
+| Free up space | The models, audio and text you pick, at once |
 | Clear the Access log | Log and ledger. The weekly figure then reads "since ‹date›" |
 | Remove a key | The key; Modes that used it fall back to the phone |
 | **Delete everything** | All of §2, models included |
 
-The first two rows move dictations to History › **Recently deleted** for 24 hours. There each can be restored, or removed at once with **Delete now**; its data and key go when it leaves. "Keep nothing" and "Delete everything" skip this wait (JT-HIST).
+The first three rows move dictations and notes to History › **Recently deleted** for 24 hours. There each can be restored, or removed at once with **Delete now**; its data and key go when it leaves. "Free up space" skips this wait and says so first; "Keep nothing" and "Delete everything" skip it too (JT-HIST). One item, or all of History, goes in at most three taps from the History screen.
 
 **JT-PRIV-06/8 Delete everything** (from M1a) asks once and has no Undo. It ends any session; writes a "deleting" mark; destroys the Keystore keys first, so that what remains is unreadable; deletes files, database, DataStore and cache; gives up folder access; returns to first run. If interrupted, the next start finishes before anything else runs. The confirmation lists what it cannot reach: text in other apps, what providers received, exported files, Android's existing backup copy.
 
@@ -367,7 +376,7 @@ The first two rows move dictations to History › **Recently deleted** for 24 ho
 
 Diagnostics are a file you build, read and send yourself. Just Talk uploads nothing by itself, and no setting makes it.
 
-**In the bundle:** app, Android, phone, engine and model versions; Health results; settings by id, without free text; failure codes; timings; insertion records ([`insertion-engine.md`](insertion-engine.md) §14); the last recorded stop; Health's counts if you tick them (D13). Apps appear by kind, except the one you are reporting, which you can untick. **Never in it:** words, audio, keys, addresses, provider error bodies (they can echo text), Words entries, names of Modes and packs, Access log rows, the "I rely on voice input" switch.
+**In the bundle:** app, Android, phone, engine and model versions; Health results; settings by id, without free text; failure codes; timings; insertion records ([`insertion-engine.md`](insertion-engine.md) §14); the last recorded stop; Health's counts if you tick them (D13). Apps appear by kind, except the one you are reporting, which you can untick. **Your words and audio** are not in it unless you add one dictation by hand, which is never ticked for you. You can also attach a picture yourself. **Never in it:** keys, addresses, provider error bodies (they can echo text), Words entries, names of Modes and packs, Access log rows, the "I rely on voice input" switch.
 
 **JT-PRIV-05/1 How the rule is enforced**
 
@@ -378,7 +387,7 @@ Diagnostics are a file you build, read and send yourself. Just Talk uploads noth
 | Exceptions | The failure code, exception type and stack frames are kept. The message is dropped, because libraries put input in messages. An uncaught exception is re-raised without it, so that Android's own crash record lacks it too; the canary test has to prove that |
 | Native code | Built with logging off; the canary test checks that it is |
 | Notifications | They never contain words. *Copy last* and *Insert last* do nothing on a locked phone † |
-| **Canary test** | For every release, marked phrases go through each path: success, *Kept*, a provider error that echoes its input, a crash in each process, hook timeout, import failure. The system log, all files, notifications, the bundle and crash traces are then searched. One hit blocks the release |
+| **Canary test** | For every release, marked phrases go through each path: success, *Kept*, a provider error that echoes its input, a crash in each process, hook timeout, import failure. The system log, all files, notifications, the bundle (no dictation added) and crash traces are then searched. One hit blocks the release |
 
 ## 13. Callers, threats and open decisions
 
@@ -388,7 +397,7 @@ The API, the ways a caller is identified and the call limits are in [`automation
 
 | Grant | Allows | Never allows |
 |---|---|---|
-| **Control** | Starting, stopping, cancelling, pausing, resuming, showing, hiding, Mode and language | Any text; the app being typed into; a dictation's length |
+| **Control** | Starting, stopping, cancelling, toggling, pausing, resuming, showing, hiding, Mode and language | Any text; the app being typed into; a dictation's length |
 | **Read text** | Results of dictations that caller started, and of text or files it supplies | History, other dictations, anything read from the screen. Remote engines need a further switch |
 | **Change settings** | Settings in the registry, in range | Switching on a red switch without your confirmation on the phone |
 
@@ -412,7 +421,7 @@ The API, the ways a caller is identified and the call limits are in [`automation
 | TH6 | **Curious app reading the clipboard** | Read dictated text | Paste is a fallback, marked sensitive and cleared within 1 s; can be switched off. Only the focused app, the selected keyboard and a few system roles can read the clipboard **[source]** (R08 §2.4) | The keyboard, or a clipboard history, may keep a copy **[reported]** (R06 §B.4). *Copy* stays until replaced. Low |
 | TH7 | **Hostile model file** you brought (M3) | Attack the native parser | Advanced only, file layouts checked, separate process | That process shares the app's identity, so an exploit would reach its data. See §14 item 8. High, rare |
 | TH8 | **Network attacker, or a false server** | Read or alter traffic | https, no certificate bypass, keys bound to a host | Plain http to a local server can be read on that network. Low |
-| TH9 | **Another accessibility service, or a screen recording** | Read our panels | Marking and secure flags where S12 shows they work | Cannot be prevented in general. Medium |
+| TH9 | **Another accessibility service, or a screen recording** | Read our panels | Marking and secure flags where S12 shows they work. The "Presenting" rule (M1b) hides the Bead in meeting apps, and on another display until you say that it is your own | Cannot be prevented in general. Medium |
 | TH10 | **App drawing over our screens** | Trick a tap on a grant or review sheet | They ignore touches while covered, as Android's own consent dialog does **[source]** (R08 log 17) | Low |
 | TH11 | **Any app** | See that Just Talk is enabled | None but Bank mode: any app can read the list of enabled services **[source]** (R11 §2) | Certain while the Bead is on |
 | TH12 | **Just Talk itself**: a bug, a bad dependency, a stolen release key | It can read text boxes and reach the network | The two gates; release capture; dependency list reviewed; open client with reproducible builds (D1) | The largest single risk. The offline edition is the strongest answer |
@@ -456,7 +465,7 @@ Checks already stated in §7, §8, §8.1 and §12 are not repeated. Rigs are in 
 | JT-PRIV-04/A2 | A caller with Control alone receives no text, app or length; a re-signed caller is refused |
 | JT-PRIV-06/A1 | A copy of the app's files, without the Keystore, yields no words, audio, keys or app names |
 | JT-PRIV-06/A2 | "Delete everything", killed at each step, ends with no file or key from before |
-| JT-PRIV-06/A3 | In 50 seeded profiles, backup, one-file export and pack files contain no provider key, log line or "I rely on voice input" state, and exports and packs no address |
+| JT-PRIV-06/A3 | In 50 seeded profiles, backup, one-file export and pack files contain no provider key, pack signing key, log line or "I rely on voice input" state, and exports and packs no address |
 | JT-PRIV-06/A4 | A restore with every red switch on leaves them off, and keeps every protective choice |
 | JT-PRIV-06/A5 | With the lock on, no screen or export shows a word of History or Notes, or a log row, before the check; 20 dictations made meanwhile all finish |
 | JT-PRIV-08/A1 | An hour of use with no text box active reads no text and adds no row; so does an hour paused |
@@ -464,4 +473,4 @@ Checks already stated in §7, §8, §8.1 and §12 are not repeated. Rigs are in 
 
 ## Open questions for the brief
 
-1. A team pack's signing key is made on the publisher's phone, is left out of every export here, and a changed key is refused: how does a publisher who loses or replaces that phone go on updating the pack?
+None at revision 4.

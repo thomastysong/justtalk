@@ -136,7 +136,7 @@ One append-only file per session, in app-private storage that opens only after f
 | Head (record 0, in clear) | Format version, random session id, wrapped session key. Nothing else is readable without the key |
 | Session | Start time, input device, surface, Mode id and version, active languages, resolved chain |
 | Audio | 0.5 s † of samples (16,000 bytes) with the first sample index |
-| Event | Paused, resumed, device changed, open-cue range, released, cancelled, engine left and why, send issued, outcome or "no words" |
+| Event | Paused, resumed, device changed, open-cue range, released, cancelled, engine left and why, send issued, outcome or why there is none |
 | Segment, result | Words with their times; the original; the final text |
 
 **On disk.** Each record is a 16-byte clear prefix (4-byte marker, type, record number, payload length), the sealed payload, and a 16-byte tag. A reader that meets a bad prefix or tag skips to the next marker, so damage costs one record.
@@ -239,7 +239,7 @@ Step 2 needs word times. An engine without them cuts only at pauses and cannot p
 
 Streaming engines need no segments; they are finalised at long pauses and at release.
 
-**Live text** is always local, so a language that no engine on the phone covers has none (§5), and it is shed on a hot phone (§9.2). "Stop listening" works only where there is live text; elsewhere Done, a key or auto-finish ends the dictation. The final engine's words replace it segment by segment, and settled text does not change again.
+**Live text** is always local, so a language that no engine on the phone covers has none (§5). A phone under strain sheds it (§9.2). The final engine's words replace it segment by segment, and settled text does not change again. "Stop listening" works only where there is live text; elsewhere Done, a key or auto-finish ends the dictation.
 
 **Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3) use this same path.
 
