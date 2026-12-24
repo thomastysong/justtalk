@@ -11,11 +11,12 @@ import java.util.concurrent.atomic.*;
 
 /**
  * Runs only in the disposable CI emulator, with a newly installed app.
- * Does not grant Accessibility, activate a microphone or interact with real apps.
+ * The isolated fixture mode uses a separate synthetic editor and fixed speech results.
  */
 public final class Smoke extends Instrumentation {
     private MainActivity ui;
     private File reports;
+    private boolean checkBubble;
     private void check(boolean result,String message) {
         if(!result) throw new AssertionError(message);
     }
@@ -47,7 +48,7 @@ public final class Smoke extends Instrumentation {
             bmp.recycle();
         });
     }
-    @Override public void onCreate(Bundle args){super.onCreate(args);start();}
+    @Override public void onCreate(Bundle args){super.onCreate(args);checkBubble="1".equals(args.getString("fixture"));start();}
     @Override public void onStart(){
         Bundle reply=new Bundle();
         try{
@@ -68,7 +69,10 @@ public final class Smoke extends Instrumentation {
                 ui.show(1);
             });
             capture("bubble");
-            onUi(()->{ui.setup();check(ui.sheet.isShowing(),"Missing consent");ui.show(2);});
+            onUi(()->{
+                if(!BubbleService.connected()){ui.setup();check(ui.sheet.isShowing(),"Missing consent");}
+                ui.show(2);
+            });
             capture("tools");
             onUi(()->{
                 ui.show(7);
@@ -91,13 +95,79 @@ public final class Smoke extends Instrumentation {
                 ui.db.put("days",0);
                 check(!ui.db.save("","private","private","Formal",2000,"Note"),"Opt-out");
                 check(ui.db.history().length()==0,"Private history");
-                ui.finish();
+                ui.show(1);
             });
+            if(checkBubble)exerciseBubble();
+            onUi(()->ui.finish());
             reply.putString("stream","JUST_TALK_SMOKE_OK\n");
             finish(Activity.RESULT_OK,reply);
         }catch(Throwable e){
             reply.putString("stream",android.util.Log.getStackTraceString(e));
             finish(Activity.RESULT_CANCELED,reply);
+        }
+    }
+    private void until(String stage,java.util.function.BooleanSupplier ready) {
+        long deadline=SystemClock.elapsedRealtime()+12000;
+        AtomicBoolean value=new AtomicBoolean();
+        while(SystemClock.elapsedRealtime()<deadline){
+            onUi(()->value.set(ready.getAsBoolean()));
+            if(value.get())return;
+            SystemClock.sleep(180);
+        }
+        throw new AssertionError("Timed out at "+stage);
+    }
+    private View bubbleRoot(){
+        try {
+            java.lang.reflect.Field live=BubbleService.class.getDeclaredField("live");
+            java.lang.reflect.Field root=BubbleService.class.getDeclaredField("root");
+            live.setAccessible(true);root.setAccessible(true);
+            return live.get(null)==null?null:(View)root.get(live.get(null));
+        }catch(Exception ex){throw new AssertionError(ex);}
+    }
+    private View named(View current,String label){
+        if(current==null)return null;
+        if(label.equals(current.getContentDescription()))return current;
+        if(current instanceof ViewGroup group){
+            for(int i=0;i<group.getChildCount();i++){
+                View match=named(group.getChildAt(i),label);
+                if(match!=null)return match;
+            }
+        }
+        return null;
+    }
+    private void exerciseBubble(){
+        String pkg="dev.justtalk.fixture";
+        AtomicInteger count=new AtomicInteger();AtomicBoolean correct=new AtomicBoolean();
+        BroadcastReceiver delivered=new BroadcastReceiver(){
+            public void onReceive(Context ctx,Intent i){
+                count.incrementAndGet();correct.set(i.getBooleanExtra("correct",false));
+            }
+        };
+        ui.registerReceiver(delivered,new IntentFilter("dev.justtalk.fixture.DELIVERED"),Context.RECEIVER_EXPORTED);
+        try{
+            until("accessibility input method ready",BubbleService::connected);
+            onUi(()->{
+                ui.db.put("local",false);
+                ui.db.put("allow."+pkg,true);ui.db.put("language","en-US");
+                ui.db.put("review",true);ui.db.put("shrink",0);
+                ui.setup();
+            });
+            until("microphone foreground session",()->Session.armed);
+            onUi(()->ui.startActivity(new Intent().setClassName(pkg,pkg+".Editor")));
+            until("bubble in an allowed text editor",()->bubbleRoot()!=null && bubbleRoot().isShown());
+            onUi(()->bubbleRoot().performClick());
+            until("speech result in review strip",()->named(bubbleRoot(),"Insert text")!=null);
+            check(count.get()==0,"No insertion before approval");
+            onUi(()->named(bubbleRoot(),"Insert text").performClick());
+            until("delivery via accessibility input connection",()->count.get()>0);
+            SystemClock.sleep(550);
+            check(count.get()==1&&correct.get(),"Expected one cleaned delivery");
+            onUi(()->{ui.db.put("allow."+pkg,false);BubbleService.refresh();});
+            until("deny after app removal",()->bubbleRoot()==null);
+            Bundle ok=new Bundle();ok.putString("stream","JUST_TALK_FIXTURE_OK\n");sendStatus(1,ok);
+        }finally{
+            ui.unregisterReceiver(delivered);
+            ui.stopService(new Intent(ui,Session.class));
         }
     }
 }

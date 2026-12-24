@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.justtalk.fixture'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.justtalk.fixture'
+        minSdk 33
+        targetSdk 35
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

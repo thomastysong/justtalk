@@ -4,9 +4,18 @@ set -euo pipefail
 [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = "1" ]] || exit 2
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w dev.justtalk.test/dev.justtalk.Smoke | tee result.txt
-if ! grep -q JUST_TALK_SMOKE_OK result.txt; then
+# Only configure the two test components on an empty, disposable hosted emulator.
+[[ "${GITHUB_ACTIONS:-}" = "true" && "${RUNNER_ENVIRONMENT:-}" = "github-hosted" ]] || exit 2
+adb install -t fixture/build/outputs/apk/debug/fixture-debug.apk
+adb shell pm grant dev.justtalk android.permission.RECORD_AUDIO
+adb shell pm grant dev.justtalk android.permission.POST_NOTIFICATIONS
+adb shell settings put secure voice_recognition_service dev.justtalk.fixture/dev.justtalk.fixture.CannedSpeech
+adb shell settings put secure enabled_accessibility_services dev.justtalk/dev.justtalk.BubbleService
+adb shell settings put secure accessibility_enabled 1
+adb shell am instrument -w -e fixture 1 dev.justtalk.test/dev.justtalk.Smoke | tee result.txt
+if ! grep -q JUST_TALK_SMOKE_OK result.txt || ! grep -q JUST_TALK_FIXTURE_OK result.txt; then
     adb logcat -b crash -d -t 120
+    adb logcat -d -t 500 | grep -Ei "justtalk|recognitionservice|accessibilityinputmethod" | tail -60 || true
     exit 1
 fi
 mkdir -p screens
