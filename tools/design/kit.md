@@ -150,7 +150,7 @@ The Bead is drawn as SVG with `viewBox="0 0 100 100"`. Paths are in `tools/desig
 
 | Look | Silhouette (key in shapes.json) | Fill and glyph | Size on a phone |
 |---|---|---|---|
-| **Ready** | `soft_square` | Ink fill, Porcelain microphone glyph (§5). Over a dark host add `stroke="#F7F7F5" stroke-width="3"`. | 56 |
+| **Ready** | `soft_square` | Ink fill, Porcelain microphone glyph (§5), and the two-tone edge below. | 56 |
 | Ready, as a **tab** | no path: a div | Ink tab 16 × 56 hugging the screen edge, `border-radius: 10px 0 0 10px`, with a 3 × 20 Porcelain bar (radius 2) centred in it. Inside a 44 × 56 `<button>`. | — |
 | **Listening** | `scallop_quiet` / `scallop_mid` / `scallop_loud` (edge depth follows the voice) | Beacon fill, `stroke="#101728" stroke-width="3" stroke-linejoin="round"`, Ink microphone glyph. Wrapper has `data-mic-open`. | 76 (a clear step up) |
 | Listening, hands-free | the pill, §6.2 | Ink pill with a 32 px Beacon scallop inside | 56 tall |
@@ -158,6 +158,8 @@ The Bead is drawn as SVG with `viewBox="0 0 100 100"`. Paths are in `tools/desig
 | **Done** (Inserted) | circle `<circle cx="50" cy="50" r="44">` | Ink fill, Porcelain check `<path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">` | 56, then Undo (§6.3) |
 | Done (Check it) | same circle | Ink fill, Porcelain question mark: `<path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="#F7F7F5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">` + `<circle cx="50" cy="71" r="4.6" fill="#F7F7F5">` | 56, then the Check it chip (§6.3) |
 | **Needs you** | `soft_diamond` | Ink fill, Porcelain exclamation: `<path d="M50 30v24" stroke="#F7F7F5" stroke-width="7" stroke-linecap="round">` + `<circle cx="50" cy="68" r="4.5" fill="#F7F7F5">` | 56, with a card (§6.4) |
+
+**The edge** (design-language.md, section 3.3). Every floating control ends in the same two tones, from the inside out: Ink, then Porcelain. On an Ink fill the fill is the first tone, so only a Porcelain ring is added; on Listening and Working an Ink ring comes first and a Porcelain ring outside it. Copy the markup from `BeadStates.dc.html`. It is there over light and dark apps alike.
 
 Every floating Bead gets `filter: drop-shadow(0 6px 14px rgba(16,23,40,0.30))` on its SVG and is wrapped in a `<button>` (aria-label says the state, e.g. "Just Talk, dictate. Ready.") or, where it is purely illustrative, a `<div role="img" aria-label="…">`. Default dock: right edge, `right: 8px` (the 76 px listening Bead uses `right: 6px`), vertically just above the host's input row and never over its send button, the caret line or the keyboard.
 

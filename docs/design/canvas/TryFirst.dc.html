@@ -16,12 +16,13 @@ a{color:#101728}a:hover{color:#1B2540}
 </helmet>
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
-  <!-- First-run header: back, the step's name, and Skip where the step can be skipped. No counter. -->
+  <!-- First-run header: back, the step's name, and Not now where the step can be left for later. No counter. -->
   <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
     <a href="Welcome.dc.html" aria-label="Back to the welcome screen" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
     </a>
     <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">Try it</div>
+    <a href="Home.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
   </div>
 
   <!-- Headline -->
@@ -35,7 +36,7 @@ a{color:#101728}a:hover{color:#1B2540}
   <div style="margin: 8px 20px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
     <div style="font-size: 13px; line-height: 18px; font-weight: 600">Practice box</div>
     <a href="Languages.dc.html" aria-label="Language: English, from your phone. Change" style="height: 44px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275; text-decoration: none">
-      <div>English</div>
+      <div>English, from your phone</div>
       <div style="font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Change</div>
     </a>
   </div>
@@ -46,7 +47,7 @@ a{color:#101728}a:hover{color:#1B2540}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"></path><path d="M4 9h10a5 5 0 0 1 0 10h-3"></path></svg>
         <div>Undo</div>
       </button>
-      <button aria-label="Just Talk, dictate. Done: inserted." style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; cursor: pointer">
+      <button aria-label="Just Talk, dictate. Inserted." style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; background: transparent; cursor: pointer">
         <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#101728"></circle><path d="M32 51l12 12 24-26" fill="none" stroke="#F7F7F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
     </div>
@@ -71,13 +72,14 @@ a{color:#101728}a:hover{color:#1B2540}
       <div style="min-width: 0">
         <div style="font-size: 16px; line-height: 22px; font-weight: 600">A better model for English</div>
         <div style="font-size: 13px; line-height: 18px; color: #5A6275">Downloading now. You never have to wait for it.</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Needs about 1 GB of memory while it runs.</div>
       </div>
     </div>
-    <div role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="640" aria-valuenow="212" aria-valuetext="212 of 640 MB" style="height: 8px; border-radius: 4px; background: #D5D9E2">
-      <div style="width: 33%; height: 8px; border-radius: 4px; background: #101728"></div>
+    <div role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="670" aria-valuenow="212" aria-valuetext="212 of 670 MB" style="height: 8px; border-radius: 4px; background: #D5D9E2">
+      <div style="width: 32%; height: 8px; border-radius: 4px; background: #101728"></div>
     </div>
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">212 of 640 MB</div>
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">212 of 670 MB</div>
       <div style="font-size: 13px; line-height: 18px; color: #5A6275">On Wi-Fi</div>
     </div>
   </div>

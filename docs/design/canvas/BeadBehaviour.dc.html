@@ -29,21 +29,22 @@ a{color:#101728}a:hover{color:#1B2540}
   </div>
 
   <!-- Where it appears -->
-  <div style="margin: 8px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Where it appears</div>
-  <div role="radiogroup" aria-label="Where it appears" style="margin: 10px 20px 0; height: 48px; box-sizing: border-box; padding: 0 4px; border-radius: 24px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
-    <button role="radio" aria-checked="true" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">Everywhere</span></button>
-    <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">Only my apps</span></button>
-    <button role="radio" aria-checked="false" style="height: 48px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 40px; border-radius: 20px; color: #101728; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap">When I call it</span></button>
+  <div style="margin: 4px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Where it appears</div>
+  <div role="radiogroup" aria-label="Where it appears" style="margin: 10px 20px 0; height: 56px; box-sizing: border-box; padding: 0 4px; border-radius: 28px; background: #ECEEF2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+    <button role="radio" aria-checked="true" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; background: #101728; color: #F7F7F5; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap">Everywhere</span></button>
+    <button role="radio" aria-checked="false" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; color: #101728; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap">Only in apps<br>I choose</span></button>
+    <button role="radio" aria-checked="false" style="height: 56px; box-sizing: border-box; padding: 4px 0; border: 0; background: transparent; display: flex; font-family: inherit; cursor: pointer"><span style="display: flex; flex-grow: 1; height: 48px; border-radius: 24px; color: #101728; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap">Only when<br>I call it</span></button>
   </div>
   <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Beside every text box, unless an App Rule hides it.</div>
   <div style="margin: 12px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
-    <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+    <!-- Not a setting, so no chevron. "When idle" in Look is another thing: it applies while the keyboard is open. -->
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div style="font-size: 16px; line-height: 22px; font-weight: 600">When the keyboard is closed</div>
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275">It waits at the edge</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Full size again when it opens</div>
       </div>
-      <div style="flex: none; display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275"><div style="white-space: nowrap">Small tab</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
-    </button>
+      <div style="flex: none; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Small tab</div>
+    </div>
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
     <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
@@ -76,10 +77,10 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
     <div style="padding: 13px 16px 12px">
       <div style="min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-        <div id="finish-label" style="font-size: 16px; line-height: 22px; font-weight: 600">Finish by itself after silence</div>
+        <div id="finish-label" style="font-size: 16px; line-height: 22px; font-weight: 600">Finish by itself after a pause</div>
         <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 18px; font-weight: 500">Off</div>
       </div>
-      <div style="font-size: 13px; line-height: 18px; color: #5A6275">A pause of 1 to 10 s can finish for you.</div>
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">A pause of 1–10 s can finish for you.</div>
       <div role="slider" tabindex="0" aria-labelledby="finish-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="Off" style="margin-top: 4px; height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">
         <div style="width: 4px; height: 36px; flex: none; border-radius: 2px; background: #101728"></div>
         <div style="flex-grow: 1; height: 16px; border-radius: 8px; background: #D5D9E2"></div>
@@ -124,8 +125,8 @@ a{color:#101728}a:hover{color:#1B2540}
     </button>
   </div>
 
-  <!-- After it lands -->
-  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">After it lands</div>
+  <!-- When it types -->
+  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">When it types</div>
   <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6; overflow: hidden">
     <button style="width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; color: #101728; text-align: left; cursor: pointer; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">

@@ -713,7 +713,7 @@ const st = {
   note: '',
   panel: '',        // mode | more (the card) | move | last (more for the last dictation) | hide
   ask: false, offer: false, still: 0, hover: false, holdTip: false, again: false,
-  sentence: 0, session: null, pending: [], cancelled: [], later: false, last: null, canUndo: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0, from: null, flipAt: 0
+  sentence: 0, session: null, pending: [], cancelled: [], later: false, last: null, canUndo: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0, from: null, flipAt: -1e4
 };
 const field = { before: '', last: '' };   // the host's text box: what was there, and the last insertion
 const micOpen = () => st.phase === 'press' || st.phase === 'hold' || st.phase === 'handsfree';   // press: open, but not yet known to be a tap or a hold
@@ -1485,7 +1485,7 @@ function openMore() {
 function work(tokens, again, wordless) {                   // Working: the microphone is closed, so the hue is already gone
   stop('rest', 'chip');
   st.workAt = performance.now();
-  Object.assign(st, { phase: 'working', pending: tokens, offer: false, chip: '', panel: '', again: !!again, canUndo: false });
+  Object.assign(st, { phase: 'working', pending: tokens, offer: false, chip: '', panel: '', again: !!again, canUndo: !!wordless && st.canUndo });
   const remote = settings.engine === 'remote' && !wordless;
   after('work', remote ? 3500 : 700, () => wordless ? noWords(tokens) : land(tokens));
   if (remote) after('offer', 2000, () => { st.offer = true; render(); });
@@ -1531,6 +1531,7 @@ function cancel() {                                        // Cancel is reversib
   const session = micOpen() || paused(), inStrip = $('pill').contains(document.activeElement) || $('offerChip').contains(document.activeElement);
   if (!session && st.phase !== 'working') return;
   if (session) { closeMic(); st.session.paused = false; }
+  clearTimeout(tapWait); tapWait = 0;
   const tokens = session ? heardTokens() : st.pending;
   st.cancelled = said(tokens) ? tokens : [];
   stop('work', 'offer', 'rest');

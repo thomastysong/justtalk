@@ -16,13 +16,13 @@ a{color:#101728}a:hover{color:#1B2540}
 </helmet>
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
-  <!-- First-run header: back, the step's name, and Skip where the step can be skipped. No counter. -->
+  <!-- First-run header: back, the step's name, and Not now where the step can be left for later. No counter. -->
   <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
     <a href="HowTidy.dc.html" aria-label="Back to clean-up" style="width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #101728">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
     </a>
     <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: #5A6275">This phone</div>
-    <a href="Home.dc.html" aria-label="Skip this step" style="flex: none; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Skip</a>
+    <a href="Home.dc.html" style="flex: none; min-width: 48px; height: 48px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; text-decoration: underline; text-underline-offset: 3px">Not now</a>
   </div>
 
   <!-- It worked: a check, and the word for it in the headline -->
@@ -37,7 +37,7 @@ a{color:#101728}a:hover{color:#1B2540}
   </div>
   <div style="margin: 8px 20px 0; font-size: 15px; line-height: 22px"><div>Samsung phones can put apps to sleep in the</div><div>background. Two settings tell this phone to</div><div>leave Just Talk running.</div></div>
 
-  <!-- The two settings for this phone's maker. The first is already detected as done. -->
+  <!-- The two settings for this phone's maker. A step is in one of four states: Detected, You marked this done, To do, or Check again after the update. -->
   <div style="margin: 20px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
     <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
       <div style="flex: none; margin-top: -1px"><div style="width: 24px; height: 24px; flex: none; border-radius: 12px; background: #101728; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 18px; font-weight: 600; color: #F7F7F5">1</div></div>
@@ -45,7 +45,7 @@ a{color:#101728}a:hover{color:#1B2540}
         <div style="font-size: 16px; line-height: 22px; font-weight: 600">Battery: Unrestricted</div>
         <div style="font-size: 13px; line-height: 18px; color: #5A6275">Checked just now</div>
       </div>
-      <div style="align-self: center; flex: none; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 14px; background: #E3F6EC; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #0B7A4B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div>Done</div></div>
+      <div style="align-self: center; flex: none; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border-radius: 14px; background: #E3F6EC; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #0B7A4B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div>Detected</div></div>
     </div>
     <div style="height: 1px; margin-left: 51px; background: #DDE0E6"></div>
     <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
@@ -61,13 +61,13 @@ a{color:#101728}a:hover{color:#1B2540}
 
   <!-- Notifications are asked for here, after the first success, with the reason -->
   <div style="margin: 20px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
-    <div style="box-sizing: border-box; padding: 15px 15px 16px; display: flex; align-items: flex-start; gap: 12px">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: -1px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
-      <div style="flex: 1; min-width: 0">
-        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Notifications</div>
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Can tell you if this phone switches Just Talk off. No tips, no offers.</div>
+    <div style="box-sizing: border-box; padding: 11px 15px 15px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+        <div style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600">Notifications</div>
+        <button aria-label="Allow notifications" style="flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Allow</button>
       </div>
-      <button aria-label="Allow notifications" style="align-self: center; flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Allow</button>
+      <div style="margin: 2px 0 0 36px; font-size: 13px; line-height: 18px; color: #5A6275">They tell you if Just Talk is switched off, let you stop a recording, and bring the Bead back after you hide it. No tips, no offers.</div>
     </div>
   </div>
 

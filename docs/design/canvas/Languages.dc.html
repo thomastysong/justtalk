@@ -14,7 +14,7 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 390px; height: 920px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 390px; height: 1180px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
   <!-- Header: back to Settings, title -->
   <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
@@ -30,7 +30,7 @@ a{color:#101728}a:hover{color:#1B2540}
     <div>Switch on up to three at a time.</div>
   </div>
 
-  <!-- My languages: the first line says where each one runs, the second what is missing -->
+  <!-- My languages: each row says where it runs, what is missing, what works in it, and whether it is detected -->
   <div style="margin: 24px 20px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
     <div style="font-size: 17px; line-height: 24px; font-weight: 600">My languages</div>
     <div style="font-size: 13px; line-height: 18px; color: #5A6275">2 of 3 switched on</div>
@@ -40,7 +40,8 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div lang="en" style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">English</div>
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone <span style="margin: 0 2px">·</span> Tidy and commands</div></div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone</div></div>
+        <div style="margin-left: 14px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Tidy and commands <span style="margin: 0 2px">·</span> detected</div>
       </div>
       <button role="switch" aria-checked="true" aria-label="English" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
     </div>
@@ -48,7 +49,8 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div lang="de" style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Deutsch</div>
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone <span style="margin: 0 2px">·</span> Tidy and commands</div></div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone</div></div>
+        <div style="margin-left: 14px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Tidy and commands <span style="margin: 0 2px">·</span> detected</div>
       </div>
       <button role="switch" aria-checked="true" aria-label="Deutsch" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
     </div>
@@ -56,32 +58,49 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div lang="es" style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Español</div>
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone <span style="margin: 0 2px">·</span> commands, no Tidy yet</div></div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone</div></div>
+        <div style="margin-left: 14px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Tidy and commands <span style="margin: 0 2px">·</span> detected</div>
       </div>
       <button role="switch" aria-checked="false" aria-label="Español" style="width: 52px; height: 44px; flex: none; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
     </div>
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
-    <!-- Not ready yet, so no switch: the row says what is needed and the button gets it -->
+    <!-- No engine on the phone meets the bar for these two yet, so no switch: the row says what is needed and the button gets it -->
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
-        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Hindi + English, mixed</div>
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="Sent off the phone" style="display: flex; align-items: center; flex: none"><div style="width: 8px; height: 8px; border-radius: 4px; background: #101728"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 -4px 0 -2px"><path d="M8 16L16 8M9 8h7v7"></path></svg></div><div style="margin-left: 1px">Deepgram, with your own key</div></div>
-        <div style="margin-left: 23px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">This phone cannot do both</div>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap"><span lang="hi">हिन्दी</span> <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: #5A6275; margin-left: 4px">Hindi</span></div>
+        <div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M12 11l7-7M16 7l2 2"></path></svg><div>Your key or the phone's recogniser</div></div>
+        <div style="margin-left: 20px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Tidy and commands <span style="margin: 0 2px">·</span> not detected</div>
       </div>
-      <a href="Engines.dc.html" aria-label="Add a Deepgram key for Hindi and English, mixed" style="height: 44px; flex: none; box-sizing: border-box; padding: 0 16px; border-radius: 22px; background: #ECEEF2; color: #101728; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Add key</a>
+      <a href="Engines.dc.html" aria-label="Set up an engine for Hindi" style="height: 44px; flex: none; box-sizing: border-box; padding: 0 16px; border-radius: 22px; background: #ECEEF2; color: #101728; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Set up</a>
     </div>
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
-        <div lang="ja" style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">日本語</div>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Hindi + English, mixed</div>
+        <div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M12 11l7-7M16 7l2 2"></path></svg><div>Your key or the phone's recogniser</div></div>
+        <div style="margin-left: 20px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Tidy and commands <span style="margin: 0 2px">·</span> not detected</div>
+      </div>
+      <a href="Engines.dc.html" aria-label="Set up an engine for Hindi and English, mixed" style="height: 44px; flex: none; box-sizing: border-box; padding: 0 16px; border-radius: 22px; background: #ECEEF2; color: #101728; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Set up</a>
+    </div>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap"><span lang="ja">日本語</span> <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: #5A6275; margin-left: 4px">Japanese</span></div>
         <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap"><div role="img" aria-label="On this phone" style="width: 8px; height: 8px; flex: none; box-sizing: border-box; border-radius: 4px; border: 2px solid #101728"></div><div>On this phone, with Whisper</div></div>
         <div style="margin-left: 14px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Needs a 358 MB download</div>
+        <div style="margin-left: 14px; font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">Exact, no Tidy <span style="margin: 0 2px">·</span> not detected</div>
       </div>
       <button aria-label="Download Whisper, 358 MB, for Japanese" style="height: 44px; flex: none; padding: 0 16px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">Download</button>
     </div>
   </div>
 
-  <div style="margin: 12px 20px 0; display: flex">
+  <!-- What the rows mean, and which languages have spoken commands and Tidy -->
+  <div style="margin: 12px 20px 0; padding: 0 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 18px; color: #5A6275">
+    <div>Detected: Just Talk notices by itself that you are speaking it. Any other you choose yourself.</div>
+    <div>Tidy and spoken commands work in English, German, Spanish, French, Brazilian Portuguese and Hindi. Any other language works in Exact, and in Rewrite with your own key.</div>
+  </div>
+
+  <div style="margin: 16px 20px 0; display: flex">
     <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       <div>Add a language</div>
@@ -112,7 +131,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

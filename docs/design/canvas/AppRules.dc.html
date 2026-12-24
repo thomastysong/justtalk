@@ -85,14 +85,14 @@ a{color:#101728}a:hover{color:#1B2540}
     <a href="RuleEditor.dc.html" style="width: 100%; color: #101728; min-height: 52px; box-sizing: border-box; padding: 12px 12px 0 16px; display: flex; align-items: center; gap: 12px; text-decoration: none">
       <div style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"></path></svg></div>
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
-        <div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Banks and payments</div>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Banks, payments and password managers</div>
       </div>
       <div style="display: flex; align-items: center; gap: 4px; flex: none"><div style="height: 24px; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Hidden</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
     </a>
     <!-- The truth about this one: hiding does not satisfy a bank, switching off does, and that is one tap away -->
-    <div style="padding: 4px 12px 16px 68px">
-      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Hiding is not enough for some banks.</div>
-      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Bank mode switches Just Talk off.</div>
+    <div style="padding: 4px 16px 16px 68px">
+      <div style="font-size: 13px; line-height: 18px; color: #5A6275">Just Talk reads nothing there and keeps no&nbsp;History from there.</div>
+      <div style="margin-top: 6px; font-size: 13px; line-height: 18px; color: #5A6275">This does not stop a bank from refusing. Use&nbsp;Bank&nbsp;mode.</div>
       <a href="BankMode.dc.html" style="margin-top: 10px; height: 44px; flex: none; box-sizing: border-box; padding: 0 16px; border-radius: 22px; background: #ECEEF2; color: #101728; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Open Bank mode</a>
     </div>
     <div style="height: 1px; margin-left: 68px; background: #DDE0E6"></div>
@@ -105,7 +105,7 @@ a{color:#101728}a:hover{color:#1B2540}
     </a>
   </div>
 
-  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Hiding in banks and games is on from the start.</div>
+  <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Hiding in banking, payment and password-manager apps and in games is on from the start. You can change it.</div>
 
   <!-- Kinds of text box -->
   <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Kinds of text box</div>
@@ -140,10 +140,16 @@ a{color:#101728}a:hover{color:#1B2540}
   </div>
   <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">Tab: the Bead waits as a small tab at the edge.</div>
 
-  <!-- Your apps -->
-  <div style="margin: 24px 20px 0; font-size: 17px; line-height: 24px; font-weight: 600">Your apps</div>
+  <!-- Your apps, with the way to add one -->
+  <div style="margin: 14px 20px 0; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="font-size: 17px; line-height: 24px; font-weight: 600">Your apps</div>
+    <button style="height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: #101728; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>
+      <span style="text-decoration: underline; text-underline-offset: 3px">Add a rule</span>
+    </button>
+  </div>
 
-  <div style="margin: 10px 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
+  <div style="margin: 0 20px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
     <a href="RuleEditor.dc.html" style="width: 100%; color: #101728; min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none">
       <div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #D5D9E2; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 22px; font-weight: 600; color: #3A4254">N</div>
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
@@ -157,19 +163,12 @@ a{color:#101728}a:hover{color:#1B2540}
       <div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #D5D9E2; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 22px; font-weight: 600; color: #3A4254">W</div>
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap">Work chat</div><div style="height: 24px; margin: -1px 0; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Learned</div></div>
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">You chose it three times</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275; white-space: nowrap">You switched three times</div>
       </div>
       <div style="display: flex; align-items: center; gap: 4px; flex: none"><div style="height: 24px; flex: none; box-sizing: border-box; padding: 0 10px; border-radius: 12px; background: #ECEEF2; display: flex; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #101728; white-space: nowrap">Everyday</div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></div>
     </a>
   </div>
   <div style="margin: 8px 20px 0; font-size: 13px; line-height: 18px; color: #5A6275">A rule for one app beats the rule for its kind.</div>
-
-  <div style="margin: 16px 20px 0; display: flex">
-    <button style="height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: #ECEEF2; color: #101728; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-      <div>Add a rule</div>
-    </button>
-  </div>
 
   <!-- Bottom navigation -->
   <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; box-sizing: border-box; padding: 8px 8px 0; background: #FFFFFF; border-top: 1px solid #DDE0E6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0">

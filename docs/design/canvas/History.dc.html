@@ -31,10 +31,10 @@ a{color:#101728}a:hover{color:#1B2540}
   </div>
 
   <!-- Search: the label sits where a placeholder would -->
-  <div style="margin: 16px 20px 0; height: 48px; position: relative">
-    <input id="history-search" type="search" autocomplete="off" style="display: block; width: 100%; height: 48px; box-sizing: border-box; margin: 0; padding: 0 16px 0 48px; border: 0; border-radius: 14px; background: #ECEEF2; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; color: #101728; -webkit-appearance: none; appearance: none">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 16px; top: 14px; pointer-events: none"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
-    <label for="history-search" style="position: absolute; left: 48px; top: 13px; font-size: 15px; line-height: 22px; color: #5A6275; pointer-events: none">Search what you said</label>
+  <div style="margin: 12px 20px 0; height: 52px; position: relative">
+    <input id="history-search" type="search" autocomplete="off" style="display: block; width: 100%; height: 52px; box-sizing: border-box; margin: 0; padding: 0 16px 0 48px; border: 1px solid #5A6275; border-radius: 14px; background: #FFFFFF; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; color: #101728; -webkit-appearance: none; appearance: none">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101728" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 16px; top: 16px; pointer-events: none"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+    <label for="history-search" style="position: absolute; left: 48px; top: 15px; font-size: 15px; line-height: 22px; color: #5A6275; pointer-events: none">Search what you said</label>
   </div>
 
   <!-- Filter by outcome -->
@@ -45,10 +45,16 @@ a{color:#101728}a:hover{color:#1B2540}
     <button aria-pressed="false" style="height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DDE0E6; border-radius: 22px; background: #FFFFFF; color: #101728; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer">Problems</button>
   </div>
 
-  <!-- Today -->
-  <div style="margin: 16px 20px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Today</div>
+  <!-- Today. At the end of the line, a quiet way to what was deleted: it waits there for 24 hours. -->
+  <div style="margin: 4px 20px 0; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Today</div>
+    <button aria-label="Recently deleted. Items wait here for 24 hours." style="height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg>
+      <span style="text-decoration: underline; text-underline-offset: 3px">Recently deleted</span>
+    </button>
+  </div>
 
-  <div style="margin: 8px 20px 0; display: flex; flex-direction: column; gap: 10px">
+  <div style="margin: 0 20px 0; display: flex; flex-direction: column; gap: 10px">
     <div style="position: relative; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0E6">
       <a href="HistoryDetail.dc.html" style="display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: #101728">
         <div style="padding-right: 28px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 16px; line-height: 23px">Yes please, I'm running ten minutes late so just get me the usual</div>
