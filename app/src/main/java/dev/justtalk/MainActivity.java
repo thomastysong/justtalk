@@ -28,6 +28,8 @@ public final class MainActivity extends Options {
     private int silences;
     private long began;
     private final Handler main=new Handler(Looper.getMainLooper());
+    // The speech service needs a moment to let go of one session before it accepts the next.
+    private final Runnable again=()->{if(holdDown&&pending&&voice==null)listen();};
     private final Runnable hold=()->{if(pending){holdDown=true;start();}};
     private final BroadcastReceiver changed=new BroadcastReceiver(){
         public void onReceive(Context c,Intent i) {
@@ -66,14 +68,14 @@ public final class MainActivity extends Options {
     }
     /** Whatever interrupts a running dictation, the words heard so far are kept. */
     private void keepDraft(){
-        if(voice==null)return;
+        if(voice==null&&take.isEmpty())return;
         String words=take.isEmpty()?draft:draft.isBlank()?take:take+" "+draft;
         if(words.isBlank())return;
         if(!db.save("",words,words,db.style(""),SystemClock.elapsedRealtime()-began,"Partial"))Store.rescue=words;
         toast("Dictation stopped. Draft kept.");
     }
     void back(){
-        if(voice!=null){keepDraft();cancel();show(0);return;}
+        if(voice!=null||!take.isEmpty()){keepDraft();cancel();show(0);return;}
         if(page==0)finish();
         else show(switch(page){case 4,5->previous;case 6->5;case 7,8->2;default->0;});
     }
@@ -219,7 +221,7 @@ public final class MainActivity extends Options {
         return true;
     }
     private void cancel(){
-        pending=holdDown=false;draft="";lastStatus="";take="";spoken=0;silences=0;main.removeCallbacks(hold);
+        pending=holdDown=false;draft="";lastStatus="";take="";spoken=0;silences=0;main.removeCallbacks(hold);main.removeCallbacks(again);
         if(voice!=null){voice.cancel();voice=null;}
     }
     private void start(){
@@ -251,12 +253,12 @@ public final class MainActivity extends Options {
                 voice=null;draft="";silences=0;
                 take=take.isEmpty()?words:take+" "+words;spoken+=duration;
                 // The recogniser often stops at a pause. While the finger is down, keep listening.
-                if(holdDown&&pending&&!incomplete){listen();return;}
+                if(holdDown&&pending&&!incomplete){main.postDelayed(again,250);return;}
                 finished(incomplete);
             }
             public void failure(String why,boolean silence){
                 voice=null;
-                if(silence&&holdDown&&pending&&++silences<=12){listen();return;}
+                if(silence&&holdDown&&pending&&++silences<=12){main.postDelayed(again,250);return;}
                 if(!take.isEmpty()){finished(true);return;}
                 show(0);LinearLayout l=sheet("Couldn’t dictate");hint(l,why);
                 wide(l,button("Try again",true,()->{closeSheet();start();}));space(l,8);
@@ -267,6 +269,7 @@ public final class MainActivity extends Options {
     }
     private void finished(boolean incomplete){
         String words=take,style=db.style(""),lang=db.lang();long duration=spoken;
+        take="";spoken=0;main.removeCallbacks(again);
         String result=db.formatter().render(words,style,lang);
         boolean stored=db.save("",words,result,style,duration,incomplete?"Partial":"Note");
         if(!stored)Store.rescue=result;

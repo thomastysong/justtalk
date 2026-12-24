@@ -44,6 +44,8 @@ public final class BubbleService extends AccessibilityService {
     private int lastEnd=-1;
     private View note;
     private final Runnable unnote=this::closeNote;
+    // The speech service needs a moment to let go of one session before it accepts the next.
+    private final Runnable again=()->{if(holding&&down&&active)segment();};
     private Format format;
     private final Runnable shrink=()->{if(root!=null&&!active&&!down)idle(true);};
     private final Runnable wake=this::refreshNow;
@@ -236,7 +238,7 @@ public final class BubbleService extends AccessibilityService {
             @Override public void failure(String why,boolean silence){
                 voice=null;
                 // A pause must not end a hold. Keep listening while the finger is down.
-                if(silence&&holding&&down&&active&&++silences<=12&&eligible()){segment();return;}
+                if(silence&&holding&&down&&active&&++silences<=12&&eligible()){main.postDelayed(again,250);return;}
                 if(!raw.isEmpty()&&eligible()){if(!silence)toast(why);controls(true);}
                 else {toast(why);discard();}
             }
@@ -253,7 +255,7 @@ public final class BubbleService extends AccessibilityService {
                 answer=original?raw:cleaned;lastPartial="";silences=0;
                 if(!eligible()){recoverAndClose();return;}
                 store.pending(owner,raw,answer,style);
-                if(holding&&down&&!incomplete){segment();return;}
+                if(holding&&down&&!incomplete){main.postDelayed(again,250);return;}
                 if(review||incomplete) controls(true);else commit();
             }
         });
@@ -423,7 +425,7 @@ public final class BubbleService extends AccessibilityService {
         ticket.cancel();active=holding=down=drag=false;
         if(voice!=null){voice.cancel();voice=null;}
         message=null;lastPartial=cleaned=raw=answer="";elapsed=0;format=null;
-        main.removeCallbacks(held);main.removeCallbacks(shrink);
+        main.removeCallbacks(held);main.removeCallbacks(shrink);main.removeCallbacks(again);
     }
     private void discard() {reset();refreshNow();}
     private void closeWindow(){

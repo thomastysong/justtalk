@@ -12,6 +12,7 @@ final class Voice implements RecognitionListener {
     interface Events {
         void status(String status, String words, float level);
         void result(String words, long duration, boolean incomplete);
+        /** {@code silence} means nothing was lost: a pause, or a service that was not ready yet. */
         void failure(String why, boolean silence);
     }
     private final Context ctx;
@@ -137,7 +138,8 @@ final class Voice implements RecognitionListener {
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS, SpeechRecognizer.ERROR_AUDIO -> "Check microphone access and the system mic switch.";
             default -> "Speech recognition failed ("+reason+"). You can retry or change the engine.";
         };
-        fail(msg,reason==SpeechRecognizer.ERROR_NO_MATCH||reason==SpeechRecognizer.ERROR_SPEECH_TIMEOUT);
+        fail(msg,reason==SpeechRecognizer.ERROR_NO_MATCH||reason==SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+            ||reason==SpeechRecognizer.ERROR_RECOGNIZER_BUSY||reason==SpeechRecognizer.ERROR_SERVER_DISCONNECTED);
     }
     public void onBufferReceived(byte[] b) {}
     public void onEvent(int i,Bundle b) {}
