@@ -455,7 +455,7 @@ On the panel beside the resting Bead when its badge shows (JT-INS-08), because t
 
 ### 4.9 Kept card
 
-Nothing was sent, or the text box is proven unchanged; `kept.reason.partial` is the one exception. The card shows the tag, one reason, the text, one main button and two text buttons, then `kept.also`. At 200% text on a small phone, `kept.also` drops out and `kept.retry` moves into More (accessibility.md §7.4).
+Nothing was sent, or the text box is proven unchanged; `kept.reason.partial` is the one exception. The card shows the tag, one reason, the text, one main button and two tonal buttons, then `kept.also`. At 200% text on a small phone, `kept.also` drops out and `kept.retry` moves into More (accessibility.md §7.4).
 
 | Key | English text | Where | Notes |
 |---|---|---|---|
@@ -1315,7 +1315,7 @@ Recorded here so that the catalogue is the one list.
 | `sync.schedule` | Save this file on a schedule | Row, marked Pro (JT-SYNC-04, M3). Under it: "Another app may copy this folder elsewhere." | |
 | `stats.note`, `stats.card` | Counted on this phone. Never uploaded. No leaderboards. · Make a card to share | Stats | |
 | `stats.period` | This week · All time | Switch at the top | |
-| `stats.words`, `stats.saved` | words this week · About {duration} saved over typing at {count} words a minute | Under the large figure. For all time: "words". | The typing speed is always named (JT-STAT). |
+| `stats.words`, `stats.saved` | words this week · About {duration} saved over typing at {count} words a minute | Under the large figure. For all time: "words". | The typing speed is always named, and is 36 (JT-STAT). |
 | `stats.speed`, `stats.dictations`, `stats.undone` | words a minute · dictations · undone | Under three figures | Plural forms. |
 | `stats.apps`, `stats.apps.detail`, `stats.modes`, `stats.modes.detail` | Where you talk · Words by app · How it was written · Dictations by Mode | Titles of the two charts and the line under each | |
 | `stats.count`, `stats.wipe` | Count my dictations · Wipe the counts | Switch, on from the start; button (JT-STAT) | |

@@ -74,5 +74,15 @@
  "link": "<path d=\"M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1\"/>",
  "tray": "<path d=\"M4 13l2-8h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z\"/><path d=\"M4 13h5a3 3 0 0 0 6 0h5\"/>",
  "apps": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M9 12h6M12 9v6\"/>",
- "layers-off": "<path d=\"M4 4l16 16\"/><path d=\"M12 3l9 5-4 2.200M7 10.200L3 8l4-2.200M3 13l9 5 3-1.700\"/>"
+ "layers-off": "<path d=\"M4 4l16 16\"/><path d=\"M12 3l9 5-4 2.200M7 10.200L3 8l4-2.200M3 13l9 5 3-1.700\"/>",
+ "forward": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>",
+ "up": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>",
+ "down": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>",
+ "edge-left": "<path d=\"M4 5v14M20 12H8M13 7l-5 5 5 5\"/>",
+ "edge-right": "<path d=\"M20 5v14M4 12h12M11 7l5 5-5 5\"/>",
+ "chevron-up": "<path d=\"M6 15l6-6 6 6\"/>",
+ "move": "<path d=\"M12 3v18M3 12h18\"/><path d=\"M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3\"/>",
+ "backspace": "<path d=\"M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z\"/><path d=\"M12 9.500l5 5M17 9.500l-5 5\"/>",
+ "new-line": "<path d=\"M20 5v7a3 3 0 0 1-3 3H5\"/><path d=\"M9 11l-4 4 4 4\"/>",
+ "external-keyboard": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 13h.01M11 13h.01M15 13h.01M8 16.500h8M12 9V7a2 2 0 0 1 2-2h3\"/>"
 }

@@ -232,7 +232,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 - 24-unit grid, 2-unit stroke, round caps and joins, no fill (except `bead-tab` when selected), one colour from the text it sits with. Drawn line never under 1.5 dp, so icons at 14–16 dp use a 2.6–3 unit stroke.
 - Sizes: 24 in headers and rows, 22 in navigation, 20 in 40 dp tiles and buttons, 14–16 in tags, 10 in badges, 36 on an empty screen.
 - An icon-only control has a spoken label.
-- `back`, `chevron`, `undo`, `redo` and the text-line icons mirror in right-to-left languages. `history` and `replay` do not: a clock turns the same way everywhere. The question mark takes the form the language uses.
+- `back`, `forward`, `chevron-right`, `undo`, `redo`, `new-line`, `backspace` and the text-line icons mirror in right-to-left languages. `history` and `replay` do not: a clock turns the same way everywhere. Nor do the cursor arrows on the Just Talk keyboard, which name a direction. The question mark takes the form the language uses.
 - Each meaning below is fixed: the icon means this and nothing else.
 
 | Icon | Means | Icon | Means |

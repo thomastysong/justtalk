@@ -1563,7 +1563,7 @@ On the phone, on from the start, easy to switch off and wipe, and never uploaded
 
 *P4, P6 · Free; Pro for trends and CSV export · M2; M3 (trends, CSV export) · Android 10+*
 
-1. Each listed measure is shown, in Stats under Settings, and computed on the phone.
+1. Each listed measure is shown, in Stats under Settings, and computed on the phone. Time saved compares with typing the same words at 36 words a minute, the average on phones in [a study with 37,000 volunteers](https://userinterfaces.aalto.fi/typing37k/), and always names that speed.
 2. With Stats off, none is collected or shown. Wiping them removes every count.
 3. A traffic capture shows no Stats data leaving the phone. The share card is an image sent through the share sheet.
 4. The streak calendar is optional, and nothing ranks the user against other people.
