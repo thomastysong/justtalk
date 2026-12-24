@@ -569,7 +569,7 @@ Not drawn yet:
 
 - **On the Bead:** the "Starting…" label, the shrunk Bead, the learning mark, the waiting-word dot and the reduced-motion ring.
 - **Panels:** the No words found and Nothing left to insert strips, the strip "You are in a call", the offer after a drag, Original on the Undo strip, and the cards "Is this your own screen?" and Ask.
-- **Screens:** the capture screen from Home or after a refused microphone, Welcome with the Accessible offer, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
+- **Screens:** the capture screen from Home or after a refused microphone, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
 
 ## 16. Open questions for the brief
 

@@ -481,7 +481,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|
 | **Evidence** | **Thin, but severe.** One review and one developer's report. Against that, 53 Android reviews from people it helps. |
 | **What you experience** | TalkBack finds one button, “Just Talk, dictate”, and hears its state. You can start by voice, by switch or by key. Nothing disappears before you can reach it: the Just Talk keyboard, for one, stays open while an assistive service runs. If TalkBack came on during set-up, Just Talk says so and shows how to turn it off. These features are free for everyone. |
-| **Screens** | BeadMore · FindSwitch · PracticeTapOnly |
+| **Screens** | WelcomeTalkBack · BeadMore · FindSwitch · PracticeTapOnly |
 | **Proof** | T9 (TalkBack: within 30 seconds); spike S8 |
 | **Milestone** | M1b |
 | **Verdict** | **Reduced.** Designed for it, but the research tested no assistive technology. If S8 shows TalkBack cannot reach the Bead, the keyboard and an external key become the way in. |

@@ -524,7 +524,7 @@ A build with no accessibility service in it. It proves capture, the journal, the
 *Ways in*
 
 - [ ] JT-SRF-02 Just Talk keyboard: registered as a voice keyboard, so the microphone key of a keyboard that supports one opens it where it is the first voice keyboard found. The phone's own voice typing often comes first, and first run says how to switch it off; rung 1 with true live text, on by default (JT-INS-07); hands back 3 s † after *Inserted*, later if the system accessibility timeout says so, and stays after *Check it* or *Kept*; "Stay" option, on while an assistive service runs; delete, new line, cursor, punctuation and Undo keys (brief §5).
-- [ ] In-app dictation: the "Dictate a note" button on Home, which makes a real note (kept in History until Notes arrives in M2), and the practice box. JT-ONB-01, JT-ONB-02 (language choice), JT-ONB-03 with the microphone and the Just Talk keyboard, the only way in it shows yet, JT-PRIV-09 for both.
+- [ ] In-app dictation: the "Dictate a note" button on Home, which makes a real note (kept in History until Notes arrives in M2), and the practice box. JT-ONB-01, JT-ONB-02 (language choice), JT-ONB-03 with the microphone and the Just Talk keyboard, the only way in at this stage, JT-PRIV-09 for both.
 
 *Capture and journal*
 
@@ -618,7 +618,7 @@ Built alongside M1a. **Not released until S1 has passed.** It starts as a closed
 
 *First run and trust*
 
-- [ ] JT-ONB-01 to JT-ONB-06, now with the Bead first and marked Recommended, and with the finance-app advice, which puts the keyboard first (D21); only the phone's recogniser in JT-ONB-02 waits for M2. People who use only the keyboard are asked for notifications too, after their first dictation into another app.
+- [ ] JT-ONB-01 to JT-ONB-06, with the Bead first and marked Recommended, and with the finance-app advice, which puts the keyboard first (D21); only the phone's recogniser in JT-ONB-02 waits for M2. People who use only the keyboard are asked for notifications too, after their first dictation into another app.
 - [ ] JT-PRIV-03 Receipt. JT-PRIV-04 Access log as a plain list, kept 30 days unless changed. JT-PRIV-08 Pause and dormancy. JT-PRIV-09 before accessibility access. JT-PRIV-10 (fewest events). JT-PRIV-12 (every use of the accessibility API) published beside JT-PRIV-11, both as S1 had them accepted.
 - [ ] JT-QUIET where it applies. An official page with the genuine links, package id and signing fingerprint, repeated in the app and the listing. Public tracker, changelog, known issues and compatibility page, linked from Health; "This app refused" reports feed the page (JT-SUP).
 

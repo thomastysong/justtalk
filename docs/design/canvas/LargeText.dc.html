@@ -14,7 +14,7 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 360px; height: 2346px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 360px; height: 2296px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
   <!-- What this board shows: hold to talk, the pill, two strips and the Kept card over other apps at Android's largest text, on a phone 360 wide. The captions are for the reader and stay at the normal size. -->
   <div style="padding: 24px 20px 0">
@@ -103,7 +103,7 @@ a{color:#101728}a:hover{color:#1B2540}
     </div>
   </div>
 
-  <div style="margin: 28px 20px 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Kept: two lines of your words, then Show all</div>
+  <div style="margin: 28px 20px 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A6275">Kept: two lines of your words. Retry moves into More</div>
   <div style="background: #ECEEF2; border-top: 1px solid #DDE0E6; border-bottom: 1px solid #DDE0E6">
     <div style="padding: 12px 8px 0">
       <div role="dialog" aria-label="Kept for you" style="box-sizing: border-box; padding: 13px 15px 15px; border-radius: 20px; background: #F7F7F5; border: 1px solid #DDE0E6; box-shadow: 0 8px 24px rgba(16,23,40,0.28)">
@@ -116,11 +116,7 @@ a{color:#101728}a:hover{color:#1B2540}
         <button style="margin-top: 14px; width: 100%; border: 0; font-family: inherit; font-size: 28px; line-height: 40px; font-weight: 600; cursor: pointer; height: 56px; border-radius: 28px; padding: 0; white-space: nowrap; background: #101728; color: #F7F7F5">Copy</button>
         <div style="margin-top: 8px; display: flex; gap: 8px">
           <button style="flex: 1 0 auto; border: 0; font-family: inherit; font-size: 28px; line-height: 40px; font-weight: 600; cursor: pointer; height: 56px; border-radius: 28px; padding: 0; white-space: nowrap; padding: 0 16px; background: #ECEEF2; color: #101728">Insert here</button>
-          <button style="flex: 1 0 auto; border: 0; font-family: inherit; font-size: 28px; line-height: 40px; font-weight: 600; cursor: pointer; height: 56px; border-radius: 28px; padding: 0; white-space: nowrap; padding: 0 16px; background: #ECEEF2; color: #101728">Retry</button>
-        </div>
-        <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between">
-          <div style="font-size: 26px; line-height: 34px; color: #5A6275">Also in History.</div>
-          <button aria-label="More actions" aria-haspopup="menu" style="width: 48px; height: 48px; margin: 0 -8px -6px 0; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; color: #101728; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button>
+          <button aria-label="More actions" aria-haspopup="menu" style="width: 48px; height: 56px; flex: none; margin: 0 -8px 0 0; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; color: #101728; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button>
         </div>
       </div>
       <div style="margin-top: 8px; display: flex; align-items: flex-end; justify-content: space-between">
@@ -133,7 +129,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":2346}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":2296}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

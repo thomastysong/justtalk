@@ -72,12 +72,20 @@
    "x": 2350,
    "y": 0,
    "w": 390,
-   "h": 924,
+   "h": 844,
    "title": "Bead · Tap a doubtful word to fix it",
    "page": "bead"
   },
-  "BeadReview.dc.html": {
+  "BeadFixed.dc.html": {
    "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Bead · Fixed, and remembered if you like",
+   "page": "bead"
+  },
+  "BeadReview.dc.html": {
+   "x": 3290,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -86,7 +94,7 @@
   },
   "BeadCheckIt.dc.html": {
    "x": 0,
-   "y": 1304,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · Sent, but the app will not confirm",
@@ -94,39 +102,47 @@
   },
   "BeadKept.dc.html": {
    "x": 470,
-   "y": 1304,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · Kept when an app refuses the text",
    "page": "bead"
   },
-  "BeadWillKeep.dc.html": {
+  "BeadKeptDark.dc.html": {
    "x": 940,
-   "y": 1304,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Bead · Kept, over a dark app",
+   "page": "bead"
+  },
+  "BeadWillKeep.dc.html": {
+   "x": 1410,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · It warns you before you speak",
    "page": "bead"
   },
   "BeadCancelled.dc.html": {
-   "x": 1410,
-   "y": 1304,
+   "x": 1880,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · Cancel can be undone",
    "page": "bead"
   },
   "BeadNeedsYou.dc.html": {
-   "x": 1880,
-   "y": 1304,
+   "x": 2350,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · It says what is wrong, in plain words",
    "page": "bead"
   },
   "BeadTry.dc.html": {
-   "x": 2350,
-   "y": 1304,
+   "x": 2820,
+   "y": 1224,
    "w": 390,
    "h": 844,
    "title": "Bead · Try it (interactive)",
@@ -135,7 +151,7 @@
   },
   "BeadModes.dc.html": {
    "x": 0,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · Switch Mode or language",
@@ -143,7 +159,7 @@
   },
   "BeadMore.dc.html": {
    "x": 470,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · More, for everything else",
@@ -151,7 +167,7 @@
   },
   "BeadEdit.dc.html": {
    "x": 940,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 964,
    "title": "Bead · Edit by voice",
@@ -159,7 +175,7 @@
   },
   "BeadMove.dc.html": {
    "x": 1410,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · Moving it",
@@ -167,7 +183,7 @@
   },
   "BeadMoveCard.dc.html": {
    "x": 1880,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · Move it without dragging",
@@ -175,7 +191,7 @@
   },
   "BeadHide.dc.html": {
    "x": 2350,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · Hide it, your way",
@@ -183,7 +199,7 @@
   },
   "BeadTab.dc.html": {
    "x": 2820,
-   "y": 2528,
+   "y": 2448,
    "w": 390,
    "h": 844,
    "title": "Bead · It gets out of the way",
@@ -191,63 +207,127 @@
   },
   "BeadStates.dc.html": {
    "x": 0,
-   "y": 3872,
+   "y": 3792,
    "w": 1400,
-   "h": 900,
+   "h": 1266,
    "title": "Bead · Five looks, one hue",
    "page": "bead"
   },
-  "BeadOff.dc.html": {
+  "BeadAccessible.dc.html": {
    "x": 1480,
-   "y": 3872,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Bead · The Accessible set-up",
+   "page": "bead"
+  },
+  "BeadOffApp.dc.html": {
+   "x": 1950,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "The Bead is off, and how to bring it back",
+   "page": "bead"
+  },
+  "BeadOff.dc.html": {
+   "x": 2420,
+   "y": 3792,
    "w": 390,
    "h": 844,
    "title": "When the phone switches the Bead off",
    "page": "bead"
   },
-  "Home.dc.html": {
+  "LargeText.dc.html": {
+   "x": 2890,
+   "y": 3792,
+   "w": 360,
+   "h": 2296,
+   "title": "Bead · At 200% text size",
+   "page": "bead"
+  },
+  "HomeFirstDay.dc.html": {
    "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home · On the first day",
+   "page": "app"
+  },
+  "Home.dc.html": {
+   "x": 470,
    "y": 0,
    "w": 390,
    "h": 844,
    "title": "Home",
    "page": "app"
   },
-  "History.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "History",
-   "page": "app"
-  },
-  "HistoryDetail.dc.html": {
+  "HomeDark.dc.html": {
    "x": 940,
    "y": 0,
    "w": 390,
-   "h": 1120,
+   "h": 844,
+   "title": "Home in the dark theme",
+   "page": "app"
+  },
+  "HistoryEmpty.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "History · Before the first dictation",
+   "page": "app"
+  },
+  "History.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 988,
+   "title": "History",
+   "page": "app"
+  },
+  "HistoryDark.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 988,
+   "title": "History · Dark theme",
+   "page": "app"
+  },
+  "HistoryDetail.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 1156,
    "title": "History · One dictation and its Receipt",
    "page": "app"
   },
+  "Capture.dc.html": {
+   "x": 0,
+   "y": 1536,
+   "w": 390,
+   "h": 844,
+   "title": "Dictate without the Bead",
+   "page": "app"
+  },
   "Notes.dc.html": {
-   "x": 1410,
-   "y": 0,
+   "x": 470,
+   "y": 1536,
    "w": 390,
    "h": 844,
    "title": "History · A note",
    "page": "app"
   },
   "Words.dc.html": {
-   "x": 1880,
-   "y": 0,
+   "x": 940,
+   "y": 1536,
    "w": 390,
    "h": 844,
    "title": "Words · Dictionary and snippets",
    "page": "app"
   },
   "TeachFromText.dc.html": {
-   "x": 2350,
-   "y": 0,
+   "x": 1410,
+   "y": 1536,
    "w": 390,
    "h": 844,
    "title": "Words · Teach it your names from any text",
@@ -255,23 +335,23 @@
   },
   "Modes.dc.html": {
    "x": 0,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1040,
+   "h": 1094,
    "title": "Modes",
    "page": "app"
   },
   "ModeBuiltIn.dc.html": {
    "x": 470,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1040,
+   "h": 1056,
    "title": "Modes · A built-in Mode, to look at or copy",
    "page": "app"
   },
   "ModeEditor.dc.html": {
    "x": 940,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
    "h": 1440,
    "title": "Modes · Your own Mode, made from Email",
@@ -279,87 +359,95 @@
   },
   "AppRules.dc.html": {
    "x": 1410,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1520,
+   "h": 1610,
    "title": "Modes · App Rules that explain themselves",
    "page": "app"
   },
   "RuleEditor.dc.html": {
    "x": 1880,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1160,
+   "h": 1124,
    "title": "App Rules · One page for each app",
    "page": "app"
   },
   "Languages.dc.html": {
    "x": 2350,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1180,
+   "h": 1162,
    "title": "Settings · Languages, told straight",
    "page": "app"
   },
   "Engines.dc.html": {
    "x": 2820,
-   "y": 1500,
+   "y": 2760,
    "w": 390,
-   "h": 1520,
+   "h": 1534,
    "title": "Settings · Engines",
    "page": "app"
   },
   "Bead.dc.html": {
    "x": 0,
-   "y": 3400,
+   "y": 4750,
    "w": 390,
-   "h": 844,
+   "h": 1092,
    "title": "Bead · Make it yours",
    "page": "app"
   },
   "BeadLook.dc.html": {
    "x": 470,
-   "y": 3400,
+   "y": 4750,
    "w": 390,
-   "h": 1060,
+   "h": 1186,
    "title": "Bead · Look, with a live preview",
    "page": "app"
   },
-  "BeadBehaviour.dc.html": {
+  "BeadFeel.dc.html": {
    "x": 940,
-   "y": 3400,
+   "y": 4750,
    "w": 390,
-   "h": 1580,
+   "h": 956,
+   "title": "Bead · Feel",
+   "page": "app"
+  },
+  "BeadBehaviour.dc.html": {
+   "x": 1410,
+   "y": 4750,
+   "w": 390,
+   "h": 1136,
    "title": "Bead · Behaviour",
    "page": "app"
   },
   "BeadGestures.dc.html": {
-   "x": 1410,
-   "y": 3400,
+   "x": 1880,
+   "y": 4750,
    "w": 390,
-   "h": 1240,
+   "h": 1270,
    "title": "Bead · Gestures and keys",
    "page": "app"
   },
   "SkinEditor.dc.html": {
-   "x": 1880,
-   "y": 3400,
+   "x": 2350,
+   "y": 4750,
    "w": 390,
-   "h": 1568,
+   "h": 1586,
    "title": "Bead · Your own skin, checked as you make it",
    "page": "app"
   },
   "Automation.dc.html": {
-   "x": 2350,
-   "y": 3400,
+   "x": 2820,
+   "y": 4750,
    "w": 390,
-   "h": 1060,
+   "h": 1076,
    "title": "Settings · Automation, one permission at a time",
    "page": "app"
   },
   "ImportReview.dc.html": {
-   "x": 2820,
-   "y": 3400,
+   "x": 3290,
+   "y": 4750,
    "w": 390,
    "h": 1060,
    "title": "Sharing · Nothing risky switches itself on",
@@ -367,58 +455,58 @@
   },
   "Settings.dc.html": {
    "x": 0,
-   "y": 5360,
+   "y": 6716,
    "w": 390,
-   "h": 944,
+   "h": 1027,
    "title": "Settings",
    "page": "app"
   },
   "Surfaces.dc.html": {
    "x": 470,
-   "y": 5360,
+   "y": 6716,
    "w": 390,
-   "h": 940,
+   "h": 980,
    "title": "Settings · Ways in",
    "page": "app"
   },
   "Health.dc.html": {
    "x": 940,
-   "y": 5360,
+   "y": 6716,
    "w": 390,
-   "h": 1140,
+   "h": 1205,
    "title": "Settings · Health",
    "page": "app"
   },
-  "Privacy.dc.html": {
+  "HealthFix.dc.html": {
    "x": 1410,
-   "y": 5360,
+   "y": 6716,
    "w": 390,
-   "h": 1320,
+   "h": 1372,
+   "title": "Health · One thing to fix",
+   "page": "app"
+  },
+  "Privacy.dc.html": {
+   "x": 1880,
+   "y": 6716,
+   "w": 390,
+   "h": 1410,
    "title": "Settings · Privacy and data",
    "page": "app"
   },
   "AccessLog.dc.html": {
-   "x": 1880,
-   "y": 5360,
+   "x": 2350,
+   "y": 6716,
    "w": 390,
-   "h": 884,
+   "h": 904,
    "title": "Settings · Access log",
    "page": "app"
   },
   "Stats.dc.html": {
-   "x": 2350,
-   "y": 5360,
+   "x": 2820,
+   "y": 6716,
    "w": 390,
    "h": 904,
    "title": "Settings · Stats, kept on this phone",
-   "page": "app"
-  },
-  "HomeDark.dc.html": {
-   "x": 2820,
-   "y": 5360,
-   "w": 390,
-   "h": 844,
-   "title": "Home in the dark theme",
    "page": "app"
   },
   "Welcome.dc.html": {
@@ -429,8 +517,16 @@
    "title": "First run · Welcome",
    "page": "start"
   },
-  "TryFirst.dc.html": {
+  "WelcomeTalkBack.dc.html": {
    "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1138,
+   "title": "First run · Welcome, with a screen reader on",
+   "page": "start"
+  },
+  "TryFirst.dc.html": {
+   "x": 940,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -438,7 +534,7 @@
    "page": "start"
   },
   "WaysIn.dc.html": {
-   "x": 940,
+   "x": 1410,
    "y": 0,
    "w": 390,
    "h": 924,
@@ -446,15 +542,15 @@
    "page": "start"
   },
   "Disclosure.dc.html": {
-   "x": 1410,
+   "x": 1880,
    "y": 0,
    "w": 390,
-   "h": 1360,
+   "h": 1570,
    "title": "First run · What accessibility access is used for",
    "page": "start"
   },
   "FindSwitch.dc.html": {
-   "x": 1880,
+   "x": 2350,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -462,15 +558,23 @@
    "page": "start"
   },
   "Practice.dc.html": {
-   "x": 2350,
+   "x": 2820,
    "y": 0,
    "w": 390,
    "h": 844,
    "title": "First run · Practise once",
    "page": "start"
   },
+  "PracticeTapOnly.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "First run · Practise without holding",
+   "page": "start"
+  },
   "HowTidy.dc.html": {
-   "x": 2820,
+   "x": 3760,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -478,7 +582,7 @@
    "page": "start"
   },
   "KeepAwake.dc.html": {
-   "x": 3290,
+   "x": 4230,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -493,16 +597,24 @@
    "title": "The Just Talk keyboard · No accessibility access needed",
    "page": "more"
   },
-  "SystemSurfaces.dc.html": {
+  "KeyboardListening.dc.html": {
    "x": 470,
    "y": 0,
    "w": 390,
-   "h": 940,
+   "h": 864,
+   "title": "Just Talk keyboard · Listening",
+   "page": "more"
+  },
+  "SystemSurfaces.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 912,
    "title": "Other ways in · Tile and notifications first, widget and live update later",
    "page": "more"
   },
   "BankMode.dc.html": {
-   "x": 940,
+   "x": 1410,
    "y": 0,
    "w": 390,
    "h": 844,
@@ -510,7 +622,7 @@
    "page": "more"
   },
   "Tablet.dc.html": {
-   "x": 1410,
+   "x": 1880,
    "y": 0,
    "w": 1194,
    "h": 834,
@@ -519,7 +631,7 @@
   },
   "SkinTally.dc.html": {
    "x": 0,
-   "y": 1320,
+   "y": 1292,
    "w": 390,
    "h": 1560,
    "title": "Skin · Tally Light",
@@ -527,7 +639,7 @@
   },
   "SkinBlend.dc.html": {
    "x": 470,
-   "y": 1320,
+   "y": 1292,
    "w": 390,
    "h": 1560,
    "title": "Skin · Blend",
@@ -541,9 +653,11 @@
   "BeadWorking.dc.html",
   "BeadDone.dc.html",
   "BeadFix.dc.html",
+  "BeadFixed.dc.html",
   "BeadReview.dc.html",
   "BeadCheckIt.dc.html",
   "BeadKept.dc.html",
+  "BeadKeptDark.dc.html",
   "BeadWillKeep.dc.html",
   "BeadCancelled.dc.html",
   "BeadNeedsYou.dc.html",
@@ -556,10 +670,18 @@
   "BeadHide.dc.html",
   "BeadTab.dc.html",
   "BeadStates.dc.html",
+  "BeadAccessible.dc.html",
+  "BeadOffApp.dc.html",
   "BeadOff.dc.html",
+  "LargeText.dc.html",
+  "HomeFirstDay.dc.html",
   "Home.dc.html",
+  "HomeDark.dc.html",
+  "HistoryEmpty.dc.html",
   "History.dc.html",
+  "HistoryDark.dc.html",
   "HistoryDetail.dc.html",
+  "Capture.dc.html",
   "Notes.dc.html",
   "Words.dc.html",
   "TeachFromText.dc.html",
@@ -572,6 +694,7 @@
   "Engines.dc.html",
   "Bead.dc.html",
   "BeadLook.dc.html",
+  "BeadFeel.dc.html",
   "BeadBehaviour.dc.html",
   "BeadGestures.dc.html",
   "SkinEditor.dc.html",
@@ -580,19 +703,22 @@
   "Settings.dc.html",
   "Surfaces.dc.html",
   "Health.dc.html",
+  "HealthFix.dc.html",
   "Privacy.dc.html",
   "AccessLog.dc.html",
   "Stats.dc.html",
-  "HomeDark.dc.html",
   "Welcome.dc.html",
+  "WelcomeTalkBack.dc.html",
   "TryFirst.dc.html",
   "WaysIn.dc.html",
   "Disclosure.dc.html",
   "FindSwitch.dc.html",
   "Practice.dc.html",
+  "PracticeTapOnly.dc.html",
   "HowTidy.dc.html",
   "KeepAwake.dc.html",
   "Keyboard.dc.html",
+  "KeyboardListening.dc.html",
   "SystemSurfaces.dc.html",
   "BankMode.dc.html",
   "Tablet.dc.html",
@@ -605,20 +731,20 @@
    "y": -260,
    "text": "Dictate",
    "kind": "title1",
-   "maxW": 3210,
+   "maxW": 3680,
    "page": "bead"
   },
   "bead-row1": {
    "x": 0,
-   "y": 1044,
+   "y": 964,
    "text": "Nothing is lost, and you always know",
    "kind": "title1",
-   "maxW": 2740,
+   "maxW": 3210,
    "page": "bead"
   },
   "bead-row2": {
    "x": 0,
-   "y": 2268,
+   "y": 2188,
    "text": "Switch, edit, move, hide",
    "kind": "title1",
    "maxW": 3210,
@@ -626,39 +752,47 @@
   },
   "bead-row3": {
    "x": 0,
-   "y": 3612,
+   "y": 3532,
    "text": "The system",
    "kind": "title1",
-   "maxW": 1870,
+   "maxW": 3250,
    "page": "bead"
   },
   "app-row0": {
    "x": 0,
    "y": -260,
-   "text": "Home, History and Words",
-   "kind": "title1",
-   "maxW": 2740,
-   "page": "app"
-  },
-  "app-row1": {
-   "x": 0,
-   "y": 1240,
-   "text": "Modes, rules, languages, engines",
+   "text": "Home and History",
    "kind": "title1",
    "maxW": 3210,
    "page": "app"
   },
+  "app-row1": {
+   "x": 0,
+   "y": 1276,
+   "text": "Notes and Words",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "app"
+  },
   "app-row2": {
    "x": 0,
-   "y": 3140,
-   "text": "Make it yours",
+   "y": 2500,
+   "text": "Modes, rules, languages, engines",
    "kind": "title1",
    "maxW": 3210,
    "page": "app"
   },
   "app-row3": {
    "x": 0,
-   "y": 5100,
+   "y": 4490,
+   "text": "Make it yours",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "app"
+  },
+  "app-row4": {
+   "x": 0,
+   "y": 6456,
    "text": "Trust you can check",
    "kind": "title1",
    "maxW": 3210,
@@ -669,7 +803,7 @@
    "y": -260,
    "text": "First run: talking inside a minute",
    "kind": "title1",
-   "maxW": 3680,
+   "maxW": 4620,
    "page": "start"
   },
   "more-row0": {
@@ -677,12 +811,12 @@
    "y": -260,
    "text": "More ways in",
    "kind": "title1",
-   "maxW": 2604,
+   "maxW": 3074,
    "page": "more"
   },
   "more-row1": {
    "x": 0,
-   "y": 1060,
+   "y": 1032,
    "text": "Skins: the same five looks",
    "kind": "title1",
    "maxW": 860,

@@ -813,12 +813,12 @@ Steps are named, not counted, and every one has Back and "Not now" (JT-ONB-03). 
 | `onb.ways.bead.needs` | Needs: Microphone · Accessibility access | Choice | |
 | `onb.ways.kbd.title`, `onb.ways.kbd.body` | The Just Talk keyboard · A voice keyboard you switch to when you want to talk. Yours comes back by itself. | The second choice | |
 | `onb.ways.kbd.needs` | Needs: Microphone · Adding as a keyboard | Choice | |
-| `onb.ways.bank` | Some bank apps refuse to open while the Bead's access is on. If you use one, the keyboard is the better choice. | Under the choices, always | |
+| `onb.ways.bank` | Some bank apps refuse to open while the Bead's access is on. If you use one, the keyboard is the better choice. | Under the choices, wherever the Bead is offered | |
 | `onb.ways.bank.named` | You have {app}. It is known to refuse to open while the Bead's access is on. We recommend the Just Talk keyboard. | In its place, when a listed finance app is installed (JT-ONB-03, D21). The keyboard then comes first and carries "Recommended". | The list is short, bundled and published; the bank matrix fills it. `bank.limits`, `.restart` and `.installed` are said here too. |
 | `onb.ways.bank.checked` | Checked on this phone against our published list. Nothing is stored or sent. | Under it | Also on the page behind `priv.notices`. |
 | `onb.ways.bank.anyway` | Set up the Bead anyway | Text button there | |
 | `onb.kbd.voice_key` | Your keyboard's microphone key opens the first voice keyboard it finds. If the phone's own voice typing opens instead, switch that off in the keyboard list. | After the Just Talk keyboard is added | Shown to everyone: Just Talk does not check which one is first. |
-| `onb.ways.note` | You can use both, and change this any time. | Foot | Android 10–12, with no Bead choice: "The Bead needs Android 13 or later. On this phone the Just Talk keyboard is the way in." |
+| `onb.ways.note` | You can use both, and change this any time. | Foot | Android 10–12, with no Bead choice: "The Bead needs Android 13 or later. On this phone the Just Talk keyboard is the way in." In M1a, on later versions, the line is left out. |
 | `onb.ways.go` | Continue | Main button | |
 | `onb.show.title` | Where should the Bead show? | After choosing the Bead (JT-BEAD-03) | Choices in §3.3. |
 | `bead.show.apps` | Show the Bead in these apps | Title of the list behind "Only in apps I choose": here, and in Bead › Behaviour | A plain list of apps in M1b. From M2, App Rules hold the same choice. |
@@ -1253,8 +1253,8 @@ Recorded here so that the catalogue is the one list.
 | `cap.longest`, `cap.longest.detail` | Longest dictation · A timer shows how long it has been. | Behaviour. "No limit" unless changed. | |
 | `cap.screen_on` | Keep the screen on while you dictate hands-free | Behaviour. On from the start. | |
 | `bead.page.presets`, `bead.page.presets.all`, `bead.page.tune` | Presets · All presets · Tune | Headings on the Bead page; the second is a link | |
-| `preset.standard`, `preset.quiet`, `preset.high`, `preset.accessible` | Right edge, medium — Small, a tab when idle — Large, strong outline — Large, tap only | Under the preset's name on its tile | The names are in §3.3. |
-| `bead.set.undo`, `bead.set.undo.detail` | Undo last change · {name} changed to {value}, {time} | Bead; the line under it | "Size changed to 56 dp, two minutes ago" |
+| `bead.preset.standard`, `bead.preset.quiet`, `bead.preset.high`, `bead.preset.accessible` | Right edge, medium — Small, a tab when idle — Large, strong outline — Large, tap only | Under the preset's name on its tile | The names are in §3.3. |
+| `bead.set.undo`, `bead.set.undo.detail` | Undo last change · {name} changed to {value}, {time} | Bead; the line under it | "Size changed to 56 dp, 2 min ago" |
 | `bead.page.look`, `bead.page.feel`, `bead.page.behaviour`, `bead.page.gestures` | Look · Feel · Behaviour · Gestures | Rows on the Bead page | Under them: the skin and size in use ("Beacon, 56 dp") · "Sounds, vibration, motion, labels" · "When it shows, hiding, Live text" · "Tap, hold, drag, keys". |
 | `bead.set.move` | Drag it, or use the buttons. | Bead › Look, under the preview | The buttons are `move.left`, `move.right`, `move.up` and `move.down`. |
 | `bead.set.skin`, `bead.set.size`, `bead.set.opacity` | Skin · Size · Opacity when idle | Bead › Look | |
@@ -1427,11 +1427,16 @@ A visible word is always part of the spoken name, or "tap Done" fails in voice c
 | Practice box | `a11y.practice` | Try a dictation here | |
 | Close on a card | `a11y.close` | Close | |
 | Back, at the top of a page | `a11y.back` | Back to {name} | `{name}`: the page it leads to, as its own title says it. |
+| Row whose value opens a choice; one that is off | `a11y.row.change`, `a11y.row.on` | {name}: {value}. Change · {name}: Off. Switch on | |
+| Pinned Mode that uses a remote engine | `a11y.mode.remote` | {mode}. Sends text to {provider}. | |
 | Pip beside a name, on a page of the app | `a11y.pip` | Sent off the phone | The one on the Bead is part of its state. |
 | Icon buttons on a row or a page | `a11y.new_mode`, `a11y.copy_one`, `a11y.copy_note`, `a11y.share_note`, `a11y.search_words` | New Mode · Copy this dictation · Copy note · Share or export this note · Search your words | |
+| Buttons whose word alone says too little | `a11y.recover_one`, `a11y.retry_one`, `a11y.copy_kept`, `a11y.undo_fix`, `a11y.add_word`, `a11y.add_key` | Recover this cancelled dictation · Try again to recognise this recording · Copy the text kept for you · Undo the fix · Add {word} to your dictionary · Add key for {provider} | |
+| An entry in Words | `a11y.entry.term`, `a11y.entry.replacement` | {word}, a term. Edit. — When you say {value}, write {word}. A replacement. Edit. | `{value}`: what it hears. |
+| Switches between views | `a11y.views.history`, `a11y.views.outcome`, `a11y.views.modes`, `a11y.views.words`, `a11y.views.log`, `a11y.views.period` | History views · Filter by outcome · Modes views · Dictionary or snippets · Filter the log · Period | Name of the group; each choice then says its own word. |
 | Recording on a dictation's page | `a11y.play` | Play the recording, {duration} | Spoken form (§7.3). |
 | Language key on the Just Talk keyboard | `a11y.kbd.language` | Language: {language}. Change language. | |
-| Minus and plus beside a slider | `a11y.slider.less`, `a11y.slider.more` | {name}, less · {name}, more | For Size: "Size, smaller" · "Size, larger". `{name}` is the setting. |
+| Minus and plus beside a slider | `a11y.slider.less`, `a11y.slider.more` | {name}, less · {name}, more | `{name}` is the setting. Or the pair that fits it: "smaller · larger" for Size, "shorter · longer" for a time, "lower · higher" for Opacity. |
 | Recently deleted, in History | `a11y.trash` | Recently deleted. Items wait here for 24 hours. | |
 | Tile | `a11y.tile` | Just Talk tile. {value} | The subtitle, then what a tap does. |
 | Keyboard keys | `a11y.kbd.*` | Delete · New line · Move the cursor left · Move the cursor right · Comma · Full stop · Question mark | |
@@ -1646,7 +1651,7 @@ Standard localisation practice (Unicode CLDR and the bidirectional algorithm), n
 
 - The phone's 12- or 24-hour setting, locale and local time: "15:20" or "3:20 pm".
 - Today has no day name; then "Yesterday"; the six days before that use the day name ("Tuesday 14:02"); then "30 Dec", with the year if it is not this one.
-- Relative time only for freshness on Health and Home: "just now" under a minute, "{count} min ago" under an hour, then the clock time.
+- Relative time only for freshness, on Health, Home, History and the Bead page: "just now" under a minute, "{count} min ago" under an hour, then the clock time.
 - The Access log, Receipts and "Bead is off" messages always give the exact time. Exports use ISO 8601 with offset.
 
 ### 7.5 Punctuation
