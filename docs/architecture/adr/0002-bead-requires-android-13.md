@@ -1,6 +1,6 @@
 # 0002. The Bead requires Android 13; the app requires Android 10
 
-- **Status:** Proposed (draft for review); the owner decides D6
+- **Status:** Proposed; the owner decides D6
 - **Owner document:** [design brief](../../00-design-brief.md) §5, §13, §17 (D6)
 - **Read this if you are…** setting version checks, writing first run, or answering "why is there no Bead on my phone?"
 

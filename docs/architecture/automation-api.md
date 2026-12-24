@@ -1,6 +1,6 @@
 # Automation interface
 
-**Status:** draft for review, follows brief revision 4. Nothing here has been built or tested on a device.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md) (§11.5, §11.2, §10.1, §10.6, §5 JT-SRF-12, §3, §15). Where the two disagree, the brief wins.
 **Read this if you are…** building `:surface:interop`; writing an app, a button mapper or an automation task that drives Just Talk; or reviewing what another app can make Just Talk do.
 

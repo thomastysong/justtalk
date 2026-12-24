@@ -1,6 +1,6 @@
 # 0010. One hue, and it means the microphone is open
 
-- **Status:** Proposed (draft for review); the owner decides D5
+- **Status:** Proposed; the owner decides D5
 - **Owner document:** [design brief](../../00-design-brief.md) §6.1, §11.3 (JT-STU-01), §12
 - **Read this if you are…** drawing the Bead, theming the app, writing a skin or its validator
 

@@ -1,6 +1,6 @@
 # Data, privacy and security
 
-**Status:** draft for review, follows brief revision 4. Nothing here has been built or tested on a device.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4 (§9, §10.1, §10.6, §11.4, §11.5, §13). Where the two disagree, the brief wins.
 **Read this if you are…** storing, reading or sending anything of the user's, adding a dependency, or preparing the disclosure or the Play forms.
 

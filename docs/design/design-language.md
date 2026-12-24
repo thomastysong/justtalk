@@ -1,6 +1,6 @@
 # Design language (Beacon)
 
-**Status:** draft for review.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. Where the two disagree, the brief wins.
 **Read this if you are…** drawing a Just Talk screen or overlay; building the theme, the Bead renderer or a component; writing a skin or the skin validator; or reviewing a screen.
 

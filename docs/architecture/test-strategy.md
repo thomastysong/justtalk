@@ -1,6 +1,6 @@
 # Test strategy and quality bar
 
-**Status:** draft for review. Nothing here has been run on a phone. Every pass line is a target. Only the preview app's own checks have run so far (§3.4).
+**Status:** follows design brief revision 4. Nothing here has been run on a phone. Every pass line is a target. Only the preview app's own checks have run so far (§3.4).
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4, mainly §2.1, §7.0 and §16. The brief wins.
 **Read this if you are…** building a component, setting up the test phones or the build server, or deciding whether a release may ship.
 

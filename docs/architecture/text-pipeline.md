@@ -1,6 +1,6 @@
 # Text pipeline
 
-**Status:** draft for review.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. The brief wins over this document.
 **Read this if you are** building or testing anything between the recogniser's final text and the inserter.
 

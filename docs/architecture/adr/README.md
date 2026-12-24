@@ -1,6 +1,6 @@
 # Architecture decision records
 
-- **Status:** draft for review
+- **Status:** proposed; follows design brief revision 4
 - **Owner document:** [design brief](../../00-design-brief.md), revision 4. Where a record and the brief disagree, the brief wins.
 - **Read this if you are…** about to build on, question or reverse one of the fifteen decisions below; or writing up a spike whose result could change one
 

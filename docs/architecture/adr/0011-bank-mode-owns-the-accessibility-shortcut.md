@@ -1,6 +1,6 @@
 # 0011. Bank mode owns Android's accessibility shortcut
 
-- **Status:** Proposed (draft for review); the owner decides D20 and D21
+- **Status:** Proposed; the owner decides D20 and D21
 - **Owner document:** [design brief](../../00-design-brief.md) §6.4 (JT-REL-09)
 - **Read this if you are…** building Bank mode, the manifest, first run or the bindings list
 

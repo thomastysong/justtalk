@@ -1,6 +1,6 @@
 # Android platform integration
 
-- **Status:** draft for review; follows brief revision 4. Nothing here has been run on a phone.
+- **Status:** follows design brief revision 4; not built and not tested on a phone.
 - **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. The brief wins wherever this file differs.
 - **Read this if you are…** building the accessibility service, the Bead's windows, the microphone service or the Just Talk keyboard; writing the manifest or the Play declarations; or planning the spikes.
 

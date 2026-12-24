@@ -1,6 +1,6 @@
 # 0012. Run the microphone service inside the accessibility service
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.1 (JT-CAP-01), §13
 - **Read this if you are…** building capture from the Bead, or the manifest
 

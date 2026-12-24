@@ -1,6 +1,6 @@
 # Key flows
 
-**Status:** draft for review. Nothing here has been tested on a device. The working preview covers a few of these paths and makes some different choices ([`preview-to-design.md`](../product/preview-to-design.md)).
+**Status:** follows design brief revision 4; not built and not tested on a phone. The working preview covers a few of these paths and makes some different choices ([`preview-to-design.md`](../product/preview-to-design.md)).
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. Where the two disagree, the brief wins.
 **Read this if you are…** an engineer building a path from start to finish (first run, one dictation, a recovery); a designer drawing the screens it passes; or a tester turning the success criteria into checks.
 

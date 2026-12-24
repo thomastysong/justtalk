@@ -1,6 +1,6 @@
 # From the preview to the design
 
-**Status:** draft for review; follows the [design brief](../00-design-brief.md), revision 4. Compares it with the preview app, version 0.1.0, at commit bd1d83c. The code was read in full. Its 40 checks and the text examples below were run on a desktop; nothing was run on a phone or a virtual device.
+**Status:** follows the [design brief](../00-design-brief.md), revision 4. Compares it with the preview app, version 0.1.0, at commit bd1d83c. The code was read in full. Its 40 checks and the text examples below were run on a desktop; nothing was run on a phone or a virtual device.
 
 **Read this if you are…**
 

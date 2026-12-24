@@ -1,6 +1,6 @@
 # Licence register
 
-**Status:** draft for review; follows brief revision 4. Date: 2026-12-24.
+**Status:** follows design brief revision 4. Date: 2026-12-24.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4, mainly §14. If this file and the brief disagree, the brief wins.
 **Read this if you are** adding a library, model, font or data file to Just Talk; building the model manager, the release build or the "Licences and credits" screen; or signing off spike S13(c) in [`../product/roadmap.md`](../product/roadmap.md).
 

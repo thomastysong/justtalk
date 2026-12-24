@@ -1,6 +1,6 @@
 # 0004. Three insertion outcomes: Inserted, Check it, Kept
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.4 (JT-INS-01, -06, -09)
 - **Read this if you are…** building verification, Undo, the Done look or Health's counts
 

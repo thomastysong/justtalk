@@ -1,6 +1,6 @@
 # Architecture overview
 
-**Status:** draft for review. Nothing here has been run on a phone. The working preview in this repository covers part of this design and is built differently; [`../product/preview-to-design.md`](../product/preview-to-design.md) compares the two.
+**Status:** follows design brief revision 4; not built and not tested on a phone. The working preview in this repository covers part of this design and is built differently; [`../product/preview-to-design.md`](../product/preview-to-design.md) compares the two.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. Where the two disagree, the brief wins.
 **Read this if you are** starting any module, reviewing a change that crosses a module or process boundary, or deciding where a piece of state or an error belongs.
 

@@ -1,6 +1,6 @@
 # 0006. Run engines in a separate process
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.2 (JT-ENG-04), §13
 - **Read this if you are…** building the engine host, the audio hand-over or crash recovery
 

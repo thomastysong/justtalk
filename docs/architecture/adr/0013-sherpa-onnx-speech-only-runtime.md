@@ -1,6 +1,6 @@
 # 0013. Use sherpa-onnx, built speech-only, as the on-device runtime
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.2 (JT-ENG-01), §13, §14
 - **Read this if you are…** building the engine process or adding a speech model
 

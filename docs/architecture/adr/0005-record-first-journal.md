@@ -1,6 +1,6 @@
 # 0005. Write the recording to a journal before anything else
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.1 (JT-CAP-03), JT-REL-05
 - **Read this if you are…** building capture, crash recovery, History or retention
 

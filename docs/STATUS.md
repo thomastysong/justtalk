@@ -1,37 +1,13 @@
 # Status
 
-Updated 24 December 2026. This page says where the design work stands, so that it can be picked up from any device.
+Updated 24 December 2026.
 
-## Done
+**Done:** research, [design brief](00-design-brief.md) (revision 4), specifications, screens, an [interactive model of the Bead](../prototype/bead-lab/index.html), and one full review of all of it by independent readers. The documents already contain the review's fixes. Nothing has been tested on a phone.
 
-- Research: Wispr Flow's features (268 rows), its reported problems (22 groups), competitors, the Android platform and speech engines.
-- Design brief, revision 4. It is the source of truth: if another document disagrees, the brief wins.
-- Product, UX and architecture specifications, each checked once by a second reader.
-- 63 screens, with their sources, and an interactive model of the Bead.
+**Being finished:** the same fixes on the [screens](ux/screens.md) and in the interactive model, and eleven screens the review found missing. Until then, where a screen and a document differ, the document is right.
 
-- The last decisions carried from the brief into every other document.
+**Decide next:** the name and application id (D0), who publishes it (D11) and the first markets (D23), then the rest of [the list](00-design-brief.md#17-decisions-for-the-owner).
 
-## In progress
+**Build next:** [the build path](product/preview-to-design.md#6-build-path), from step 0.
 
-- A full review of the package by eight independent readers: parity with Wispr Flow, complaints, Android feasibility, consistency, visual design, accessibility, privacy, and fitness for the public. Every finding is checked by a second reader before anything is changed.
-- Finishing the interactive model of the Bead.
-
-## Next
-
-1. Fix what the review finds.
-2. Owner's decisions, brief [section 17](00-design-brief.md#17-decisions-for-the-owner). The name comes first (D0).
-
-## Known fixes still to make
-
-| Where | What |
-|---|---|
-| Prototype | Recording starts about 100 ms into the press; ignore a second press within 500 ms; "Original" on the strip after a rewrite; Move and Ask under More |
-| Disclosure, Access log and dictation screens | The lines on what is read must say as much as the [wording document](ux/copy.md) does |
-| Look screen | Small pictures of the finished Tally Light and Blend skins |
-| Languages screen | Japanese should follow the planned engine |
-
-## How to continue
-
-- The work is on the branch `claude/keen-cori-v1odsf`. The app itself has not been changed there.
-- Screens are drawn from `docs/design/canvas/` with the [drawing tools](../tools/design/README.md).
-- What to build first in the app: [From the preview to the design](product/preview-to-design.md).
+The screens are drawn from [`design/canvas/`](design/canvas/) with the [drawing tools](../tools/design/README.md).

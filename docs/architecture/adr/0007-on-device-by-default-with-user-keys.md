@@ -1,6 +1,6 @@
 # 0007. On this phone by default, with the user's own keys as the upgrade
 
-- **Status:** Proposed (draft for review); the owner decides D4 and D9
+- **Status:** Proposed; the owner decides D4 and D9
 - **Owner document:** [design brief](../../00-design-brief.md) §7.2 (JT-ENG), §10 (JT-PRIV-01, -02)
 - **Read this if you are…** building engine choice, first run, provider clients or price copy
 

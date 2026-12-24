@@ -1,6 +1,6 @@
 # 0014. Two store editions, one network module
 
-- **Status:** Proposed (draft for review); the owner decides D9
+- **Status:** Proposed; the owner decides D9
 - **Owner document:** [design brief](../../00-design-brief.md) §10.1 (JT-PRIV-02, -03, -11), §17 (D9)
 - **Read this if you are…** adding network code or building a release
 

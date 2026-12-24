@@ -1,6 +1,6 @@
 # 0003. Insert through the accessibility input connection
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §7.4 (JT-INS)
 - **Read this if you are…** building the inserter or choosing a rung for an app
 

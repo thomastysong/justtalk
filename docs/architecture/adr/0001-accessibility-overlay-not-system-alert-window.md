@@ -1,6 +1,6 @@
 # 0001. Draw the Bead as an accessibility overlay
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §5, §6.4 (JT-SRF-01)
 - **Read this if you are…** building the Bead's windows or the first-run grants
 

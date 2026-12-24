@@ -1,6 +1,6 @@
 # Voice, tone and interface copy
 
-**Status:** draft for review. Follows revision 4 of the brief.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** the design brief, [`../00-design-brief.md`](../00-design-brief.md). Where this file and the brief disagree, the brief wins.
 **Read this if you are…** adding or changing a string; placing words on a screen; translating; writing copy checks; or writing the store listing and the Play declaration.
 

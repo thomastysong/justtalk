@@ -1,6 +1,6 @@
 # Accessibility
 
-**Status:** draft for review. Nothing here has been tested on a device or with a person.
+**Status:** follows design brief revision 4; not built, and not tested on a phone or with a person.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4, mainly §6, §10.3 and §10.4. Where this document and the brief disagree, the brief wins.
 **Read this if you are…** an engineer building the Bead, a panel, an app screen or the settings registry; a designer drawing any of them; a tester running TalkBack, Switch Access or Voice Access.
 

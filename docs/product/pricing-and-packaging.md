@@ -1,6 +1,6 @@
 # Pricing and packaging
 
-**Status:** draft for review; follows brief revision 4.
+**Status:** follows design brief revision 4. Nothing is on sale.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md): §2 ("no surprises"), §15 (packaging), §16 (milestones) and §17 (D2, D4, D9, D11, D12, D18). If this document and the brief disagree, the brief wins.
 **Read this if you are…** building the entitlement and billing module; designing any screen that shows a Pro label, a price or a lock; writing the store listing; setting the price; or deciding what the business must be (D18).
 

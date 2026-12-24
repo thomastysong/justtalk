@@ -1,6 +1,6 @@
 # Roadmap, spikes and exit measures
 
-**Status:** draft for review. No spike has run; every threshold is a target, not a result.  
+**Status:** follows design brief revision 4. No spike has run; every threshold is a target, not a result.  
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4, mainly §2.1, §16 and §17. The brief wins.  
 **Read this if you are…** picking up a spike, deciding what a milestone contains or when it is finished, or looking for the test result a design or an owner decision is waiting for.
 

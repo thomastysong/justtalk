@@ -1,6 +1,6 @@
 # 0015. Write Just Talk from scratch; do not fork an open-source keyboard
 
-- **Status:** Proposed (draft for review); the owner decides D10
+- **Status:** Proposed; the owner decides D10
 - **Owner document:** [design brief](../../00-design-brief.md) §14, §17 (D10, D17)
 - **Read this if you are…** tempted to copy a file, or asking why there is no typing keyboard
 

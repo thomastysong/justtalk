@@ -1,6 +1,6 @@
 # 0009. Declare every setting once, in one registry
 
-- **Status:** Proposed (draft for review)
+- **Status:** Proposed
 - **Owner document:** [design brief](../../00-design-brief.md) §11.1 (JT-STU-11), JT-MODE-07
 - **Read this if you are…** adding a setting, or building Settings, Modes, export or automation
 

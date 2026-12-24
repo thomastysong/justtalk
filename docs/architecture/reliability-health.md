@@ -1,6 +1,6 @@
 # Reliability and Health
 
-**Status:** draft for review. Follows brief revision 4. Nothing here has been built or tested on a device.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md). Where the two disagree, the brief wins.
 **Read this if you are…** building `:core:health`, session recovery or the engine supervisor; writing the "Bead is off", Bank mode or prevention screens; running spikes S4, S5 or S10; or testing T2, T11 or T12.
 

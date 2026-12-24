@@ -1,6 +1,6 @@
 # Parity matrix: every Wispr Flow feature, and what Just Talk does about it
 
-**Status:** draft for review. Checked row by row against the [design brief](../00-design-brief.md), revision 4, and the [feature inventory](../research/00-wispr-flow-feature-inventory.md) (268 rows, state of 2026-12-23). The brief wins.  
+**Status:** not built and not tested on a phone. Checked row by row against the [design brief](../00-design-brief.md), revision 4, and the [feature inventory](../research/00-wispr-flow-feature-inventory.md) (268 rows, state of 2026-12-23). The brief wins.  
 **Read this if you are…** checking that nothing people rely on in Wispr Flow is lost; deciding what may be dropped; setting a tier or milestone; or writing a claim that compares the two.
 
 **Evidence.** Nothing here was tested on a phone. Only pages hosted on GitHub were read directly; everything else about Wispr Flow was seen as search-engine extracts. The Just Talk columns are what the brief promises, not what has been built or measured. Do not quote a row in public without checking both sides first. The store listing never names another product, and a claim in it needs a passing test and states its limit in the same sentence (§14).

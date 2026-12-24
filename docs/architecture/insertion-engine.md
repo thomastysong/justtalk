@@ -1,6 +1,6 @@
 # Insertion engine
 
-**Status:** draft for review.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4 (§6.2, §7.4, §7.5, §9). Where the two disagree, the brief wins.
 **Read this if you are…** building the inserter, the Joiner or Undo; drawing the Done, *Check it* or *Kept* looks; writing the compatibility pack or the insertion tests; or answering "why did my text not land?".
 

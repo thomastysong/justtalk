@@ -1,6 +1,6 @@
 # 0008. Tidy is rules, and cannot write a word you did not say
 
-- **Status:** Proposed (draft for review); the owner decides D19
+- **Status:** Proposed; the owner decides D19
 - **Owner document:** [design brief](../../00-design-brief.md) §7.3 (JT-TXT), T10
 - **Read this if you are…** building clean-up, its tests, or the words that describe it
 

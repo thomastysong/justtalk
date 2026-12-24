@@ -1,6 +1,6 @@
 # The Bead: interaction specification
 
-**Status:** draft for review.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. The brief wins over this file.
 **Read this if you are…** building the overlay, its touch handling or its panels; drawing any Bead state; or writing tests for `JT-BEAD`.
 

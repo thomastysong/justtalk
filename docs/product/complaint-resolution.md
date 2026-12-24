@@ -1,6 +1,6 @@
 # Complaint resolution
 
-**Status:** draft for review, 24 December 2026. Written against the [design brief](../00-design-brief.md), revision 4; where they differ, the brief wins.  
+**Status:** 24 December 2026. Follows the [design brief](../00-design-brief.md), revision 4; not built and not tested on a phone; where they differ, the brief wins.  
 **Input:** the 22 complaints, 138 requirements and 14 loved things of the [complaint ledger](../research/00-complaint-ledger.md), in its order.  
 **Standing:** this is a design, not a result. Nothing here was tested on a phone, and none of the release tests has been run. Of the evidence, only pages hosted on GitHub, including the set of 4,119 Android reviews, were read directly. Everything else was seen as search-engine extracts.
 

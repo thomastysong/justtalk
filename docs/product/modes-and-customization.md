@@ -1,6 +1,6 @@
 # Modes and customisation
 
-**Status:** draft for review.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4. Where the two disagree, the brief wins and the difference is a defect here.
 **Read this if you are…** building Mode and rule resolution, the settings registry, a Settings screen, the Bead sections (Look · Feel · Behaviour · Gestures), the skin or bindings validators, export and import, team packs, or the shipped defaults.
 

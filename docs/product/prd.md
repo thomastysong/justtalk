@@ -1,6 +1,6 @@
 # Product requirements
 
-**Status:** draft for review. A working Android preview covers part of this and makes some different choices ([`preview-to-design.md`](preview-to-design.md)). Nothing here has been tested on a phone.
+**Status:** follows design brief revision 4; not built and not tested on a phone. A working Android preview covers part of this and makes some different choices ([`preview-to-design.md`](preview-to-design.md)). Nothing here has been tested on a phone.
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4 (2026-12-24). Where the two disagree, the brief wins and this document is wrong.
 **Read this if you are** building or designing a feature and need to know when it is done; writing the test plan; or checking the tier, milestone or scope behind a feature ID.
 

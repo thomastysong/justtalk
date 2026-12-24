@@ -1,6 +1,6 @@
 # Speech pipeline
 
-**Status:** draft for review; follows brief revision 4.
+**Status:** follows design brief revision 4; not built and not tested on a phone.
 **Owner document:** [`00-design-brief.md`](../00-design-brief.md). If this file disagrees with it, the brief wins.
 **Read this if you are…** building capture, the journal, the engine process, the model manager or the measuring harness; choosing models; or testing T1, T2, T4, T5, T6, T8 or T12.
 
