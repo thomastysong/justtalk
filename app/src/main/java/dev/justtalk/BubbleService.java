@@ -116,7 +116,7 @@ public final class BubbleService extends AccessibilityService {
         root=new FrameLayout(this);
         lp=new WindowManager.LayoutParams(d(size+12),d(size+12),WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|
-            WindowManager.LayoutParams.FLAG_SECURE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
+            secure(this)|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
         lp.gravity=Gravity.TOP|Gravity.LEFT;
         lp.setTitle("Just Talk dictation");
         root.setOnApplyWindowInsetsListener((v,insets)->{
@@ -441,7 +441,7 @@ public final class BubbleService extends AccessibilityService {
         if(!same){toast("The text has changed, so nothing was removed.");return;}
         int length=lastInsert.length();
         lastEnd=-1;
-        try{connection.deleteSurroundingText(length,0);toast("Removed. The words are still in History.");}
+        try{connection.deleteSurroundingText(length,0);toast(store.keep(lastOwner)?"Removed. The words are still in History.":"Removed.");}
         catch(RuntimeException ex){toast("Could not undo here.");}
     }
     /** Our own overlay: Android can hide toasts from a background app, and always does when notifications are off. */
@@ -463,7 +463,7 @@ public final class BubbleService extends AccessibilityService {
         WindowManager.LayoutParams at=new WindowManager.LayoutParams(-2,-2,WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|
             (task==null?WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE:0)|
-            WindowManager.LayoutParams.FLAG_SECURE,PixelFormat.TRANSLUCENT);
+            secure(this),PixelFormat.TRANSLUCENT);
         at.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;at.y=d(56);at.setTitle("Just Talk message");
         try{wm.addView(box,at);note=box;box.announceForAccessibility(s);main.postDelayed(unnote,ms);}
         catch(RuntimeException blocked){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}

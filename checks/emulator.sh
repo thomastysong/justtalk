@@ -12,7 +12,7 @@ adb shell pm grant dev.justtalk.fixture android.permission.RECORD_AUDIO
 adb shell pm grant dev.justtalk android.permission.POST_NOTIFICATIONS
 adb shell settings put secure voice_recognition_service dev.justtalk.fixture/dev.justtalk.fixture.CannedSpeech
 # Starting instrumentation force-stops the target. Wait until its Activity is alive.
-adb shell am instrument -w -e fixture 1 dev.justtalk.test/dev.justtalk.Smoke >result.txt &
+adb shell am instrument -w -e fixture 1 -e pace "${PACE:-0}" dev.justtalk.test/dev.justtalk.Smoke >result.txt &
 test_pid=$!
 for i in {1..80}; do
     kill -0 "$test_pid" 2>/dev/null || break

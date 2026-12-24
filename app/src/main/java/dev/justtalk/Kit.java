@@ -172,7 +172,7 @@ abstract class Kit extends Activity {
         Window win=dialog.getWindow();
         win.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));win.setDecorFitsSystemWindows(false);
         win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        win.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        win.addFlags(secure(this));
         win.setWindowAnimations(android.R.style.Animation_Dialog);
         dialog.show();win.setLayout(F,F);
         return content;

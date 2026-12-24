@@ -14,7 +14,7 @@ The outside panels are Android emulator renders. The center is an illustrative p
 
 ## Tested preview
 
-[Download the Android test build](https://github.com/thomastysong/justtalk/actions/runs/51475428258/artifacts/17722507357) · [Full-size screen renders](https://github.com/thomastysong/justtalk/actions/runs/51475428258/artifacts/17720984816) · [Passing build and test run](https://github.com/thomastysong/justtalk/actions/runs/51475428258)
+**[Download the signed Android app](https://github.com/thomastysong/justtalk/releases/latest)** · [Download the Android test build](https://github.com/thomastysong/justtalk/actions/runs/51475428258/artifacts/17722507357) · [Full-size screen renders](https://github.com/thomastysong/justtalk/actions/runs/51475428258/artifacts/17720984816) · [Passing build and test run](https://github.com/thomastysong/justtalk/actions/runs/51475428258)
 
 This build passed 40 JVM checks and an Android 15 emulator run with a separate editor and synthetic recognition service. It exercised the real Android input connection, required approval, inserted the expected cleaned sentence exactly once and removed the bubble after the editor was disallowed. Live microphone accuracy, vendor firmware behavior and long-session performance remain unverified.
 
@@ -63,3 +63,17 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
 The deliverable is the **app** module. The **fixture** module is a separate CI-only text editor and fixed-result speech provider. It is never bundled in the product. The emulator workflow renders the UI, tests encrypted persistence and exercises cross-app insertion with synthetic text. It does not assess actual audio, accent coverage, battery life or OEM background reliability.
+
+## Releases
+
+Pushing a tag such as `v0.2.0` runs `.github/workflows/release.yml`. It runs the checks, builds a signed release APK and publishes it as a GitHub release.
+
+The signing key stays outside the repository. The workflow reads it from two repository secrets: `JUSTTALK_KEYSTORE_B64` (the keystore, base64 encoded) and `JUSTTALK_KEYSTORE_PASSWORD`. Keep the same key for every release, or Android will refuse to update an installed copy.
+
+To build one locally:
+
+```sh
+JUSTTALK_KEYSTORE=/path/to/release.jks JUSTTALK_KEYSTORE_PASSWORD=... gradle :app:assembleRelease
+```
+
+To film a test run with the app's windows visible, run `PACE=2200 bash checks/emulator.sh` on a disposable emulator. Only a debug build can lift the screenshot block.

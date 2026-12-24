@@ -28,8 +28,10 @@ public final class Smoke extends Instrumentation {
         if(failure.get()!=null)throw new AssertionError(failure.get());
         waitForIdleSync();
     }
+    /** A pause between steps, and unhidden windows, so a run can be filmed. Off by default. */
+    private long pace;
     private void capture(String name){
-        SystemClock.sleep(450);
+        SystemClock.sleep(450+pace);
         onUi(()->{
             View view=ui.viewport;
             check(view.getWidth()>0&&view.getHeight()>0,"No activity layout for "+name);
@@ -48,7 +50,8 @@ public final class Smoke extends Instrumentation {
             bmp.recycle();
         });
     }
-    @Override public void onCreate(Bundle args){super.onCreate(args);checkBubble="1".equals(args.getString("fixture"));start();}
+    @Override public void onCreate(Bundle args){super.onCreate(args);checkBubble="1".equals(args.getString("fixture"));
+        pace=Long.parseLong(args.getString("pace","0"));if(pace>0)try{new File(getTargetContext().getFilesDir(),"ui-test").mkdirs();new File(getTargetContext().getFilesDir(),"ui-test/capture").createNewFile();}catch(IOException ignored){}start();}
     @Override public void onStart(){
         Bundle reply=new Bundle();
         try{
@@ -111,7 +114,7 @@ public final class Smoke extends Instrumentation {
         AtomicBoolean value=new AtomicBoolean();
         while(SystemClock.elapsedRealtime()<deadline){
             onUi(()->value.set(ready.getAsBoolean()));
-            if(value.get())return;
+            if(value.get()){SystemClock.sleep(pace);return;}
             SystemClock.sleep(180);
         }
         throw new AssertionError("Timed out at "+stage);
