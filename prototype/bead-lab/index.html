@@ -171,7 +171,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 }
 /* Behind the Bead: Dark. The Bead, its pill, strips and Live text keep their colours; cards and the half-sheet follow. */
 .stage[data-behind=dark] {
-  --h-bg: #3A4254; --h-bar: #2E3A59; --h-box: #2E3A59; --h-line: #3A4254; --h-edge: #5A6275; --h-text: #D5D9E2; --h-dim: #D5D9E2; --h-shape: #5A6275; --h-me: #4D5464; --h-mark: #F7F7F5; --h-kb: #2E3A59; --h-key: #3A4254;
+  --h-bg: #3A4254; --h-bar: #2C3343; --h-box: #2C3343; --h-line: #3A4254; --h-edge: #5A6275; --h-text: #D5D9E2; --h-dim: #D5D9E2; --h-shape: #5A6275; --h-me: #4D5464; --h-mark: #F7F7F5; --h-kb: #2C3343; --h-key: #3A4254;
   --kc-bg: #1B2540; --kc-fg: #F7F7F5; --kc-dim: #9AA3B8; --kc-line: #2E3A59; --kc-tonal: #2E3A59; --kc-sel: #101728;
   --sh-bg: #1B2540; --sh-fg: #F7F7F5; --sh-dim: #9AA3B8; --sh-line: #2E3A59; --sh-card: #101728; --sh-tonal: #2E3A59; --sh-handle: #2E3A59;
 }
@@ -338,7 +338,8 @@ svg.instant * { transition: none !important; }
 #warnKb { padding: 0 18px 0 16px; justify-content: flex-start; gap: 10px; }
 #warnKb > :last-child { text-decoration: underline; text-underline-offset: 3px; }
 #offerChip .ctext { padding: 0 9px 0 16px; }
-#useLocalBtn { padding: 0 16px 0 9px; letter-spacing: -.1px; }
+#useLocalBtn { padding: 0 16px 0 9px; line-height: 18px; letter-spacing: -.1px; white-space: normal; text-wrap: balance; }   /* beside a large Bead it takes two lines */
+.nw { white-space: nowrap; }
 .menu { position: absolute; z-index: 11; min-width: 208px; padding: 7px; border-radius: var(--ov-r3); background: var(--kc-bg); color: var(--kc-fg); border: 1px solid var(--kc-line); box-shadow: 0 8px 24px rgba(16,23,40,.28); display: flex; flex-direction: column; }
 .stage .menu button:focus-visible { outline-color: var(--kc-fg); }
 .menu button { height: 44px; padding: 0 12px; border: 0; border-radius: min(12px, var(--r-btn)); background: none; color: var(--kc-fg); display: flex; align-items: center; gap: 12px; text-align: left; font: 600 15px/22px var(--f-ui); }
@@ -382,7 +383,8 @@ svg.instant * { transition: none !important; }
 .lwords button { position: relative; margin: 0 -4px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--kc-dim); text-decoration: line-through; }
 .lwords button::after { content: ''; position: absolute; inset: -11px -8px; }
 .lline { margin-top: 6px; min-height: 24px; font: 400 13px/24px var(--f-ui); color: var(--kc-dim); }
-.lline button { position: relative; padding: 0; border: 0; background: none; font: 600 14px/24px var(--f-ui); color: var(--kc-fg); text-decoration: underline; text-underline-offset: 3px; }
+#lFixed { word-spacing: 2px; }
+.lline button { position: relative; padding: 0; word-spacing: normal; border: 0; background: none; font: 600 14px/24px var(--f-ui); color: var(--kc-fg); text-decoration: underline; text-underline-offset: 3px; }
 .lline button::after { content: ''; position: absolute; inset: -10px -14px; }
 .lcard .kbtns { margin-top: 12px; }
 .lcard .kbtns button { flex: 1 1 auto; }
@@ -469,7 +471,7 @@ svg.instant * { transition: none !important; }
             <button class="send" id="send" type="button" aria-label="Send the message" disabled><span data-icon="send:20:2.2"></span></button>
           </div>
           <div class="kb" aria-hidden="true"><svg width="390" height="300" viewBox="0 0 390 300"><path d="M14 62h20v32h-20zM52 62h20v32h-20zM90 62h20v32h-20zM128 62h20v32h-20zM166 62h20v32h-20zM204 62h20v32h-20zM242 62h20v32h-20zM280 62h20v32h-20zM318 62h20v32h-20zM356 62h20v32h-20zM33 118h20v32h-20zM71 118h20v32h-20zM109 118h20v32h-20zM147 118h20v32h-20zM185 118h20v32h-20zM223 118h20v32h-20zM261 118h20v32h-20zM299 118h20v32h-20zM337 118h20v32h-20zM14 174h39v32h-39zM71 174h20v32h-20zM109 174h20v32h-20zM147 174h20v32h-20zM185 174h20v32h-20zM223 174h20v32h-20zM261 174h20v32h-20zM299 174h20v32h-20zM337 174h39v32h-39zM14 230h39v32h-39zM71 230h20v32h-20zM109 230h172v32h-172zM299 230h20v32h-20zM337 230h39v32h-39z"></path></svg></div>
-          <svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="nubRound"><path clip-rule="evenodd" d="M-9 -9H20V23H-9ZM3 7A16 16 0 1 0 -29 7A16 16 0 1 0 3 7Z"></path></clipPath><clipPath id="nubFlat"><path d="M-9 3H23V20H-9Z"></path></clipPath></svg>
+          <svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="nubRound"><path clip-rule="evenodd" d="M-9 -9H20V23H-9ZM3 7A16 16 0 1 0 -29 7A16 16 0 1 0 3 7Z"></path></clipPath><clipPath id="nubRound2"><path clip-rule="evenodd" d="M-9 -9H20V23H-9ZM4.5 7A17.5 17.5 0 1 0 -30.5 7A17.5 17.5 0 1 0 4.5 7Z"></path></clipPath><clipPath id="nubFlat"><path d="M-9 3H23V20H-9Z"></path></clipPath><clipPath id="nubFlat2"><path d="M-9 4.500H23V20H-9Z"></path></clipPath></svg>
 
           <!-- Dragging: a faint scrim, where it was, and the one target -->
           <div class="scrim fd" id="scrim"></div>
@@ -589,7 +591,7 @@ svg.instant * { transition: none !important; }
           <div class="chip ov fl" id="wordsChip"><span class="ctext" id="wordsText">No words found</span><i class="div"></i><button type="button" id="tryBtn">Try again</button></div>
           <div class="chip two ov fl" id="offerChip">
             <div class="crow"><button type="button" id="workCancel">Cancel</button></div><div class="cline"></div>
-            <div class="crow"><span class="ctext">Groq is slow</span><i class="div"></i><button type="button" id="useLocalBtn">Use the on-device result now</button></div>
+            <div class="crow"><span class="ctext">Groq is slow</span><i class="div"></i><button type="button" id="useLocalBtn"><span>Use the <span class="nw">on-device</span> result now</span></button></div>
           </div>
           <div class="chip ov fl" id="busyChip"><span class="ctext">Still writing the last one</span><i class="div"></i><button type="button" id="busyCancel">Cancel</button></div>
           <div class="chip ov fl" id="stillChip"><span class="ctext"><span id="stillText">Still there?</span><span id="stillN"></span></span><i class="div"></i><button type="button" id="stillKeep">Keep listening</button></div>
@@ -657,7 +659,7 @@ svg.instant * { transition: none !important; }
         <div class="sec-head"><h2 id="h-look">Look</h2></div>
         <div class="skins" id="skins" role="group" aria-label="Skin"></div>
         <div class="cc">
-          <div class="row"><div><div class="lbl" id="l-behind">Behind the Bead</div><p class="cap">The app under it. The Bead keeps its colours.</p></div>
+          <div class="row"><div><div class="lbl" id="l-behind">Behind the Bead</div><p class="cap">The Bead keeps its colours.</p></div>
             <div class="seg" data-seg="behind" data-opts="light=Light|dark=Dark" aria-labelledby="l-behind"></div></div>
           <div class="row" data-range="size" data-label="Size" data-less="smaller" data-more="larger" data-min="28" data-max="96" data-step="2" data-unit=" dp"></div>
           <div class="row" data-range="idleOpacity" data-label="Opacity when idle" data-less="lower" data-more="higher" data-cap="The edge stays visible." data-min="20" data-max="100" data-step="5" data-unit="%"></div>
@@ -1289,11 +1291,12 @@ function lookWords() {
     default: return st.idle === 'tab' ? 'Ready, as a tab' : st.idle === 'shrunk' ? 'Ready, shrunk' : st.chip ? ({ nowords: 'Ready, no words found', nothing: 'Ready, nothing left to insert' }[st.chip] || 'Ready, after Cancelled') : 'Ready';
   }
 }
-const clockTime = at => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const clockTime = at => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 // The pointer on a label: toward the Bead beside it, or down to what is under it.
 const nub = down => {
   const [box, open] = down ? ['0 0 14 9', 'M14 0L8.4 8Q7 9 5.6 8L0 0'] : ['0 0 9 14', 'M0 0L8 5.6Q9 7 8 8.4L0 14'];
-  return `<svg class="nub${down ? ' dn' : ''}" viewBox="${box}" aria-hidden="true"><g clip-path="url(#${down ? 'nubFlat' : 'nubRound'})"><path d="${open}"></path><path d="${open}"></path></g><path class="f" d="${open}Z"></path></svg>`;
+  const clip = down ? 'nubFlat' : 'nubRound';               // each line starts where the label's own line of that tone ends
+  return `<svg class="nub${down ? ' dn' : ''}" viewBox="${box}" aria-hidden="true"><g><path clip-path="url(#${clip}2)" d="${open}"></path><path clip-path="url(#${clip})" d="${open}"></path></g><path class="f" d="${open}Z"></path></svg>`;
 };
 function renderField() {
   const text = joined(), box = $('fieldText');
@@ -1433,7 +1436,7 @@ function render() {
   near(tCancel, cx - g.dir * 24); tCancel.style.top = g.by - 24 + 'px';
   const c1 = g.hx + g.dir * (g.L / 2 + 6), c2 = cx - g.dir * 30;
   cCancel.style.left = Math.min(c1, c2) + 'px'; cCancel.style.width = Math.abs(c2 - c1) + 'px'; cCancel.style.top = g.by - 1 + 'px';
-  near(readout, g.hx + g.dir * (g.L / 2 + 14)); readout.style.top = g.by - (g.L / 2 + 48) - 20 + 'px';
+  near(readout, g.dir * Math.max(g.dir * g.hx + g.L / 2 + 14, g.dir * kx + 32)); readout.style.top = g.by - (g.L / 2 + 48) - 20 + 'px';   // clear of the Bead and of Keep listening
   for (const id of ['readout', 'tKeep', 'tCancel', 'cKeep', 'cCancel']) show(id, ph === 'hold');
   if (ph !== 'hold') arm(null);
   styleView(minis[0], skin, 'listening', { size: 24, mini: true, rim: skin.rim, hollow: 'none', open });
@@ -1474,8 +1477,8 @@ function render() {
 
   const chipEl = $('modeChip'), modePanel = $('modePanel'), lastPanel = $('lastPanel'), moreCard = $('moreCard');
   near(chipEl, g.bx - g.dir * seen);                       // lined up with the Bead's outer edge
-  chipEl.style.top = g.by - Math.max(g.S, 48) / 2 - (over && tip ? 88 : 46) + 'px';
-  show('modeChip', full && !st.panel && !warn);           // a panel opens in its place, and so does the warning
+  chipEl.style.top = g.by - Math.max(g.S, 48) / 2 - 46 + 'px';
+  show('modeChip', full && !st.panel && !warn && !(over && tip));   // a panel, the warning and a label above the Bead stand in its place; the Mode is then under More
   $('modeLabel').textContent = MODES[settings.mode].name + ' · EN';
   chipEl.setAttribute('aria-label', MODES[settings.mode].name + ', English. Change Mode or language.');
   $('modeIcon').innerHTML = icon(MODES[settings.mode].icon, 14);
@@ -1510,7 +1513,8 @@ function render() {
   show('moveCard', st.panel === 'move');
 
   for (const id of ['checkChip', 'cancelChip', 'wordsChip', 'busyChip', 'noteChip']) { near($(id), beside); $(id).style.top = g.by - 24 + 'px'; }
-  for (const id of ['offerChip', 'warnChip']) { near($(id), beside); $(id).style.top = g.by + 24 - 97 + 'px'; }   // a second row goes above, so the strip keeps the Bead's height
+  $('offerChip').style.maxWidth = room + 'px';
+  for (const id of ['offerChip', 'warnChip']) { near($(id), g.bx + g.dir * Math.max(g.S / 2 + 8, 32)); $(id).style.top = g.by + 24 - 97 + 'px'; }   // a second row goes above, so the strip keeps the Bead's height; clear of the badge of a small Bead
   // The Undo strip keeps room for the line under it: where the speech was handled.
   const strip = Math.min(g.by - 24, g.inputTop - 90), under = ph === 'done' && !st.ask;
   for (const [id, y] of [['undoPill', strip], ['whereFact', strip + 48 + 6]]) { near($(id), beside); $(id).style.top = y + 'px'; }
@@ -2099,6 +2103,7 @@ function build() {
     $('modePanel').append(b);
   }
   $('modePanel').append(make('p', 'cap', 'Language: English'));
+  $('finishTip').firstElementChild.insertAdjacentHTML('beforeend', nub(true));
   $('mark').firstElementChild.setAttribute('d', pathFrom(sample(SKINS.beacon.shapes.ready, 0, 0, bd.tmp)));
 }
 
