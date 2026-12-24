@@ -10,12 +10,23 @@ adb install -t fixture/build/outputs/apk/debug/fixture-debug.apk
 adb shell pm grant dev.justtalk android.permission.RECORD_AUDIO
 adb shell pm grant dev.justtalk android.permission.POST_NOTIFICATIONS
 adb shell settings put secure voice_recognition_service dev.justtalk.fixture/dev.justtalk.fixture.CannedSpeech
+# Starting instrumentation force-stops the target. Wait until its Activity is alive.
+adb shell am instrument -w -e fixture 1 dev.justtalk.test/dev.justtalk.Smoke >result.txt &
+test_pid=$!
+for i in {1..80}; do
+    kill -0 "$test_pid" 2>/dev/null || break
+    if adb shell run-as dev.justtalk ls files/ui-test/ready >/dev/null 2>&1; then break; fi
+    sleep 0.35
+done
 adb shell settings put secure enabled_accessibility_services dev.justtalk/dev.justtalk.BubbleService
 adb shell settings put secure accessibility_enabled 1
-adb shell am instrument -w -e fixture 1 dev.justtalk.test/dev.justtalk.Smoke | tee result.txt
+sleep 1
+adb shell dumpsys accessibility | grep -iE "dev.justtalk|Bound services|Enabled services" | head -12 || true
+wait "$test_pid"
+cat result.txt
 if ! grep -q JUST_TALK_SMOKE_OK result.txt || ! grep -q JUST_TALK_FIXTURE_OK result.txt; then
     adb logcat -b crash -d -t 120
-    adb logcat -d -t 500 | grep -Ei "justtalk|recognitionservice|accessibilityinputmethod" | tail -60 || true
+    adb logcat -d -t 2100 | grep -Ei "dev.justtalk|recognitionservice|accessibility(inputmethod|manager|service)" | cut -c 1-270 | tail -85 || true
     exit 1
 fi
 mkdir -p screens

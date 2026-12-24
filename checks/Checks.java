@@ -28,6 +28,9 @@ final class Checks {
         expect(f.render("I actually care","Formal","en-US"),"I actually care.");
         expect(f.render("umbrella","Formal","en-US"),"Umbrella.");
         expect(new Format(Map.of(),Map.of(),false,false,false).render("um say comma","Natural","en-US"),"Um say comma.");
+        expect(f.render("first new paragraph next","Formal","en-US"),"First\n\nNext.");
+        expect(f.render("hello period this is next","Formal","en-US"),"Hello. This is next.");
+        expect(f.render("I use PostgreSQL","Verbatim","en-US"),"I use PostgreSQL");
         String notes="org.example.notes";
         expect(Guard.eligible(notes,true,true,false,false),true);
         expect(Guard.eligible(notes,false,true,false,false),false);

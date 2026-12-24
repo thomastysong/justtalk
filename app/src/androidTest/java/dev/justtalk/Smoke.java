@@ -107,7 +107,7 @@ public final class Smoke extends Instrumentation {
         }
     }
     private void until(String stage,java.util.function.BooleanSupplier ready) {
-        long deadline=SystemClock.elapsedRealtime()+12000;
+        long deadline=SystemClock.elapsedRealtime()+18000;
         AtomicBoolean value=new AtomicBoolean();
         while(SystemClock.elapsedRealtime()<deadline){
             onUi(()->value.set(ready.getAsBoolean()));
@@ -145,6 +145,7 @@ public final class Smoke extends Instrumentation {
         };
         ui.registerReceiver(delivered,new IntentFilter("dev.justtalk.fixture.DELIVERED"),Context.RECEIVER_EXPORTED);
         try{
+            try{new File(reports,"ready").createNewFile();}catch(IOException error){throw new AssertionError(error);}
             until("accessibility input method ready",BubbleService::connected);
             onUi(()->{
                 ui.db.put("local",false);

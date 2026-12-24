@@ -22,7 +22,7 @@ public final class MainActivity extends Options {
     private Glyph mic;
     private TextView prompt,subprompt;
     private LinearLayout hero;
-    private boolean configure,holdDown,pending,stopping;
+    private boolean configure,holdDown,pending;
     private String draft="",lastStatus="";
     private long began;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -148,6 +148,7 @@ public final class MainActivity extends Options {
         mic=orb(this,94,accent,"mic");
         mic.setContentDescription("Start dictation");click(mic,this::start);mic.setOnTouchListener(this::touchMic);
         art.addView(mic,new FrameLayout.LayoutParams(d(94),d(94),Gravity.CENTER));
+        space(hero,9);
         prompt=wide(hero,centered("Tap to talk",24,680,Color.WHITE));
         subprompt=wide(hero,centered(db.b("hold",true)?"Or hold and release to finish":"Tap again to finish",14,420,0xffbdbcb5));
         subprompt.setMaxLines(4);subprompt.setEllipsize(TextUtils.TruncateAt.START);
@@ -206,7 +207,7 @@ public final class MainActivity extends Options {
         return true;
     }
     private void cancel(){
-        pending=stopping=holdDown=false;draft="";lastStatus="";main.removeCallbacks(hold);
+        pending=holdDown=false;draft="";lastStatus="";main.removeCallbacks(hold);
         if(voice!=null){voice.cancel();voice=null;}
     }
     private void start(){
@@ -258,7 +259,7 @@ public final class MainActivity extends Options {
         TextView original=text(raw,15,450,sub);original.setTextIsSelectable(true);wide(l,original);
         space(l,8);hint(l,"Ready to use");
         EditText output=wide(l,field("Your draft",cleaned,false));
-        LinearLayout actions=wide(l,row());
+        space(l,9);LinearLayout actions=wide(l,row());
         TextView plain=button("Original",false,()->output.setText(raw));
         TextView clean=button("Cleaned",false,()->output.setText(cleaned));
         flex(actions,plain,W);gap(actions,9);flex(actions,clean,W);

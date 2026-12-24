@@ -32,12 +32,13 @@ public final class BubbleService extends AccessibilityService {
     private Voice voice;
     private TextView message;
     private long began,elapsed;
-    private int count,accent,size,width,height;
+    private int accent,size,width,height;
     private float originX,originY;
     private boolean drag,holding,down,active,right,review,partial;
     private int dragStart,barY,selStart,selEnd;
     private String owner="",style="",raw="",answer="",language="";
-    private String lastPartial="";
+    private String lastPartial="",cleaned="";
+    private boolean original,signalled;
     private Format format;
     private final Runnable shrink=()->{if(root!=null&&!active&&!down)idle(true);};
     private final Runnable wake=this::refreshNow;
@@ -121,7 +122,9 @@ public final class BubbleService extends AccessibilityService {
         root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         try {
             wm.addView(root,lp);
-            idle(false);
+            boolean search=(editor.imeOptions&EditorInfo.IME_MASK_ACTION)==EditorInfo.IME_ACTION_SEARCH ||
+                (editor.inputType&InputType.TYPE_MASK_VARIATION)==InputType.TYPE_TEXT_VARIATION_FILTER;
+            idle(search && store.b("searchSmall",true));
         } catch(RuntimeException err) {closeWindow();toast("Could not show the bubble. Check Accessibility in Just Talk.");}
     }
     private int d(float v){return dp(this,v);}
@@ -196,39 +199,54 @@ public final class BubbleService extends AccessibilityService {
         if(!eligible()||root==null||active)return;
         if(selStart>=0&&selEnd>=0&&selStart!=selEnd){toast("Place the cursor without selecting text.");idle(false);return;}
         main.removeCallbacks(shrink);
-        active=true;raw="";answer="";lastPartial="";partial=false;
+        active=true;raw=answer=cleaned=lastPartial="";partial=false;original=false;
         owner=editor.packageName;style=store.style(owner);
         language=store.s("lang."+owner,store.lang());
         review=store.b("review."+owner,store.b("review",true));
         format=store.formatter();
         ticket.begin(owner);
+        segment();
+    }
+    private void segment(){
+        if(!eligible()||!active||voice!=null)return;
+        lastPartial="";signalled=false;
         began=SystemClock.elapsedRealtime();
         controls(false);
         voice=new Voice(this,new Voice.Events(){
             @Override public void status(String status,String words,float level) {
                 if(!active || message==null)return;
+                if(!signalled&&"Listening".equals(status)){
+                    signalled=true;
+                    if(store.b("haptics",true)&&root!=null)root.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                }
                 lastPartial=words;
                 String line=words.isEmpty()?status:words;
                 if(!line.contentEquals(message.getText()))message.setText(line);
             }
-            @Override public void failure(String why){voice=null;toast(why);discard();}
+            @Override public void failure(String why){
+                voice=null;toast(why);
+                if(!raw.isEmpty()&&eligible())controls(true);else discard();
+            }
             @Override public void result(String words,long ms,boolean incomplete){
                 voice=null;
                 if(!active)return;
-                raw=words;elapsed=ms;partial=incomplete;
-                answer=format.render(words,style,language);
+                raw=join(raw,words);elapsed+=ms;partial|=incomplete;
+                cleaned=join(cleaned,format.render(words,style,language));
+                answer=original?raw:cleaned;lastPartial="";
                 if(!eligible()){recoverAndClose();return;}
                 if(review||incomplete) controls(true);else commit();
             }
         });
         voice.begin(language);
     }
+    private String join(String a,String b){return a.isEmpty()?b:b.isEmpty()?a:a+" "+b;}
     private void controls(boolean finished) {
         if(root==null)return;
         root.removeAllViews();
         root.setContentDescription(null);
         root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         root.setVisibility(View.VISIBLE);
+        if(finished){reviewPanel();return;}
         LinearLayout bar=new LinearLayout(this);
         bar.setBackground(box(this,INK,26));bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(d(5),d(4),d(5),d(4));bar.setElevation(d(3));
@@ -241,22 +259,10 @@ public final class BubbleService extends AccessibilityService {
         caption.setSingleLine();caption.setEllipsize(TextUtils.TruncateAt.END);
         mid.addView(caption);
         message=new TextView(this);message.setTextSize(14);message.setTextColor(Color.WHITE);
-        message.setText(finished?answer:"Starting…");message.setMaxLines(finished?4:1);
-        message.setEllipsize(finished?TextUtils.TruncateAt.END:TextUtils.TruncateAt.START);
+        message.setText("Starting…");message.setMaxLines(1);
+        message.setEllipsize(TextUtils.TruncateAt.START);
         mid.addView(message);
-        if(finished) {
-            caption.setText((partial?"Partial · ":"")+style+" · "+store.label(owner));
-            action(bar,"retry","Switch original and formatted text",false,()->{
-                boolean original=!style.equals("Verbatim")&&!answer.equals(raw);
-                answer=original?raw:format.render(raw,style,language);
-                message.setText(answer);caption.setText((partial?"Partial · ":"")+(original?"Original":style)+" · "+store.label(owner));
-            });
-            message.setOnClickListener(v->{
-                storeDraft("Draft");
-                discard();
-                toast("Open Just Talk to review the draft.");
-            });
-        } else {
+        {
             Runnable clock=new Runnable(){
                 public void run(){
                     if(!active||voice==null||!caption.isAttachedToWindow())return;
@@ -271,14 +277,55 @@ public final class BubbleService extends AccessibilityService {
             if(root==null)return true;
             if(e.getAction()==MotionEvent.ACTION_DOWN){dragStart=lp.y;originY=e.getRawY();}
             if(e.getAction()==MotionEvent.ACTION_MOVE)move(e);
-            if(e.getAction()==MotionEvent.ACTION_UP){dock(e);place(finished?358:266,finished?126:64);}
+            if(e.getAction()==MotionEvent.ACTION_UP){dock(e);place(266,64);}
             return true;
         });
-        action(bar,"check",finished?"Insert text":"Finish dictation",true,()->{
-            if(finished)commit();else if(voice!=null)voice.finish();
+        action(bar,"check","Finish dictation",true,()->{if(voice!=null)voice.finish();});
+        place(266,64);
+    }
+    private void reviewPanel(){
+        LinearLayout all=new LinearLayout(this);all.setOrientation(LinearLayout.VERTICAL);
+        all.setBackground(box(this,INK,25));all.setPadding(d(12),d(8),d(12),d(7));
+        root.addView(all,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
+        TextView caption=new TextView(this);caption.setTextColor(accent);caption.setTextSize(12);
+        caption.setSingleLine();caption.setEllipsize(TextUtils.TruncateAt.END);caption.setGravity(Gravity.CENTER_VERTICAL);
+        caption.setPadding(d(6),0,d(6),0);
+        all.addView(caption,new LinearLayout.LayoutParams(-1,d(30)));
+        ScrollView scroller=new ScrollView(this);
+        all.addView(scroller,new LinearLayout.LayoutParams(-1,0,1f));
+        message=new TextView(this);message.setTextSize(15);message.setTextColor(Color.WHITE);
+        message.setPadding(d(6),d(2),d(6),d(5));message.setTextIsSelectable(false);
+        scroller.addView(message);
+        Runnable render=()->{
+            if(message==null)return;
+            caption.setText((partial?"Partial · ":"")+(original?"Original":style)+" · "+store.label(owner));
+            message.setText(answer);
+        };
+        render.run();
+        message.setOnClickListener(v->{
+            storeDraft("Draft");discard();toast("Draft available in Just Talk.");
         });
-        place(finished?358:266,finished?126:64);
-        if(finished && message!=null)message.announceForAccessibility("Review draft. Check to insert, cross to discard.");
+        LinearLayout buttons=new LinearLayout(this);buttons.setGravity(Gravity.CENTER_VERTICAL);
+        all.addView(buttons,new LinearLayout.LayoutParams(-1,d(51)));
+        action(buttons,"x","Cancel",false,this::discard);
+        action(buttons,"retry","Switch original and formatted text",false,()->{
+            original=!original;answer=original?raw:cleaned;render.run();
+        });
+        action(buttons,"mic","Continue dictating",false,this::segment);
+        buttons.addView(new Space(this),new LinearLayout.LayoutParams(0,1,1f));
+        TextView accept=new TextView(this);accept.setText("Insert");accept.setContentDescription("Insert text");
+        accept.setTypeface(Typeface.DEFAULT_BOLD);accept.setGravity(Gravity.CENTER);
+        accept.setTextSize(14);accept.setTextColor(INK);accept.setBackground(press(this,accent,24));
+        accept.setOnClickListener(v->commit());buttons.addView(accept,new LinearLayout.LayoutParams(d(80),d(48)));
+        caption.setOnTouchListener((view,e)->{
+            if(root==null)return true;
+            if(e.getAction()==MotionEvent.ACTION_DOWN){dragStart=lp.y;originY=e.getRawY();}
+            if(e.getAction()==MotionEvent.ACTION_MOVE)move(e);
+            if(e.getAction()==MotionEvent.ACTION_UP){dock(e);place(348,172);}
+            return true;
+        });
+        place(348,172);
+        message.announceForAccessibility("Review draft. Insert it, continue recording or discard.");
     }
     private void action(LinearLayout bar,String icon,String desc,boolean primary,Runnable task) {
         Glyph g=new Glyph(this,icon,primary?INK:Color.WHITE,21);
@@ -307,9 +354,9 @@ public final class BubbleService extends AccessibilityService {
         discard();
     }
     private void storeDraft(String state) {
-        String val=answer.isEmpty()?lastPartial:answer;
+        String val=join(answer,lastPartial);
         if(val.isBlank())return;
-        if(!store.save(owner,raw.isEmpty()?val:raw,val,style,elapsed,state))Store.rescue=val;
+        if(!store.save(owner,join(raw,lastPartial),val,style,elapsed,state))Store.rescue=val;
     }
     private void recoverAndClose() {
         if(active)storeDraft("Recovered");
@@ -318,7 +365,7 @@ public final class BubbleService extends AccessibilityService {
     private void reset() {
         ticket.cancel();active=holding=down=drag=false;
         if(voice!=null){voice.cancel();voice=null;}
-        message=null;lastPartial=raw=answer="";elapsed=0;format=null;
+        message=null;lastPartial=cleaned=raw=answer="";elapsed=0;format=null;
         main.removeCallbacks(held);main.removeCallbacks(shrink);
     }
     private void discard() {reset();refreshNow();}

@@ -181,10 +181,11 @@ abstract class Options extends Kit {
         toggle(behavior,"Hold to talk","Release to finish. Tap always works.","hold",true);
         item(behavior,"mic","Hold delay",db.i("threshold",320)+" ms",()->numberChoice("Hold delay","threshold",
             new int[]{220,320,480,650},new String[]{"220 ms","320 ms","480 ms","650 ms"},320));
+        toggle(behavior,"Shrink in search fields","Use a compact target in a recognized search box","searchSmall",true);
         item(behavior,"pin","Reset position","Right edge, 35% from the top",()->{
             db.put("right",true);db.put("y",35);redraw();BubbleService.refresh();
         });
-        hint(body,"Drag before the hold delay to move the bubble. Drop it at the bottom to pause for 10 minutes. Tap the review text to keep a draft without inserting.");
+        hint(body,"Drag before the hold delay to move the bubble. Drop it at the bottom to pause for 10 minutes. Tap the text to save a draft. Use the mic in review to keep speaking.");
         section(body,"Connection check");
         LinearLayout health=panel(body);
         item(health,"mic","Microphone",Voice.allowed(this)?"Granted":"Permission needed",()->{
@@ -275,7 +276,7 @@ abstract class Options extends Kit {
         Map<String,String> rules=db.rules(key);
         if(rules.isEmpty()){
             section(body,"Example");
-            item(panel(body),snippets?"snippet":"book",snippets?"My sign-off":"post grass",snippets?"Best regards,\\nAlex":"PostgreSQL",
+            item(panel(body),snippets?"snippet":"book",snippets?"My sign-off":"post grass",snippets?"Best regards,\nAlex":"PostgreSQL",
                 ()->editRule(key,null,snippets?"Best regards,\nAlex":"PostgreSQL"));
             return;
         }
@@ -318,6 +319,7 @@ abstract class Options extends Kit {
         item(p,"mic","Speech engine",db.b("local",true)?"On device only":"Android default",this::engine);
         item(p,"globe","Speech language",db.lang(),()->language(""));
         item(p,"settings","Device permissions","Microphone and notifications",this::openInfo);
+        toggle(p,"Ready vibration","Haptic feedback when the microphone is ready","haptics",true);
         section(body,"Appearance");
         LinearLayout theme=panel(body);
         String[] names={"System","Light","Dark"};

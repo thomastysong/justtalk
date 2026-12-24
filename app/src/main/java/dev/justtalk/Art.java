@@ -113,8 +113,11 @@ final class Art {
         }
         @Override protected void onDraw(Canvas c) {
             float w=getWidth(),h=getHeight(),mid=h*.5f;
-            p.setShader(new RadialGradient(w*.50f,mid,w*.58f,alpha(accent,70),alpha(accent,0),Shader.TileMode.CLAMP));
-            p.setStyle(Paint.Style.FILL);c.drawRect(0,0,w,h,p);p.setShader(null);
+            c.save();
+            c.scale(1f,h/(1.18f*w),w*.5f,mid);
+            p.setShader(new RadialGradient(w*.50f,mid,w*.58f,alpha(accent,64),alpha(accent,0),Shader.TileMode.CLAMP));
+            p.setStyle(Paint.Style.FILL);c.drawRect(0,mid-w,w,mid+w,p);p.setShader(null);
+            c.restore();
             p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(Math.max(.8f,w/590));
             for(int j=0;j<=51;j++) {
                 double k=j/51d;
@@ -136,7 +139,7 @@ final class Art {
     static Glyph orb(Context ctx,int size,int accent,String glyph) {
         Glyph g=new Glyph(ctx,glyph,INK,size*.475f);
         GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            new int[]{blend(accent,0xfffff8e9,.26f),accent,blend(accent,0xff330900,.09f)});
+            new int[]{blend(accent,0xfffff8e9,.22f),accent,blend(accent,0xff330900,.09f)});
         d.setShape(GradientDrawable.OVAL); d.setStroke(dp(ctx,1),0x55ffffff);
         g.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),d,null));
         g.setElevation(dp(ctx,5));return g;

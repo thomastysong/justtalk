@@ -59,6 +59,12 @@ public final class Format {
         if (en && !text.isEmpty()) {
             if ("Lowercase".equals(style)) text = text.toLowerCase(Locale.ROOT);
             else text = text.substring(0,1).toUpperCase(Locale.ROOT) + text.substring(1);
+            if ("Formal".equals(style)) {
+                Matcher start = Pattern.compile("(?:[.!?]\\s+|\\n+)([a-z])").matcher(text);
+                StringBuffer formal = new StringBuffer();
+                while (start.find()) start.appendReplacement(formal,Matcher.quoteReplacement(start.group().toUpperCase(Locale.ROOT)));
+                text=start.appendTail(formal).toString();
+            }
             switch (style) {
                 case "Casual": case "Lowercase": text = text.replaceFirst("(?<!\\.)\\.$",""); break;
                 case "Excited":
