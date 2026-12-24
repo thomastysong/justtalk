@@ -1703,6 +1703,7 @@ Pause, in Privacy and on the tile's panel, stops the service observing anything 
 1. While paused, the service is subscribed to no accessibility event, an instrumented run shows nothing read, and no Bead is shown. The input channel is closed where the phone allows that without reconnecting; elsewhere its calls are dropped unread.
 2. With no editing session active, a scripted hour of ordinary use causes no read of any view's text or structure.
 3. Both are automated and run on every release.
+4. While paused, a tap on the tile resumes Just Talk and records nothing; the next tap dictates.
 
 A paused service is still in the list banks look at; only Bank mode takes it out (JT-REL-09). Pause says so and links to Bank mode.
 

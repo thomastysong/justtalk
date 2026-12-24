@@ -125,7 +125,7 @@ In DataStore, no user content, readable without opening the database:
 | **BankMode** | "Off for your bank" | "The Bead is off for your bank · Bring it back" | "The Bead is off for your bank", since when, and the way back | Silent (§8) |
 | **Unavailable** | No status; a tap opens the capture screen or, if chosen, the keyboard picker (below). In a work profile there is no tile | None | The reason, button **Use the Just Talk keyboard** | None, except at unbind (§4.2) |
 | **NotSetUp** | No status; a tap as for Unavailable | None | "The Bead is not set up yet." **Set up the Bead**. No line after "I don't need the Bead" | None |
-| Paused | "Paused" | None | "Just Talk is paused. It is not observing anything." **Resume** | Silent |
+| Paused | "Paused"; a tap resumes and records nothing | None | "Just Talk is paused. It is not observing anything." **Resume** | Silent |
 | Hidden | "Hidden until 15:20", or "Hidden here because: banking app" (the row of [bead-spec](../ux/bead-spec.md) §10 that won) | None | The same, with **Bring back** | Silent, timed hides only |
 
 - **Home always reports,** except after "I don't need the Bead". Tile and banner report where Android still runs them after a stop **[spike S4]**. A surface that fails on a maker's phone is removed from that phone's promise, in Health's text too. If both are silent, that maker is named as a published exception to T11, and the app says so when it is opened. The widget joins in M3; Android 15+ disables it after a force stop.

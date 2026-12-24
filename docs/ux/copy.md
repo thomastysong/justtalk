@@ -594,7 +594,7 @@ When Android has switched accessibility access off, no Bead code runs. The first
 | `off.notif.fix`, `off.notif.keyboard` | Fix it · Use the keyboard instead | Actions | Advanced Protection: only the second. It opens the keyboard's page in the app, not the keyboard picker. |
 | `off.explain.title`, `off.explain.body` | If the Bead is gone, the app tells you · Android or your phone's maker can switch Just Talk off. A notification or the tile may tell you. Opening the app always does. | Explainer in Health | |
 | `off.maker.silent` | After a stop, a {maker} phone lets nothing from Just Talk run. Only opening the app can tell you. | First screen of the app and Health, on phones whose maker is a published exception to T11 (brief §2.1) | |
-| `pause.line` | Just Talk is paused. It is not observing anything. | Home, Health, notification (JT-PRIV-08), with "Resume" | Tile: "Paused". Pause is not "off". |
+| `pause.line` | Just Talk is paused. It is not observing anything. | Home, Health, notification (JT-PRIV-08), with "Resume" | Tile: "Paused"; a tap on it resumes and records nothing. Pause is not "off". |
 
 ### 4.13 Health, prevention and Bank mode
 

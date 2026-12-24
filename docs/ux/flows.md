@@ -930,7 +930,7 @@ Every cause, how it is detected and what Android does is in `reliability-health.
 | Hidden with "In this app" | "Hidden here because: your rule for ‹app›" | Until the user brings it back: the tile's panel or Health; from M2 also the app's page. `SHOW` from another app (M3) cannot end it |
 | Hidden for a while | "Hidden until 15:20" | The tile's panel; the silent "Hidden until 15:20 · Bring back" notification; Health; an app shortcut; from M2 a shake, if switched on in Bead › Gestures (off by default) |
 | Only when I call it, or only in chosen apps | "Tap to dictate" | Tile |
-| Paused (JT-PRIV-08) | "Paused" | Resume, on the tile's panel, Privacy or Home |
+| Paused (JT-PRIV-08) | "Paused" | Resume, by a tap on the tile (which records nothing), on its panel, in Privacy or on Home |
 | Bank mode | "Off for your bank" | F-13 |
 | Switched on, but not running | "Not running, tap to fix" | Switch it off and on again |
 | Android 10–12; blocked by Advanced Protection or an administrator | No status; a tap opens the capture screen or, if chosen, the keyboard picker (F-11 step 1) | Just Talk keyboard (F-02, F-11) |
