@@ -216,12 +216,12 @@ public final class BubbleService extends AccessibilityService {
         review=store.b("review."+owner,store.b("review",true));
         format=store.formatter();
         ticket.begin(owner);
+        began=SystemClock.elapsedRealtime();
         segment();
     }
     private void segment(){
         if(!eligible()||!active||voice!=null)return;
         lastPartial="";signalled=false;closing=false;
-        began=SystemClock.elapsedRealtime();
         controls(false);
         voice=new Voice(this,new Voice.Events(){
             @Override public void status(String status,String words,float level) {
