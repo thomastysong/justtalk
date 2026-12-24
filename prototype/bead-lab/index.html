@@ -341,6 +341,7 @@ svg.instant * { transition: none !important; }
 .mkeep .sw[aria-checked=true] i::after { background: var(--kc-bg); }
 .mcard .kbtns { margin-top: 16px; }
 .mcard .kbtns .pri { flex: 1 0 auto; }
+.mcard.slim .mpad { grid-template-columns: 1.15fr 1fr 1.15fr; gap: 6px; }
 .mcard.slim .kbtns { flex-wrap: wrap; }
 .mcard.slim .kbtns button { flex: 1 0 100%; }
 .stage .mcard [aria-disabled=true] { opacity: .5; cursor: default; }
@@ -1319,9 +1320,9 @@ function render() {
   for (const el of [modePanel, moreCard, lastPanel]) { near(el, beside); el.style.top = clamp(g.by + g.S / 2 - el.offsetHeight, 8, g.inputTop - 8 - el.offsetHeight) + 'px'; }
 
   // Move: the card fills the side away from the Bead, above the text box, and a dashed outline marks where the Bead started
+  $('mvNow').textContent = 'Now: ' + placeWords(g);
   moveCard.style.left = (g.dir < 0 ? 8 : beside) + 'px'; moveCard.style.right = (g.dir < 0 ? W - beside : 8) + 'px';
   moveCard.style.top = g.inputTop - 8 - moveCard.offsetHeight + 'px';
-  $('mvNow').textContent = 'Now: ' + placeWords(g);
   for (const b of moveCard.querySelectorAll('.edge')) b.setAttribute('aria-pressed', b.dataset.nudge === settings.side);
   moveCard.querySelector('[data-nudge=up]').setAttribute('aria-disabled', g.by <= g.top);
   moveCard.querySelector('[data-nudge=down]').setAttribute('aria-disabled', g.by >= g.foot);
@@ -1616,7 +1617,7 @@ function bringBack() {
 const hasMoved = g => !!st.from && (settings.side !== st.from.side || Math.abs(g.by - st.from.dockY) > 0.5);
 function placeWords(g) {
   const down = (g.by - g.top) / (g.foot - g.top);
-  return settings.side + ' edge, ' + (down < 0.13 ? 'at the top' : down < 0.38 ? 'a quarter of the way down' : down <= 0.62 ? 'half way down' : down <= 0.87 ? 'three quarters of the way down' : 'above the text box');
+  return settings.side + ' edge, ' + (down < 0.13 ? 'at the top' : down < 0.38 ? 'a quarter down' : down <= 0.62 ? 'half way down' : down <= 0.87 ? 'three quarters down' : 'above the text box');
 }
 function openMove() {
   st.from = { side: settings.side, dockY: geo().by };
