@@ -68,7 +68,7 @@ body{margin:0}
   </sc-if>
 
   <!-- Everything of the Bead's. data-jt-side mirrors it to the other edge, so Done stays nearest the edge; class jt-face turns words back round. data-jt-lift raises the Bead and what sits level with it, a step at a time. The two cards keep still. -->
-  <div data-jt-side="{{ side }}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+  <div data-jt-side="{{ side }}" onPointerDown="{{ press }}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
 
     <!-- More: opening it closes the microphone. Nothing said: the session is dropped. Something said: it is paused. -->
     <sc-if value="{{ isMore }}" hint-placeholder-val="{{ false }}">
@@ -281,6 +281,13 @@ class Component extends DCLogic {
     this._after = setTimeout(() => { if (this.state.mode === 'cancelled') this.setState({ mode: 'ready' }); }, 10000);
   }
 
+  // On a touch screen the browser sends a click after the finger lifts, to whatever stands there by then: Done, or the working Bead.
+  // That click belongs to the press that has just been handled, so it is dropped. A new press, or a key, counts.
+  echo(e) {
+    const echo = !this._press && !!e && e.detail > 0;
+    if (echo) this._viaPointer = false;
+    return echo;
+  }
   // Back from a card: to the paused dictation if there is one, or else to rest
   closeCard(note) { this.setState({ mode: this.state.paused ? 'paused' : 'ready', note: note || '' }); }
   // Move: one step is a tenth of the room between the app bar and the text box
@@ -338,6 +345,7 @@ class Component extends DCLogic {
       hasText: !!s.fieldText,
       noText: !s.fieldText,
 
+      press: () => { this._press = true; },
       down: (e) => {
         if (this.state.mode !== 'ready' && this.state.mode !== 'cancelled') { this._viaPointer = false; return; }
         this._pressed = true;
@@ -349,6 +357,7 @@ class Component extends DCLogic {
       up: (e) => {
         if (!this._pressed) return;
         this._pressed = false;
+        this._press = false;
         clearTimeout(this._hold);
         if (this.state.mode === 'hold') {
           let target = null;
@@ -375,7 +384,7 @@ class Component extends DCLogic {
         else if (this.state.mode === 'more' || this.state.mode === 'move') { if (this.state.paused) this.resumeSession(); else this.begin('handsfree'); }
       },
       noMenu: (e) => { e.preventDefault(); },
-      more: () => { this.stopClock(); this.setState({ mode: 'more', paused: this.state.ticks > 0, note: '' }); },
+      more: (e) => { if (this.echo(e)) return; this.stopClock(); this.setState({ mode: 'more', paused: this.state.ticks > 0, note: '' }); },
       closeMore: () => this.closeCard(),
       notHere: () => this.closeCard('Not part of this demo'),
       move: () => this.setState({ mode: 'move', note: '' }),
@@ -384,9 +393,9 @@ class Component extends DCLogic {
       toLeft: () => this.setState({ side: 'left', note: '' }),
       toRight: () => this.setState({ side: 'right', note: '' }),
       resume: () => this.resumeSession(),
-      insertLast: () => { clearTimeout(this._after); this.setState({ mode: 'ready', paused: false, note: '', fieldText: this.state.last }); },
-      done: () => this.finish(),
-      cancel: () => this.cancelSession(),
+      insertLast: () => { clearTimeout(this._after); this.setState({ fieldText: this.state.last }); this.closeCard(); }, // a paused dictation stays paused
+      done: (e) => { if (!this.echo(e)) this.finish(); },
+      cancel: (e) => { if (!this.echo(e)) this.cancelSession(); },
       undo: () => { clearTimeout(this._after); this.setState({ mode: 'ready', note: '', fieldText: '' }); },
       recover: () => this.finish()
     };

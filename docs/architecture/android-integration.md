@@ -71,7 +71,7 @@ From R14 §7 and R11 §5, which replace the values in R08 §9. The one departure
 | Screenshot, gesture-dispatch, touch-exploration capabilities | not declared | No feature needs them |
 | `isAccessibilityTool` | false | D3 |
 | `notificationTimeout` | 0 | A delay would hold back landing evidence; the service debounces for itself |
-| Package filter | none | Dictation works in any app. Events from hidden apps, by default banking, payment and password-manager apps (brief §6.4), are dropped on the handler's first line |
+| Package filter | none | Dictation works in any app. Events from hidden apps are dropped on the handler's first line, and nothing else is read there. By default these are banking, payment and password-manager apps (brief §6.4); from M2 the user can change that per app |
 | `description`, `summary` | plain language | Android shows them before the user agrees |
 
 - **Still less?** The preview types with no events and no window content at all, but cannot confirm what it typed. Whatever S2 shows to be unnecessary is dropped.
@@ -141,7 +141,7 @@ Three ways to be quiet, kept apart in code and copy:
 |---|---|---|---|
 | In Android's enabled setting, so banks see it | Yes | Yes | **No** |
 | Events | Normal | All unsubscribed; nothing read or logged. The input channel closes too where the phone allows that without reconnecting the service **[spike S2]**; elsewhere its calls are dropped unread | None |
-| Way back | Tile, silent notification, app shortcut, Health | Tile's panel, Privacy, Health | Android's accessibility shortcut, or the guided Settings path |
+| Way back | Tile, silent notification, app shortcut, Health; from M2 also a shake, if switched on | Tile's panel, Privacy, Health | Android's accessibility shortcut, or the guided Settings path |
 
 Because banks still see a paused service, Pause links to Bank mode.
 
@@ -181,7 +181,7 @@ All use `TYPE_ACCESSIBILITY_OVERLAY`: no permission beyond the service **[source
 
 | Window | Holds | Flags and size |
 |---|---|---|
-| **Bead** | Bead or tab; one node, "Just Talk, dictate" | Not focusable, not touch-modal, no layout limits, cutout mode "always". Sized to the touch target, at least 48 × 48 dp; never full screen |
+| **Bead** | Bead or tab; one node, "Just Talk, dictate" | Not focusable, not touch-modal, no layout limits, cutout mode "always". Sized to the touch target, at least 48 × 48 dp, also when the idle Bead shrinks (brief §6.2); never full screen |
 | **Panel** | Strip or card | As the Bead, plus "watch outside touch" to close on an outside tap |
 | **Sheet** | Half-sheet that the user only taps or scrolls: Mode and language, Hide… | As the panel |
 | **Visual layer** | Hold targets, drag target | Not focusable, not touchable |
@@ -201,7 +201,7 @@ On AOSP 16 the accessibility overlay is layer 31; the keyboard is 13, the status
 | Masked box | Editor type or node password flag | Remove the Bead (§5); pause a running session |
 | Shade open, no reply focused | Window list | Hide, best effort **[spike S2]** |
 | Full-screen video, camera, games | Window bounds; no input session | Hide, best effort **[spike S2]** |
-| Another display is connected | Display list. Whether anything tells presenting from the user's own monitor or a desktop mode is **[not established]** (S12), so Just Talk asks | Hide, by the "Presenting" rule (M1b), until the user answers "Is this your own screen?". Tablets, desktop modes and monitors are not exempt. A running session is paused; if the answer is yes, it carries on. The answer is remembered for that display if S12 shows that Android lets us recognise it again. If not, the question is asked each time |
+| Another display is connected | Display list. Whether anything tells presenting from the user's own monitor or a desktop mode is **[not established]** (S12), so Just Talk asks | Hide, by the "Presenting" rule (M1b), and pause a running session. Desktop modes and monitors count as another display; a tablet's own screen does not. The card "Is this your own screen?" opens by itself, the one exception in brief §6.5. Yes: the Bead returns and the session carries on. No, or no answer: the Bead stays hidden. While the question is open, a new start from the tile, a key or automation asks it first. The answer is remembered for that display if S12 shows that Android lets us recognise it again. If not, the question is asked each time |
 | Screen share | None: Just Talk cannot detect one | The same rule hides the Bead in a shipped list of meeting apps |
 | Picture-in-picture | Window flag **[vendor]** | Slide along own edge |
 
@@ -212,7 +212,7 @@ Layer order on makers' builds is unchecked **[spike S2]**.
 ### 4.3 Touch
 
 - The Bead window receives the whole gesture that starts on it, wherever the finger goes **[spike S2]**. Hold and drag targets are drawn in the visual layer and hit-tested from that touch stream; the Bead window is not resized mid-gesture.
-- Classification follows JT-BEAD-01; S2 records each phone's touch slop and touch-and-hold delay. A cancelled touch turns a press into a hands-free session.
+- Classification follows JT-BEAD-01; S2 records each phone's touch slop and touch-and-hold delay. On the Working Bead (M2) the microphone opens only when the hold is confirmed, not at the press. A cancelled touch turns a press into a hands-free session.
 - Accessibility overlays are trusted, so their pass-through touches are not blocked **[source]**.
 - "Not focusable" is about window focus. The Bead is still one node that TalkBack, Switch Access and Voice Access should reach. One Android commit note says TalkBack could not swipe *out of* an accessibility overlay; the research could not confirm that this still holds (R10 §D.6) **[spike S8]**.
 
@@ -221,9 +221,9 @@ Layer order on makers' builds is unchecked **[spike S2]**.
 ### 4.4 Insets, rotation, displays
 
 - System bars and cutout come from the overlay's root insets or window metrics. The keyboard's top comes from its window bounds, not from keyboard insets, which a non-focusable window may never receive **[spike S2]**.
-- Positions are stored as edge plus fraction, per orientation, posture and display (JT-BEAD-04), and clamped on every configuration change, so the Bead stays on screen after a fold or unfold from M1b. A place per fold posture comes with M3 (brief §18).
+- Positions are stored as edge plus fraction, per orientation and display, and per fold posture from M3 (JT-BEAD-04). They are clamped on every configuration change, so from M1b the Bead stays on screen after a fold or unfold.
 - Android 17 may not restore the keyboard after rotation **[vendor]**. The Bead then becomes the tab.
-- `getWindowsOnAllDisplays()` (API 30) lists windows per display **[vendor]**. The Bead belongs to the window, and display, with input focus. Fold, desktop windows and external displays are tested in L3.
+- `getWindowsOnAllDisplays()` (API 30) lists windows per display **[vendor]**. The Bead belongs to the window, and display, with input focus. Fold, desktop windows, external displays, ChromeOS and Samsung DeX are tested in M3 with L3.
 
 ## 5. Detecting a text box and the keyboard
 
@@ -254,12 +254,12 @@ flowchart TD
   F -- no --> B["Full Bead"]
 ```
 
-- The chart shows the platform checks only. Hiding by choice, the "Presenting" rule, Rest as a tab, App Rules and full screen come from bead spec §10; the last question is a Field Rule (JT-MODE-06).
+- The chart shows the platform checks only. Hiding by choice, the "Presenting" rule, *When idle*, App Rules and full screen come from bead spec §10; the last question is a Field Rule (JT-MODE-06).
 - The input session decides; events only prompt a new look. A focused editable node with no session gets no Bead (JT-BEAD-03). A dictation started there another way ends *Kept* (insertion engine §4.4).
 - Never search a window for "some editable box". A project that did wrote into the browser's address bar (R14 §3.1).
 - A reply typed in a notification belongs to System UI's package, not the messaging app's. App Rules therefore treat notification replies as a place of their own (brief §8).
 - In floating chats (conversation bubbles, chat heads) the Bead is expected wherever the text box reports focus **[spike S2]**.
-- From Android 14, boxes an app marks accessibility-sensitive send no events and show no node to services like ours; the input connection is not filtered **[source]** (R08 log 10, R14 §2). To us such a box may look like a self-drawn one with no nodes **[spike S2]**. Only the editor type can then show that it is masked. In banking and payment apps it gets no write; elsewhere it gets one, which ends *Check it* (JT-INS-01). This holds on the Bead path only: the Just Talk keyboard cannot see the mark.
+- From Android 14, boxes an app marks accessibility-sensitive send no events and show no node to services like ours; the input connection is not filtered **[source]** (R08 log 10, R14 §2). To us such a box may look like a self-drawn one with no nodes **[spike S2]**. Only the editor type can then show that it is masked. In banking, payment and password-manager apps it gets no write; elsewhere it gets one, which ends *Check it* (JT-INS-01). This holds on the Bead path only: the Just Talk keyboard cannot see the mark.
 - How to recognise a one-time-code box, or a request not to learn, is **[not established]** (S2; insertion engine §10).
 - Session ended: windows gone within 150 ms (JT-BEAD-03), unless a dictation is running; then the pill stays (JT-BEAD-02).
 
@@ -308,10 +308,10 @@ sequenceDiagram
 
 | What happens | How we know | What the user sees | Next |
 |---|---|---|---|
-| Start refused | Exception on promotion | A small capture screen opens straight away, the first time too (brief §13; that the service may open one from there is **[spike S3]**). It says plainly that the phone did not let the microphone start. The Just Talk keyboard and, where notifications are allowed, path B are the other ways in | Path E. The screen takes focus, so the box is found again or the user is asked "Insert here?". Health names the phone, version and path |
-| Refused before on this phone | Stored result | The capture screen, without trying path A first | Path F replaces it where S3 cleared that; path A is tried again after a system or app update |
+| Start refused | Exception on promotion | A small capture screen opens straight away, the first time too (brief §13; that the service may open one from there is **[spike S3]**). Where S3 cleared path F, that opens instead. The screen says plainly that the phone did not let the microphone start. The Just Talk keyboard and, where notifications are allowed, path B are the other ways in | Path E or F. Both take focus, so the box is found again or the user is asked "Insert here?". Health names the phone, version and path |
+| Refused before on this phone | Stored result | The same, without trying path A first | Path A is tried again after a system or app update |
 | Microphone permission missing | Check at press | Needs you: opens the permission | No session |
-| Microphone switched off phone-wide, or held by another app | `isClientSilenced()` **[vendor]**. One signal covers both; telling them apart is **[spike S3]** | "No sound from the microphone", with the cause if known | Session stays; recovers if it clears |
+| Microphone switched off phone-wide, held by another app, or giving no signal at all | `isClientSilenced()` **[vendor]** covers the first two; telling them apart is **[spike S3]**. No signal: every sample is zero (bead spec §12) | "No sound from the microphone", with the cause if known | Session stays; recovers if it clears |
 | No first frame | Timer, 3 s † (bead spec) | "Starting…", then the plain reason | Offer the phone's microphone if a headset was chosen |
 | The microphone in use disappears | Audio device change (background knowledge **[spike S3]**) | The pill says that recording has moved to the phone's microphone | Session goes on; nothing already said is lost. A newly connected device changes nothing (JT-CAP-06) |
 
@@ -324,7 +324,7 @@ An `InputMethodService` on every supported version. It needs no accessibility ac
 | Topic | Design | Standing |
 |---|---|---|
 | Text | Full input connection: composing text for true live text, then commit. The editor's own cursor report, with a matching read, is the proof of *Inserted* (JT-INS-01) | **[source]** for the connection; the proof **[spike S9]** |
-| Hand-back | `switchToPreviousInputMethod()` 3 s † after *Inserted*, with Undo showing until then. After *Check it* or *Kept* the keyboard stays until the user acts. "Stay" keeps it open (brief §5, insertion engine §3.1) | **[source]**. API level not stated in the research; result with no previous keyboard unknown **[spike S9]** |
+| Hand-back | `switchToPreviousInputMethod()` 3 s † after *Inserted*, with Undo showing until then; the system accessibility timeout lengthens the 3 s. After *Check it* or *Kept* the keyboard stays until the user acts. "Stay" keeps it open, and is on in the Accessible set-up and while an assistive service runs (brief §5, insertion engine §3.1) | **[source]**. API level not stated in the research; result with no previous keyboard unknown **[spike S9]** |
 | Registration | As a voice keyboard (JT-SRF-02): one subtype, mode `voice`, language-neutral; languages are a Just Talk setting | The microphone key of a keyboard that supports voice keyboards opens it directly. Gboard and Samsung Keyboard are reported not to **[spike S9]** |
 | In, by hand | System keyboard-switch key, then pick | Paths per maker **[spike S9]** |
 | In, from tile or notification | Opens the system keyboard picker over the current app. Target: two taps, the pick included | **[not established]**, S9. Fallback: a small window with **Switch keyboard**, one tap more |
@@ -334,7 +334,7 @@ An `InputMethodService` on every supported version. It needs no accessibility ac
 | Phone's built-in language model | Not part of the plan (brief §7.2); never called | One project measured the refusal on one phone; Google's rule was seen second-hand (R15 §3.7) |
 | "Bead is off" banner | Reads stored state at each opening | After a force stop **[spike S4]** |
 
-Any app can see which keyboard is selected **[source]**, and one bank group refuses an unfamiliar one; by two reports it need only be *enabled* (R11 §3.5). Handing back helps only where selection is the trigger. Known limits are stated by app name before the Bead is switched on (JT-ONB-03).
+Any app can see which keyboard is selected **[source]**, and one bank group refuses an unfamiliar one; by two reports it need only be *enabled* (R11 §3.5). Handing back helps only where selection is the trigger. Where the Bead is hidden by default (§3.1), the keyboard works as in any app if the user chooses it, and History keeps nothing from there (brief §6.4). Known limits are stated by app name before the Bead is switched on (JT-ONB-03).
 
 ## 8. Other entry points
 
@@ -342,7 +342,7 @@ All but hardware keys work in some form without accessibility access. Where each
 
 | ID | Entry | From | API | Limits |
 |---|---|---|---|---|
-| JT-SRF-03 | Quick Settings tile | M1b | all; prompt to add it, 33 | A tap does not make the app visible **[spike S3]**. Service running: path A. Bead switched off by Android: the tap opens the fix, with **Dictate to clipboard** beside it. Bead never set up, or "I don't need the Bead" chosen: a capture screen at once, path E. From target 34, opening a screen needs a `PendingIntent` (background knowledge). Holding the tile opens its panel (Bank mode, Pause, Hide, Bring back, Reset the Bead): Android's long-press opens the app's activity for `ACTION_QS_TILE_PREFERENCES` (background knowledge **[spike S3]**). The tile cannot switch the service on **[source]** |
+| JT-SRF-03 | Quick Settings tile | M1b | all; prompt to add it, 33 | A tap does not make the app visible **[spike S3]**. Service running: path A. Bead switched off by Android: the tap opens the fix, with **Dictate to clipboard** beside it. In Bank mode: the tap leads back to switching Just Talk on (§3.4). Bead never set up, or "I don't need the Bead" chosen: a capture screen at once, path E. From target 34, opening a screen needs a `PendingIntent` (background knowledge). Holding the tile opens its panel (Bank mode, Pause, Hide, Bring back, Reset the Bead): Android's long-press opens the app's activity for `ACTION_QS_TILE_PREFERENCES` (background knowledge **[spike S3]**). The tile cannot switch the service on **[source]** |
 | JT-SRF-04 | App shortcuts: bring the Bead back, Bank mode, reset. Widget and the other shortcuts | M1b. M3 | all | Path D for the widget. Widgets are disabled after a force stop on 15+ **[vendor]** |
 | JT-SRF-05 | Notification actions | M1b | all; permission, 33 | Insert last, Copy last, Stop, Cancel, Bring back; none starts a dictation. The user can dismiss the notification |
 | JT-SRF-06 | Up to three external-keyboard keys (start and finish, Cancel, Undo); the other triggers | M1b (§3.1); M3 | 33 (product rule) | The service must answer each key within 500 ms and handle down and up as a pair. Other key-filtering services see the same keys. Nothing arrives while the phone is asleep **[source]** (R08 §5) |
@@ -368,7 +368,7 @@ Android's accessibility shortcut is not an entry point: it switches Just Talk on
 | `QUERY_ADVANCED_PROTECTION_MODE` (16+) | Health names the block | — | Health can only guess |
 | Play billing permission | Pro | — | No purchase |
 | `<queries>`: bundled finance list | Warning by name before the grant (JT-ONB-03, D21) | — | No warning |
-| `<queries>`: launcher apps | App picker for App Rules | — | Shorter list |
+| `<queries>`: launcher apps | App picker for "Only in apps I choose" (M1b) and App Rules (M2) | — | Shorter list |
 | `<uses-feature>`: microphone, required | The only hardware the app requires (brief §13). Anything Google Play would otherwise assume, such as a touchscreen, is declared not required (background knowledge) | — | Not offered on a device without a microphone |
 
 "—" means declared, never asked. The tile and recognition services also need their standard system-only bind permissions. The target API is 36 for M1a, then 37 once the microphone and large-screen spikes pass (S3, L3), and never below 30, because Bank mode's way back depends on it (brief §13). The application id and code namespace avoid the product name until D0 is closed. The preview's id contains it, so changing the id is the first step of the build path (brief §13). Each edition keeps one id on every channel; the offline edition is a second listing with its own (overview §10). Libraries can add permissions when the manifest is merged, so criterion 1 of §14 checks the merged one.
@@ -379,7 +379,7 @@ Android's accessibility shortcut is not an entry point: it switches Just Talk on
 
 | Event | What Android does | Standing | Designed response |
 |---|---|---|---|
-| Process killed; swiped from Recents | Service stays enabled and is bound again. Some makers are reported to force-stop instead | Kill: **[source]** for Android 14 (R04 log 12). Other versions, swipes and makers: **[spike S4]** | Journal recovers the session (JT-REL-05); the Bead returns |
+| Process killed; swiped from Recents | Service stays enabled and is bound again. Some makers are reported to force-stop instead | Kill: **[source]** for Android 14 (R04 log 12). Other versions, swipes and makers: **[spike S4]** | Journal recovers the session (JT-REL-05). The Bead returns unless the phone treated the swipe as a force stop (JT-REL-10); then the next row applies |
 | Force stop | Service leaves the enabled setting. On 15+ pending intents are cancelled, widgets disabled, and the app can read that it was force-stopped | **[source]** (R08 log 6); 15+ **[vendor]** | The first surface that Android still runs says "Bead is off" and leads to the fix (JT-REL-02, -04). Home always does, unless the user said they do not need the Bead; tile and keyboard banner **[spike S4]** |
 | Access switched off by user or maker | Unbind while alive | **[spike S4]** | A notice within 2 s † (JT-REL-07; §3.3; reliability-health §4.2) |
 | Reboot, app update | Bound again; after a reboot, once the phone is first unlocked | **[spike S4]** | JT-REL-10. Not direct-boot aware |
@@ -396,14 +396,15 @@ Health also reads the last exit reason (API 30, background knowledge **[spike S4
 
 **Task killers.** Candidate steps for the prevention cards (JT-REL-08), from community pages of varying age (R08 §7.2; for Honor, R04 §2.2). None is shown to a user until S4 has proved it for that maker and version (reliability-health §7).
 
-| Maker | Steps |
-|---|---|
-| Samsung | Unrestricted battery; never-sleeping apps; turn off putting unused apps to sleep |
-| Xiaomi | Autostart; no battery restrictions; lock in Recents |
-| OnePlus | Lock in Recents; battery optimisation off (updates may reset it) |
-| Oppo, vivo | Autostart or startup manager; battery limits off |
-| Honor | Battery optimisation off |
-| Any other | Android's own battery step |
+| Maker | Steps | Named card |
+|---|---|---|
+| Samsung | Unrestricted battery; never-sleeping apps; turn off putting unused apps to sleep | M1b |
+| Xiaomi | Autostart; no battery restrictions; lock in Recents | M1b |
+| Oppo | Startup manager; battery limits off | M1b |
+| OnePlus | Lock in Recents; battery optimisation off (updates may reset it) | M1b |
+| vivo | Autostart; battery limits off | Once tested on a vivo phone |
+| Honor | Battery optimisation off | Once tested on an Honor phone |
+| Any other, and vivo and Honor until tested | Android's own battery step | Generic step, M1b |
 
 No permanent foreground service or notification is used as a defence (JT-REL-03).
 

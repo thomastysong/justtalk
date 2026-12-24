@@ -71,7 +71,7 @@ Six rules follow from the brief and shape everything below:
 
 **Why two.**
 
-- The recommended large speech model peaks at about 0.8–1.2 GB in two third-party phone measurements (research 09 §2.2) **[spike S5]**, and Android 17 adds an app memory limiter **[vendor]** (research 08 §7.3). Neither memory pressure nor a native crash may take the Bead down.
+- The recommended large speech model peaks at about 800–1,200 MB in two third-party phone measurements (research 09 §2.2) **[spike S5]**, and Android 17 adds an app memory limiter **[vendor]** (research 08 §7.3). Neither memory pressure nor a native crash may take the Bead down.
 - The accessibility input connection, node handles and overlay windows belong to the running service instance. Keeping focus tracking, inserter and capture in its process saves a hop and lets the service itself hold the microphone foreground state (JT-CAP-01).
 
 **Why not three.** There is one microphone, one session and one database writer; a separate keyboard process would need a cross-process lock on all three. The cost: an uncaught exception in any screen also takes down the Bead. The journal limits the damage, and S4 measures how fast each maker's build binds the service again.
@@ -172,8 +172,8 @@ flowchart TB
 | `:core:health` | Checks, stop records, Bank mode, outcome counts. |
 | `:core:data` | Encrypted database, DataStore, History files, retention, export. |
 | `:core:design` | Theme, skins, Bead renderer (shared by the overlay and previews). |
-| `:core:billing` | The only code that knows whether Pro is owned. Asks Google Play only on the Pro page, after buying, or on Restore. |
-| `:core:secrets` | Provider keys wrapped by the Android Keystore. |
+| `:core:billing` | The only code that knows whether Pro is owned. Asks Google Play only on the Pro page, after buying, on Restore, or when the app opens while a purchase is unfinished. |
+| `:core:secrets` | Provider keys and other secrets, wrapped by the Android Keystore. |
 | `:core:net` | The only HTTP client, behind the network port. Checks "offline only", counts bytes per destination. |
 | `:engine:api` | Cross-process interface (§6); app-side client, engine registry, chain runner, doubt marker (JT-FIX-01). |
 | `:engine:host` | The engine process's service and its small object graph: loads, unloads, self-tests, queues. |
@@ -217,14 +217,16 @@ sealed interface SessionState {
     data class Paused(val s: Session, val why: PauseReason) : SessionState
     data class Working(val s: Session, val step: Step) : SessionState
     data class Ended(val s: Session, val outcome: Outcome) : SessionState
+    data class Empty(val s: Session, val kind: EmptyKind) : SessionState   // no outcome, in no count
 }
+enum class EmptyKind { NO_WORDS, NOBODY_SPOKE }    // JT-BEAD-01. NO_WORDS: sound was heard but
+                                               // no words were found; `no_words` in automation
 sealed interface Outcome {
     data class Attempted(val report: InsertionReport) : Outcome  // Inserted, Check it or Kept
     data class Delivered(val to: Destination) : Outcome          // sent elsewhere by design: "Copied",
-                                               // "Saved to Notes" or "Sent to ‹name›" (brief §3)
+                                               // "Saved to Notes" or "Sent to ‹name›". A share sheet
+                                               // closed without a choice ends Kept (brief §3)
     data object Cancelled : Outcome
-    data class NothingSaid(val heardSound: Boolean) : Outcome    // empty transcript, never inserted.
-                                               // Sound but no words: "No words found" (JT-BEAD-01)
     data class Problem(val failure: Failure) : Outcome           // audio is in the journal
 }
 
@@ -276,7 +278,8 @@ enum class Proof { EVENT, NODE, CARET }        // JT-INS-01. CARET: the editor's
 // ── Engine registry ───────────────────────────────────────
 interface EngineRegistry {
     val engines: StateFlow<List<EngineEntry>>  // info, installed?, self-test result
-    fun chain(settings: ResolvedSettings): List<Recogniser>  // 1–3, the last on device (JT-ENG-08)
+    fun chain(settings: ResolvedSettings): List<Recogniser>  // 1–3; the last on device, where
+                                               // one covers the language (JT-ENG-08)
     fun languageModel(settings: ResolvedSettings): LanguageModel?     // null = Tidy only
     fun warm(settings: ResolvedSettings, why: WarmReason)
     fun release(why: ReleaseReason)
@@ -318,7 +321,7 @@ Notes that the sketches cannot show:
 - **A start names no gesture.** At the press nobody knows yet whether it is a tap or a hold. `KeepListening` makes the session hands-free: on a tap, on that target, or when Android interrupts the press (JT-BEAD-01).
 - **The language model is not a stage.** In Rewrite and Custom the session calls it between clean-up and the Guard, so every stage stays pure and testable.
 - **The Joiner is a text stage that the inserter calls.** It needs to know what surrounds the caret at the moment of writing, first from where our own last insertion ended, then from a read. So it runs inside `insert`, once per attempt.
-- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done, Needs you or, for `NothingSaid`, straight back to Ready, with one line if sound was heard. In `Idle` the Bead itself decides between Ready, the tab and Hidden.
+- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done or Needs you. `Empty` goes straight back to Ready; for `NO_WORDS`, one line says "No words found · Try again". In `Idle` the Bead itself decides between Ready, the tab and Hidden.
 - **A binding is an identity, not a handle.** `TargetBinding` holds display, window, box and an input-session count. The connection itself is fetched again for every write (brief §7.4).
 
 ## 5. The life of a dictation
@@ -373,7 +376,7 @@ sequenceDiagram
     S->>D: History entry and Receipt, then the journal file becomes its audio
 ```
 
-If the box is not the one bound at the press, nothing is read or written and the user is asked "Insert here?" (JT-INS-02); if no box has focus, the text is *Kept*. An empty transcript ends as `NothingSaid`.
+If the box is not the one bound at the press, nothing is read or written and the user is asked "Insert here?" (JT-INS-02); if no box has focus, the text is *Kept*. An empty transcript ends as `Empty`, and nothing is inserted.
 
 ### 5.1 Threads
 
@@ -426,16 +429,16 @@ Budgets are allocations † of the brief's targets, to be replaced by S2, S3 and
 
 | Path | Difference |
 |---|---|
-| **Just Talk keyboard** | `CaptureService` holds the microphone; partial text is true composing text; rung 1 only, proven by the editor's cursor report, so M1a has *Inserted* and Undo. Hands back by itself 3 s † after *Inserted*; after *Check it* or *Kept* it stays until the user acts (brief §5). |
-| **Home's microphone, or the tile with the Bead off** | No target. Home makes a note, kept in History until Notes ship (M2). The tile's result goes to the clipboard and History, or Notes from M2 (brief §5). Ends as `Delivered`. |
+| **Just Talk keyboard** | `CaptureService` holds the microphone; partial text is true composing text; rung 1 only, proven by the editor's cursor report, so M1a has *Inserted* and Undo. Hands back by itself 3 s † after *Inserted*, or later if the system accessibility timeout says so, unless "Stay" is on; after *Check it* or *Kept* it stays until the user acts (brief §5). |
+| **Home's microphone, or the tile with the Bead off** | No target. Home makes a note, kept in History until Notes ship (M2). If Android has switched the Bead off, a tap on the tile opens the fix first, with "Dictate to clipboard" beside it, unless the user said "I don't need the Bead". In Bank mode it leads back to switching Just Talk on. The tile's result goes to the clipboard and History, or Notes from M2 (brief §5). Ends as `Delivered`. |
 | **Remote engine in the chain** | Its connection opens at the press (JT-ENG-07). Where an on-device engine covers the language, it runs in parallel for live text and fallback (JT-ENG-02). |
-| **Try another Mode** | A job, not a session: starts from History audio or the original, never opens the microphone, waits while a session is live. |
+| **Try another Mode; Try again after "No words found"** | A job, not a session: starts from History audio or the original, never opens the microphone, waits while a session is live. Try again recognises the kept audio once more; that audio is kept for 24 hours † (JT-BEAD-01). |
 | **Edit by voice, Ask** (M2) | The spoken request is recorded and recognised like a dictation, but has its own type, which cannot be inserted. The model's answer goes to a card; only Apply or Insert writes, through the same inserter ([`text-pipeline.md`](text-pipeline.md) §13). |
 | **Recovery** | Starts from an unfinished journal record. Recognised and tidied on the phone; nothing goes to a remote engine or language model until the user taps. Never inserts by itself (JT-CAP-03). |
 
 **One session at a time.** `start` returns `Busy` while another session is Starting, Listening, Paused or Working, whichever surface asks; while it is Working, people read "Still writing the last one". A tap on the working Bead is not a start: it sends `Cancel`, which is reversible and works until the text has been sent (brief §6.2).
 
-**One exception, from M2:** a *hold* on the working Bead starts the next session, once the hold is confirmed, because a shorter touch there is a cancel. "Start the next one" does the same without a hold (brief §6.2). Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
+**One exception, from M2:** a *hold* on the working Bead starts the next session. The microphone opens only when the hold is confirmed, because a shorter touch there is a cancel. "Start the next one", in the accessibility actions, does the same without a hold (brief §6.2). Each session stays bound to its own text box and results go in in order. At most one may wait; another start is then `Busy`.
 
 ## 6. Between processes
 
@@ -480,9 +483,9 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 | Android reports memory pressure between sessions | Release the final engine first, then the live engine |
 | Bank mode, Pause, or the service is switched off | Release and unbind at once, unless the keyboard is using the engine |
 
-- The first load of the large model took 4–7 s on one mid-range phone (research 09 §2.2) **[spike S5]**. A press before the default model is ready can therefore miss T4; [`speech-pipeline.md`](speech-pipeline.md) §4.5 says when the starter model answers instead.
+- The first load of the large model took 4–7 s on one mid-range phone (research 09 §2.2) **[spike S5]**. T4 is measured with the model loaded, so the first dictation in an app the user rarely uses is reported apart (brief §2.1); [`speech-pipeline.md`](speech-pipeline.md) §4.5 says when the starter model answers instead.
 - Where a phone cannot hold a live engine beside the large model **[spike S5]**, one engine does both jobs.
-- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and no timer except two one-shot ones: the engine unload above and the end of a timed Hide.
+- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and with nothing of ours on screen no timer except two one-shot ones: the engine unload above and the end of a timed Hide. A visible Bead may have one more, the 4 s † of "When idle" if it is set to Shrink or Tab (brief §6.2).
 
 ## 8. State: who owns it and where it lives
 
@@ -496,7 +499,7 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 | Setting values at every level, the user's own Modes, App Rules, Words, skins, bindings | `:core:settings` through `:core:data` | Encrypted database, the source of truth | Yes | Yes (JT-SYNC-01), except "I rely on voice input" (D12) |
 | Restore points, Access log, egress records, learned-rule counters, insertion profiles, Stats, Health totals | `:core:data` | Encrypted database | Yes | No |
 | Operational facts: first-run stage, last service connect and disconnect, Bead wanted or not, Bank mode on, installed models, self-test results | Their modules | DataStore | Yes | No |
-| Provider keys | `:core:secrets` | Encrypted value, key held by the Android Keystore | Yes | Never |
+| Provider keys, webhook secrets, a pack publisher's signing key (M3) | `:core:secrets` | Encrypted values, key held by the Android Keystore | Yes | Never |
 | Speech and language models | `:engine:models` | App files, one folder per model and hash, not encrypted | Yes | No |
 | Built-in Modes, compatibility pack, licence register, kinds of app, strict finance apps | Read-only assets | In the app package | — | — |
 
@@ -515,18 +518,18 @@ Rules:
 2. Every `Failure` names a party, and the message shown says who is responsible (brief §10.5).
 3. A failure after the first audio frame never discards audio. The session ends as *Problem* or *Kept*, with its record intact.
 4. "Cannot tell" is a value of its own (`CheckIt`, `Unknown`). It is never rounded up to success or down to failure.
-5. Diagnostics carry failure codes, rungs, evidence and timings, never text or audio (JT-PRIV-05).
+5. Diagnostics carry failure codes, rungs, evidence and timings, never text or audio, unless the user adds one dictation by hand (JT-PRIV-05).
 
 | Failure | Found by | What happens | Ends as |
 |---|---|---|---|
 | Microphone permission missing | Session start | Needs you with another way in (JT-CAP-08) | Problem |
-| Android refuses to start the microphone from the Bead | Session start | The Bead opens a small capture screen straight away and Health names the phone (brief §13) | Normal, or "Insert here?", because focus left the text box |
+| Android refuses to start the microphone from the Bead | Session start | The Bead opens a small capture screen straight away, the first time too, and Health names the phone (brief §13) | Normal, or "Insert here?", because focus left the text box |
 | Microphone blocked or silenced | Recording callback **[vendor]** (research 08 §4.3) and signal level | "No sound from the microphone", reason named | Session continues or Problem |
 | The microphone in use disappears | Audio device change **[spike S3]** | Recording moves to the phone's microphone and the pill says so; nothing already said is lost (JT-CAP-06) | Session continues |
 | Storage low | Journal | Stop, keep, say so (JT-CAP-04) | Whatever the captured part produces |
 | No engine that may run covers the language | Registry | Needs you, opens Engines; audio kept, with Retry. A below-bar model on the phone runs only if the user allows it, and its text is marked (JT-ENG-02) | Problem |
 | Engine process lost or hung | Engine client | One replay, then stop (§6) | Normal, or Problem |
-| Provider refuses the key, no connection in 3 s, no answer in 15 s (adjustable) | `:engine:remote` | Next engine in the chain, at last the on-device result; Receipt says so (JT-ENG-02) | Normal |
+| Provider refuses the key, no connection in 3 s, no answer in 15 s (adjustable) | `:engine:remote` | Next engine in the chain, at last the on-device result; Receipt says so (JT-ENG-02) | Normal, or Problem with Retry where no engine on the phone covers the language |
 | Rewrite not back in 1.5 s on the phone, or 3 s with a key (adjustable) | Session | The Tidy text goes in. A late Rewrite waits in History and is never swapped in by itself (JT-ENG-02) | Normal |
 | Model output rejected | Guard | Faithful: Tidy text, Receipt marked. Transform: never falls back silently (brief §7.3); [`text-pipeline.md`](text-pipeline.md) §10.2 | Normal, or Kept with the reason |
 | A text stage fails | Stage runner | Skip that stage, mark the Receipt. A broken Guard counts as a rejection | Normal |
@@ -536,7 +539,7 @@ Rules:
 
 ## 10. Editions and builds
 
-| | `play` | `offline` (M3, D9) |
+| | Main edition (`play`) | Offline edition (`offline`; M3, D9) |
 |---|---|---|
 | Listing and application id | Main listing | Second listing, its own id |
 | Internet permission | Yes | **None.** The build fails if the merged manifest contains it |
@@ -640,7 +643,7 @@ The design leans on these. Each has an owner; *(added)* marks a step the roadmap
 | ARC-3 | Killing the engine process once at a random moment in each of 100 dictations leaves the Bead on screen, and every session ends with its text or its audio in History | Fault injection (T2) |
 | ARC-4 | Killing the app process between "send issued" and the verdict never yields a second write | Fault injection |
 | ARC-5 | No write is sent before its text and the "send issued" mark are flushed to the journal | Order assertion in the inserter's tests |
-| ARC-6 | With no key set up, a network capture during dictation shows no traffic; with "offline only" on, `:core:net` refuses every call | T1, unit test |
+| ARC-6 | With no key set up, a network capture during dictation shows no traffic from Just Talk (T1 names apart Android's own backup and Google Play's); with "offline only" on, `:core:net` refuses every call | T1, unit test |
 | ARC-7 | The offline package has no internet permission and no HTTP library | Static check of the artefact |
 | ARC-8 | An event storm with no field focused causes no node read and no database write | Event replay in a test |
 | ARC-9 | Each latency step of §5.2 is recorded without content and reported per release | `:tools:bench` |

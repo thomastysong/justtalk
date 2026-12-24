@@ -393,7 +393,7 @@
    "x": 1410,
    "y": 5360,
    "w": 390,
-   "h": 1260,
+   "h": 1320,
    "title": "Settings · Privacy and data",
    "page": "app"
   },
@@ -449,7 +449,7 @@
    "x": 1410,
    "y": 0,
    "w": 390,
-   "h": 1260,
+   "h": 1360,
    "title": "First run · What accessibility access is used for",
    "page": "start"
   },

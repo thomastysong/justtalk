@@ -27,7 +27,7 @@ flowchart TD
     O --> J["7 Joiner"] --> I["Inserter"]
 ```
 
-M1a ships stages 1 (without "send it" and user phrases), 2 (terms and replacements) and 3, Exact, Tidy and the Joiner, in English. M2 adds five more languages (§3.1) and the rest, except the transform hook ([`automation-api.md`](automation-api.md) §7), which is M3. Stages run once, on the final text. Only commands that control the session are matched on live text (§3.4).
+M1a ships stages 1 (without "send it" and user phrases), 2 (terms and replacements) and 3, Exact, Tidy and the Joiner, in English (other languages: §3.1). M1b adds Original and restoring a removed word (§2.2). M2 adds five more languages and the rest, except the transform hook ([`automation-api.md`](automation-api.md) §7), which is M3. Stages run once, on the final text. Only commands that control the session are matched on live text (§3.4).
 
 ## 2. The stage contract
 
@@ -77,7 +77,7 @@ The diff shows the original against the result, drawn from `edits`. Only text fr
 
 ### 3.1 Language packs
 
-A language has commands, the Formatter and Tidy only if it has a pack: phrases, effects, exceptions, word lists, Formatter tables and tests, written by a fluent speaker, not translated. English has one from M1a. German, Spanish, French, Brazilian Portuguese and Hindi get theirs with M2. In any other language your engine covers, a take works at Exact, with your Words, snippets and the Joiner, or in Rewrite with your key (§8, §10.1). The packs that exist decide the text-stage columns of the languages table (JT-LANG-02). Packs are never borrowed: "um" is an ordinary word in German and Portuguese. In a mixed-language take each word uses its own language's pack; if the engine gives no language per word, a word is deleted only when every active pack agrees.
+A language has commands, the Formatter and Tidy only if it has a pack: phrases, effects, exceptions, word lists, Formatter tables and tests, written by a fluent speaker, not translated. English has one from M1a. German, Spanish, French, Brazilian Portuguese and Hindi get theirs with M2. In any other language whose engine has passed the benchmark (roadmap S5), a take works at Exact, from M1a, and in Rewrite with your key, from M2 (§8, §10.1). Words, snippets and the Joiner need no pack. The packs that exist decide the text-stage columns of the languages table (JT-LANG-02). Packs are never borrowed: "um" is an ordinary word in German and Portuguese. In a mixed-language take each word uses its own language's pack; if the engine gives no language per word, a word is deleted only when every active pack agrees.
 
 ### 3.2 English pack
 
@@ -114,7 +114,7 @@ A command never fires inside a sentence that needs the word. This holds for ever
 
 ### 3.4 Commands that act
 
-- **Session commands** are "stop listening" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done or auto-finish ends the dictation.
+- **Session commands** are "stop listening" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done, auto-finish or a key ends the dictation.
 - **"send it"** is written as words until allowed for an app (red switch; every settings level must allow it, JT-MODE-07). It fires only from SPOKEN tokens of a live take: never from a snippet, replacement, model, automation, shared text, re-run or recovered session. It is refused in a dictation another app started and after a hook changed the text (brief §11.5). The inserter presses send only after *Inserted*.
 - **User phrases** are bindings (brief §11.2): one phrase, one action from the closed list. They work only while you are dictating and only from SPOKEN tokens. Those that are not session commands run once the take has ended; press send stays under the same red switch and waits for *Inserted*.
 - Actions run once. Re-running a take repeats text commands, never actions.
@@ -168,21 +168,21 @@ A correction seen in the learning window (JT-DICT-03) becomes a proposal only if
 | Digit string | room 304 · 555 0142 | Grouping as spoken |
 | Address | anna@example.com | Needs spoken "at" and "dot" plus a known ending |
 | Symbol, emoji | & · "thumbs up emoji" → 👍 | By name; emoji only with the pack's cue word |
-| Script, spelling | zh-Hans, zh-Hant; de-CH "ss" for "ß" | The script choice (JT-LANG-03) needs no pack. Conversion data not established. British and American spellings stay as the engine wrote them. |
+| Spelling | de-CH "ss" for "ß" | British and American spellings stay as the engine wrote them. |
 
-- **JT-TXT/F0** This stage runs at every level. Exact keeps every word as said, but still writes spoken numbers as digits, by the rules above. In Word for word the whole stage is off, symbols and emoji by name included (brief §8). Spoken punctuation belongs to stage 1 and still works.
+- **JT-TXT/F0** This stage runs at every level. Exact keeps every word as said, and at Exact and Tidy alike numbers follow the habit of the language ("three coffees", "24 people") unless *Numbers as digits* is on. In Word for word the whole stage is off, symbols and emoji by name included (brief §8), so numbers stay as spoken. Spoken punctuation belongs to stage 1 and still works.
 - **JT-TXT/F1** A phrase that parses two ways is left as the engine gave it.
 - **JT-TXT/F2** Tidy runs later, so when filler removal is on the number grammar reads past hesitations: "twenty um five dollars" → $25.
 - **JT-TXT/F3** Output has protection TEXT and a typed `kind`; corrections and the Guard compare values, not spellings.
 - **JT-TXT/F4** Number formatting is never left to a language model. A small one turned "three oh four" into "three and four" in a published test **[source]** (research 15 §3.1).
 
-Conventions are data tables, one per locale, and ship with the language's pack (§3.1). A Chinese pack has no milestone yet. Open grammars exist for 19 languages **[source]**; loading them on Android is unproven (research 15 §3.8). Without a table, numbers stay as the engine gave them. Money keeps the currency that was said; the locale only places the symbol. Starting values † (general knowledge, not research; a fluent reviewer signs each table):
+Conventions are data tables, one per locale, and ship with the language's pack, so only the six languages of §3.1 have them. Simplified and Traditional Chinese are output scripts (JT-LANG-03; [`speech-pipeline.md`](speech-pipeline.md) §6.2), not Formatter variants. Open grammars exist for 19 languages **[source]**; loading them on Android is unproven (research 15 §3.8). Without a table, numbers stay as the engine gave them. Money keeps the currency that was said; the locale only places the symbol. Starting values † (general knowledge, not research; a fluent reviewer signs each table):
 
-| | en-US | en-GB | de-CH | zh-Hans, zh-Hant |
-|---|---|---|---|---|
-| Date | March 3, 2026 | 3 March 2026 | 3. März 2026 | 2026年3月3日 |
-| Time | 3:30 p.m. | 3:30 pm | 15:30 Uhr | 下午3:30 |
-| Number | 1,250.5 | 1,250.5 | 1’250.5 | 1,250.5 |
+| | en-US | en-GB | de-CH |
+|---|---|---|---|
+| Date | March 3, 2026 | 3 March 2026 | 3. März 2026 |
+| Time | 3:30 p.m. | 3:30 pm | 15:30 Uhr |
+| Number | 1,250.5 | 1,250.5 | 1’250.5 |
 
 **Sets a Mode can add.** `email_layout`: a greeting at the start ("Hi Anna") gets a comma and a blank line; a sign-off in the last eight words † ("Kind regards") gets a blank line before it and a break before the name. `technical`: "dot", "slash", "underscore", "dash" and "at" join their neighbours inside a span that has a known file ending, a Words entry or two joiners ("index dot ts" → `index.ts`); the result has protection WHOLE.
 
@@ -269,7 +269,7 @@ One applier turns them into tokens and edits. `Swap` is the only move. It names 
 |---|---|---|
 | **Own words only.** Ignoring case, the words leaving Tidy are words that entered, each used once and in order, some missing. Only a value moved by `Swap` may change place, and only to where a removed value of the same `kind` stood | Every take, at run time | Stage 4 text is used; a defect code without words is kept |
 | The same, on every test utterance and 10,000 generated ones † | Continuous integration | Build fails |
-| **T10.** On the clip set with empty Words, every output word is in the original or is a Formatter conversion of the same value, script or spelling; clean sentences are unchanged by stages 1–5, including those with command words in their ordinary sense | Release gate | No release |
+| **T10.** On the clip set with empty Words, every output word is in the original or is a Formatter conversion of the same value or spelling; clean sentences are unchanged by stages 1–5, including those with command words in their ordinary sense | Release gate | No release |
 | **Stability.** Tidy on its own output changes nothing | Continuous integration | Build fails |
 | **Deletion floor (G0).** Tidy drops over 50% † of a take of 8 words or more | Run time | Only `hesitation` deletions stay |
 
@@ -369,7 +369,7 @@ Whether small models respect the fence is **[spike]**, so the Guard always follo
 | Time limit, adjustable | Rewrite 1.5 s (JT-ENG-02). Custom 8 s † plus an allowance from the speed test (Modes §4.4) | Rewrite 3 s in all (JT-ENG-02). Custom 3 s to connect, 15 s to answer. After 2 s Working offers "Use the on-device result now", which is the Tidy text whatever the Mode. |
 | Model settings (Modes §4.4) | Temperature 0 †, reasoning off, output capped | The same, where the engine accepts them. One hosted model rejects sampling settings and reasons unless told not to **[vendor]** (research 09 §4.2). |
 
-**Late is not lost.** When the limit passes, G10 applies: in Rewrite the Tidy text goes in. A result that arrives later waits in History and is never swapped in by itself. The hosted relay, if D4 builds it, serves Rewrite only and follows the *Your key* column; a Rewrite that misses the 3 s is not charged, and with no credit left the Tidy text goes in.
+**Late is not lost.** When the limit passes, G10 applies: in Rewrite the Tidy text goes in. A result that arrives later waits in History and is never swapped in by itself. The hosted relay, if D4 builds it, serves Rewrite only and follows the *Your key* column; a Rewrite that arrives after your limit is not charged, and with no credit left the Tidy text goes in.
 
 The beta's model is not chosen. A tuned 0.6B model is reported at about 0.45–0.93 s on one flagship and estimated at 2–3 s on mid-range phones (research 15 §3.3), over the 1.5 s limit. The self-test says if this phone usually misses that limit, and suggests your key or Tidy. The phone's built-in language model is not part of the plan (brief §7.2): it is reported to refuse work from a keyboard (research 15 §3.7) and is expected to refuse it from the Bead. An error or refusal is G10 in both places; nothing is retried silently.
 
@@ -396,7 +396,9 @@ The beta's model is not chosen. A tuned 0.6B model is reported at about 0.45–0
 
 **The correction window.** Resolving a flagged correction drops words, which G3, G4, G6–G8 and G12 would reject. So from the cue back to the previous sentence end, at most 12 words †, a word, number, name, negation or pronoun may be *missing*, never changed, and words missing there are left out of the input when G3 and G4 are computed. Such a take gets a changed-meaning note in History, behind the dot.
 
-**Known weak points.** G2 cannot reliably spot an answer: at Faithful G4 and G5 carry the weight, at Transform nothing does. G9 needs a language identifier the research does not name; until then it is a script test. G8's capitals test is off where all nouns are capitalised. G12 also rejects harmless rewrites that drop a repeated "I". A language without a pack has no stop, negation or pronoun lists: there G4 and G5 count every word †, G7 compares digits only, and G2 (a), G6 and G12 do not run. One published guard rejected about 70–78% of model outputs **[source]** (research 15 §3.1), so false rejections are counted (§16.2).
+**Known weak points.** G2 cannot reliably spot an answer: at Faithful G4 and G5 carry the weight, at Transform nothing does. G9 needs a language identifier the research does not name; until then it is a script test. G8's capitals test is off where all nouns are capitalised. G12 also rejects harmless rewrites that drop a repeated "I". One published guard rejected about 70–78% of model outputs **[source]** (research 15 §3.1), so false rejections are counted (§16.2).
+
+**A language without a pack** has no word lists, so there the Guard checks numbers, names and script only: G7 on digits, G8, and G9 as a script test. G1 and G10 still run, because they ask whether there is an answer at all. The languages table says so (JT-LANG-02), and Rewrite is still offered there with your key.
 
 ### 10.2 Profiles and fallback
 

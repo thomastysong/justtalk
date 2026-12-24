@@ -17,7 +17,7 @@ This file owns JT-REL and the Health side of JT-QA-03. Owned elsewhere: processe
 3. **Say only what was recorded.** "Was stopped" and "access was switched off" are two facts joined by "and", never by "because". Copy never blames the phone or the user without a record that tells them apart.
 4. **Words first.** Unfinished sessions are found before any clean-up, and recovering them never waits for the Bead to return.
 5. **Every surface computes the state live.** Stored facts explain it; they never prove "on".
-6. **Nothing keeps watch between dictations:** no repeating timer, background job, wake lock or standing notification (JT-REL-03, JT-REL-11). The only timers are the two one-shot ones of overview §7. The price is that a loss nobody witnessed is found at the next touch. A periodic check is not kill-proof (research 08 §7.3); it is added only if S4 finds that access often vanishes while the app is dead but not force-stopped.
+6. **Nothing keeps watch between dictations:** no repeating timer, background job, wake lock or standing notification (JT-REL-03, JT-REL-11). Apart from short timers for what is on the screen, such as *When idle* and Undo, the only timers are the two one-shot ones of overview §7. The price is that a loss nobody witnessed is found at the next touch. A periodic check is not kill-proof (research 08 §7.3); it is added only if S4 finds that access often vanishes while the app is dead but not force-stopped.
 7. **Never advise reinstalling.** No message, guide or error tells the user to remove the app and install it again (JT-REL-02).
 
 ## 2. What can stop Just Talk
@@ -29,10 +29,10 @@ This file owns JT-REL and the Health side of JT-QA-03. Owned elsewhere: processe
 | RF-1 | Access switched off while the app is alive: Settings, Android's shortcut, or the phone | Briefly, in the unbind callback; how long is **[not established]** | Unbind plus the enabled list (§3.1) | Notice at once; then Home, Tile, Banner | Guided fix (§4.3) |
 | RF-2 | Access removed while the process is dead (reported after updates and deep sleep, research 04 §2.2) | No, until a surface is opened | Enabled list at the next process start | At the next Just Talk surface | Guided fix, then prevention (§7) |
 | RF-3 | Force stop, by the user or a phone maker. Android removes the service from the enabled list **[source]** (research 08 log 6); on 15+ it also cancels pending intents and disables widgets **[vendor]** | No, until a surface is opened. Tile and keyboard: **[spike S4]** | As RF-2, plus Android's own record (§6.3) | Home always; Tile and Banner where they still run | As RF-2 |
-| RF-4 | Process killed: memory, or swiped from Recents | Again, once Android binds the service (§3.2) | Unfinished journal; exit record | Not told, unless a dictation was cut short: recovered card (§5) | None needed |
+| RF-4 | Process killed: memory, or a swipe from Recents that the phone does not treat as a force stop | Again, once Android binds the service (§3.2) | Unfinished journal; exit record | Not told, unless a dictation was cut short: recovered card (§5) | None needed |
 | RF-5 | App process keeps crashing, or access is on but the service never starts | Yes, in short runs | Crash count; enabled but not connected for 10 s † | Home, Tile, Banner: "On, but not running" | Safe start (§9); switch off and on again |
 | RF-6 | Battery restriction or app sleeping | Until it acts | Check C4 | Health. Never a Notice in advance | Maker card (§7) |
-| RF-7 | Microphone permission removed, blocked phone-wide, or held by another app | Yes | Permission check; silenced callback **[vendor]** | *Needs you* on the Bead or keyboard | The permission, Quick Settings, or another way in (JT-CAP-08) |
+| RF-7 | Microphone permission removed, blocked phone-wide, or held by another app | Yes | Permission check; silenced callback **[vendor]**; no signal at all during a session | *Needs you* on the Bead or keyboard; during a session, "No sound from the microphone" | The permission, Quick Settings, or another way in (JT-CAP-08) |
 | RF-8 | Phone refuses to start the microphone from the Bead | Yes | Exception at start | A small capture screen opens at once, the first time too; Health names the phone (brief §13) | The capture screen, or the keyboard; tried again after an update |
 | RF-9 | Model missing or corrupt | Yes | File check; hash after a failed load | *Needs you*; Health | Starter model at once where it covers the language, else audio kept; download again |
 | RF-10 | Engine crash or hang | Yes: separate process | Supervisor (§9) | Longer Working; after a second loss, *Problem* with the audio safe | Automatic once; then *Try again* |
@@ -86,7 +86,7 @@ The state is computed afresh each time a surface asks. The first row that matche
 | After | What Android does | Standing |
 |---|---|---|
 | Process kill or crash | Marks the service crashed, keeps it enabled, binds it again | **[source]** for Android 14 (research 04 log 12). Other versions and makers **[spike S4]** |
-| Swipe from Recents | A plain kill on stock Android; a force stop on some makers' phones, by report | **[spike S4]** |
+| Swipe from Recents | On stock Android, a plain kill: the Bead returns. On some makers' phones, by report, a force stop: it does not (RF-3) | **[spike S4]** |
 | Reboot | Binds enabled services after first unlock | **[background]**, **[spike S4]** |
 | App update | Binds the service again | **[spike S4]** |
 
@@ -128,7 +128,7 @@ In DataStore, no user content, readable without opening the database:
 | Hidden | "Hidden until 15:20", or "Hidden here because: banking app" (the row of [bead-spec](../ux/bead-spec.md) §10 that won) | None | The same, with **Bring back** | Silent, timed hides only |
 
 - **Home always reports,** except after "I don't need the Bead". Tile and banner report where Android still runs them after a stop **[spike S4]**. A surface that fails on a maker's phone is removed from that phone's promise, in Health's text too. If both are silent, that maker is named as a published exception to T11, and the app says so when it is opened. The widget joins in M3; Android 15+ disables it after a force stop.
-- **Tapping the tile when it says "tap to fix"** opens the guided fix (§4.3), with **Dictate to clipboard** beside it: the text goes to the clipboard and History, or Notes from M2 (JT-SRF-03). After "I don't need the Bead" a tap dictates at once. Holding the tile opens its panel in every state **[spike S3]**.
+- **Tapping the tile when it says "tap to fix"** opens the guided fix (§4.3), with **Dictate to clipboard** beside it: the text goes to the clipboard and History, or Notes from M2 (JT-SRF-03). After "I don't need the Bead" a tap dictates at once. For Bank mode see §8. Holding the tile opens its panel in every state **[spike S3]**.
 - **Android 10–12:** the Bead was never offered, so Home shows no Bead line at all.
 - If a dictation was cut short, Home shows the recovered words above the status.
 - **Pause always links to Bank mode:** "Banks still see Just Talk. Use Bank mode." Hidden shows the same line where an app from the bundled finance list is installed.
@@ -179,8 +179,8 @@ The file format, encryption and one-second bound are in [`speech-pipeline.md`](s
 ```mermaid
 stateDiagram-v2
   [*] --> Open: press
-  Open --> Closed: outcome, then History row
-  Open --> Orphan: no outcome at a process start, or after unbind
+  Open --> Closed: outcome or no words found, then History row
+  Open --> Orphan: neither of them at a process start, or after unbind
   Orphan --> Closed: no audio, or text and outcome already known
   Orphan --> Queued: audio or text still to work on
   Queued --> Decoding: engine free, no live session
@@ -199,8 +199,8 @@ stateDiagram-v2
 | Final text, no "send issued" | Nothing to compute | Kept |
 | "Send issued", no outcome | **Never sends again** | Check it |
 | Cancelled | Nothing; the 24 hours go on | Cancelled |
-| Outcome, no History row | Writes the row | As recorded |
-| Decodes to nothing | Keeps the audio 24 hours; no card | If sound was heard, "No words found · Try again" in History. If there was no sound at all, nothing is shown |
+| Outcome or "no words found", no History row | Writes the row | As recorded |
+| Decodes to nothing | Keeps the audio 24 hours †; no card | No outcome. If sound was heard, History shows "No words found · Try again"; *Try again* recognises the kept audio once more. If nobody spoke, nothing is shown |
 | Damaged | Uses every record that passes its check | Kept, or *Problem* if none does |
 
 **Rules**
@@ -286,14 +286,14 @@ Some makers are reported to reset battery settings with firmware updates (resear
 
 1. Re-run every check, and the self-test of each installed model.
 2. Forget "microphone start refused" results, so the normal path is tried again. An app update does this too.
-3. Steps the user marked by hand go back to "Check again after the update".
+3. Steps the user marked by hand change to *Check again after the update*.
 4. If a check that was Working is now Broken or restricted: **one** silent notice, "A system update changed a battery setting", with **Open Health**, and the Home line. If only hand-marked steps are in doubt: the Home line alone.
 
 If Android starts nothing of ours after the update, this happens at the next surface.
 
 ## 7. Prevention, per phone maker (JT-REL-08)
 
-The card appears once, after the first successful dictation into another app and only if the Bead is set up, then lives in Health. Cards name Samsung, Xiaomi, Oppo, OnePlus, vivo and Honor; any other maker gets Android's own battery step, which is the generic card in the table below. A maker's card covers up to four kinds of step: unrestricted battery, never-sleeping apps, autostart, lock in Recents. Candidate steps per maker are in [`android-integration.md`](android-integration.md) §10; they come from community pages of varying age. **Exact screens, names and paths must be verified per maker and per version before any is shown.** So the steps are data, not code, shipped read-only with each release. Structure only:
+The card appears once, after the first successful dictation into another app and only if the Bead is set up, then lives in Health. Samsung, Xiaomi, Oppo and OnePlus have cards in M1b; vivo and Honor get theirs once tested on one. Until then, and for any other maker, there is Android's own battery step: the generic card in the table below. A maker's card covers up to four kinds of step: unrestricted battery, never-sleeping apps, autostart, lock in Recents. Candidate steps per maker are in [`android-integration.md`](android-integration.md) §10; they come from community pages of varying age. **Exact screens, names and paths must be verified per maker and per version before any is shown.** So the steps are data, not code, shipped read-only with each release. Structure only:
 
 ```json
 {
@@ -334,7 +334,7 @@ The platform sequence is in [`android-integration.md`](android-integration.md) �
 | 6 | With *Open ‹your bank› without Just Talk*: only now open the bank | Say so; the service stays off |
 
 - **Step 4 comes before step 5** so that a kill between them cannot raise the alarm of §4.2.
-- **While it is on:** the keyboard, tile and Notes work. Bank mode survives a reboot, update or force stop and is never counted as a loss.
+- **While it is on:** the keyboard and Notes work, and a tap on the tile opens the way back. Bank mode survives a reboot, update or force stop and is never counted as a loss.
 - **The way back** is §4.3, steps 1 and 2. With the shortcut set up, the notice names it: "Hold both volume keys to bring it back." Connecting clears Bank mode with no further tap.
 - **Forgotten:** Home, Tile and Banner keep saying it. There is no second notice.
 - **Three limits,** stated on this sheet and, for a listed app, before the Bead is first switched on (JT-ONB-03): a few banks also object to an unfamiliar keyboard being *enabled*; one payment app (reported in India) stays blocked until the phone restarts; one South African bank is reported to look for the app being *installed*, which Bank mode cannot help. All rest on reports **[spike S10]**.
@@ -372,7 +372,7 @@ The platform sequence is in [`android-integration.md`](android-integration.md) �
 | A write fails above the floor | As at the floor; the last flushed second is kept |
 
 - **Never deleted to make room:** unfinished sessions, text, Notes, or audio still inside the user's retention period. Retention and the History budget run as set; pressure never shortens them.
-- **Free up space** lists models, audio and text with sizes. Audio is offered oldest first and deleted only by a tap. The button is **Delete now**, because items in Recently deleted would still take up space: the list says first that this deletes at once and skips the 24 hours there (JT-HIST).
+- **Free up space** lists models, audio and text with sizes. Audio is offered oldest first and deleted only by a tap on **Delete now**. This deletes at once, and the list says so first. A dictation or note deleted in the ordinary way waits 24 hours in Recently deleted, where it would still take up space (JT-HIST).
 - The floor is also the reserve for closing the open session and writing its History row.
 - Models live in app storage, not the cache, so that Android's cache clean-up should not remove them **[spike S5]**.
 
@@ -382,18 +382,18 @@ Health's own daily totals, kept 90 days †, shown for 30. They are separate fro
 
 | Number | Definition |
 |---|---|
-| **Outcomes** (JT-QA-03) | *Inserted*, *Check it*, *Kept*, *Problem*: count and share. *Cancelled* is counted apart |
+| **Outcomes** (JT-QA-03) | *Inserted*, *Check it*, *Kept*, *Problem*: count and share. *Cancelled* is counted apart. A session with no words has no outcome and is not counted |
 | **Presence rate** | Text boxes where the Bead was shown within 200 ms †, out of those where [`bead-spec.md`](../ux/bead-spec.md) §10 says Ready or tab |
 | **Time off** | From the recorded stop (or `last_seen_at`, marked "about") to the next connect. Bank mode is excluded |
 | **Losses** | Times access was lost, by class of §6.3. Practice runs and Bank mode are excluded |
-| **Recovered** | Sessions found unfinished, and how each ended |
+| **Recovered** | Sessions found unfinished, by the outcome each ended with |
 | **Engine losses** | Per model: crash, hang, memory |
 | **Time to text** | Release to commit, and release to the app's own signal: p50 and p95, per engine |
 | **Used today** (JT-REL-11) | Minutes the microphone was open, minutes a model was loaded, processor time of both processes. Never a battery figure: Android gives an app none for its own share |
 
 **Presence rate alone would lie.** With the service off, no text box is seen, so nothing is missed. Health always shows it together with time off: "Shown in 99% of text boxes. Off for about 6 hours in the last 30 days."
 
-**Sharing (D13, JT-PRIV-05)** is off, manual and visible. The numbers leave the phone only inside a problem report. **Add these numbers to a problem report** opens "Report a problem" with this part alone ticked, shows all of it, and hands the file to Android's share sheet; the user picks where it goes. Nothing is sent by itself. The rest of the bundle, and the one dictation a person can add by hand, are in [`data-privacy-security.md`](data-privacy-security.md) §12. The numbers themselves:
+**Sharing (D13, JT-PRIV-05)** is off, manual and visible. The numbers leave the phone only inside a problem report. **Add these numbers to a problem report** opens "Report a problem" with this part alone ticked, shows all of it, and hands the file to Android's share sheet; the user picks where it goes. Nothing is sent by itself. The rest of the bundle, and the one dictation or picture a person can add by hand, are in [`data-privacy-security.md`](data-privacy-security.md) §12. The numbers themselves:
 
 - Contain: 30-day totals, app version, Android version, phone maker and model, engines used.
 - Never contain: words, audio, dates, keys, provider addresses, or any identifier.
@@ -413,7 +413,7 @@ Phones, rigs and the nightly random run are in [`test-strategy.md`](test-strateg
 | JT-REL-05/S3 | Kill the app again during recovery, once and twice | One row; after two, *Problem* with playable audio and no third automatic attempt |
 | JT-REL-05/S4 | Recover with a chain that starts remote and a Mode that rewrites with a key, network on | No connection opened before a tap; Receipt says "Recovered" |
 | JT-REL-05/S6 | With "keep nothing" on, kill two dictations, then start a third before opening any card | Both are offered once; after both are dismissed no file or row remains |
-| JT-REL-10/S1 (K7) * | Kill the process, swipe the app from Recents, reboot and unlock, update the app: 20 † each | The Bead is there at the next text box with no action, and in a box already active within 1 s † of the connect |
+| JT-REL-10/S1 (K7) * | Kill the process, swipe the app from Recents, reboot and unlock, update the app: 20 † each | The Bead is there at the next text box with no action, and in a box already active within 1 s † of the connect. Where the phone treats the swipe as a force stop, JT-REL-04/S1 applies to it instead |
 | JT-REL-07/S1 (K5) | Switch access off in Settings, and with the shortcut, app alive: 20 † each, with the shortcut set up and not | Notice within 2 s †; one at most; neutral, silent and naming that shortcut exactly when one is set up; gone after reconnecting. With notifications denied, the next surface says it |
 | JT-REL-07/S2 | Update the app 20 † times; reboot 20 † times; 20 † practice runs | 0 "switched off" or "is off" notices |
 | JT-REL-04/S1 * | Force stop, then open only the tile, only the keyboard, or only the app | The first one opened says the Bead is off and reaches the system screen in two taps |

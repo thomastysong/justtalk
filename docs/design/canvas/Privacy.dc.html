@@ -14,7 +14,7 @@ body{margin:0}
 a{color:#101728}a:hover{color:#1B2540}
 </style>
 </helmet>
-<div style="width: 390px; height: 1260px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
+<div style="width: 390px; height: 1320px; position: relative; overflow: hidden; background: #F7F7F5; font-family: 'Instrument Sans', system-ui, sans-serif; color: #101728">
 
   <!-- Header: back to Settings, title -->
   <div style="height: 64px; box-sizing: border-box; padding: 12px 12px 0 4px; display: flex; align-items: center; gap: 4px">
@@ -42,7 +42,7 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
         <div style="font-size: 16px; line-height: 22px; font-weight: 600">Offline only</div>
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Blocks every remote engine.</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Blocks remote engines, not phone backup.</div>
       </div>
       <button role="switch" aria-checked="false" aria-label="Offline only" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
     </div>
@@ -82,6 +82,14 @@ a{color:#101728}a:hover{color:#1B2540}
       </div>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
     </a>
+    <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
+    <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Read text around the cursor</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">For spacing, and to check words arrived.</div>
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Read text around the cursor" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: #101728; padding: 4px; display: flex; justify-content: flex-end"><div style="width: 24px; height: 24px; border-radius: 12px; background: #F7F7F5"></div></div></button>
+    </div>
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
@@ -132,8 +140,8 @@ a{color:#101728}a:hover{color:#1B2540}
     <div style="height: 1px; margin-left: 16px; background: #DDE0E6"></div>
     <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column">
-        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Lock what is kept</div>
-        <div style="font-size: 13px; line-height: 18px; color: #5A6275">History, Notes and the Access log.</div>
+        <div style="font-size: 16px; line-height: 22px; font-weight: 600">Lock History and Notes</div>
+        <div style="font-size: 13px; line-height: 18px; color: #5A6275">Access log too. Never blocks a dictation.</div>
       </div>
       <button role="switch" aria-checked="false" aria-label="Lock History, Notes and the Access log with fingerprint, face or PIN" style="width: 52px; height: 44px; flex-shrink: 0; padding: 6px 0; border: 0; background: transparent; cursor: pointer"><div style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 2px solid #5A6275; padding: 6px; display: flex; justify-content: flex-start"><div style="width: 16px; height: 16px; border-radius: 8px; background: #5A6275"></div></div></button>
     </div>
@@ -150,7 +158,7 @@ a{color:#101728}a:hover{color:#1B2540}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1260}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1320}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

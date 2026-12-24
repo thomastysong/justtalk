@@ -45,7 +45,7 @@ flowchart LR
 
 | Milestone | What this pipeline ships |
 |---|---|
-| **M1a** | Keyboard and in-app capture with the phone microphone, journal, model manager, harness; **one** default engine plus the starter; live text in the keyboard. English first; another language only once it passes S5, and then in Exact. A phone that cannot run the default stays on the starter |
+| **M1a** | Keyboard and in-app capture with the phone microphone, journal, model manager, harness; **one** default engine plus the starter; live text in the keyboard. English; any other language only once its engine has passed S5, and then in Exact. A phone that cannot run the default stays on the starter |
 | **M1b** | Capture from the Bead, auto-finish, screen-reader handling, a lost microphone handled |
 | **M2** | The languages table, *My languages* and mixed pairs, remote engines and chains, "offline only", the phone's recogniser if L6 passes, Live text on the Bead, doubtful words, microphone picker, other-audio choices, model rollback |
 | **M3** | Shared audio files, system recogniser, *Quiet voice* and *Noisy place*, bring a model file, the offline edition |
@@ -70,7 +70,7 @@ flowchart LR
 3. **First audio frame.** The open cue (a haptic, and an earcon where sounds are on), the timer and the word "Listening" come now, never before. In a hold the timer joins when the hold is confirmed.
 4. **Engines catch up** from sample 0 whenever they are ready.
 
-The keyboard, the app and other triggers skip step 1. What happens when Android refuses the start (JT-CAP-08) is in android-integration §6.3.
+The keyboard, the app and other triggers skip step 1. On the Working Bead a tap cancels, so a hold there (M2) counts as a press only when it is confirmed at the hold threshold; the microphone opens then, not at 100 ms. What happens when Android refuses the start (JT-CAP-08) is in android-integration §6.3.
 
 The open cue, sound or haptic, may be heard in the recording (spike S3), so its sample range is journaled and never counts as speech; the audio under it is kept, because the user may already be talking. People also let go early: S5 tests 0, 100 and 200 ms of extra recording after release. The default is 0, because the hue must match the recorder.
 
@@ -86,7 +86,14 @@ A frame counts as speech if **either** detector says so: Silero VAD (MIT, about 
 | Timers: 8 s without speech, 30 s of silence, auto-finish | None | Yes |
 | Short hold (under about 600 ms), released on the Bead, with no speech becomes a tap | Yes | — |
 | Neither detector heard speech, yet the engine returned text (Whisper invents phrases on silence) | Text that is only a lone mark or a phrase on the bundled phantom list ("you", "Thank you for watching") counts as an empty result. **Any other text is used**, because it may be a whisper; the Receipt notes it | Same |
-| Empty result (JT-BEAD-01) | If either detector heard something, one line says "No words found · Try again" and the audio is kept (§3). If neither did, the session ends silently | Same |
+
+**No signal, no words and nobody spoke** are three different cases (JT-BEAD-01, JT-BEAD-02):
+
+| Case | How it is known | What happens |
+|---|---|---|
+| No signal | The microphone is silenced or sends only zeros (§2.1) | "No sound from the microphone" shows during the session |
+| No words | Either detector heard something, but the result is empty | One line says "No words found · Try again", and the audio is kept (§3). *Try again* recognises it once more. The session has no outcome and counts in no figure |
+| Nobody spoke | There was a signal, neither detector heard speech, and the result is empty | The session ends silently. With a screen reader running it says "Stopped. Nothing was heard." |
 
 **Auto-finish** is off by default; when on, 1–10 s, default 2 s, counted from the last speech either detector heard. A turn-end model (Smart Turn v3.2: BSD-2-Clause, 8 MB, 23 languages **[source]**) may later lengthen the wait after an unfinished sentence, never shorten it.
 
@@ -129,7 +136,7 @@ One append-only file per session, in app-private storage that opens only after f
 | Head (record 0, in clear) | Format version, random session id, wrapped session key. Nothing else is readable without the key |
 | Session | Start time, input device, surface, Mode id and version, active languages, resolved chain |
 | Audio | 0.5 s † of samples (16,000 bytes) with the first sample index |
-| Event | Paused, resumed, device changed, open-cue range, released, cancelled, engine left and why, send issued, outcome |
+| Event | Paused, resumed, device changed, open-cue range, released, cancelled, engine left and why, send issued, outcome or "no words" |
 | Segment, result | Words with their times; the original; the final text |
 
 **On disk.** Each record is a 16-byte clear prefix (4-byte marker, type, record number, payload length), the sealed payload, and a 16-byte tag. A reader that meets a bad prefix or tag skips to the next marker, so damage costs one record.
@@ -151,7 +158,7 @@ One append-only file per session, in app-private storage that opens only after f
 | Session | Kept |
 |---|---|
 | Normal | Audio 7 days, text until deleted (user's setting) |
-| Cancelled, or an empty result | 24 hours, so a whisper an engine missed can be re-run. Exception: opening More when neither detector heard speech drops the session at once (brief §6.3) |
+| Cancelled, or an empty result (§2.3) | 24 hours († for an empty result), so a whisper an engine missed can be re-run. Exception: opening More when neither detector heard speech drops the session at once (brief §6.3) |
 | "Keep nothing" on, or an app or text box kept out of History (brief §6.4, §8) | Until the result is dismissed or the next dictation starts; Cancel deletes at once. Words recovered after a kill are offered once before their file is deleted |
 
 At 30 minutes a day, seven days of raw audio is about 400 MB. The file may be compressed later, while the phone is charging; a lossless codec is worth testing, and none has been chosen.
@@ -202,7 +209,7 @@ What the table hides:
 - **Small is not that small, or that light.** It saves only about 100–440 MB of peak memory over Parakeet, and it kept a 2021 chip busy for 0.70–0.73 of real time. A 4 GB phone may have to stay on Tiny.
 - **The audio was fed from files.** The author saw about 0.2 s more delay from a live microphone.
 - **Medium is a real rival for English.** On that phone it beat Parakeet clean and noisy, and it streams, but its load leaves little room for heat. Parakeet is the plan because one file covers 25 languages. S5 compares them directly.
-- **The starter is one file set per language** (inferred from Small's per-language sizes). The app ships English; the other seven are a first-run download offered under JT-ONB-02.
+- **The starter is one file set per language** (inferred from Small's per-language sizes). The app ships English. Each of the other seven is a first-run download under JT-ONB-02, offered once it has passed S5.
 - **Only some Moonshine files are free to ship.** The streaming models and English Tiny and Base are MIT. Its Korean and Ukrainian models, and the older non-streaming models in other languages, are non-commercial and never listed **[source]**. Files from before 30 July 2026 had worse quantisation; pin later ones.
 
 **Phone classes** (all values †):
@@ -232,11 +239,11 @@ Step 2 needs word times. An engine without them cuts only at pauses and cannot p
 
 Streaming engines need no segments; they are finalised at long pauses and at release.
 
-**Live text** is always local, so a language that no engine on the phone covers has none (§5). The final engine's words replace it segment by segment, and settled text does not change again.
+**Live text** is always local, so a language that no engine on the phone covers has none (§5), and it is shed on a hot phone (§9.2). "Stop listening" works only where there is live text; elsewhere Done, a key or auto-finish ends the dictation. The final engine's words replace it segment by segment, and settled text does not change again.
 
 **Long dictation.** Memory does not grow with length, because audio is fed from the journal. An engine slower than speech falls behind without limit, so one that takes more than 0.8 × the audio length † after 20 minutes on that phone is never a default there and carries a warning if chosen. Moonshine Medium was at that edge on the one phone measured (§4.3). Shared audio files (M3) and the system recogniser (M3) use this same path.
 
-**A second dictation** (M2). A hold, or *Start the next one*, while the last take is still Working starts a new session; at most one waits (brief §6.2). Its audio goes to its own journal file, and the engine finishes the first take before it starts on the second, so results come out in order.
+**A second dictation** (M2). A hold, or *Start the next one*, while the last take is still Working starts a new session (§2.2); at most one waits (brief §6.2). Its audio goes to its own journal file, and the engine finishes the first take before it starts on the second, so results come out in order.
 
 ### 4.5 Cold start
 
@@ -304,7 +311,7 @@ flowchart TD
 | No answer | 15 s from release (settable 5–60 s †), shared by all remote steps | The on-device result |
 | Rewrite is late ([`text-pipeline.md`](text-pipeline.md) §9.3) | 1.5 s on the phone, 3 s with a key (both settable) | The Tidy text goes in. A Rewrite that arrives late waits in History and is never swapped in by itself |
 
-- The chain always ends with `speech.on_phone`; the user cannot remove it.
+- A chain holds up to three engines. Where an engine on the phone covers the language, the last is always `speech.on_phone`, and the user cannot remove it.
 - The phone's **final** engine decodes alongside a remote one, so the fallback is ready at release and disagreement can be measured (§8). In battery saver, or when the phone is hot, §9.2 sheds that work; the fallback then decodes from the journal.
 - **For the Receipt** the chain runner hands over each step with its engine, version and destination, why a step was passed over, the terms sent as bias, and whether trimming, speed-up or the starter was used.
 - After 2 s of Working on a remote engine the Bead offers "Use the on-device result now": the phone's own text at Tidy, whatever the Mode. Once a transcript is used, open speech requests are cancelled and a late transcript is ignored.
@@ -324,7 +331,7 @@ Detection is never open-ended: in one project it turned accented English into Uk
 
 ### 6.2 What runs where
 
-A first draft of JT-LANG-02, speech only. Commands, Tidy and Formatter need a language pack ([`text-pipeline.md`](text-pipeline.md) §3.1): English from M1a; German, Spanish, French, Brazilian Portuguese and Hindi from M2. Any other language an engine covers works in Exact, and in Rewrite with the user's key. The published table also says which languages can be detected automatically and how often each pair is mixed up (§10). **No row has met the quality bar yet.**
+A first draft of JT-LANG-02, speech only. Commands, Tidy and Formatter need a language pack ([`text-pipeline.md`](text-pipeline.md) §3.1): English from M1a; German, Spanish, French, Brazilian Portuguese and Hindi from M2. Any other language whose engine has passed the benchmark (§10) works in Exact, from M1a where it has, and in Rewrite with the user's key. The published table also says which languages can be detected automatically and how often each pair is mixed up (§10). **No row has met the quality bar yet.**
 
 | Language | On this phone: Low | On this phone: Mid, High | Gap to state |
 |---|---|---|---|
@@ -371,7 +378,7 @@ A flag stays false until S5 proves it. The build fails if an entry has a placeho
 
 | Topic | Rule |
 |---|---|
-| Source | Store edition: Google Play's asset delivery first, our own public mirror second. Files from either are pinned by SHA-256, and never fetched from upstream, where files have been replaced without notice (research 15 §3.4). Play's size limits are for S1; who hosts the mirror is not decided. The offline edition uses store asset packs and file import (D9) |
+| Source | Main edition: Google Play's asset delivery first, our own public mirror second. Files from either are pinned by SHA-256, and never fetched from upstream, where files have been replaced without notice (research 15 §3.4). Play's size limits are for S1; who hosts the mirror is not decided. The offline edition uses store asset packs and file import (D9) |
 | Before download | Shows size in MB and memory need; needs free space for the download plus the storage floor (§3). Wi-Fi by default; mobile data is an explicit choice each time |
 | During | Resumable. Files move into place only when every hash matches; a mismatch is deleted and reported |
 | Storage | One folder per model and hash, outside backups. Re-hashed after a failed load and from Health, not at every load |
@@ -433,7 +440,7 @@ Different runtime settings and weight files cut Parakeet's memory after loading 
 
 ## 10. Quality bar and harness (JT-QA)
 
-**Clip set.** Recorded for Just Talk with written speaker consent, versioned and frozen. S5's proposed minimum is 50 † clips per group per language from at least 10 † speakers: in one published study 16 whispered clips from one speaker gave an interval of 19–60%, which decides nothing. One fifth † is held out and never used for tuning. English comes first, with Indian-accented English for M1b; Hindi and Hindi mixed with English are measured and reported from M1b, and become a gate once an engine on the phone is offered for them. German, Spanish, French and Brazilian Portuguese join for M2 (D23).
+**Clip set.** Recorded for Just Talk with written speaker consent, versioned and frozen. S5's proposed minimum is 50 † clips per group per language from at least 10 † speakers: in one published study 16 whispered clips from one speaker gave an interval of 19–60%, which decides nothing. One fifth † is held out and never used for tuning. English comes first, with Indian-accented English for M1b; Hindi and Hindi mixed with English are measured on the bench and reported from M1b, and become a gate once an engine on the phone is offered for them. German, Spanish, French and Brazilian Portuguese join for M2 (D23).
 
 | Group | What it is for |
 |---|---|
@@ -442,7 +449,8 @@ Different runtime settings and weight files cut Parakeet's memory after loading 
 | Names · numbers · two languages | T8; S7; §6.3 |
 | Ten-second takes, half with no pause over 300 ms † | T4 in its worst case |
 | Speech starting at the cue; speech ending at release | Clipped first and last words |
-| Silence, room noise, music with and without singing, the open cue alone, screen-reader speech | Must produce no text |
+| Silence, room noise, the open cue alone, screen-reader speech | Must produce no text |
+| Music, with and without singing | Reported, not a gate: a detector that keeps whispers may also pass singing |
 | Twenty-minute readings; far-field recordings over 20 s | T3 and T5; the export defect in §4.3 |
 
 Clean-up clips (T10) belong to the text pipeline.
@@ -453,13 +461,13 @@ Clean-up clips (T10) belong to the text pipeline.
 | Edits per 100 words | Word edits from default clean-up output to the text "as the speaker would want it written" |
 | Names, numbers | Share written exactly right |
 | Mix-up rate | For each pair, with both languages active: share of one-language takes written in the other language. Published in the languages table |
-| Invented words | Count on the no-text group. The bar is zero |
+| Invented words | Count on the no-text group, where the bar is zero, and on the music clips, where it is only reported |
 | Release-to-text | p50 and p95 with the model loaded (T4). Reported apart: the first dictation in an app the user rarely uses |
 | Peak memory, battery, heat | Engine process peak; per ten minutes |
 
 Differences use 95% intervals that resample **speakers**, not clips. "Loses" means worse by more than that interval.
 
-**Two ways to feed it.** *File-fed* on the phone for our own regressions. *Played through a loudspeaker* into the same phone for every comparison with a rival, Just Talk included, because rivals cannot be given files. Rivals: Wispr Flow, Gboard voice typing and the leading open-source voice keyboard (the most-starred maintained one when M1a testing starts, then fixed until the next milestone), with version, settings and network recorded.
+**Two ways to feed it.** *File-fed* on the phone for our own regressions. *Played through a loudspeaker* into the same phone for every comparison with a rival, Just Talk included, because rivals cannot be given files. Rivals: Wispr Flow, Gboard voice typing and the leading open-source voice keyboard (the most-starred maintained one, chosen at each milestone and kept until the next), with version, settings and network recorded.
 
 | When | Run |
 |---|---|
@@ -468,7 +476,7 @@ Differences use 95% intervals that resample **speakers**, not clips. "Loses" mea
 | New model file, export or runtime version | Full set, against the version it replaces |
 | Every feature release | Everything, plus rivals by loudspeaker; scorecard published per group. An urgent fix may ship on the automated tests alone (brief §2.1) |
 
-**The bar.** For a language and phone class, an engine may be the default if it does not lose to any rival on word errors or edits per 100 words, writes nothing on the no-text group, meets T4 and stays inside its memory budget. Otherwise JT-QA-02 applies. In M1a and M1b, losing a group is published and first run says so for that language; from M2 it also stops that engine from being the default (T8). A release is blocked if a default engine is worse than in the previous release, beyond the interval, on any group.
+**The bar.** For a language and phone class, an engine may be the default if it does not lose to any rival on word errors or edits per 100 words, writes nothing on the no-text group, meets T4 and stays inside its memory budget. Otherwise JT-QA-02 applies. In M1a and M1b, losing a group is published and first run says so for that language; from M2 it also stops that engine from being the default (T8). A release is blocked if a default engine is worse than in the previous release, beyond the interval, on any group except music.
 
 ## 11. Checks and spike questions
 
@@ -498,7 +506,7 @@ Setting ids, ranges and defaults (`capture.*`, `engines.*`) are in the registry 
 | Spike | Question |
 |---|---|
 | S1 | Whether Google Play's asset delivery takes files of the sizes in §4.3 |
-| S5 | Size, memory and accuracy of a post-defect Parakeet export · segmented against whole-take accuracy · word times and confidence per model · Moonshine streaming inside sherpa-onnx · whether the detector rule keeps whispers with Silero v6.3 · what stops music, sung or not, from giving text without losing whispers · stopping a decode at release · decode interval and Mid limit (§4.4) · Tiny and Parakeet running at once on High phones · language identification on 3 s of speech · cost of a journal flush every 0.5 s |
+| S5 | Size, memory and accuracy of a post-defect Parakeet export · segmented against whole-take accuracy · word times and confidence per model · Moonshine streaming inside sherpa-onnx · whether the detector rule keeps whispers with Silero v6.3 · how often music, sung or not, gives text, and whether anything stops that without losing whispers · stopping a decode at release · decode interval and Mid limit (§4.4) · Tiny and Parakeet running at once on High phones · language identification on 3 s of speech · cost of a journal flush every 0.5 s |
 | S7 | Biasing gain and cost per model |
 | S8 | How to know that a screen reader is speaking |
 | S13 | Licences of the exact Parakeet and Whisper files, SenseVoiceSmall and Nemotron 3.5, and who converted each file |

@@ -4,7 +4,7 @@
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md) (§11.5, §11.2, §10.1, §10.6, §5 JT-SRF-12, §3, §15). Where the two disagree, the brief wins.
 **Read this if you are…** building `:surface:interop`; writing an app, a button mapper or an automation task that drives Just Talk; or reviewing what another app can make Just Talk do.
 
-This document owns the JT-AUTO namespace. Milestone M3, after spike L8 (§14); Android 10 and later. The Control grant is free; items marked **Pro** follow brief §15, and "I rely on voice input" unlocks them.
+This document owns the JT-AUTO namespace. Milestone M3, after spike L8 (§14); Android 10 and later. The Control grant is free; items marked **Pro** follow brief §15, and "I rely on voice input" unlocks them. Before that, the tools (hook, steps, targets, config folder) open on a sample.
 
 **Placeholder names.** `com.example.justtalk` stands for the real namespace until the name is cleared (D0). So do `jt_` in plugin variables and the header names in §8.3. They change once, before the first public M3 build.
 
@@ -73,9 +73,9 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 | `PAUSE`, `RESUME` | — | Control | Closes and reopens the microphone within the session. `RESUME` is refused as a start is (§3.1) on a locked phone, in a call, while a masked box is focused or while the question about another display is unanswered. |
 | `SET_MODE` | `MODE`; `LASTS`: `once` · `app` (`once`) | Control | As picking it on the Mode chip "this once" or "while I am in this app". The lasting default is `SET` on `mode.default`. |
 | `SET_LANGUAGE` | `LANGUAGE`, from *My languages*; `LASTS` | Control | As above. |
-| `HIDE` | `MINUTES`: int, 1–1,440 (until shown again) | Control | Hides the Bead. "In this app" is a red switch and is not offered. |
-| `SHOW` | — | Control | Ends a hide. It does not override an App Rule. |
-| `TRY_LAST` | `MODE` (required); `LANGUAGE` (the dictation's) | Read text (**Pro**) | Re-runs the last dictation this app started in another Mode or language and returns the text. History gains a version; nothing is inserted. |
+| `HIDE` | `MINUTES`: int, 1–1,440 (until shown again) | Control | Hides the Bead. "In this app" is not offered: only the user can choose it. |
+| `SHOW` | — | Control | Ends a hide. It does not override an App Rule or the user's own "In this app". |
+| `TRY_LAST` | `MODE`, `LANGUAGE` (both the dictation's); at least one is required | Read text (**Pro**) | Re-runs the last dictation this app started in another Mode or language and returns the text. History gains a version; nothing is inserted. |
 | `CLEAN_TEXT` | `TEXT`: up to 20,000 characters †; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Runs the text stages from clean-up onward and returns the text. Nothing is inserted or saved in History. |
 | `TRANSCRIBE_FILE` | `FILE`: a content address, with read permission given in the call; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Recognises and cleans an audio file, returns the text and saves a History item. |
 | `SET` | `SETTING`: id; `VALUE`: in the type the registry declares; `SCOPE`: `global` · `mode` · `app_rule` (`global`); `SCOPE_ID`: the Mode or rule | Change settings (**Pro**) | Changes one declared setting (§3.3). |
@@ -90,13 +90,13 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 
 | State of the phone | What `START` does |
 |---|---|
-| Bead on, unlocked, nothing running | Starts through the running service, bound to the focused text box **[spike S3]** (path A in [`android-integration.md`](android-integration.md) §6.2). If the phone refuses the microphone there, the capture screen opens (brief §13). |
+| Bead on, unlocked, nothing running | Starts through the running service, bound to the focused text box **[spike S3]** (path A in [`android-integration.md`](android-integration.md) §6.2). If the phone refuses the microphone there, the capture screen opens straight away (brief §13). |
 | No text box focused | Starts, with `WARNING=no_text_box`. A `field` result is *Kept*, with Insert here. |
-| An App Rule hides the Bead here, for example in a banking app | The same, with `WARNING=hidden_by_rule`: Just Talk does not look at text boxes there. |
+| An App Rule or "In this app" hides the Bead here. By default a rule does so in banking, payment and password-manager apps. | The same, with `WARNING=hidden_by_rule`: Just Talk does not look at text boxes there. |
 | A masked box is focused | `not_available_here`, for every target. The reply does not say why, because Control does not cover the kind of box. |
 | The box asks keyboards not to learn, and the user has not answered for this app | Shows "Dictate here?" (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. |
-| Another display is connected, and nobody has said yet whether it is the user's own | Asks "Is this your own screen?" (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. |
-| **Bead off, or Android 10–12** | Sent to the screen entry, the start opens the capture screen. The command entry may not open the microphone from the background **[vendor]** (research 08 §4.1) and, we assume, cannot open a screen (AP-3). So it replies `needs_screen` and, where notifications are allowed, posts a "Tap to dictate" notification that names the app; a tap on a notification is one of Android's exemptions **[vendor]** (same). `field` then means the clipboard and History, or History alone under "Never touch my clipboard"; `TARGET_USED` says which. |
+| Another display is connected, and nobody has said yet whether it is the user's own | Asks "Is this your own screen?" (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. After a No the question is no longer open: the start goes ahead with `WARNING=hidden_by_rule`, and the Bead stays hidden there. |
+| **Bead off, or Android 10–12** | Sent to the screen entry, the start opens the capture screen. The command entry may not open the microphone from the background **[vendor]** (research 08 §4.1) and, we assume, cannot open a screen (AP-3). So it replies `needs_screen` and, where notifications are allowed, posts a "Tap to dictate" notification for that one request, naming the app; a tap on a notification is one of Android's exemptions **[vendor]** (same). `field` then means the clipboard and History, or History alone under "Never touch my clipboard"; `TARGET_USED` says which. |
 | Locked, or screen off | `locked` |
 | A phone call is in progress (JT-BEAD-02) | `in_call` |
 | Paused by the user (JT-PRIV-08) | `paused` |
@@ -134,11 +134,12 @@ Every identified call gets a reply within 1 s †, unless §10 drops it. Actions
 | `needs_screen`, `locked`, `in_call`, `paused`, `busy`, `not_available_here` | §3.1. `busy` also means a full job queue (§10). |
 | `no_microphone` | Permission missing, or Android refused the start and no capture screen could open |
 | `nothing_running`, `nothing_to_retry` | Nothing to stop, cancel, pause or resume; no earlier dictation by this app in History, not counting deleted ones and the boxes §4 withholds, or its audio is gone and `LANGUAGE` asks for another language |
-| `bead_off`, `hidden_by_rule` | Answers to `SHOW` and `HIDE`: there is no Bead to show; an App Rule hides it here |
+| `bead_off`, `hidden_by_rule` | Answers to `SHOW` and `HIDE`: there is no Bead to show; an App Rule or "In this app" hides it here |
 | `needs_confirmation` | Waiting for a tap on the phone; nothing has changed yet |
 | `setting_not_allowed` | Unknown setting, wrong scope, or one automation may not touch |
 | `file_unreadable` | Refused before any work |
 | `remote_not_allowed` | The Mode needs an engine off the phone and this app may not use one (§5.1) |
+| `no_words` | Final reply: sound was heard but no words were found, as in `FINISHED` (§4) |
 | `failed` | Final reply: recognition or a Transform Mode failed. Any audio is in History. |
 
 A caller must treat a code it does not know as a failure.
@@ -168,14 +169,14 @@ Event strings start with `com.example.justtalk.event.`. Each is a separate broad
 
 `AT` is an ISO 8601 time in UTC. `RECOVERED` and `WORKING` are booleans. `MODE` is the Mode's id. `ORIGINAL` is the recogniser's text before any stage (JT-TXT-02).
 
-- Each `STARTED` is followed by exactly one `FINISHED`. If the process died between them, it comes after recovery with `RECOVERED=true`. A session that never got audio sends `FAILED` and `FINISHED` only. One in which nothing was said finishes as `cancelled`. If sound was heard but no words were found, it finishes as `no_words` and the audio is kept (JT-BEAD-01). One left paused for ten minutes finishes as `kept` (JT-BEAD-02).
+- Each `STARTED` is followed by exactly one `FINISHED`. If the process died between them, it comes after recovery with `RECOVERED=true`. A session that never got audio sends `FAILED` and `FINISHED` only. One in which nothing was said finishes as `cancelled`. If sound was heard but no words were found, the session has no outcome: it finishes as `no_words`, and the audio is kept for 24 hours † (JT-BEAD-01). One left paused for ten minutes finishes as `kept` (JT-BEAD-02).
 - *Check it* has no event of its own: read `OUTCOME`, and never treat it as success.
 - `delivered` means the result went somewhere other than a text box by design: the clipboard, Notes, the caller or an output target. It is not a failure. People see "Copied", "Saved to Notes" or "Sent to ‹name›", the name of the app, file or address (brief §3).
-- *Kept* text the user inserts later produces an `INSERTED` with the old `SESSION_ID`.
+- Text inserted later, from *Kept* or after Try again on `no_words`, produces an `INSERTED` with the old `SESSION_ID`.
 - **Whose dictations.** By default an app hears only about those it started. "Tell it about every dictation, without the words" is a tick inside Control, off by default, because timing alone says something about a person.
 - **Text covers only dictations the app started** (brief §11.5). To pass on every dictation of a kind, give a Mode an output target (§8).
 - No event names the app being typed into; the consent screen promises text and nothing else.
-- For an app with Read text, text is left out, with `WITHHELD=private_box`, where the text box asked keyboards not to learn from it or History is off for that app.
+- For an app with Read text, text is left out, with `WITHHELD=private_box`, where the text box asked keyboards not to learn from it or History is off for that app, as it is by default in banking, payment and password-manager apps.
 - Events are not queued. One the app cannot receive is lost; History is the record.
 
 ## 5. Grants
@@ -192,14 +193,14 @@ No grant implies another. If Pro ends, the two Pro grants answer `pro_required`;
 
 **Engines off the phone.** Remote engines need every level to allow them (JT-MODE-07). For `CLEAN_TEXT`, `TRANSCRIBE_FILE` and `TRY_LAST` the calling app is one of those levels: "May use engines that send text off this phone" is a switch under Read text, off by default. While it is off, a Rewrite Mode without an on-device model falls back to Tidy with `FELL_BACK=true`, and a Mode that cannot fall back returns `remote_not_allowed`. `TRY_LAST` treats a recovered dictation the same way, whatever the switch says, until the user taps it (JT-CAP-03). `START` follows the Mode: the user is there and sees the sending pip.
 
-**Managed configuration.** The key *automation off* (brief §10.6) switches off everything in this document except the share sheet: calls, events, hooks, the other output targets and the config folder. A Mode with no other place for its result then ends *Kept*. Under the key *Notes off*, `TARGET=notes` is refused with `bad_argument`, and a Mode that sends its result to Notes ends *Kept*.
+**Managed configuration.** The key *automation off* (brief §10.6) switches off everything in this document except the share sheet: calls, events, hooks, the other output targets and the config folder. A Mode with no other place for its result then ends *Kept*. Under the key *Notes off*, a dictation meant for Notes, by its Mode or by `TARGET=notes`, ends *Kept*.
 
 ### 5.2 The consent screen
 
 Only the app's own screen or the user can open it (brief §11.5, JT-PRIV-04/6): the app with `REQUEST_GRANTS` or the plugin's set-up, the user from Settings › Automation › Add an app. A call never opens it. `REQUEST_GRANTS` carries `REPLY_TO` and `GRANTS`, a string list of `control`, `read_text`, `change_settings`. *Not now* answers `not_granted`. If the app cannot be identified, the screen says so and points to Add an app.
 
 1. The app's icon, name and package name, read from Android and not from the caller, and how it is identified: "Verified by Android" or "By a key you paste".
-2. Three switches, **all off**, each with its sentence from [`copy.md`](../ux/copy.md) (disclosure D13). A grant the app asked for is marked "asked for", never switched on in advance.
+2. Three switches, **all off**, each with its sentence from [`copy.md`](../ux/copy.md) (disclosure D13). A grant the app asked for is marked "asked for", never switched on in advance. Without Pro, the switches for Read text and Change settings open the Pro page and stay off.
 3. Under Control, the tick of §4. Under Read text, the remote-engine switch and "What ‹app› does with your words is up to ‹app›".
 4. **Allow** (disabled until a switch is on) and **Not now**, of equal weight.
 5. With a key: the key, Copy, and where to paste it.
