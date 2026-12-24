@@ -410,7 +410,7 @@ No screenshots, ever.
 ### 10.2 Reliability (JT-REL) — [`architecture/reliability-health.md`](architecture/reliability-health.md)
 
 - JT-REL-01 **Health:** live checks (accessibility access on and connected, microphone, notifications, battery restrictions, Advanced Protection, work profile, last recorded stop) with guided steps and a direct link where the phone offers one; a self-test that proves microphone → engine → insertion; the user's own outcome counts.
-- JT-REL-02 Plain cause where Android recorded one: "Just Talk was stopped on Tuesday at 14:02 and its accessibility access was switched off." with a button, "Open the right screen". Where Android recorded no cause it says so. Nothing ever advises reinstalling.
+- JT-REL-02 Plain cause where Android recorded one: "Just Talk was stopped on Tuesday at 14:02 and its accessibility access was switched off." with a button that opens the right screen. Where Android recorded no cause it says so. Nothing ever advises reinstalling.
 - JT-REL-03 No permanent foreground service or notification just to stay alive.
 - JT-REL-04 **Bead is off** is shown by everything that can still run: always the first screen of the app (unless you said you do not need the Bead); the tile's subtitle ("Off, tap to fix") and a banner in the Just Talk keyboard where Android still runs them after a stop (a spike; Android 15+ disables widgets after a force stop).
 - JT-REL-05 Journaled sessions survive process death.

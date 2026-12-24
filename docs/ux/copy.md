@@ -65,7 +65,7 @@ Example values in the tables ("Groq", "Messages", "15:20") are not fixed text.
 | JT-COPY-03 | Every finished dictation is reported with exactly one outcome: Inserted, Check it, Kept, Cancelled or Problem. If its text was sent elsewhere by design, it says where instead: Copied, Saved to Notes or Sent to ‹name›. A dictation with no words, or with none left after clean-up, has no outcome (§4.3). | Brief §3, §6.3, JT-INS-01 |
 | JT-COPY-04 | Where audio went is said in the brief's three forms and no other: "On this phone", "Sent to ‹provider›", "Handled by ‹name›" (the phone's own recogniser). | Brief §3, JT-PRIV-03 |
 | JT-COPY-05 | Every error names who is responsible: the phone, the app you were typing in, your provider or key, Google Play, or Just Talk. | JT-SUP |
-| JT-COPY-06 | A card opened by the Bead has a title that says what is wrong, at most one line of detail, and one main button. Other buttons are text buttons. | Brief §6.5 |
+| JT-COPY-06 | A card opened by the Bead has a title that says what is wrong, at most one line of detail, and one main button. Other buttons are text buttons; on the *Kept* card they are tonal (§4.9). | Brief §6.5 |
 | JT-COPY-07 | While the microphone is open Just Talk gives a screen reader nothing to speak. | Brief §6.6 |
 | JT-COPY-08 | No string about Pro, price or rating appears on the Bead, its panels, a notification, or a screen reached while a dictation is running or has just failed. | JT-QUIET |
 | JT-COPY-09 | The accessibility disclosure, the listing paragraph and the Play declaration are generated from the JT-PRIV-12 table. | JT-PRIV-12 |
@@ -324,7 +324,7 @@ In the callout beside the thumb. A target acts only when the finger is released 
 |---|---|---|---|
 | `hold.target.cancel` | Cancel | Target | **B.** |
 | `hold.target.keep` | Keep listening | Target | **B.** Turns the hold into hands-free. |
-| `hold.hint` | Let go to insert | Under the timer | |
+| `hold.hint` | Let go to insert | Beside the timer; under it where the text is too large for one line | |
 | `hold.hint.cancel` | Let go to cancel | Finger over Cancel | |
 | `hold.hint.keep` | Let go to keep listening | Finger over Keep listening | |
 | `hold.hint.will_keep` | Let go to finish | Replaces `hold.hint` where text will be kept | "Insert" would be a false promise. |
@@ -450,7 +450,6 @@ On the panel beside the resting Bead when its badge shows (JT-INS-08), because t
 | Key | English text | Where | Notes |
 |---|---|---|---|
 | `willkeep.title` | Text will be kept here | Title | |
-| `willkeep.detail` | This app does not accept typing from Just Talk. You will get a Copy button instead. | Detail | |
 | `willkeep.keyboard` | Use the Just Talk keyboard here | Text button | |
 
 ### 4.9 Kept card
@@ -583,7 +582,7 @@ When Android has switched accessibility access off, no Bead code runs. The first
 | `off.app.title` | The Bead is off | First screen of the app | |
 | `off.app.safe` | Nothing you said was lost. Two steps bring it back. | Under it | Or "One step brings it back." If a dictation was cut short: "Your dictation is in History, up to its last second." |
 | `off.app.step.access`, `off.app.step.background` | Turn accessibility access back on · Let Just Talk run in the background | Steps. The first has the only filled button, "Open settings"; the second has "Show me how". | |
-| `off.fix` | Open the right screen | Main button | **B.** |
+| `off.fix` | Open the right screen | Main button in Health. On the first screen of the app, step 1 has "Open settings" instead. | |
 | `off.use_keyboard` | Use the Just Talk keyboard | Main button; a text button under the two steps | |
 | `off.shortcut` | Hold both volume keys to bring it back. | Before step 1, once Android's shortcut is set up | That it survives a force stop is **to prove in a spike**, so step 1 stays. The volume keys are one of several shortcuts: this and every later string that says "hold both volume keys" names the one the person set up. |
 | `off.shortcut.offer` | Set up the volume keys, and next time bringing it back is one press. | At the end of the guide, if they are not set up | Brief §6.4. |
@@ -820,7 +819,7 @@ Steps are named, not counted, and every one has Back and "Not now" (JT-ONB-03). 
 | `onb.kbd.voice_key` | Your keyboard's microphone key opens the first voice keyboard it finds. If the phone's own voice typing opens instead, switch that off in the keyboard list. | After the Just Talk keyboard is added | Shown to everyone: Just Talk does not check which one is first. |
 | `onb.ways.note` | You can use both, and change this any time. | Foot | Android 10–12, with no Bead choice: "The Bead needs Android 13 or later. On this phone the Just Talk keyboard is the way in." In M1a, on later versions, the line is left out. |
 | `onb.ways.go` | Continue | Main button | |
-| `onb.show.title` | Where should the Bead show? | After choosing the Bead (JT-BEAD-03) | Choices in §3.3. |
+| `onb.show.title` | Where should the Bead show? | Practice, under the practice box, once the Bead is on (JT-BEAD-03) | Choices in §3.3. |
 | `bead.show.apps` | Show the Bead in these apps | Title of the list behind "Only in apps I choose": here, and in Bead › Behaviour | A plain list of apps in M1b. From M2, App Rules hold the same choice. |
 | `onb.find.title` | Two steps in Android's settings | Switch it on | |
 | `onb.find.seen`, `onb.find.on` | What you will see · Turn this on | Diagram; label on "Use Just Talk" | |
@@ -881,7 +880,7 @@ Steps are named, not counted, and every one has Back and "Not now" (JT-ONB-03). 
 | `eng.selftest.slow` | This phone usually needs more than {seconds} s for a rewrite, so you would often get the Tidy text. Use your own key for rewrites, or stay with Tidy. | Result for Rewrite on this phone (JT-ENG-02) | |
 | `eng.versions` | Versions and changes | Row. Under it: "{engine}, pinned · roll back any time" | |
 | `eng.updated` | {engine} was updated to {name}. See what changed, or roll back. | History dot, once (JT-ENG-05) | |
-| `eng.keys.note` | With your own key, audio or text goes straight from this phone to that provider. Just Talk has no server in between. | Above the providers | |
+| `eng.keys.note` | With your own key, audio or text goes straight from this phone to that provider. Just Talk has no server in between. | Under the providers | |
 | `eng.provider.both`, `eng.provider.speech`, `eng.provider.on` | Speech and clean-up · Speech only · Connected | Under a provider; its state once a key is saved. Before that the button is "Add key". | |
 | `eng.server`, `eng.server.detail`, `eng.server.go` | Your own server · An address you choose · Set up | Last row under Your keys | |
 | `eng.keys.stored` | Your key is stored in this phone's keystore. It is never exported. | Key set-up | |
@@ -942,7 +941,7 @@ Labels are in the interface typeface, values in the mono typeface.
 | `rcpt.unknown` | Not recorded | Any field lost when the app was stopped | Never "Nothing". |
 | `rcpt.hook_timeout`, `rcpt.target` | See §4.24 | | |
 | `rcpt.why`, `rcpt.sent` | Why these settings? · Show exactly what was sent | Links (JT-MODE-07) | Second: **B.** |
-| `rcpt.week.none` | Just Talk has sent nothing off this phone this week | Privacy and data. With `priv.not_counted`; `priv.recogniser_used` takes its place in a week when that ran. | **B.** |
+| `rcpt.week.none` | Just Talk has sent nothing off this phone this week | Privacy and data. With `priv.not_counted`; `priv.recogniser_used` takes its place in a week when that ran. | The weekly form of `priv.none_left`. |
 | `rcpt.week.some` | Just Talk has sent {count} dictations off this phone this week, to {provider} | One line per provider | Plural forms. |
 
 ### 4.18 Access log entries, by read class
@@ -1132,6 +1131,7 @@ Recorded here so that the catalogue is the one list.
 | `about.official` | Official page | Pro and about (JT-SUP). Under it: "Our genuine links, package id and signing fingerprint. Compare them if you are not sure that this copy is real." | |
 | `about.package`, `about.fingerprint` | Package id: {value} · Signing fingerprint: {value} | Under it; a tap copies | |
 | `kbd.finish` | Tap again to finish | Just Talk keyboard, while listening, the first three times | The timer takes the caption line, and `pill.cancel` stays in view. |
+| `live.finish.key` | {name} to finish | Foot of Live text while a hardware keyboard is in use | `{name}`: the shortcut, such as "Ctrl + Space". |
 | `kbd.back`, `kbd.note` | Back to your keyboard · Your keyboard comes back by itself once your words are in. | Just Talk keyboard | 3 s after Inserted, so that Undo can be used, and longer if the system accessibility timeout says so. After Check it or Kept it stays until the person acts (brief §5). |
 | `kbd.stay` | Stay | Just Talk keyboard: keeps it open for a long session. On from the start in the Accessible set-up and while an assistive service runs. | **B.** |
 | `kbd.space` | Space | Key. Others are icons (§5.2). | |
@@ -1183,7 +1183,7 @@ Recorded here so that the catalogue is the one list.
 | `teach.add`, `teach.other` | Add {count} words · Choose another file | Buttons | Plural forms. |
 | `teach.limit` | Just Talk read the first {count} words and left out the rest. | Above the list, when the text is longer than the limit (20,000 words at a time) | |
 | `teach.refused` | Just Talk can't read this kind of file. Copy the text and paste it in Words › Teach from text. | In place of the list, for Word, PDF and other files | |
-| `mode.list.yours`, `mode.list.builtin` | Yours · Built in | Headings in the Modes list. The second also stands under the name of a built-in Mode. | |
+| `mode.list.yours`, `mode.list.builtin` | Yours · Built in | Headings in the Modes list. The second is also the tag beside the name on a built-in Mode's own page. | |
 | `mode.list.default`, `mode.list.default.detail` | Default · Used unless an App Rule picks another | Tag and line on the default Mode | |
 | `mode.list.phone`, `mode.list.key` | on this phone · your key ({provider}) | In the line under a Mode, after its level: "Rewrite · your key (Groq)" | Lower case: it follows a "·". |
 | `mode.about.word_for_word`, `.clear`, `.message`, `.email`, `.note`, `.translate`, `.technical`, `.brief_an_ai` | Exactly what you said — Rewrites so it reads better — Tidy · no full stop at the end — Tidy · greeting and paragraphs — Tidy · lists and paragraphs — Speak {language}, write {value} — Keeps code terms and file names — Turns rambling into a clear request | The line under each built-in Mode | `{value}`: the language it writes. |
@@ -1426,7 +1426,7 @@ A visible word is always part of the spoken name, or "tap Done" fails in voice c
 | Health check, Receipt row | `a11y.check`, `a11y.receipt` | {name}: {value} | |
 | Practice box | `a11y.practice` | Try a dictation here | |
 | Close on a card | `a11y.close` | Close | |
-| Back, at the top of a page | `a11y.back` | Back to {name} | `{name}`: the page it leads to, as its own title says it. |
+| Back, at the top of a page | `a11y.back` | Back to {name} | `{name}`: the page it leads to, as its own title says it. In first run it says what that step is about, such as "Back to your first dictation". |
 | Row whose value opens a choice; one that is off | `a11y.row.change`, `a11y.row.on` | {name}: {value}. Change · {name}: Off. Switch on | |
 | Pinned Mode that uses a remote engine | `a11y.mode.remote` | {mode}. Sends text to {provider}. | |
 | Pip beside a name, on a page of the app | `a11y.pip` | Sent off the phone | The one on the Bead is part of its state. |
@@ -1455,6 +1455,7 @@ A card is read in this order: title, sentence, the person's text, main button, o
 | Paused | `a11y.state.paused` | Paused, microphone closed | |
 | Working | `a11y.state.working` | Working, microphone closed | |
 | Working, remote | `a11y.state.working.remote` | Working, microphone closed, sent to {provider} | |
+| Ready to insert, the review card is open | `a11y.state.review` | Ready to insert | |
 | Inserted | `a11y.state.inserted` | Inserted | |
 | Check it | `a11y.state.checkit` | Check it. Sent, not confirmed. | |
 | Kept | `a11y.state.kept` | Kept for you | |
@@ -1770,7 +1771,7 @@ Each is a build check or an instrumented test.
 | 8 | No `pro.` or `rate.` key is referenced from the module that draws the Bead, its panels or notifications, and none shows in a run of 50 dictations. | JT-COPY-08 |
 | 9 | DISC-3, the listing paragraph and the declaration text name exactly the rows of the JT-PRIV-12 table that the build ships. | JT-COPY-09 |
 | 10 | When insertion is forced through paste, `done.clipboard` is shown, spoken and on the Receipt. | Brief §7.4 |
-| 11 | Every Kept card shows the tag, exactly one reason from §4.9, Copy, and its History line. | Promise P2 |
+| 11 | Every Kept card shows the tag, exactly one reason from §4.9, Copy, and its History line, which may drop out only as §4.9 says for 200% text. | Promise P2 |
 | 12 | Every Kept and Needs-you card has exactly one filled button. | JT-COPY-06 |
 | 13 | No notification, on the lock screen or expanded, has any of the person's words. | §6.3 |
 | 14 | At 200% font size and 40% longer text, no label on the Bead is truncated or leaves its panel. | §7.6 |

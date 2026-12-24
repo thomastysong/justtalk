@@ -44,7 +44,7 @@ Where the two differ, neither is wrong: the brief says what the finished product
 - **No speech.** A stand-in recogniser always returns the same sentence (`fixture/src/main/java/dev/justtalk/fixture/CannedSpeech.java:17`). The test also switches the app to "Android default" (`app/src/androidTest/java/dev/justtalk/Smoke.java:151`), so the on-device setting people start with has never run there.
 - **One editor:** a standard Android text box (`fixture/src/main/java/dev/justtalk/fixture/Editor.java:17`).
 - **No touches.** The test presses buttons in code (`app/src/androidTest/java/dev/justtalk/Smoke.java:160`), so tap, hold and drag are untested.
-- **An earlier commit.** The recorded pass is for d87eeba (`docs/ACCEPTANCE.md:7`). Before anything else, start the workflow by hand on the main branch, now at bd1d83c. A change to documents alone does not start it.
+- **An earlier commit.** The recorded pass is for d87eeba (`docs/ACCEPTANCE.md:7`); bd1d83c, the commit compared here, adds only documents to it. Before anything else, get a pass on the main branch as it is now. Start the workflow by hand if no push or pull request has started it, because a push of documents alone does not.
 
 ### 2.2 Ideas to carry over
 

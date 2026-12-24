@@ -3,18 +3,18 @@ import json, os
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 idx=json.load(open(R+'/docs/design/canvas/canvas.json'))
 B='../00-design-brief.md'
-A={'s2':'#2-the-six-promises','s5':'#5-surfaces-many-ways-in-one-core','s51':'#51-app-structure','s52':'#52-first-run-jt-onb','s61':'#61-principles','s62':'#62-the-five-looks','s63':'#63-default-gestures','s64':'#64-when-and-where-it-shows','s65':'#65-panels',
+A={'s2':'#2-the-six-promises','s10':'#10-trust','s5':'#5-surfaces-many-ways-in-one-core','s51':'#51-app-structure','s52':'#52-first-run-jt-onb','s61':'#61-principles','s62':'#62-the-five-looks','s63':'#63-default-gestures','s64':'#64-when-and-where-it-shows','s65':'#65-panels',
 'cap':'#71-capture-jt-cap','eng':'#72-engines-jt-eng','txt':'#73-text-stages-jt-txt','ins':'#74-insertion-jt-ins','fix':'#75-fix-it-once-jt-fix','mode':'#8-modes-and-rules-jt-mode','edit':'#edit-by-voice-and-ask-jt-edit','s9':'#9-words-languages-context-history','cus':'#11-customisation','bind':'#112-bindings-jt-stu-04','skin':'#113-skins-jt-stu-01','share':'#114-sharing-contract-jt-stu-09'}
-N={'s2':'§2','s5':'§5','s51':'§5.1','s52':'§5.2','s61':'§6.1','s62':'§6.2','s63':'§6.3','s64':'§6.4','s65':'§6.5','cap':'§7.1','eng':'§7.2','txt':'§7.3','ins':'§7.4','fix':'§7.5','mode':'§8','edit':'§8','s9':'§9','cus':'§11','bind':'§11.2','skin':'§11.3','share':'§11.4'}
+N={'s2':'§2','s10':'§10','s5':'§5','s51':'§5.1','s52':'§5.2','s61':'§6.1','s62':'§6.2','s63':'§6.3','s64':'§6.4','s65':'§6.5','cap':'§7.1','eng':'§7.2','txt':'§7.3','ins':'§7.4','fix':'§7.5','mode':'§8','edit':'§8','s9':'§9','cus':'§11','bind':'§11.2','skin':'§11.3','share':'§11.4'}
 E={
 'BeadReady':('A text box is active and the Bead waits beside the keyboard you already use. The small chip names the Mode and language in use. The "Tap to talk" label shows the first three times only.','s62 s64',''),
 'Main':('You are holding the Bead. Orange means the microphone is open, and its edge moves with your voice. Let go to insert, slide left to cancel, slide up to keep listening.','s62 s63','JT-CAP-02'),
 'BeadHandsFree':('One tap starts hands-free dictation. Live text shows what has been heard, with words still settling in grey. The Done button sits where the Bead was, so the same spot starts and finishes.','s63 s65','JT-ENG-02'),
-'BeadWorking':('The microphone is closed and a remote engine is slow. The strip says who is slow, offers the result already made on the phone, and gives Cancel a row of its own.','s62 eng','JT-ENG-02'),
+'BeadWorking':('The microphone is closed and a remote engine is slow. The strip says who is slow, offers the result already made on the phone, and gives Cancel a row of its own. Readouts are switched on here, so a line says where the words went; from the start they are off.','s62 eng','JT-ENG-02'),
 'BeadDone':('The app showed the text, so this is *Inserted*. Undo stays until your next touch or 10 seconds, and one line says where the speech was handled.','s62 ins','JT-INS-01 · JT-INS-06 · JT-QUIET'),
 'BeadFix':('More opens what you said. Struck-through words were taken out and come back with a tap. A doubtful word can be played back, swapped for another, said again or spelled.','fix','JT-FIX-01 to 03'),
 'BeadFixed':('A word has just been put right in Messages, and Undo takes that back. One switch saves the spelling to Words, so it is written this way from then on.','fix','JT-FIX-02 · JT-FIX-03'),
-'BeadReview':('The optional review step. It is off from the start and switches on by itself where a rule presses send. It names the app, shows the text tidied or as you said it, and types nothing until you tap Insert.','s65 ins','JT-QUIET'),
+'BeadReview':('The optional review step. It is off from the start and switches on by itself where a Mode or rule presses send. It names the app and shows the text tidied or as you said it. Here nothing is typed until you tap Insert; where send is pressed, a visible countdown may finish it instead.','s65 ins','JT-QUIET'),
 'BeadCheckIt':('The text was sent but the app gave no sign of it. Just Talk says so and lets you decide. It never sends the text a second time by itself.','ins','JT-INS-01 · JT-INS-09'),
 'BeadKept':('The page refused the text, so it is kept with Copy, Insert here and Retry. It is in History too.','ins','JT-INS-01'),
 'BeadWillKeep':('In an app known to refuse text, the badge and a strip say so before you speak, and offer the Just Talk keyboard instead.','ins','JT-INS-08 · JT-INS-10'),
@@ -53,7 +53,7 @@ E={
 'ImportReview':('A shared pack is opened item by item. Anything that sends text, presses send or reads the screen arrives unticked.','share','JT-STU-09 · JT-STU-10'),
 'Settings':('The whole app in one short list, with search over every setting.','s51','JT-STU-11'),
 'Surfaces':('Every way in, whether it is on, and what it does. Bank mode has its own row, and a note says what still works if the Bead goes missing.','s5','JT-SRF'),
-'Health':('Live checks, the phone-specific steps, your own counts of Inserted, Check it and Kept, a way to reset the Bead, and a test that runs the whole path.','s2','JT-REL-01 · JT-REL-08 · JT-REL-11 · JT-QA-03'),
+'Health':('Live checks, the phone-specific steps, your own counts of Inserted, Check it and Kept, a way to reset the Bead, and a test that runs the whole path.','s10','JT-REL-01 · JT-REL-08 · JT-REL-11 · JT-QA-03'),
 'Privacy':('What Just Talk has sent off the phone, what it notices, how long things are kept, and a pause that stops it noticing anything.','s9','JT-PRIV-02 · JT-PRIV-08 · JT-PRIV-10'),
 'AccessLog':('Every time Just Talk looked at a text box, and every time another app used it: when, in which app, what kind of look, and why. Password boxes are left alone and only counted.','s9','JT-PRIV-04'),
 'Stats':('Words, speed and time saved, counted on the phone and never uploaded. One switch stops the counting and one button wipes it.','s9','JT-STAT'),
@@ -79,7 +79,7 @@ E={
 'HomeFirstDay':('Home before the first dictation: a short lesson, one large button, and a line that says where your dictations will show up.','s51 s52','JT-ONB-01'),
 'HistoryEmpty':('History before anything has been said: one line and one button.','s9','JT-HIST'),
 'HistoryDark':('History in the dark theme. Every outcome keeps its word and its icon.','s9','JT-HIST · JT-ACC'),
-'HealthFix':('Health when one check fails: the failure comes first, with one sentence and one button, and the checks that pass are one group below it.','s2','JT-REL-01 · JT-REL-08'),
+'HealthFix':('Health when one check fails: the failure comes first, with one sentence and one button, and the checks that pass are one group below it.','s10','JT-REL-01 · JT-REL-08'),
 'KeyboardListening':('The Just Talk keyboard with the microphone open. The Bead grows in the centre, your words go straight into the text box, and Cancel stays in sight.','s5','JT-SRF-02'),
 'Capture':('The one recording screen in the app. "Dictate a note", the tile and the widget open it, and so does the Bead where Android refuses it the microphone. Here the tile opened it, so the words go to the clipboard, and to History and Notes.','s5 cap','JT-SRF-03 · JT-CAP-01'),
 'SkinTally':('The same five looks as a mixing desk, for people who want every readout.','skin','JT-STU-01'),
@@ -92,7 +92,7 @@ heads=[]
 for k,v in idx['notes'].items(): heads.append((v['page'],v['y'],v['text']))
 out=['# Screens','',
  f"Every screen in the design, in the order of the canvas: {len(rows)-1} still screens and one you can use. Images are in [`design/screens/`](../design/screens/) and their sources in [`design/canvas/`](../design/canvas/). The words on them follow [Copy](copy.md), the paths between them follow [Flows](flows.md), and the Bead is specified in [The Bead](bead-spec.md).",'',
- 'The screens show a phone that is already set up, with example people, messages and figures. Numbers such as "0.5 s" or "10 s of speech in 1.1 s" are examples of what the screen would show, not measurements. No screen has been built or tested on a phone.','']
+ 'The screens show a phone that is already set up, with example people, messages and figures. Numbers such as "0.4 s" or "10 s of speech in 1.1 s" are examples of what the screen would show, not measurements. No screen has been built or tested on a phone.','']
 pn={p['id']:p['name'] for p in idx['pages']}
 miss=[n for n in rows if n not in E]; extra=[n for n in E if n not in rows]
 for pid,pname in pn.items():

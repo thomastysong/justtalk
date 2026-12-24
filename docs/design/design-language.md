@@ -568,8 +568,8 @@ Those marked **[spike]** above, plus three: the drawing cost of the morph with t
 Not drawn yet:
 
 - **On the Bead:** the "Starting…" label, the shrunk Bead, the learning mark, the waiting-word dot and the reduced-motion ring.
-- **Panels:** the No words found and Nothing left to insert strips, the strip "You are in a call", the offer after a drag, Original on the Undo strip, and the cards "Is this your own screen?" and Ask.
-- **Screens:** the capture screen from Home or after a refused microphone, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
+- **Panels:** the No words found and Nothing left to insert strips, the strips "You are in a call" and "Copied" (text sent elsewhere), the offer after a drag, Original on the Undo strip, and the cards "Dictate here?", "Insert here?", "Is this your own screen?" and Ask.
+- **Screens:** the choice "Where should the Bead show?" under the practice box, the page that says what the Just Talk keyboard reads, the capture screen from Home or after a refused microphone, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
 
 ## 16. Open questions for the brief
 

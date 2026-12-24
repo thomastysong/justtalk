@@ -440,7 +440,9 @@ svg.instant * { transition: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .g-dot.on circle { animation: beat 2s step-end infinite !important; }   /* the wave stands still, so the dot and the word say that work goes on */
 }
+@keyframes beat { 50% { opacity: .4; } }
 </style>
 </head>
 <body>
@@ -537,7 +539,10 @@ svg.instant * { transition: none !important; }
             <div class="mrow" id="cUndoRow"><button type="button" id="cUndo"><i data-icon="undo:20"></i><span>Undo</span></button><i></i>
               <button type="button" id="cUndoMore" aria-label="More for your last dictation"><i data-icon="more:20:2.6"></i></button></div>
             <div class="sep" id="cSep"></div>
-            <button type="button" id="cInsert"><i data-icon="insert:20"></i><span>Insert last</span></button>
+            <div class="two flat">
+              <button type="button" id="cRecover"><i data-icon="undo:20"></i><span>Recover</span></button>
+              <button type="button" id="cInsert"><i data-icon="insert:20"></i><span>Insert last</span></button>
+            </div>
             <button type="button" id="cMode"><i data-icon="modes:20"></i><span>Mode and language</span></button>
             <div class="sep"></div>
             <div class="two">
@@ -596,6 +601,7 @@ svg.instant * { transition: none !important; }
             <div class="crow"><button type="button" id="workCancel">Cancel</button></div><div class="cline"></div>
             <div class="crow"><span class="ctext">Groq is slow</span><i class="div"></i><button type="button" id="useLocalBtn"><span><span class="nw">Use the on-device</span> <span class="nw">result now</span></span></button></div>
           </div>
+          <div class="fact place fd" id="workFact">Working</div>
           <div class="chip ov fl" id="busyChip"><span class="ctext">Still writing the last one</span><i class="div"></i><button type="button" id="busyCancel">Cancel</button></div>
           <div class="chip ov fl" id="stillChip"><span class="ctext"><span id="stillText">Still there?</span><span id="stillN"></span></span><i class="div"></i><button type="button" id="stillKeep">Keep listening</button></div>
           <div class="prow fl" id="pausedChip"><div class="tip ov" id="pausedText">Paused. The microphone is closed.</div></div>
@@ -603,7 +609,7 @@ svg.instant * { transition: none !important; }
           <div class="chip ov fl" id="noteChip"><span class="ctext solo" id="noteText"></span></div>
           <div class="kcard fl" id="keptCard" role="group" aria-label="Kept for you">
             <div class="khead"><div class="ktag"><span data-icon="tray:14:2.4"></span><span>Kept for you</span></div><button type="button" id="kClose" aria-label="Close"><span data-icon="close:24"></span></button></div>
-            <div class="kreason" id="keptReason">Messages did not accept the text.</div>
+            <div class="kreason" id="keptReason">Messages does not accept typing from Just Talk.</div>
             <div class="kwords" id="keptWords"></div>
             <div class="kbtns">
               <button type="button" class="pri" id="kCopy">Copy</button>
@@ -829,13 +835,15 @@ const st = {
   busy: false,      // a tap while Working opened "Still writing the last one"
   phase: 'ready',   // ready | press | hold | handsfree | paused | working | done | needs | dragging | hidden
   idle: 'full',     // full | shrunk | tab: the resting form of the Ready Bead
+  faded: false,     // idle opacity, after the same 4 s
   chip: '',         // cancelled | nowords | nothing: the strip beside a Ready Bead
   note: '',
   panel: '',        // mode | more (the card) | move | last (What you said) | hide
   warn: false,      // "Text will be kept here", said once when it starts to be true
   fixed: null, wrote: '',   // What you said: the word just put back, or the Mode just tried
+  folded: false,    // Needs you, folded: the diamond without its card
   ask: false, offer: false, still: 0, hover: false, holdTip: false, again: false,
-  sentence: 0, session: null, pending: [], cancelled: [], later: false, last: null, canUndo: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0, from: null, moveLow: true
+  sentence: 0, session: null, pending: [], cancelled: [], hideNext: '', last: null, canUndo: false, canRecover: false, cancelledSound: false, moreAt: 0, hiddenHow: '', hiddenUntil: 0, targets: null, elapsed: 0, from: null, moveLow: true
 };
 const field = { before: '', last: '' };   // the host's text box: what was there, and the last insertion
 const micOpen = () => st.phase === 'press' || st.phase === 'hold' || st.phase === 'handsfree';   // press: open, but not yet known to be a tap or a hold
@@ -1278,7 +1286,7 @@ function beadLabel() {
     press: 'Listening.', hold: 'Listening.', handsfree: 'Listening, hands-free.', paused: 'Paused, microphone closed.',
     working: 'Working, microphone closed' + (settings.engine === 'remote' && !st.again ? ', sent to ' + PROVIDER + '.' : '.'),
     done: st.ask ? 'Check it. Sent, not confirmed.' : 'Inserted.', needs: 'Kept for you.'
-  }[st.phase] || (st.chip === 'cancelled' && st.cancelled.length ? 'Cancelled. Recover is available.' : settings.outcome === 'refuse' ? 'Ready. Text will be kept here.' : st.idle === 'tab' ? 'Ready, small tab.' : 'Ready.');
+  }[st.phase] || (st.chip === 'cancelled' ? 'Cancelled. Recover is available.' : settings.outcome === 'refuse' ? 'Ready. Text will be kept here.' : st.idle === 'tab' ? 'Ready, small tab.' : 'Ready.');
   return 'Just Talk, dictate. ' + say;                     // the name never changes, only the state after it
 }
 function lookWords() {
@@ -1412,7 +1420,7 @@ function render() {
   bd.look = look;
   for (const bar of view.bars) bar.setAttribute('x', 50 + g.dir * 14.3 - 2.7);
 
-  const resting = ph === 'ready' && !st.hover && !press && !st.chip && !st.panel && !st.note && !bead.matches(':focus-visible');
+  const resting = st.faded && ph === 'ready' && !st.hover && !press && !st.chip && !st.panel && !st.note && !bead.matches(':focus-visible');
   const fade = resting ? settings.idleOpacity / 100 : 1;
   $('art').style.setProperty('--sh', (0.3 * fade).toFixed(2));
   styleView(view, skin, look, { size, mini: pillOn, rim: skin.rim, tab: shape === 'tab', ask: st.ask, opacity: fade, strong: settings.strong, open });
@@ -1425,14 +1433,14 @@ function render() {
   bead.setAttribute('aria-label', beadLabel());
   if (pillOn) bead.setAttribute('aria-hidden', 'true'); else bead.removeAttribute('aria-hidden');
   const remote = settings.engine === 'remote', full = ph === 'ready' && st.idle === 'full';
-  show('badge', full && settings.outcome === 'refuse');     // warn first: text will be kept here
-  show('pip', remote && (ph === 'press' || ph === 'hold' || (ph === 'working' && !st.again)));
+  show('badge', ph === 'ready' && settings.outcome === 'refuse');     // warn first: text will be kept here
+  show('pip', ph === 'done' || ph === 'needs' ? st.last.remote : remote && (ph === 'press' || ph === 'hold' || (ph === 'working' && !st.again)));   // from the press until the dictation's panel closes
   for (const [id, sy] of [['badge', -1], ['pip', 1]]) {     // on the corner of the outline, and never over the glyph of a small Bead
     const [cx, cy] = corner(shapeOf(skin, shape === 'tab' ? 'ready' : shape), g.dir, sy);
     $(id).style.left = `calc(50% + ${g.dir} * max(${round1(cx)}%, 13px) - 9px)`;
     $(id).style.top = `calc(50% + ${sy} * max(${round1(cy)}%, 13px) - 9px)`;
   }
-  show('pillPip', remote && open);
+  show('pillPip', remote && (open || ph === 'paused'));
 
   // 2. Hold to talk: the readout up and toward the centre, Keep listening straight above, Cancel toward the centre
   const kx = clamp(g.hx, 42, W - 42), ky = g.by - (g.L / 2 + 54), cx = g.hx + g.dir * (g.L / 2 + 78);
@@ -1492,14 +1500,15 @@ function render() {
   chipEl.setAttribute('aria-expanded', st.panel === 'mode');
   show('modePanel', st.panel === 'mode');
   for (const b of modePanel.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.mode === settings.mode);
-  $('cUndoRow').hidden = !st.canUndo || paused();          // Undo stays here until the next dictation
+  $('cUndoRow').hidden = !st.canUndo;                      // Undo stays here until the next dictation that ends with an outcome
   $('cSep').hidden = $('cUndoRow').hidden;
+  $('cRecover').hidden = !st.canRecover || paused();       // for the dictation you cancelled, until the next one that ends with an outcome
   show('moreCard', st.panel === 'more');
   // level with the Bead's foot, clear of the caret line, and as far up as it needs to go
   const room = (g.dir < 0 ? beside : W - beside) - 8, moveCard = $('moveCard');
   moreCard.style.width = Math.min(310, room) + 'px';
   moreCard.classList.toggle('slim', room < 300);
-  for (const el of [modePanel, moreCard]) { near(el, beside); el.style.top = clamp(g.by + g.S / 2 - el.offsetHeight, 8, g.inputTop - 8 - el.offsetHeight) + 'px'; }
+  for (const el of [modePanel, moreCard]) { near(el, beside); el.style.top = clamp(g.by + g.S / 2 - el.offsetHeight, 8, Math.max(8, g.inputTop - 8 - el.offsetHeight)) + 'px'; }   // never off the top of the screen, however tall the text box is
 
   // A wide card ends 8 above the Bead. Where there is no room it starts 8 under the text box, over the keyboard. The Bead itself stays where it was.
   const wide = el => {
@@ -1540,10 +1549,10 @@ function render() {
   const line = { nowords: ['No words found', 'Try again'], nothing: ['Nothing left to insert', 'Use original'] }[st.chip];
   if (line) [$('wordsText').textContent, $('tryBtn').textContent] = line;
   show('wordsChip', ph === 'ready' && line);
-  $('recoverBtn').hidden = $('cancelDiv').hidden = !st.cancelled.length;   // nothing was said, so there is nothing to recover
-  $('cancelText').classList.toggle('solo', !st.cancelled.length);
   show('offerChip', ph === 'working' && st.offer);
   show('busyChip', ph === 'working' && st.busy && !st.offer);
+  near($('workFact'), beside); $('workFact').style.top = g.by - 14 + 'px';
+  show('workFact', reduce && ph === 'working' && !st.busy && !st.offer);
   show('noteChip', ph === 'ready' && !st.chip && st.note);
   $('noteText').textContent = st.note;
   renderSaid();
@@ -1556,9 +1565,9 @@ function render() {
 
   const card = $('keptCard');
   if (st.last) $('keptWords').textContent = st.last.text;
-  $('keptReason').textContent = st.again ? 'Messages still did not accept the text.' : 'Messages did not accept the text.';
+  $('keptReason').textContent = st.again ? 'Retry did not work either. Copy it, or find it in History.' : 'Messages does not accept typing from Just Talk.';
   wide(card);
-  show('keptCard', ph === 'needs');
+  show('keptCard', ph === 'needs' && !st.folded);
 
   // 5. Dragging and hiding
   const ghost = $('ghost'), moving = st.panel === 'move';
@@ -1592,17 +1601,18 @@ function render() {
 }
 
 /* ── The dictation itself ──────────────────────────────────────────── */
-function restSoon() {                                      // after 4 s without a touch the Ready Bead takes its idle form
+function restSoon() {                                      // after 4 s without a touch the Ready Bead takes its idle form and its idle opacity
   stop('idle');
-  if (settings.idle === 'stay') return;
+  st.faded = false;
   after('idle', 4000, () => {
     if (st.phase !== 'ready' || st.idle !== 'full') return;
     if (press || st.hover || st.chip || st.panel || st.note) return restSoon();
-    st.idle = settings.idle === 'tab' ? 'tab' : 'shrunk';
+    st.faded = true;
+    if (settings.idle !== 'stay') st.idle = settings.idle === 'tab' ? 'tab' : 'shrunk';
     render();
   });
 }
-function wake() { const was = st.idle; st.idle = 'full'; restSoon(); if (was !== 'full') render(); }
+function wake() { const was = st.idle !== 'full' || st.faded; st.idle = 'full'; restSoon(); if (was) render(); }
 
 function listen(kind) {                                    // kind: 'press' | 'hold' | 'handsfree'. The first call opens the microphone; later ones carry the same session on.
   const now = performance.now(), fresh = !micOpen(), hadFocus = $('stage').contains(document.activeElement);
@@ -1653,7 +1663,6 @@ function pause(silence) {                                  // the microphone clo
   Object.assign(st.session, { paused: true, silence: !!silence });
   bd.level = 0;
   st.phase = 'paused';
-  if (said(heardTokens())) st.canUndo = false;             // speech was heard, so this is the next dictation
   say(silence ? 'Paused after a long silence. What you say now is not recorded.' : 'Paused. The microphone is closed.');
   render();
 }
@@ -1696,7 +1705,7 @@ function work(tokens, again, wordless) {                   // Working: the micro
   st.busy = false;
   st.write = () => wordless ? noWords(tokens) : land(tokens);
   after('work', remote ? 3500 : 700, st.write);
-  if (remote) after('offer', 2000, () => { st.offer = true; render(); });
+  if (remote) after('offer', 2000, () => { st.offer = true; say(PROVIDER + ' is slow. You can use the on-device result now.'); render(); });
   render();
 }
 function stillWriting() {                                   // a tap on the Working Bead cancels nothing: it opens a strip that can
@@ -1722,18 +1731,21 @@ function land(tokens, again, local) {                      // local: the on-devi
   stop('work', 'offer');
   const hadFocus = $('offerChip').contains(document.activeElement) || $('busyChip').contains(document.activeElement);
   Object.assign(st, { offer: false, panel: '', chip: '' });
-  st.last = again || { n: ++serial, tokens, mode: settings.mode, text: worded(tokens, settings.mode), original: false, remote: st.again ? st.last.remote : settings.engine === 'remote' && !local };
+  const own = MODES[settings.mode], mode = local && (own.rewrites || own.fillers) ? 'everyday' : settings.mode;   // the phone's own text goes in at Tidy, whatever the Mode
+  st.last = again || { n: ++serial, tokens, mode, text: worded(tokens, mode), original: false, remote: st.again ? st.last.remote : settings.engine === 'remote' && !local };
   learn.count++;
+  if (!again) st.canRecover = false;                       // a new dictation has ended with an outcome
   if (settings.outcome === 'refuse') {
     st.phase = 'needs';
-    say('Kept for you. Messages did not accept the text.');
+    st.folded = false;
+    say('Kept. ' + (st.again ? 'Retry did not work either. Copy it, or find it in History.' : 'Messages does not accept typing from Just Talk.'));
   } else {
     typeIn(lastText(), true);
     st.phase = 'done';
     st.ask = settings.outcome === 'unconfirmed';
     st.canUndo = !st.ask;                                  // Undo is offered only for an insertion the app itself showed
     const n = wordCount(field.last);
-    say(st.ask ? 'Check it. Sent to Messages. It did not confirm.' : `Inserted, ${n} ${n === 1 ? 'word' : 'words'}.`);
+    say(st.ask ? 'Sent, not confirmed. Check it.' : `Inserted, ${n} ${n === 1 ? 'word' : 'words'}.`);
     after('rest', PASSING, toReady);
   }
   render();
@@ -1750,16 +1762,18 @@ function cancel() {                                        // Cancel is reversib
   if (!session && st.phase !== 'working') return;
   if (session) { closeMic(); st.session.paused = false; }
   clearTimeout(tapWait); tapWait = 0;
-  const tokens = session ? heardTokens() : st.pending;
-  st.cancelled = said(tokens) ? tokens : [];
+  st.cancelled = session ? heardTokens() : st.pending;
+  st.cancelledSound = voice.sound;
+  st.canUndo = false;                                      // Cancelled is an outcome too: Undo for the one before ends here
   stop('work', 'offer', 'rest');
   showCancelled();
-  if (inStrip) focusIf(st.cancelled.length ? $('recoverBtn') : $('bead'));
+  if (inStrip) focusIf($('recoverBtn'));
 }
 function showCancelled() {
-  Object.assign(st, { phase: 'ready', chip: 'cancelled', panel: '', offer: false, idle: 'full', later: false });
+  st.canRecover = true;
+  Object.assign(st, { phase: 'ready', chip: 'cancelled', panel: '', offer: false, idle: 'full' });
   after('chip', PASSING, foldChip);
-  say(st.cancelled.length ? 'Cancelled. Recover brings it back.' : 'Cancelled.');
+  say('Cancelled. Recover is available.');
   render();
 }
 function warnSoon() {                                      // said once, before you speak: the badge stays when the strip has folded away
@@ -1777,19 +1791,30 @@ function foldChip() {
   const had = $('cancelChip').contains(document.activeElement) || $('wordsChip').contains(document.activeElement);
   stop('chip');
   st.chip = '';
+  if (st.hideNext) return hideBead(st.hideNext);
   render();
   restSoon();
   if (had) focusIf($('bead'));
 }
 function recover() {
-  if (st.chip !== 'cancelled' || !st.cancelled.length) return;
-  work(st.cancelled);
+  if (st.phase !== 'ready' || !st.canRecover) return;
+  st.canRecover = false;
+  if (said(st.cancelled)) work(st.cancelled);              // it goes on as if you had finished it
+  else if (st.cancelled.length || st.cancelledSound) work(st.cancelled, false, true);
+  else { toReady(); say('Stopped. Nothing was heard.'); }
   focusIf($('bead'));
+}
+function foldKept(on) {                                    // the diamond stays for 10 s; after that the text is under Insert last, and in History
+  st.folded = on;
+  if (on) after('rest', PASSING, toReady); else stop('rest');
+  render();
+  if (on) focusIf($('bead'));
 }
 function toReady() {
   const had = $('undoPill').contains(document.activeElement) || $('checkChip').contains(document.activeElement) || $('lastPanel').contains(document.activeElement);
   stop('rest', 'work', 'offer', 'chip');
   Object.assign(st, { phase: 'ready', chip: '', panel: '', ask: false, offer: false, idle: 'full' });
+  if (st.hideNext) return hideBead(st.hideNext);
   if (settings.firstLabels && learn.count > 0 && !learn.holdTold && !settings.tapOnly) {   // once, after the first dictation
     learn.holdTold = true; st.holdTip = true;
     after('holdTip', 8000, () => { st.holdTip = false; render(); });
@@ -1798,14 +1823,14 @@ function toReady() {
   render();
   if (had) focusIf($('bead'));                             // a strip that folds away hands its focus back to the Bead
 }
-function undo() { if (!st.canUndo) return; field.last = ''; st.canUndo = false; renderField(); say('Undone. The text is in History.'); toReady(); focusIf($('bead')); }
+function undo() { if (!st.canUndo) return; field.last = ''; st.canUndo = false; renderField(); say('Undone. The text is in History.'); if (paused()) closePanel(); else toReady(); focusIf(home()); }
 function setNote(text) { st.note = text; after('note', 2200, () => { st.note = ''; render(); restSoon(); }); render(); }
 function modeAfter(mode) { const all = Object.keys(MODES); return all[(all.indexOf(mode) + 1) % all.length]; }
 function insertLast() {                                    // from More, or the double-tap when it is switched on
   if (!st.last) return pageNote('Nothing to insert yet. Dictate something first.');
   st.again = false;
   if (!paused()) return land(st.last.tokens, st.last);
-  if (settings.outcome === 'refuse') return pageNote('Messages did not accept the text.');
+  if (settings.outcome === 'refuse') return pageNote('Messages does not accept typing from Just Talk.');
   typeIn(lastText(), true);                                // a paused dictation stays paused
   render();
   pageNote('Inserted your last dictation. This one is still paused.');
@@ -1825,17 +1850,23 @@ function copy(text, btn) {
   try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (err) { done(false); }
 }
 function hideBead(how) {
+  if (paused()) {                                          // an unfinished dictation keeps its pill: the Bead hides when it ends
+    st.hideNext = how;
+    closeSheet();
+    return pageNote('The Bead hides when this dictation ends.');
+  }
+  const later = !!st.hideNext;
+  st.hideNext = '';
   stop('chip', 'idle', 'note', 'rest');
-  if (paused()) { st.session.paused = false; st.cancelled = heardTokens(); st.later = true; }   // a paused dictation is not lost: it is offered when the Bead is back
   Object.assign(st, { phase: 'hidden', panel: '', chip: '', note: '', hiddenHow: how, hiddenUntil: Date.now() + settings.hideFor * 60e3 });
   if (how === 'hour') after('hour', settings.hideFor * 60e3, bringBack);   // the first choice, for the length set under Behaviour
   render();
-  $('bringBtn').focus();
+  if (!later || $('stage').contains(document.activeElement)) $('bringBtn').focus();   // hiding later by itself never takes the focus from the page
 }
 function bringBack() {
   stop('hour');
   if (st.phase !== 'hidden') return;
-  if (st.later) showCancelled(); else toReady();
+  toReady();
   focusIf($('bead'));
 }
 // Move, from More: the Bead goes at once, one step a tap, and what was there can always be put back.
@@ -1898,7 +1929,7 @@ function onDown(e) {
   press = { id: e.pointerId, kind: 'undecided', second, working: st.phase === 'working', resumes: paused(), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: now, dx: p.x - pos.x.x, dy: p.y - pos.y.x, armed: null, opens: 0, timer: 0 };
   if (st.panel) st.panel = '';
   if (micOpen()) press.kind = 'open'; else wake();
-  // Working: a press opens no microphone and cancels nothing. Needs you: a tap closes its card, so the microphone waits for the hold.
+  // Working: a press opens no microphone and cancels nothing. Needs you: a tap folds its card or opens it again, so the microphone waits for the hold.
   if (!press.working && st.phase !== 'needs') press.opens = setTimeout(onOpen, PRESS);
   // Tap only: no threshold, so however long it is held, lifting is a tap.
   if (!settings.tapOnly && !press.working) press.timer = setTimeout(onHoldThreshold, settings.holdMs);
@@ -1967,7 +1998,7 @@ function onUp(e, cancelled) {
 }
 function tap(p) {
   if (p.working) return stillWriting();                    // it may have landed while the finger was down: then Undo is the way back
-  if (st.phase === 'needs') return toReady();              // the diamond closes its card; the text is in History
+  if (st.phase === 'needs') return foldKept(!st.folded);   // the diamond folds its card, or opens it again
   if (!settings.doubleTap || p.resumes) return listen('handsfree');
   // Double-tap is on, so every tap waits 0.3 s to see whether a second one follows. If the microphone is already open it goes on listening.
   if (p.second) { if (micOpen()) drop(); insertLast(); }
@@ -2012,7 +2043,7 @@ function settle(key) {                                     // after any change t
   if (!settings.useMic && (mic.stream || mic.asking || key === 'useMic')) { micOff(); micNote(''); }
   if (key === 'skin' || !key) morphTo(bd.shape);           // skins morph into one another too
   if (key === 'outcome') { if (settings.outcome === 'refuse') warnSoon(); else { stop('warn'); st.warn = false; } }
-  if (st.phase === 'ready') { st.idle = 'full'; restSoon(); }
+  if (st.phase === 'ready') { st.idle = 'full'; restSoon(); if (key === 'idleOpacity') st.faded = true; }   // the slider shows its effect at once
   syncControls();
   render();
 }
@@ -2033,7 +2064,8 @@ function resetBead() {                                     // stand-in for the t
   clearTimeout(tapWait); tapWait = 0;
   settings = { ...DEFAULTS };
   Object.assign(learn, { count: 0, finished: false, holdTold: false, dragged: false });
-  Object.assign(st, { phase: 'ready', idle: 'full', chip: '', panel: '', note: '', warn: false, ask: false, offer: false, still: 0, holdTip: false, session: null, elapsed: 0, cancelled: [], later: false, from: null });
+  st.canRecover = false;
+  Object.assign(st, { phase: 'ready', idle: 'full', chip: '', panel: '', note: '', warn: false, ask: false, offer: false, still: 0, holdTip: false, session: null, elapsed: 0, cancelled: [], hideNext: '', from: null });
   settle();
 }
 function syncControls() {
@@ -2133,7 +2165,7 @@ function wire() {
   bead.addEventListener('click', e => {
     if (press || (e.detail && performance.now() - endedAt < 700) || !counts()) return;
     keys = true;
-    if (st.phase === 'needs') toReady(); else if (st.phase === 'working') stillWriting(); else if (canPress()) listen('handsfree');
+    if (st.phase === 'needs') foldKept(!st.folded); else if (st.phase === 'working') stillWriting(); else if (canPress()) listen('handsfree');
   });
   bead.addEventListener('keydown', e => {                  // moving it without a drag
     const move = { ArrowLeft: ['side', 'left'], ArrowRight: ['side', 'right'], ArrowUp: ['dockY', geo().by - 16], ArrowDown: ['dockY', geo().by + 16] }[e.key];
@@ -2149,6 +2181,7 @@ function wire() {
   const resume = () => { if (paused()) listen('handsfree'); };
   on('pillResume', resume);
   on('stillKeep', () => { voice.lastHeard = performance.now(); st.still = 0; render(); focusIf($('pillDone')); });
+  $('pill').addEventListener('pointerdown', e => { if (st.still && !e.target.closest('button')) $('stillKeep').click(); });   // a touch on the pill answers too
   on('undoBtn', undo);
   on('sideMore', showMore);
   on('warnKb', () => { foldWarn(); pageNote('On a phone this opens your keyboards, so that you can pick the Just Talk one.'); });
@@ -2183,6 +2216,7 @@ function wire() {
   on('cUndoMore', () => { openPanel('last'); focusIf($('lWords').querySelector('button') || $('mOriginal')); });
   on('cMode', () => { openPanel('mode'); focusIf($('modePanel').querySelector('[aria-pressed=true]')); });
   leave('cInsert', insertLast);
+  leave('cRecover', recover);
   on('cHide', openSheet);
   on('cMove', openMove);
   leave('cAsk', () => pageNote('On a phone you would now ask a question, and the answer opens in a card.'));
@@ -2197,7 +2231,7 @@ function wire() {
   });
   on('checkCopy', e => copy(st.last.text, e.currentTarget));
   // Move
-  const steps = { left: g => ['left', g.by], right: g => ['right', g.by], up: g => [settings.side, g.by - (g.foot - g.top) / 10], down: g => [settings.side, g.by + (g.foot - g.top) / 10] };
+  const steps = { left: g => ['left', g.by], right: g => ['right', g.by], up: g => [settings.side, g.by - 40], down: g => [settings.side, g.by + 40] };
   document.querySelectorAll('[data-nudge]').forEach(b => b.addEventListener('click', () => moveBead(...steps[b.dataset.nudge](geo()))));
   on('mvBack', () => { if (hasMoved(geo())) moveBead(st.from.side, st.from.dockY); });
   on('mvKeep', () => { settings.keepHere = !settings.keepHere; render(); });
@@ -2214,7 +2248,7 @@ function wire() {
   const again = () => { if (st.phase === 'needs') { work(st.last.tokens, true); focusIf($('bead')); } };
   on('kInsert', again);
   on('kRetry', again);
-  on('kClose', () => { toReady(); focusIf($('bead')); });   // the text stays under Insert last, and in History
+  on('kClose', () => foldKept(true));
   on('kCopy', e => copy(st.last.text, e.currentTarget));
   on('modeChip', () => { openPanel('mode'); if (st.panel) focusIf($('modePanel').querySelector('[aria-pressed=true]')); });
   on('sheetKeep', closeSheet);
@@ -2246,7 +2280,8 @@ function wire() {
   stage.addEventListener('pointerdown', e => {
     if (e.target.closest('.bead, .menu, .chip, .kcard, .pill, .sheet, .sheet-scrim, .modechip, .sidemore, .send')) return;
     if (st.panel) closePanel();
-    else if (st.phase === 'needs' || st.phase === 'done') toReady();
+    else if (st.phase === 'needs') { if (!st.folded) foldKept(true); }
+    else if (st.phase === 'done') toReady();
     else if (st.chip) foldChip();
     else if (st.warn) foldWarn();
   });
@@ -2270,7 +2305,8 @@ function wire() {
     if (st.panel === 'hide') closeSheet();
     else if (st.panel) { const back = st.phase === 'done' ? $('moreBtn') : home(); closePanel(); back.focus(); }
     else if (micOpen() || paused() || st.phase === 'working') cancel();
-    else if (st.phase === 'needs' || st.phase === 'done') toReady();
+    else if (st.phase === 'needs') { if (!st.folded) foldKept(true); }
+    else if (st.phase === 'done') toReady();
     else if (st.chip) foldChip();
     else if (st.warn) foldWarn();
   });

@@ -308,9 +308,11 @@ class Component extends DCLogic {
     if (echo) this._viaPointer = false;
     return echo;
   }
+  // The Bead and Done share one place: a press there within 500 ms of the one before is a slip of the finger, so it does nothing
+  slip(e) { return !!e && e.detail > 0 && this._at - this._last < 500; }
   // Back from a card: to the paused dictation if there is one, or else to rest
   closeCard(note) { this.setState({ mode: this.state.paused ? 'paused' : 'ready', note: note || '' }); }
-  // Move: one step is a tenth of the room between the app bar and the text box
+  // Move: one step is 40 dp
   step(by) {
     const lift = this.state.lift + by;
     if (lift < 0) this.setState({ note: 'As low as it goes. It never covers the text box.' });
@@ -362,18 +364,19 @@ class Component extends DCLogic {
       showCoach: s.mode === 'ready' && !s.used,
       beadLabel: s.mode === 'hold' ? 'Just Talk, dictate. Listening. Let go to insert.' : s.mode === 'done' ? 'Just Talk, dictate. Inserted.' : 'Just Talk, dictate. Tap for hands-free, or press and hold.',
       hint: s.note || hints[s.mode],
-      timer: '0:' + String(secs).padStart(2, '0'),
+      timer: Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'),
       settled: words.slice(0, cut).join(' '),
       interim: words.slice(cut, shown).join(' '),
       fieldText: s.fieldText,
       hasText: !!s.fieldText,
       noText: !s.fieldText,
 
-      press: () => { this._press = true; },
+      press: () => { this._press = true; this._at = performance.now(); },
       down: (e) => {
         if (this.state.mode !== 'ready' && this.state.mode !== 'cancelled' && this.state.mode !== 'done') { this._viaPointer = false; return; }
         this._pressed = true;
         this._viaPointer = true;
+        this._last = performance.now();
         try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
         clearTimeout(this._hold);
         this._hold = setTimeout(() => { if (this._pressed) this.begin('hold'); }, 250);
@@ -384,14 +387,16 @@ class Component extends DCLogic {
         this._press = false;
         clearTimeout(this._hold);
         if (this.state.mode === 'hold') {
-          let target = null;
+          let target = null, onBead = false;
           try {
             const el = document.elementFromPoint(e.clientX, e.clientY);
             const hit = el && el.closest ? el.closest('[data-jt-target]') : null;
             target = hit ? hit.getAttribute('data-jt-target') : null;
+            onBead = e.currentTarget.contains(el);
           } catch (err) {}
           if (target === 'keep') this.setState({ mode: 'handsfree' });
           else if (target === 'cancel') this.cancelSession();
+          else if (onBead && this.state.ticks === 0 && performance.now() - this._last < 600) this.setState({ mode: 'handsfree' }); // let go on the Bead this soon, with nothing said, it was a slow tap
           else this.finish();
         } else {
           this.begin('handsfree');
@@ -422,7 +427,7 @@ class Component extends DCLogic {
       toRight: () => this.setState({ side: 'right', note: '' }),
       resume: () => this.resumeSession(),
       insertLast: () => { clearTimeout(this._after); this.setState({ fieldText: this.state.last }); this.closeCard(); }, // a paused dictation stays paused
-      done: (e) => { if (!this.echo(e)) this.finish(); },
+      done: (e) => { if (this.echo(e) || this.slip(e)) return; this._last = this._at; this.finish(); },
       cancel: (e) => { if (!this.echo(e)) this.cancelSession(); },
       busy: (e) => { if (this.echo(e) || this.state.busy) return; this.setState({ busy: true }); this.write(3000); }, // the sample writes in under a second, so it waits here to let you read the strip
       undo: () => { clearTimeout(this._after); this.setState({ mode: 'ready', note: '', fieldText: '' }); },
