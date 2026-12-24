@@ -7,5 +7,5 @@
         <item name="android:colorAccent">#D8420B</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher</item>
     </style>
-    <string name="disclosure">Just Talk uses Android Accessibility to detect the active app and text field, show a voice button in apps you choose, and insert your dictation at the cursor. It can access editable text. It does not read your screen, send messages, or perform gestures. Disable the service here at any time.</string>
+    <string name="disclosure">Just Talk uses Android Accessibility to detect the active app and text field, show a voice button in apps you choose, and insert your dictation at the cursor. It can access editable text. Optional Smart spacing checks adjacent characters. It does not scan the screen, send messages, or perform gestures. Disable the service here at any time.</string>
 </resources>

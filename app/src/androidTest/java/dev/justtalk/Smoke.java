@@ -150,7 +150,7 @@ public final class Smoke extends Instrumentation {
             onUi(()->{
                 ui.db.put("local",false);
                 ui.db.put("allow."+pkg,true);ui.db.put("language","en-US");
-                ui.db.put("review",true);ui.db.put("shrink",0);
+                ui.db.put("review",true);ui.db.put("shrink",0);ui.db.put("spaces."+pkg,true);
                 ui.setup();
             });
             until("microphone foreground session",()->Session.armed);
@@ -159,6 +159,12 @@ public final class Smoke extends Instrumentation {
             SystemClock.sleep(950); // Let the editor finish its first keyboard configuration change.
             onUi(()->bubbleRoot().performClick());
             until("speech result in review strip",()->named(bubbleRoot(),"Insert text")!=null);
+            onUi(()->{
+                View toggle=named(bubbleRoot(),"Switch original and formatted text");
+                check(toggle!=null,"Missing original button");
+                toggle.performClick();
+                toggle.performClick();
+            });
             check(count.get()==0,"No insertion before approval");
             onUi(()->named(bubbleRoot(),"Insert text").performClick());
             until("delivery via accessibility input connection",()->count.get()>0);

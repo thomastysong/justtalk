@@ -342,10 +342,25 @@ public final class BubbleService extends AccessibilityService {
         if(!ticket.take(target==null?null:target.packageName,valid,connection!=null)) {
             storeDraft("Recovered");toast("The cursor changed. Draft kept in Just Talk.");discard();return;
         }
+        String insert=answer;
+        if(store.b("spaces."+owner,false)&&selStart>=0&&!original&&!style.equals("Verbatim")){
+            try {
+                android.view.inputmethod.SurroundingText nearby=connection.getSurroundingText(1,1,0);
+                if(nearby!=null){
+                    CharSequence t=nearby.getText();
+                    int pos=nearby.getSelectionStart();
+                    if(pos!=nearby.getSelectionEnd()){
+                        storeDraft("Recovered");toast("Selection changed. Draft kept in Just Talk.");discard();return;
+                    }
+                    if(t!=null&&pos>=0&&pos<=t.length()&&t.length()<=2)
+                        insert=Format.spaced(answer,pos==0?-1:t.charAt(pos-1),pos==t.length()?-1:t.charAt(pos),language);
+                }
+            } catch(RuntimeException unsupported) { /* Some editors do not provide context. */ }
+        }
         // commitText has no success return. Never retry automatically or replace the clipboard.
         boolean saved=store.save(owner,raw,answer,style,elapsed,"Requested");
         try {
-            connection.commitText(answer,1,null);
+            connection.commitText(insert,1,null);
             if(!saved) Store.rescue=answer;
         } catch(RuntimeException ex) {
             if(!saved)Store.rescue=answer;

@@ -29,6 +29,16 @@ public final class Format {
         {"open parenthesis"," ("},{"close parenthesis",")"},{"bullet point","\n• "}
     };
 
+    /** Consider only boundary characters. Never log or persist editor context. */
+    public static String spaced(String value, int left, int right, String language) {
+        if(value.isEmpty() || language.matches("(?i)^(zh|ja|th|km|lo|my)(-.*)?$"))return value;
+        int first=value.codePointAt(0),last=value.codePointBefore(value.length());
+        boolean before=(Character.isLetterOrDigit(left)||".!?,:;)]".indexOf(left)>=0)
+                &&Character.isLetterOrDigit(first);
+        boolean after=(Character.isLetterOrDigit(last)||".!?,:;)]".indexOf(last)>=0)
+                &&Character.isLetterOrDigit(right);
+        return (before?" ":"")+value+(after?" ":"");
+    }
     public String render(String raw, String style, String language) {
         if ("Verbatim".equals(style)) return raw;
         String text = raw.trim();

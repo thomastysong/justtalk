@@ -32,6 +32,11 @@ final class Checks {
         expect(f.render("first new paragraph next","Formal","en-US"),"First\n\nNext.");
         expect(f.render("hello period this is next","Formal","en-US"),"Hello. This is next.");
         expect(f.render("I use PostgreSQL","Verbatim","en-US"),"I use PostgreSQL");
+        expect(Format.spaced("hello",'a','b',"en-US")," hello ");
+        expect(Format.spaced("Hello.",-1,' ',"en-US"),"Hello.");
+        expect(Format.spaced("new",' ','.',"en-GB"),"new");
+        expect(Format.spaced("駅",'空','港',"ja-JP"),"駅");
+        expect(Format.spaced("next",'.',-1,"en-US")," next");
         String notes="org.example.notes";
         expect(Guard.eligible(notes,true,true,false,false),true);
         expect(Guard.eligible(notes,false,true,false,false),false);

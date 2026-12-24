@@ -34,7 +34,7 @@ abstract class Options extends Kit {
         if(!BubbleService.connected()) {
             LinearLayout l=sheet("Allow the bubble?");
             wide(l,text("Just Talk uses Android Accessibility to identify your active editor and show a voice button in the apps you choose.",16,550,ink));
-            hint(l,"Android gives this service access to editable text. Just Talk checks the app, field type, hint and cursor selection. It does not scan screen contents, perform gestures or send messages.");
+            hint(l,"Android gives this service access to editable text. Just Talk checks the app, field type, hint and cursor selection. Smart spacing, if enabled for an app, checks one character on each side of the cursor locally. Just Talk does not scan the screen, perform gestures or send messages.");
             hint(l,"Your words go to your selected speech engine. Android default may process audio online. History is encrypted on this device unless you turn it off. You can use the Talk tab without this access.");
             hint(l,"In Accessibility, open Just Talk bubble and enable the service. You can turn it off in the same place.");
             space(l,10);
@@ -241,10 +241,11 @@ abstract class Options extends Kit {
         item(p,"style","Writing style",db.style(selected),()->styles(selected));
         item(p,"globe","Speech language",db.s("lang."+selected,db.lang()),()->language(selected));
         toggle(p,"Review before inserting","Overrides the main bubble setting","review."+selected,db.b("review",true));
+        toggle(p,"Smart spacing","At insertion, request one character on each side of the cursor to add missing spaces locally. No context is saved. Skips Verbatim.","spaces."+selected,false);
         toggle(p,"Private session","Skip saved history for this app","private."+selected,false);
         space(body,15);
         wide(body,button("Use global settings",false,()->{
-            for(String k:new String[]{"style.","lang.","review.","private."})db.put(k+selected,null);
+            for(String k:new String[]{"style.","lang.","review.","spaces.","private."})db.put(k+selected,null);
             redraw();
         }));
     }

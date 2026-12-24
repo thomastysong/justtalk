@@ -8,7 +8,7 @@ public final class Guard {
     public static boolean restricted(String id) {
         if (id == null || id.isBlank()) return true;
         String p = id.toLowerCase(Locale.ROOT);
-        return p.matches(".*(bank|wallet|payment|paypal|paytm|venmo|zelle|cashapp|bhim|gpay|bitwarden|passwor[d]|lastpass|dashlane|keepass|authenticator|keychain|1pass|finance|chase|wellsfargo|capitalone|robinhood|coinbase|square\\.cash|paisa|keyguard).*")
+        return p.matches(".*(bank|wallet|payment|paypal|paytm|venmo|zelle|cashapp|bhim|gpay|bitwarden|password|lastpass|dashlane|keepass|authenticator|keychain|1pass|finance|chase|wellsfargo|capitalone|robinhood|coinbase|square\\.cash|paisa|keyguard).*")
             || p.startsWith("com.android.systemui") || p.equals("dev.justtalk");
     }
 
