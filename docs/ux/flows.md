@@ -123,7 +123,7 @@ A flow never restates these. A branch that breaks one is a defect in the flow.
 
 **Brief:** JT-ONB-01…07, JT-PRIV-09, JT-REL-08, JT-BEAD-05, D21. **Ships:** in-app and keyboard stages M1a; Bead stage M1b; the three optional steps M2.
 **Must not repeat** (§2.4, §2.9): a sign-in wall; grants piled up before the first word; the wrong-switch trap answered with a generic error; a setup that cannot be finished.
-**Artboards:** Welcome → TryFirst → WaysIn → Disclosure → FindSwitch → Practice → BeadReady (BeadAccessible in the Accessible set-up) → KeepAwake → HomeFirstDay, then Home; from M2, HowTidy and TeachFromText. Also Languages, Engines, Health, BeadBehaviour.
+**Artboards:** Welcome → TryFirst → WaysIn → Disclosure → FindSwitch → Practice (PracticeTapOnly in a tap-only set-up) → BeadReady (BeadAccessible in the Accessible set-up) → KeepAwake → HomeFirstDay, then Home; from M2, HowTidy and TeachFromText. Also Languages, Engines, Health, BeadBehaviour.
 **Taps:** counted 4 to the first in-app dictation; 13–15 to the first inserted through the Bead, system screens included.
 **Time (T7):** first opening to first in-app dictation under 60 s with one permission; tapping Install (on Wi-Fi) to first inserted dictation under two minutes. Neither waits for the larger model.
 
@@ -139,17 +139,20 @@ flowchart TD
     E2 --> E
     E -- "Allowed" --> F["Speak. The words appear in the practice box"]
     F --> G["Offer the better model. It downloads in the background"]
-    G --> H["WaysIn: Just Talk keyboard, then Bead. Each can be skipped"]
-    H -- "Keyboard" --> K["System keyboard settings: switch on, confirm"]
-    K --> H
-    H -- "Bead" --> T{"Can the Bead run here?"}
-    T -- "No" --> T2["The reason, and the keyboard (X6 to X8)"]
-    T2 --> H
+    G --> T{"Is the Bead offered here?"}
+    T -- "No" --> T2["WaysIn: only the Just Talk keyboard, with the reason (X6 to X8)"]
+    T2 -- "Keyboard" --> K["System keyboard settings: switch on, confirm"]
+    T2 -- "Not now" --> P
     T -- "Yes" --> FI{"Finance app known to refuse accessibility services?"}
-    FI -- "Yes" --> FI2["Named warning. The keyboard is recommended (X17)"]
-    FI2 -- "Use the keyboard" --> K
+    FI -- "No" --> H["WaysIn: the Bead, marked Recommended, then the Just Talk keyboard. Choose either, both or neither"]
+    FI -- "Yes" --> FI2["WaysIn: the app is named; the keyboard comes first and is marked Recommended (X17)"]
+    FI2 -- "Keyboard" --> K
     FI2 -- "Set up the Bead anyway" --> I
-    FI -- "No" --> I["Disclosure: what is and is not read"]
+    FI2 -- "Not now" --> P
+    H -- "Keyboard" --> K
+    K -- "Bead chosen too" --> I
+    K -- "Keyboard only" --> P
+    H -- "Bead" --> I["Disclosure: what is and is not read"]
     I -- "Not now" --> H
     I -- "Agree" --> J["FindSwitch: a picture of the main switch"]
     J --> J2["Accessibility settings: Just Talk on, Allow"]
@@ -172,7 +175,7 @@ flowchart TD
 | 2 | TryFirst | A practice box with a Bead drawn inside the app, and one plain line on what the microphone records and when (JT-PRIV-09). The first tap raises Android's microphone dialog. On Allow the recorder starts by itself. While an assistive service runs, Allow only grants the permission: focus returns to the Bead and the recorder waits for a press. | 2 |
 | 3 | TryFirst | The starter model inside the app recognises on the phone: no download, no network. (Candidate: 78 MB, eight languages, research 09 §2.2 and §6.5; spike S5 decides.) Done finishes; the sentence appears with its original one tap away. | 1 |
 | 4 | TryFirst | One card: "A better model for ‹language› is ‹size›. It needs ‹memory›. Download on Wi-Fi · Use mobile data · Later." It is resumable and never blocks dictation. In M1a a phone too small for the main engine stays on the starter model and does not see this card. | 1 |
-| 5 | WaysIn | Two cards, in this order, each useful alone. Steps are named, never counted. **Just Talk keyboard:** "Types into any app. Needs no accessibility access." Its card also says what the keyboard reads: up to 40 characters each side of the cursor and, before Undo or a change to what it typed, that text too, all on this phone (JT-PRIV-09). **Bead:** "A floating mic button beside your own keyboard. Needs accessibility access." If a finance app on the bundled, published list is installed, the Bead card names it here, before any permission (X17). The check runs on the phone; its result is not stored or sent. | 1 |
+| 5 | WaysIn | "How should Just Talk appear?" Two cards, in this order, each useful alone; both can be chosen. Steps are named, never counted. **Bead,** marked Recommended: "A floating mic button beside your own keyboard. Needs accessibility access." **Just Talk keyboard:** "Types into any app. Needs no accessibility access." Its card also says what the keyboard reads: up to 40 characters each side of the cursor and, before Undo or a change to what it typed, that text too, all on this phone (JT-PRIV-09). If a finance app on the bundled, published list is installed, this screen names it, before any permission; the keyboard then comes first and carries the mark (X17). The check runs on the phone; its result is not stored or sent. Where the Bead is not offered, and always in M1a, only the keyboard shows. Each grant is asked for only after its way in was chosen; with both chosen, step 6 comes before step 7. | 1 |
 | 6 | System | Keyboard stage, if chosen: Android's keyboard list; switch Just Talk keyboard on and confirm. Whether the app can return by itself after this grant is **[not established]**. Afterwards a hint says that a keyboard's microphone key opens the first voice keyboard it finds: if the phone's own voice typing opens instead, switch that off in the same list (F-11.X12). | 2–3 |
 | 7 | Disclosure | Bead stage, before any system screen: the four read classes and their defaults (brief §9); "No screenshots, ever"; "Outside text boxes Just Talk is dormant"; a link to the table of every use of the accessibility API, inside the app (JT-PRIV-12). **Agree** · Not now. Google Play requires a prominent disclosure and consent **[vendor]** (research 08 §6.1). | 1 |
 | 8 | FindSwitch | A picture of the system screen: where Just Talk is, which switch is the main one, and which is the shortcut to leave for later. One button opens accessibility settings. A direct link to our own page is not guaranteed **[source]** (research 11 §5). | 1 |
@@ -218,7 +221,7 @@ flowchart TD
 | X14 | The Disclosure is declined | Bead card: "Not set up. You can turn it on any time in Settings › Ways in." | Keyboard and in-app dictation unaffected |
 | X15 | Notifications declined | Nothing more is asked. Health lists it as recommended and says what is lost | F-12.X1 |
 | X16 | A maker's setting cannot be detected as done | The user ticks it, and it reads "You marked this done" | Only the battery state is known to be readable (`reliability-health.md` §7) |
-| X17 | A listed finance app is installed | "You have ‹app› on this phone. It is known to refuse to open while any app has accessibility access, so we suggest the keyboard." Any limit known for that app follows (F-13). **Use the keyboard** · Set up the Bead anyway | Choosing the Bead goes on to the Disclosure; Bank mode is named as the way to open the app |
+| X17 | A listed finance app is installed | "You have ‹app› on this phone. It is known to refuse to open while any app has accessibility access, so we suggest the keyboard." Any limit known for that app follows (F-13). The keyboard comes first and is marked Recommended. **Use the keyboard** · Set up the Bead anyway | Choosing the Bead goes on to the Disclosure; Bank mode is named as the way to open the app |
 | X18 | TalkBack came on by mistake during set-up | "TalkBack is on now", what it changes, and "If you did not mean to switch it on, turn it off in Settings › Accessibility › TalkBack." **Open TalkBack settings** | The step the user was on |
 | X19 | The language has no spoken commands, Tidy or Formatter yet (brief §9: all but English in M1a, all but six languages from M2) | The first screen says that this language is not tidied yet and is written as spoken | Dictation works in Exact, and from M2 in Rewrite with the user's key |
 
@@ -467,7 +470,7 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 
    A strip folds on the next touch in the app or after 10 s (longer if the system accessibility timeout says so). Its actions stay in More and the accessibility actions until the next dictation that ends with an outcome (R9).
 
-   **Ready to insert** (M2) is an optional review step before any of this, off by default: it names the app, shows the text and offers **Insert** · Keep talking · Original or tidied · Cancel. It waits for Insert, except where a Mode or rule presses send: there a visible countdown may finish it, but never in the Accessible set-up or while an assistive service runs. *Kept* offers Keep talking under More.
+   **Ready to insert** (M2) is an optional review step before any of this, off by default: it names the app, shows the text and offers **Insert** · Keep talking · Original or tidied · Cancel. Close and a tap outside do the same as Cancel: nothing is typed, and the words stay recoverable for 24 hours. It waits for Insert, except where a Mode or rule presses send: there a visible countdown may finish it, but never in the Accessible set-up or while an assistive service runs. *Kept* offers Keep talking under More.
 7. **Record.** History gets the outcome and the Receipt; the profile and Health's three counts are updated.
 
 **Undo** (JT-INS-06) follows an Inserted outcome. A fresh read goes back over all the text Just Talk typed, and nothing else beyond the 40 characters each side. If that text is unchanged at the caret, Undo deletes exactly that, whether or not it can be selected first, and restores any selection it replaced, which is held on the phone until the next dictation that ends with an outcome. Otherwise it changes nothing and says why.
@@ -520,7 +523,7 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 
 **Brief:** §7.5 JT-FIX-01…03, JT-DICT-01, -02, -04. **Ships:** M2. From M1b, More already holds the struck-through words, Original and Copy.
 **Must not repeat** (brief §1 item 4; §2.11): names and numbers wrong again and again, with no way on the phone to correct once and be done.
-**Artboards:** BeadDone → BeadFix → BeadDone; History → HistoryDetail; Words; Stats.
+**Artboards:** BeadDone → BeadFix → BeadFixed; History → HistoryDetail; Words; Stats.
 **Taps:** counted 3 (More beside Undo, the word, a correction), plus 1 to make it stick.
 
 ```mermaid
@@ -1550,7 +1553,7 @@ First run is F-01 and F-02. This section specifies the app screens that no other
 | JT-SUP/1 | **Report a problem** opens from a dictation in History, from error cards and, from M1b, from Health. It builds a file with none of the user's words, shows all of it, and only then opens the share sheet. The user can add one dictation by hand, to show a wrong transcript; it is never ticked for them. They can also attach a picture themselves. Nothing uploads by itself. Contents: `data-privacy-security.md` §12. | M1a |
 | JT-SUP/2 | **"This app refused"** is a choice in Report a problem. These reports feed the compatibility page. | M1b |
 | JT-SUP/3 | **Health links** to the public issue tracker, the changelog, the known issues and the compatibility page (apps and banks tested, with date and result), and states the reply target (proposed: a person within three working days, D11). An automated reply says that it is one and how to reach a person. | M1b |
-| JT-SUP/4 | **Settings › Pro and about,** two taps from Home, holds buy, restore, refunds, the privacy policy and licences. Just Talk asks Google Play about purchases only on this page, after buying, on Restore or, while a purchase is unfinished, when the app opens. A change to a price or a published limit is shown here and in the changelog at least 30 days before. Layout: [`pricing-and-packaging.md`](../product/pricing-and-packaging.md) §5. | Licences and privacy policy M1a; purchases M3 |
+| JT-SUP/4 | **Settings › Pro and about,** two taps from Home, holds buy, restore, refunds and licences. The privacy policy has its own row in Settings, under Pro and about. Just Talk asks Google Play about purchases only on this page, after buying, on Restore or, while a purchase is unfinished, when the app opens. A change to a price or a published limit is shown here and in the changelog at least 30 days before. Layout: [`pricing-and-packaging.md`](../product/pricing-and-packaging.md) §5. | Licences and privacy policy M1a; purchases M3 |
 | JT-SUP/5 | **Licences and credits** works offline and is generated from the [licence register](../architecture/licence-register.md). | M1a |
 | JT-SUP/6 | **Official page:** the genuine links, the package id and the signing fingerprint, repeated in Pro and about and in the store listing, so that a fake can be spotted. | M1b, once D0 has fixed the id |
 

@@ -7,4 +7,4 @@
 | Rebuild the list of screens, `docs/ux/screens.md` | `python3 tools/design/screens_md.py` |
 | Check every relative link in the documents | `python3 tools/design/linkcheck.py` |
 
-They need Python 3, Node and Playwright with Chromium. The rules for drawing a screen are in [`kit.md`](kit.md); icons and Bead outlines are in `icons.json` and `shapes.json`. Fonts load from Google Fonts. To draw offline, save them in `tools/design/fonts/` with a `local.css`.
+They need Python 3, Node and Playwright with Chromium. The rules for drawing a screen are in [`kit.md`](kit.md), pieces to copy in [`parts/`](parts/), icons and Bead outlines in `icons.json` and `shapes.json`. Fonts load from Google Fonts. To draw offline, save them in `tools/design/fonts/` with a `local.css`.

@@ -230,7 +230,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 ## 6. Iconography
 
 - 24-unit grid, 2-unit stroke, round caps and joins, no fill (except `bead-tab` when selected), one colour from the text it sits with. Drawn line never under 1.5 dp, so icons at 14–16 dp use a 2.6–3 unit stroke.
-- Sizes: 24 in headers and rows, 22 in navigation, 20 in 40 dp tiles and buttons, 14–16 in tags, 10 in badges.
+- Sizes: 24 in headers and rows, 22 in navigation, 20 in 40 dp tiles and buttons, 14–16 in tags, 10 in badges, 36 on an empty screen.
 - An icon-only control has a spoken label.
 - `back`, `chevron`, `undo`, `redo` and the text-line icons mirror in right-to-left languages. `history` and `replay` do not: a clock turns the same way everywhere. The question mark takes the form the language uses.
 - Each meaning below is fixed: the icon means this and nothing else.
@@ -253,6 +253,7 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 | `replay` | Practise again | `wrench` | Advanced |
 | `copy` | Copy, copied | `note` | Saved to Notes |
 | `share` | Share, sent to ‹name› | `close` | Cancel, cancelled, close |
+| `brief` | Brief an AI | `password` | A password box (the padlock `keep-listening` means only Keep listening) |
 
 How to draw the ones that are easily mistaken, in units of the grid:
 
@@ -266,6 +267,7 @@ How to draw the ones that are easily mistaken, in units of the grid:
 | `wrench` | An open-ended wrench, lying from lower left to upper right. |
 | `gear` | A ring with eight square teeth and a round hole of radius 2.6. |
 | `stop` | A square of 12 with corners of 2. |
+| `password` | A box 18 wide and 10 high with corners of 3, and three dots in it. |
 
 **Where audio goes** has its own mark: a hollow 8 dp ring means on this phone; a filled dot with `leaves-phone` means sent. It always has words beside it, except on the Bead's sending pip, which has a spoken label.
 
@@ -399,11 +401,11 @@ Colours are for the light theme; §12 maps the dark one.
 | List row | At least 64 high; 40 tile, 12 gap | Row title, Small second line, then chevron, value or switch. Dividers inset 68. |
 | Card | Radius 20, padding 16 | Paper, 1 dp Line |
 | Quiet card | Radius 20, padding 16 | Mist, no border |
-| Hero card | Radius 28, padding 20 | Ink; in the dark theme Ink Raised with 1 dp Ink Line. Its one button is Porcelain with Ink content in both themes: 52 high, or 64 for "Dictate a note" on Home, with `mic` before the words. On Home the card holds the status line, a link to Health with a 48 target, and that button; until the first success the lesson stands between them. One hero card per screen at most. |
+| Hero card | Radius 28, padding 20 | Ink; in the dark theme Ink Raised with 1 dp Ink Line. Its one button is Porcelain with Ink content in both themes: 52 high, or 64 for "Dictate a note" on Home, with `mic` before the words. On Home the card holds the status line, a link to Health with a 48 target, and that button; until the first success the lesson stands between them, under a hairline, with the Ready Bead at 48 beside it. One hero card per screen at most. |
 | Tag (not tappable) | 24 high, 28 when it stands outside a list; padding 10 | Tiny on Mist. **Pro tag:** Paper, 1 dp Ink outline, item by item. |
 | Choice chip | 44 high, padding 16 | Unselected: Paper, 1 dp Slate edge. Selected: Ink. |
 | Text or search field | 52 high, radius 14, padding 16 | Paper, **1 dp Slate edge** (6.11:1), Small 600 label above |
-| Empty screen | At most 280 wide, centred, its middle a third of the way down the free space | The icon of the destination or list, 24 in a 48 Mist tile; 16 below it one line in Heading, centred; 20 below that one primary button, where there is something to do. No picture, and no search field, filter or day heading until there is an item. Where only a part of a page is empty, as on Home, in Modes and in App Rules, the line stands in a quiet card in the place of the list, with a tonal button if it has one; on Home the button is the one on the hero card. Words and buttons: "Empty screens" in copy.md. |
+| Empty screen | At most 280 wide, centred, its middle a third of the way down the free space | The icon of the destination or list, 36 in a Mist soft square of 88, the Bead's own shape; 16 below it one line in Heading, centred; 20 below that one primary button, where there is something to do. No picture, and no search field, filter or day heading until there is an item. Where only a part of a page is empty, as on Home, in Modes and in App Rules, the line stands in a quiet card in the place of the list, with a tonal button if it has one; on Home the icon stands above it, 24 in a Paper soft square of 64, and the button is the one on the hero card. Words and buttons: "Empty screens" in copy.md. |
 | Dictation card | Card | Transcript, two or three lines; app and time in Small; outcome tag. In History, also a 48 `copy` button. |
 | Receipt block | Card | Readout 13 / 18, one fact per line: label in Slate, value in Ink, aligned to opposite edges. No torn-paper decoration. |
 | Numbered step | 24 circle | Ink, Porcelain numeral. For instructions on one screen; first-run steps are named, not counted (JT-ONB-03). |
@@ -426,14 +428,14 @@ Behaviour, placement and closing are in the bead specification.
 | First-time label | 32 high | Ink pill, Small 600, 6 dp pointer |
 | Hold readout | 40 high | Ink pill: 24 scallop, timer, "Let go to insert" in Slate Light |
 | Hold targets | 48, labelled | **Keep listening:** Ink. **Cancel:** Porcelain, 2 dp Ink edge. |
-| Hands-free pill | 56 high and 244 wide (292 with Pause), padding 6, gap 4 | Ink. From the end furthest from the screen edge: Cancel 44, scallop 48, timer 36, More 44, Done 44. The scallop carries the microphone, 20, in Ink, and one Porcelain ring (§3.3). It is always the largest and brightest item. Done is a 44 circle with a 2 dp Porcelain outline and no fill, holding `stop` in Porcelain, and is centred on the Bead's old centre. Cancel (`close`) and More (`more`) are icons in Slate Light, without a disc. Pause and the Mode chip join when enabled. |
+| Hands-free pill | 56 high and 244 wide (292 with Pause), padding 6, gap 4 | Ink. From the end furthest from the screen edge: Cancel 44, scallop 48, timer 36, More 44, Done 44. The scallop carries the microphone, 20, in Ink, and one Porcelain ring (§3.3). It is always the largest and brightest item. Done is a 44 circle with a 2 dp Porcelain outline and no fill, holding `stop` in Porcelain, and is centred on the Bead's old centre. Cancel (`close`) and More (`more`) are icons in Slate Light, without a disc. Pause and the Mode chip join when enabled. In Tally Light the timer is 44 wide, so the pill is 252 (300 with Pause). |
 | Strip: Undo, Check it, Cancelled, No words found, Nothing left to insert, Still writing the last one, a refused start, Will be kept, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. 8 between Undo and its neighbour, and between Insert again and Copy, with the divider in the middle of the gap. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). No words found is one line with one action, Try again; Nothing left to insert is one line with one action, Use original; Still writing the last one is one line with one action, Cancel. Will be kept has its line in the first row and Use the Just Talk keyboard here in the second. On the slow-engine strip Cancel has the second row to itself. |
 | Caption under a strip | 28 high, padding 10 | Porcelain in both themes, 1 dp Line, Small. One line: where the speech was handled, in Ink 600, or one offer in its place (brief §6.5). Readouts such as word count and time are Slate, and off by default. |
 | Card: Kept, Ready to insert, Needs you, "Is this your own screen?", Fix, Edit, Ask, More, Move | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
 | Live text | 8 from each side, padding 12 × 14 | Ink, 1 dp Ink Line. Settled words Porcelain, words still being heard Slate Light. Footer: where audio goes, Mode or timer. |
 | **Hide…** target | 72, labelled | Ink, `eye-off` |
 | Just Talk keyboard | 320 high, keys 56, padding 12 | Porcelain; every key Mist, new line included, so that the Bead is the one dark thing on it. The Bead rests at 96, its centre 148 below the top edge. Listening: see below. |
-| Capture screen | A half-sheet, 440 high, padding 20 | Porcelain. The one recording screen of the app: see below. |
+| Capture screen | A half-sheet, 494 high, padding 20 (552 from the tile, with the text button and a two-line note) | Porcelain. The one recording screen of the app: see below. |
 | Half-sheet: Mode and language, Hide…, History, Notes, a long answer | Full width, radius 28 at the top, padding 20 | Porcelain, 36 × 4 handle, `close` icon button, scrim behind |
 
 **Placement.** The Bead stays where it was: opening a strip or card never moves it. A wide card sits above the Bead with its lower edge 8 above it, or below it if there is no room above. A narrow card, such as More, may sit beside it, 8 away. The Move card opens in the half of the screen away from the Bead and stays there while the Bead moves (bead specification §9). "Is this your own screen?" is the exception: it opens by itself on the phone's own display while the Bead is hidden, so it stands alone (brief §6.4, §6.5).
@@ -444,7 +446,7 @@ Behaviour, placement and closing are in the bead specification.
 
 1. A 48 row: "Dictate a note", from the tile "Dictate to clipboard", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small. Opened for that reason, or from the tile, the screen also has the text button "Use the Just Talk keyboard" there, which opens Android's keyboard picker. The sheet grows by the height of what is added.
 2. Your words as you speak, Transcript, the last four lines: settled words Ink, words still being heard Slate. Where there is no live text the space stays empty.
-3. The timer, centred.
+3. The timer, centred; under it, in Small Slate, where the words go (`capture.to.*`), in one or two centred lines.
 4. The Bead, listening at 131 as on the keyboard, its centre 172 above the bottom edge, where the keyboard has it.
 5. Two buttons side by side, 12 apart, each half the width: **Cancel** at the start, a secondary button, and **Done** at the end, a primary button with `stop` before the word. As in the pill, they are at opposite ends. There is no `close` icon, because these two are the ways out.
 
@@ -452,10 +454,10 @@ Behaviour, placement and closing are in the bead specification.
 
 For mock-ups, store pictures and help pages.
 
-- Surfaces: `#ECEEF2` background, `#F7F7F5` bars, `#FFFFFF` bubbles and boxes, `#D5D9E2` and `#C9CED8` for shapes, `#DDE0E6` hairlines. A dark host is `#3A4254`, with `#2E3A59` for its bars, boxes and keyboard block, `#3A4254` for its blank keys, and `#D5D9E2` text.
-- Text, dictated text included, is `#3A4254`: 10.06:1 on boxes, 9.38 on bars, 8.66 on the background, 7.12 and 6.37 on the two shape greys, 7.33 on the keyboard block **[computed]**. Slate is allowed on boxes and bars only. Dark-host text is 7.12 on the background and 7.96 on `#2E3A59`.
+- Surfaces: `#ECEEF2` background, `#F7F7F5` bars, `#FFFFFF` bubbles and boxes, `#D5D9E2` and `#C9CED8` for shapes, `#DDE0E6` hairlines. A dark host is `#3A4254`, with `#2C3343` for its bars, boxes and keyboard block, `#5A6275` for its box edges, `#3A4254` for its blank keys, and `#D5D9E2` text.
+- Text, dictated text included, is `#3A4254`: 10.06:1 on boxes, 9.38 on bars, 8.66 on the background, 7.12 and 6.37 on the two shape greys, 7.33 on the keyboard block **[computed]**. Slate is allowed on boxes and bars only. Dark-host text is 7.12 on the background and 8.94 on `#2C3343`.
 - Names are generic: Messages, Mail, Work chat, Browser, Notes app, Bank. No brand colour, logo or real product name.
-- Your keyboard is a `#D9DCE3` block with blank keys, never a copy of a real one. The keys are `#ECEEF2` with corners of 6: no letters, no icons, no brand, no shadow and no caption. On the 390-wide canvas the block is 300 high, with 8 at each side. From the top: 48 with nothing in it, for the suggestion bar; four rows of keys 44 high, 12 apart; 40 free at the foot. Keys are 32 wide and 6 apart: ten in the first row, nine in the second, centred; the third has seven between two of 51; the fourth is 51, 32, a space bar of 184, 32, 51. On other widths the keys share the space in the same proportions. Live text covers the suggestion bar and the first row.
+- Your keyboard is a `#D9DCE3` block with blank keys, never a copy of a real one. The keys are `#ECEEF2` with corners of 6: no letters, no icons, no brand, no shadow and no caption. On the 390-wide canvas the block is 300 high, with 8 at each side. From the top: 56 with nothing in it, for the suggestion bar; four rows of keys 44 high, 12 apart; 32 free at the foot. Keys are 32 wide and 6 apart: ten in the first row, nine in the second, centred; the third has seven between two of 51; the fourth is 51, 32, a space bar of 184, 32, 51. On other widths the keys share the space in the same proportions. Live text covers the suggestion bar and the first row.
 - No status bar, clock or phone frame.
 - The hue appears only if the picture shows an open microphone.
 
@@ -563,9 +565,11 @@ Those marked **[spike]** above, plus three: the drawing cost of the morph with t
 
 ### 15.3 Where the canvas needs to catch up
 
-1. Text and search fields and unselected choice chips need a Slate edge; destructive buttons need the `trash` icon.
-2. The sheets for Tally Light and Blend draw the dark ring on Working wholly outward; it is centred (§3.3).
-3. Not drawn: the "Starting…" label, the shrunk Bead, the No words found, Nothing left to insert and Still writing the last one strips, the "Is this your own screen?" card, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, Welcome with the Accessible offer, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
+Not drawn yet:
+
+- **On the Bead:** the "Starting…" label, the shrunk Bead, the learning mark, the waiting-word dot and the reduced-motion ring.
+- **Panels:** the No words found and Nothing left to insert strips, the strip "You are in a call", the offer after a drag, Original on the Undo strip, and the cards "Is this your own screen?" and Ask.
+- **Screens:** the capture screen from Home or after a refused microphone, Welcome with the Accessible offer, any right-to-left screen, any screen at 200% text except LargeText, and every dark screen except HomeDark, HistoryDark and BeadKeptDark.
 
 ## 16. Open questions for the brief
 

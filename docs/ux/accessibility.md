@@ -96,7 +96,7 @@ Whether assistive services can reach and leave an accessibility overlay is **[sp
 
 The Bead always offers the brief's list when each applies: Cancel, Keep listening (during a hold), Undo last, Insert last, Hide, Move, Switch Mode (M2), More, and Start the next one (while Working, M2). After a dictation it adds whatever the strip or card offered, on its face or under its More: Original, Copy, Try another Mode (M2), Insert again, Recover, Try again, Use original, Insert here, Retry, Keep talking. Original is on the strip itself after a Rewrite or Custom Mode (M2) and under More otherwise; the action is there both ways. Order: actions about the last dictation first, More last †.
 
-**Move**, also in More, opens a card with four buttons: left edge, right edge, up, down. From M2 the card also holds "Keep it here in this app". A vertical step is 10% of the usable height †. The new place is spoken ("Right edge, half way down"). The card does not move with the Bead, so no button shifts under a finger that presses several times (bead-spec §9).
+**Move**, also in More, opens a card with four buttons: left edge, right edge, up, down. From M2 the card also holds "Keep it here in this app". One press of Up or Down moves the Bead 40 dp †. The new place is spoken ("Right edge, half way down"). The card does not move with the Bead, so no button shifts under a finger that presses several times (bead-spec §9).
 
 ### 3.4 Focus, and things that close
 
@@ -114,7 +114,7 @@ The Bead always offers the brief's list when each applies: Cancel, Keep listenin
 | Undo, *Check it*, *Cancelled*, "No words found", "Nothing left to insert" and "Still writing the last one" strips | 10 s | The system accessibility timeout lengthens it. The actions stay on the Bead and in More until the next dictation that ends with an outcome. A cancelled dictation stays in History for 24 h, and so does the audio of a session with no words, or with nothing left to insert (24 h †), unless "keep nothing" is on. |
 | The Just Talk keyboard after *Inserted* | 3 s †, with Undo showing; then it hands back | The system accessibility timeout lengthens it. "Stay" keeps the keyboard open, and is on in the Accessible set-up and while an assistive service runs. Once the keyboard has handed back, the text is in History, but Undo is no longer offered. After *Check it* or *Kept* the keyboard stays until the person acts. |
 | Cards | None † | Closed only by the person: Close, or a tap outside. A *Kept* card that says "Tap a text box first" stays while the person taps one. |
-| *Ready to insert*, only where a Mode or rule presses send (M2) | A visible countdown, 2 s † or longer; then the text goes in and is sent | Set it to none. It does not run in the Accessible set-up or while an assistive service runs; the card then waits for Insert. The system accessibility timeout lengthens it, and touching or focusing the card stops it. Everywhere else the step waits for Insert. |
+| *Ready to insert*, only where a Mode or rule presses send (M2) | A visible countdown, 2 s † or longer; then the text goes in and is sent | Set it to none. It does not run in the Accessible set-up or while an assistive service runs; the card then waits for Insert. The system accessibility timeout lengthens it, and touching or focusing the card stops it. Everywhere else the step waits for Insert. Close and a tap outside do the same as Cancel. |
 | Nothing heard above the room's noise at the start | 8 s, then a short "Still there?" countdown, then *Cancelled*, with Recover | 5–60 s, or off. 30 s in the Accessible preset. A session with only doubtful sound is never cancelled (§8). |
 | Long silence after speech, or only doubtful sound | 120 s †, then the same countdown, then paused | Adjustable, or off. Everything up to the pause is kept. What is said after it is not recorded, and the pill says so. |
 | A paused dictation left alone | 10 minutes, then filed in History as *Kept* | Insert it from History. It is never inserted by itself. |
@@ -275,11 +275,12 @@ Checks for every built-in skin: the five looks at 28 dp, in greyscale and each s
 ### 7.4 Text at 200%
 
 - All overlay and app text follows the system font size. `live_text.scale_pct` (85–200%, M2) multiplies on top, for the person's own words.
-- **The pill.** When its contents do not fit in the screen width minus 16 dp, in this order: Pause moves into More; then level and timer take a first row and the buttons a second. Done keeps its position in both layouts.
+- **The pill.** When the widest contents it can hold, "Starting…" included, do not fit in the screen width minus 16 dp, in this order: Pause moves into More; then level and timer take a first row and the buttons a second. Done keeps its position in both layouts, and the layout does not change during a dictation.
 - **The hold readout, its labels, the Mode chip, the first-time label and segments** grow in height with the text; sizes in bead-spec §3 and §7 are minimums. Segments that no longer fit stack as rows.
 - **The bottom bar** is the one exception (JT-ACC-11): its labels stop growing at 130%.
 - **Strips** wrap to two rows, then drop their explanatory caption. A button's word is never dropped or cut.
-- **Cards** never scroll (brief §6.5). A card that does not fit cuts the person's text to four lines, then two, and "Show all" opens the half-sheet (bead-spec §9). The main button is always visible.
+- **Cards** never scroll, with the one exception below (brief §6.5). A card that does not fit cuts the person's text to four lines, then two, and "Show all" opens the half-sheet (bead-spec §9). The main button is always visible.
+- **The *Kept* card, one step further.** If it still does not fit, as at 200% text on a small phone, "Also in History." drops out, Retry moves into More, and the text shows two lines and scrolls.
 - "Tap to talk" wraps to two lines.
 - In the app, rows grow; two-column layouts become one column at 130% and above †.
 

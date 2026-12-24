@@ -1,0 +1,39 @@
+<!--
+THE HERO CARD. One per screen at most: radius 28, padding 20, always dark, in both themes. Inside it use the dark theme's values.
+  Light theme   Ink #101728, no border. Small areas on it: Ink Raised #1B2540.
+  Dark theme    Ink Raised #1B2540 with a 1 px Ink Line border #2E3A59: one step lighter than the page. Small areas on it: Ink #101728.
+  In both       words Porcelain, second lines Slate Light #9AA3B8, pass Mint #3DDC97, fail Raspberry #FF4F8B, each with its icon and words.
+                Only its one button is light: Porcelain with Ink words, 52 high, 64 for "Dictate a note" on Home.
+On Home: the status line, which opens Health, then the button. Until the first success the lesson stands between them (home.body, home.body.bead). When a check fails the line reads "Health: 1 to fix".
+Health and Privacy use the same card with their own title, 28/32 or 34/36.
+-->
+
+<!-- Light theme, on Home -->
+  <div style="margin: 8px 20px 0; box-sizing: border-box; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5">
+    <a href="Health.dc.html" style="min-height: 64px; display: flex; align-items: center; gap: 16px; color: #F7F7F5; text-decoration: none">
+      <span style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: #1B2540; color: #3DDC97; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span style="flex-grow: 1; min-width: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px"><div>Ready beside</div><div>your keyboard</div></span>
+      <span style="flex: none; color: #9AA3B8; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <button style="width: 100%; height: 64px; margin: 20px 0 0; padding: 0 24px; border: 0; border-radius: 32px; background: #F7F7F5; color: #101728; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Dictate a note</span></button>
+  </div>
+
+<!-- Dark theme, on Home -->
+  <div style="margin: 8px 20px 0; box-sizing: border-box; padding: 19px; border-radius: 28px; border: 1px solid #2E3A59; background: #1B2540; color: #F7F7F5">
+    <a href="Health.dc.html" style="min-height: 64px; display: flex; align-items: center; gap: 16px; color: #F7F7F5; text-decoration: none">
+      <span style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: #101728; color: #3DDC97; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span style="flex-grow: 1; min-width: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px"><div>Ready beside</div><div>your keyboard</div></span>
+      <span style="flex: none; color: #9AA3B8; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <button style="width: 100%; height: 64px; margin: 20px 0 0; padding: 0 24px; border: 0; border-radius: 32px; background: #F7F7F5; color: #101728; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Dictate a note</span></button>
+  </div>
+
+<!-- Light theme, a check has failed -->
+  <div style="margin: 8px 20px 0; box-sizing: border-box; padding: 20px; border-radius: 28px; background: #101728; color: #F7F7F5">
+    <a href="Health.dc.html" style="min-height: 64px; display: flex; align-items: center; gap: 16px; color: #F7F7F5; text-decoration: none">
+      <span style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: #1B2540; color: #FF4F8B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"></path><path d="M12 8v5M12 16h.01"></path></svg></span>
+      <span style="flex-grow: 1; min-width: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px"><div>Health: 1 to fix</div></span>
+      <span style="flex: none; color: #9AA3B8; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <button style="width: 100%; height: 64px; margin: 20px 0 0; padding: 0 24px; border: 0; border-radius: 32px; background: #F7F7F5; color: #101728; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Dictate a note</span></button>
+  </div>

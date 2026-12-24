@@ -428,7 +428,7 @@ No permanent foreground service or notification is used as a defence (JT-REL-03)
 | Accessibility declaration in Play Console, with a video | **[vendor, excerpt]** | Text from the JT-PRIV-12 table. Video shows disclosure, consent, dictation, Pause |
 | No bypassing privacy controls, changing settings without permission, or recording call audio | **[vendor, excerpt]** | None done. Bank checks and sensitive marks are never worked around |
 | No app that may "autonomously initiate, plan, and execute actions or decisions" | **[vendor, excerpt]** | Every write follows a dictation the user made. Press send is a red switch; S1 checks it by name |
-| A privacy policy at a public address, linked in Play Console and in the app | **[vendor, excerpt]** | Ready before the S1 upload; in the app under Settings, Pro and about, from M1a |
+| A privacy policy at a public address, linked in Play Console and in the app | **[vendor, excerpt]** | Ready before the S1 upload; in the app from M1a, as its own row in Settings under Pro and about |
 | Stay useful when access is declined | **[vendor, excerpt]** | Keyboard, tile, share, Notes |
 | Declare each foreground-service type, with a description and video (target 34+) | **[vendor]** | `microphone` only |
 | Battery-optimisation permission is restricted | Seen second-hand **[spike S1]** | Not requested; Health links to the system screen |

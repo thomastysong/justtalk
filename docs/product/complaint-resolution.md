@@ -96,7 +96,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | Permission screens that do not notice the grant, a practice step that freezes, no Back or Skip. |
 |---|---|
 | **Evidence** | **Strong.** 154 Android reviews, all re-read by hand; 1.70★. Already falling for the rival: 4.3 to 1.5 per 100. |
-| **What you experience** | You allow the microphone, speak, and see your sentence, with no network, account or download, in a language the starter model covers. Then come the keyboard and the Bead, each useful alone and each with Back and “Not now”. Just Talk never asks for “Display over other apps”. If you turn on the shortcut by mistake, it says which switch to use. |
+| **What you experience** | You allow the microphone, speak, and see your sentence, with no network, account or download, in a language the starter model covers. Then come the Bead and the Just Talk keyboard: choose either or both, each useful alone and each with Back and “Not now”. Just Talk never asks for “Display over other apps”. If you turn on the shortcut by mistake, it says which switch to use. |
 | **Screens** | Welcome · TryFirst · WaysIn · Disclosure · FindSwitch · Practice |
 | **Proof** | T7, T9 |
 | **Milestone** | M1a, M1b for the Bead |
@@ -138,7 +138,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|
 | **Evidence** | **Strong on size, thin on proof.** 296 Android reviews by label; 2.89★. “It got worse” is a claim in 251 reviews; nobody published a measurement. |
 | **What you experience** | “Listening” appears only when sound is really being recorded. From M2, doubtful words are underlined on phones and engines that can judge them (S14); tap any word to hear it, choose again and keep the fix. The models on your phone change only in an update that says so, and from M2 you can go back. A provider's own models are outside that promise. The first short dictation in an app you rarely use may be written by the smaller starter model. The caption says so. |
-| **Screens** | BeadFix · HistoryDetail · Words · Engines |
+| **Screens** | BeadFix · BeadFixed · HistoryDetail · Words · Engines |
 | **Proof** | T4, T6, T8 |
 | **Milestone** | M1a, M2 for fixing |
 | **Verdict** | **Reduced.** We can measure mistakes, mark them and stop silent change. We cannot promise fewer than a cloud product until T8 is run; noise and less-covered languages are the likely weak spots. |
@@ -481,7 +481,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 |---|---|
 | **Evidence** | **Thin, but severe.** One review and one developer's report. Against that, 53 Android reviews from people it helps. |
 | **What you experience** | TalkBack finds one button, “Just Talk, dictate”, and hears its state. You can start by voice, by switch or by key. Nothing disappears before you can reach it: the Just Talk keyboard, for one, stays open while an assistive service runs. If TalkBack came on during set-up, Just Talk says so and shows how to turn it off. These features are free for everyone. |
-| **Screens** | BeadMore · FindSwitch · Practice |
+| **Screens** | BeadMore · FindSwitch · PracticeTapOnly |
 | **Proof** | T9 (TalkBack: within 30 seconds); spike S8 |
 | **Milestone** | M1b |
 | **Verdict** | **Reduced.** Designed for it, but the research tested no assistive technology. If S8 shows TalkBack cannot reach the Bead, the keyboard and an external key become the way in. |

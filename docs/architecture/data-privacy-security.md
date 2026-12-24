@@ -435,7 +435,7 @@ Each needs the owner and qualified advice for each launch market (D23). The rese
 
 | Subject | What the design does | To decide | Before |
 |---|---|---|---|
-| **Privacy policy** | Google Play asks for one at a public address and inside the app **[vendor]**. Ours is generated from §2, §7, §8 and §11, says that a deletion can be late (JT-PRIV-06/1), and is in Settings › Pro and about as text, with its address | The publisher it names (D11) and its public address | The first Play upload (S1) |
+| **Privacy policy** | Google Play asks for one at a public address and inside the app **[vendor]**. Ours is generated from §2, §7, §8 and §11, says that a deletion can be late (JT-PRIV-06/1), and has its own row in Settings, under Pro and about, as text with its address | The publisher it names (D11) and its public address | The first Play upload (S1) |
 | **Children's data** | No account and no question about age. Nothing is collected by default | Intended age group and Play's declaration for it; whether remote engines need an age statement | First store listing |
 | **Voice enrolment** (*Only my voice*, D14, later) | Not built. If built: its own consent screen, stored only on this phone, never in backup, export or a request, one-tap delete | Whether to keep recordings or only a derived profile; how launch markets treat a voice profile; the consent wording | Any code that stores a voice profile |
 | **Recording other people** (D16) | Call audio is never captured. An open microphone always shows. A bystander's voice is still recorded and, with a remote engine, sent | Guidance per region; whether long capture needs a reminder at the start | Long Notes capture (M3) |

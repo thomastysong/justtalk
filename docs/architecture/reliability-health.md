@@ -119,7 +119,7 @@ In DataStore, no user content, readable without opening the database:
 
 | State | Tile subtitle | Keyboard banner | Home, first line | Notice |
 |---|---|---|---|---|
-| **Off** | "Off, tap to fix" | "The Bead is off · Fix it" | "The Bead is off", the cause (§6.3), button **Open the right screen** | §4.2 |
+| **Off** | "Off, tap to fix" | "The Bead is off · Fix it" | "The Bead is off", the cause (§6.3), and the two steps; the first has the button **Open settings** | §4.2 |
 | **NotRunning** | "Not running, tap to fix" | "The Bead is not running · Fix it" | "Android has it switched on but has not started it. Switch it off and on again." | None |
 | **Connecting** | "Starting…" | None | None | None |
 | **BankMode** | "Off for your bank" | "The Bead is off for your bank · Bring it back" | "The Bead is off for your bank", since when, and the way back | Silent (§8) |

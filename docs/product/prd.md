@@ -374,16 +374,17 @@ The language choice, preset from the phone, decides which model is offered and s
 
 #### JT-ONB-03 Grants in stages
 
-Grants come in stages, each useful alone and each skippable: microphone, then the Just Talk keyboard, then the Bead.
+Grants come in stages, each useful alone and each skippable: the microphone first, then only what a chosen way in needs. "How should Just Talk appear?" shows the Bead first, marked Recommended, then the Just Talk keyboard; both can be chosen.
 
 *P6, P4 · Free · M1a (microphone, keyboard); M1b (Bead) · Android 10+ (Bead stage 13+)*
 
 1. Skipping a stage leaves the app usable with what was granted, and the stage can be reached later from Health and from Settings › Ways in. Steps are named, never counted, and every step has Back and "Not now".
 2. After the microphone stage, in-app dictation works. After the keyboard stage, dictation into other apps works. After the Bead stage, the Bead appears.
-3. On Android 10–12 no screen offers the Bead; first run ends at the keyboard stage and says why.
+3. On Android 10–12 no screen offers the Bead; first run ends at the keyboard stage and says why. Wherever the Bead is not offered, and always in M1a, only the keyboard shows.
 4. The Bead needs two grants, microphone and accessibility access. Notifications are recommended (JT-ONB-06). No other permission prompt appears.
-5. If a finance app known to refuse accessibility services is installed, the Bead step names it before the permission and recommends staying with the keyboard (D21). Limits of Bank mode known for that app are said there too (JT-REL-09 AC5). The list is short, bundled and published, and the check stays on the phone.
+5. If a finance app known to refuse accessibility services is installed, the screen names it before the permission, shows the keyboard first and marks the keyboard as Recommended (D21). Limits of Bank mode known for that app are said there too (JT-REL-09 AC5). The list is short, bundled and published, and the check stays on the phone.
 6. No step opens a browser or a web page.
+7. A grant is asked for only after its way in was chosen. With only the Bead chosen, Android's keyboard list never opens; with only the keyboard chosen, no accessibility screen does.
 
 #### JT-ONB-04 Practice box
 
@@ -545,7 +546,7 @@ The Bead looks, moves and responds as brief §6.1–§6.3, §6.5 and §6.6 descr
 2. Opening More closes the microphone. A session in which nothing was said yet is dropped without a trace; one with speech is paused.
 3. The sending pip shows if, and only if, audio or text leaves the phone for this dictation. The *will be kept* badge follows JT-INS-08.
 4. A Bead hidden for a while comes back without any motion from the tile, the silent "Hidden until ‹time› · Bring back" notification, an app shortcut and Health.
-5. Move nudges the Bead with buttons, sends it to the other edge and, from M2, holds "Keep it here in this app", so no move needs a drag.
+5. Move nudges the Bead with buttons, 40 dp † up or down at a press, sends it to the other edge and, from M2, holds "Keep it here in this app", so no move needs a drag.
 
 **(e) Panels**
 
@@ -1938,7 +1939,7 @@ At most one passing element follows a dictation, and nothing interrupts the user
 
 1. On a fresh install a result is inserted with no review step. The preview keeps the step on until confirmation and Undo work (D22).
 2. The review step switches on by itself only where a Mode or rule presses send. There it may insert by itself after a visible countdown, but never in the Accessible set-up or while an assistive service runs; then, and anywhere else, it waits for Insert.
-3. "Ready to insert" names the app, shows the text, and offers Insert · Keep talking · Original or tidied · Cancel.
+3. "Ready to insert" names the app, shows the text, and offers Insert · Keep talking · Original or tidied · Cancel. Close and a tap outside do the same as Cancel: nothing is typed, and the words stay recoverable for 24 hours.
 
 **(d) Notifications and prompts**
 
@@ -1962,7 +1963,7 @@ The user can buy, report and complain without an account, and always knows who i
 1. Pro is bought, restored and refunded through Google Play only, and the app states the terms before purchase.
 2. A restored purchase unlocks Pro on a new phone with no Just Talk account.
 3. Every Pro feature is marked Pro, item by item, from the first build it appears in. A Pro tool opens on a sample before purchase; a Pro item with nothing to show (an automation grant, longer audio files) opens the Pro page. There is no timed trial.
-4. Buying, restoring, refunds, the privacy policy and licences are in Settings › Pro and about, two taps from Home. Settings opens from all five tabs.
+4. Buying, restoring, refunds and licences are in Settings › Pro and about, two taps from Home. The privacy policy has its own row in Settings, under Pro and about. Settings opens from all five tabs.
 5. The app checks Google Play for purchases only on that page, after a purchase, or when the user chooses Restore. A purchase that is not finished (interrupted, or paid later) is also checked when the app opens, until it is complete.
 
 **(b) Report a problem**
