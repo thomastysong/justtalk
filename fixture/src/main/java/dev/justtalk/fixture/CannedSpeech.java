@@ -18,6 +18,16 @@ public final class CannedSpeech extends RecognitionService {
         try{listener.results(b);}catch(RemoteException ignored){}
     }
     @Override protected void onStartListening(Intent i,Callback listener){
+        // Match the public RecognitionService contract even though this emits text only.
+        android.content.AttributionSource caller=listener.getCallingAttributionSource();
+        android.content.Context attributed=createContext(new android.content.ContextParams.Builder()
+            .setNextAttributionSource(caller).build());
+        if(!"dev.justtalk".equals(caller.getPackageName()) ||
+            attributed.checkPermission(android.Manifest.permission.RECORD_AUDIO,-1,caller.getUid())
+               !=android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            try {listener.error(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS);}catch(RemoteException ignored){}
+            return;
+        }
         active=listener;
         try{listener.readyForSpeech(new Bundle());}catch(RemoteException ignored){}
         h.postDelayed(()->done(listener),650);
