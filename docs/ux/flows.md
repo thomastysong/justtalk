@@ -78,7 +78,7 @@ stateDiagram-v2
 | **Cancelled** | The user cancelled, or a silent session was cancelled for them | In History for 24 h by default | Recover |
 | **Problem** | No text could be made; the audio is safe | Audio in History | Try again · open in History |
 
-When the text was sent somewhere else by design, people see "Copied", "Saved to Notes" or "Sent to ‹name›" (the app, file or address) in place of these words (brief §3). That is not a failure. A share sheet closed without a choice ends *Kept*.
+When the text was sent somewhere else by design, people see "Copied", "Saved to Notes" or "Sent to ‹name›" (the app, file or address) in place of these words (brief §3), with the copy, note or share icon in place of the check. That is not a failure. A share sheet closed without a choice ends *Kept*.
 
 ### 2.2 Rules that hold in every flow
 
@@ -245,7 +245,7 @@ flowchart TD
 1. **WaysIn** shows one card and one sentence: "The floating mic button needs Android 13 or later. On this phone Just Talk types through its own keyboard." The Bead destination says the same and leads to the keyboard's settings.
 2. **No Disclosure, FindSwitch or maker's card:** there is no accessibility service. Notifications need no runtime permission on these versions (background knowledge, research 08 §11).
 3. **Practice** teaches F-11 on the user's own keyboard: getting in, speaking, and the hand-back.
-4. **The tile** (M1b) puts text on the clipboard and in History, or in Notes once it exists (M2); never in the text box.
+4. **The tile** (M1b) opens the capture screen, which records at once. The text goes to the clipboard and History, and from M2 to Notes too; never into the text box. The screen's button **Use the Just Talk keyboard** opens Android's keyboard picker, and one setting makes the tile open that first (F-11 step 1).
 5. The phone's recogniser is not offered: Just Talk can hand it a recording only on Android 13+ (brief §7.2).
 
 **Success criteria**
@@ -818,15 +818,18 @@ sequenceDiagram
 **Brief:** §5, JT-SRF-02, -03, -05, JT-REL-06, §7.4 rung 1, D17. **Ships:** M1a; the tile entry M1b; the App Rule M2.
 **Who walks it:** anyone without the Bead: Android 10–12, Advanced Protection, a work profile, a strict finance app, Bank mode, or accessibility access declined. It is a fallback, not an equal.
 **Must not repeat** (§2.12, §2.13, §2.19): a dead overlay that means no dictation.
-**Artboards:** Keyboard; KeyboardListening; SystemSurfaces; WaysIn; AppRules; Notes.
-**Taps:** target 2 in (to be confirmed by spike S9), 0 out. Counted for one dictation: 2 in, 1 to start, 0–1 to finish, 0 out. If two taps in cannot be met on the common keyboards, a typing keyboard moves up the roadmap (D17).
+**Artboards:** Keyboard; KeyboardListening; Capture; SystemSurfaces; WaysIn; AppRules; Notes.
+**Taps:** target 2 in (to be confirmed by spike S9), 0 out. From the tile: 3 in, or 2 if it is set to open the keyboard picker. Counted for one dictation: 2 in, 1 to start, 0–1 to finish, 0 out. If two taps in cannot be met on the common keyboards, a typing keyboard moves up the roadmap (D17).
 
 ```mermaid
 flowchart TD
     A["A text box is focused. The user's own keyboard shows"] --> B{"How does the user get in?"}
     B -- "Microphone key on their keyboard, if it finds ours first: one tap" --> J["Just Talk keyboard opens"]
     B -- "System keyboard-switch key" --> P["System keyboard picker"]
-    B -- "Tile, through a small Just Talk window" --> P
+    B -- "Tile, where the Bead cannot type" --> T{"Without the Bead, the tile opens"}
+    T -- "The recorder (default)" --> C["The capture screen records at once. The words go to the clipboard and History"]
+    C -- "Use the Just Talk keyboard" --> P
+    T -- "The keyboard picker, through a small Just Talk window" --> P
     P -- "Pick Just Talk keyboard" --> J
     J --> M{"Masked password or one-time-code text box?"}
     M -- "Yes" --> M2["No microphone control. One key: back to your keyboard"]
@@ -842,7 +845,7 @@ flowchart TD
 
 **Steps**
 
-1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile (M1b). It opens a small Just Talk window, which opens the keyboard picker as soon as it has the focus; then pick. With the Bead on, a tap on the tile starts a dictation instead (F-04). Android ignores a request that comes from the tile itself **[source]** (PC-19). (c) The microphone key of a keyboard that supports voice keyboards: one tap. Just Talk registers as a voice keyboard, and the key opens the first one that keyboard finds. If the phone's own voice typing is on, it often opens that instead (X12). Gboard and Samsung Keyboard are reported not to hand over (research 08 log 30, from another project's README; spike S9).
+1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile (M1b), where the Bead cannot type: Android 10–12, the Bead never set up, or "I don't need the Bead". A tap opens the capture screen, which records at once; the words go to the clipboard and History, and from M2 to Notes too. Its text button **Use the Just Talk keyboard** opens Android's keyboard picker; then pick: three taps. The button closes the microphone first: a recording in which nothing was said is dropped, and one with words is finished as with Done. Settings › Ways in has one setting for this, "Without the Bead, the tile opens": *The recorder* (default) · *The keyboard picker*. With the second, the tile opens a small Just Talk window, which opens the picker as soon as it has the focus, and nothing is recorded; then pick: two taps. With the Bead on, a tap on the tile starts a dictation instead (F-04); if Android has switched the Bead off, it opens the fix (F-12). Android ignores a request that comes from the tile itself **[source]** (PC-19). (c) The microphone key of a keyboard that supports voice keyboards: one tap. Just Talk registers as a voice keyboard, and the key opens the first one that keyboard finds. If the phone's own voice typing is on, it often opens that instead (X12). Gboard and Samsung Keyboard are reported not to hand over (research 08 log 30, from another project's README; spike S9).
 2. **On it:** the Bead, with level and timer: tap it to start and again to finish; Cancel, in the place of the Undo key while listening; a key back to your keyboard, always visible; delete, new line, cursor movement, common punctuation and Undo; the Mode chip (M2); and, where the Bead was set up and is now off, the banner of F-12.
 3. **Speak.** One tap starts. Live text is true live text: words are composed in the text box itself and corrected in place.
 4. **Finish** with a second tap on the Bead, "finish dictation" or auto-finish. The final text replaces the live text through the keyboard's own connection. The editor's report that the cursor moved by the expected length, with a matching read, makes it Inserted without accessibility access; otherwise Check it.
@@ -860,13 +863,14 @@ flowchart TD
 - **S5** With "Stay" on, five dictations in a row need one tap each to start and none to return.
 - **S6** In a masked text box there is no microphone control and nothing is recorded (R12).
 - **S7** Every dictation is in History, from M1b with a Receipt naming rung 1.
+- **S8** On Android 10–12, a tap on the tile records at once and the words are on the clipboard and in History. With *The keyboard picker* chosen, the same tap opens the picker and records nothing. Once picked, by either way, the Just Talk keyboard types into the text box the user came from.
 
 **Failure branches**
 
 | # | Trigger | What the user sees | Then |
 |---|---|---|---|
 | X1 | The phone shows no keyboard-switch key | Practice and WaysIn show the tile route | Spike S9 |
-| X2 | The text box does not get its focus and keyboard back after the tile's window | The user taps the text box again | Three taps in, one over the target. Spike S9 |
+| X2 | The text box does not get its focus and keyboard back after the capture screen or the tile's window | The user taps the text box again | One more tap: four from the recorder, three from the picker. Spike S9 |
 | X3 | The Just Talk keyboard is not switched on | WaysIn, at the keyboard stage | F-01 step 6 |
 | X4 | The microphone permission is missing | "Just Talk needs the microphone." **Turn on** | — |
 | X5 | The hand-back does nothing (no previous keyboard known) | The keyboard stays; its back key opens the picker | Spike S9 |
@@ -929,11 +933,11 @@ Every cause, how it is detected and what Android does is in `reliability-health.
 | Paused (JT-PRIV-08) | "Paused" | Resume, on the tile's panel, Privacy or Home |
 | Bank mode | "Off for your bank" | F-13 |
 | Switched on, but not running | "Not running, tap to fix" | Switch it off and on again |
-| Android 10–12 | No status; the tile dictates | Just Talk keyboard (F-02) |
+| Android 10–12 | No status; a tap opens the capture screen or, if chosen, the keyboard picker (F-11 step 1) | Just Talk keyboard (F-02) |
 
 **Steps to get back**
 
-1. **Any reporting surface** leads to the same guided fix. On the tile, **Dictate to clipboard** is beside it. Someone who has said "I don't need the Bead" is not asked again: a tap on the tile dictates at once, and Home drops the line.
+1. **Any reporting surface** leads to the same guided fix. On the tile, **Dictate to clipboard** is beside it. Someone who has said "I don't need the Bead" is not asked again: a tap on the tile opens the capture screen, which records at once, or the keyboard picker if they chose that (F-11 step 1), and Home drops the line.
 2. **The cause, in one sentence.** Recorded: "Just Talk was stopped on Tuesday at 14:02 and its accessibility access was switched off." Not recorded: "Just Talk's accessibility access is off. Android did not record why." The phone is blamed only when a record says so.
 3. **One button, "Open the right screen".** The shortcut comes first if it is set up ("Hold both volume keys", or the gesture the user chose); Android then turns the service on with no consent dialog **[source]** (research 11 §5). Otherwise accessibility settings, with a picture of the main switch, and an offer to set the shortcut up for next time. The traps of F-01 (X9 to X12) apply.
 4. **Return.** The app comes back by itself and shows the Bead over the practice box. Health's self-test is offered, not forced.
@@ -1490,7 +1494,7 @@ Described in [`roadmap.md`](../product/roadmap.md). Here: which flows each decid
 | **S5** On-device benchmark | F-01 step 3, X3 and X4; T4 | Welcome says which tier covers the language and offers the best available |
 | **S7** Vocabulary biasing | F-06 step 5; F-19.S4 | Saved words act as replacements and clean-up hints only |
 | **S8** Assistive services on the overlay | §4.1; F-04; T9 | The Just Talk keyboard becomes the main way in for those users |
-| **S9** Keyboard hand-off | F-02; F-11 | F-11.X2: three taps in; D17 reopens |
+| **S9** Keyboard hand-off | F-02; F-11 | F-11.X2: one more tap in; D17 reopens if no way in takes two |
 | **S10** Bank matrix | F-13; the list behind F-01.X17 | The app is listed as "use the keyboard" |
 | **S12** What a screen share shows; recognising a display again (PC-48) | F-04.X4; §4.2 | "Is this your own screen?" is asked each time |
 | **S14** Doubtful-word marks | F-06 step 1 | Nothing is underlined where the marks are too often wrong, and Engines says so. Any word can still be tapped |

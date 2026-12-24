@@ -33,7 +33,7 @@ Nothing here was tested on a device.
 | Retention, backup, read bounds | [`data-privacy-security.md`](../architecture/data-privacy-security.md) |
 | Final strings | [`copy.md`](../ux/copy.md) |
 
-**Milestones.** M1a: registry, restore points, Theme. M1b: the shipped rules that are on from the start (§6.4; not yet editable), "Presenting" with its one switch, the Accessible set-up, Beacon, size, side and opacity, *When idle*, hide length, sounds and haptics, up to three hardware keys, three app shortcuts. M2: Modes, rules and their editing, learned rules, Context, press send with its review step, gestures with shake to bring back, presets, the other two skins, file sharing, "offline only", free placement, corner dock and per-app position. M3: widget, the other app shortcuts, the remaining hardware triggers, Quiet voice and Noisy place, automation, team packs, and the Pro editors as each is ready.
+**Milestones.** M1a: registry, restore points, Theme. M1b: the shipped rules that are on from the start (§6.4; not yet editable), "Presenting" with its one switch, the Accessible set-up, Beacon, size, side and opacity, *When idle*, hide length, sounds and haptics, up to three hardware keys, three app shortcuts, what the tile opens without the Bead. M2: Modes, rules and their editing, learned rules, Context, press send with its review step, gestures with shake to bring back, presets, the other two skins, file sharing, "offline only", free placement, corner dock and per-app position. M3: widget, the other app shortcuts, the remaining hardware triggers, Quiet voice and Noisy place, automation, team packs, and the Pro editors as each is ready.
 
 ## 1. Mode data model (JT-MODE-01)
 
@@ -821,6 +821,7 @@ Screens, search, "changed from default", reset, export files and the automation 
 | # | Setting id | Type | Range or values | Default | Depth | Scopes | Red | Exceptions |
 |---|---|---|---|---|---|---|---|---|
 | 108 | `app.theme` | enum | follow the phone · light · dark | follow the phone | S | G | no |  |
+| 127 | `surfaces.tile.without_bead` (*Without the Bead, the tile opens*; M1b) | enum | the recorder · the keyboard picker | the recorder | S | G | no |  |
 | 109 | `privacy.context.on_phone` | bool | — | off until the first-run answer | S | G M R D | yes | no export |
 | 110 | `privacy.context.remote` | bool | — | off | S | G M R D | yes | request |
 | 111 | `privacy.landing_check` | bool | — | on | S | G M R | yes † | no export |
@@ -839,7 +840,7 @@ Screens, search, "changed from default", reset, export files and the automation 
 | 124 | `automation.hook.timeout_ms` | duration | 1,000–10,000 ms † | 3,000 † | A | G M | no | Pro |
 | 125 | `automation.config_folder` | ref | a folder the user picks | none | A | G | no | no export; Pro |
 
-The table holds 126 settings. It is representative: Mode fields of §1.2 not shown here, and the tile, widget, notification, keyboard, engine and automation pages, are declared in the same schema.
+The table holds 127 settings. It is representative: Mode fields of §1.2 not shown here, and the rest of the tile, widget, notification, keyboard, engine and automation pages, are declared in the same schema.
 
 ### 9.5 Acceptance
 
@@ -976,7 +977,7 @@ One table maps a trigger to an action with an optional argument, globally or per
 | `bead.double_tap` | Bead double-tap | `none` | `gesture.double_tap.enabled` | M2 |
 | `bead.flick.up`, `.down`, `.inward` | Flicks | `none` | `gesture.flicks.enabled` | M2 |
 | `pill.slot.1`, `.2` | Pill buttons, the optional ones | `none`, `none`. `pause` takes a slot when the user enables it. | Hands-free pill | M1b |
-| `tile.tap` | Quick Settings tile | `start`. If Android has switched the Bead off, a tap opens the fix instead, with "Dictate to clipboard" beside it (JT-SRF-03), unless you said you do not need the Bead. In Bank mode it leads back to switching Just Talk on. | — | M1b |
+| `tile.tap` | Quick Settings tile | `start`. If Android has switched the Bead off, a tap opens the fix instead, with "Dictate to clipboard" beside it (JT-SRF-03). Where the Bead cannot type (Android 10–12, never set up, or you said you do not need it), a tap opens what `surfaces.tile.without_bead` names: the recorder, which records at once, or the keyboard picker. In Bank mode it leads back to switching Just Talk on. | — | M1b |
 | `notification.action.1`–`.3` | Notification actions | In a session: `stop`, `cancel`. Otherwise: `insert_last`, `copy_last`, `show`. No standing notification starts a dictation or opens the keyboard picker (B11). | Notifications | M1b |
 | `keyboard.key.1`–`.3` | Up to three keys or switches on an external keyboard | `none` until recorded; then `start` (a short press goes hands-free or finishes, a longer one is hold to talk), `cancel`, `undo_last` | Key filtering (red) | M1b |
 | `keyboard.chord.1`–`.8` | External-keyboard chord | `none` until recorded | Key filtering (red) | M3 |
@@ -1085,7 +1086,7 @@ One JSON file, `kind` = `skin`. Schema 1 holds values only: no images, vector pa
 | `colours.light`, `colours.dark` | object | The Theme setting (`app.theme`), which no skin holds, picks between them. Six entries each: `surface`, `glyph`, `outline` (inner ring, outer ring), `microphone_open`, `on_microphone_open` (glyph and timer on that fill), `working` (the Working look's fill; its dot takes the surface colour). A hex colour, or `{"from": "wallpaper", "role": …, "fallback": "#…"}`. |
 | `silhouettes` | object | One entry per look: `ready`, `listening`, `working`, `done`, `needs_you`. Each has a `shape` (§13.2) and an `edge`: `smooth` or `wavy`. |
 | `meter` | object | `style`: `edge` · `ring` · `segments` · `label`. `edge` adds `depth_min`, `depth_max` (lobe height as a share of the mean radius), `rise_ms`, `fall_ms`; other styles draw the shape still. `segments` adds `count`. `reduced_motion`: `ring` or `label`. |
-| `glyphs` | glyph set id | Every built-in set has the same glyphs: microphone, stop (on Done), check, question mark, exclamation mark, sending pip, *will be kept* badge. |
+| `glyphs` | glyph set id | Every built-in set has the same glyphs: microphone, stop (on Done), check (*Inserted* only), question mark, copy, note and share (text sent elsewhere by design), exclamation mark, sending pip, *will be kept* badge. |
 | `sizes` | object | `resting_dp` 28–96, `listening_scale`, `idle_opacity_pct` 20–100. Suggestions: the user's values win. |
 | `motion` | object | `amount` 0.0–1.0; `position`, `shape`: `default` · `fast` · `slow`, mapped to the platform's spring values **[source]** (research 10 §B.3). Colour changes are plain fades; the microphone hue is a cut. |
 | `pill` | object | `order` of the movable items: `pause`, `mode_chip`, `more`. |

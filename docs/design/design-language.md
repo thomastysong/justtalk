@@ -196,7 +196,7 @@ Each look is a closed curve around the centre of a 100-unit box, so any one can 
 | **Ready** | Soft square | Superellipse, half-width 44, exponent 4.4 | Microphone | A text box is active |
 | **Listening** | Scallop, nine lobes | 42 ± 3.4 in silence to 41 ± 6.5 at full level | The same microphone | The microphone is open |
 | **Working** | Wavy ring, fourteen waves | 41.5 ± 2, waves travelling | Centre dot, radius 8 | Recognising and cleaning; microphone closed |
-| **Done** | Circle | 44 | Check, or question mark for *Check it* | Inserted, or sent and not confirmed |
+| **Done** | Circle | 44 | Check for *Inserted* only; question mark for *Check it*; `copy`, `note` or `share` for text sent elsewhere by design | Inserted, sent and not confirmed, or sent elsewhere |
 | **Needs you** | Soft diamond | Rotated square: 38.5 to each side, 48 to each corner, corner radius 15.6 | Exclamation mark | Kept, blocked or failed |
 
 For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle), with one lobe pointing up.
@@ -251,6 +251,8 @@ For the lobed shapes, *a* ± *b* means radius = *a* + *b* × cos(lobes × angle)
 | `stop` | Finish speaking | `gear` | Settings |
 | `gesture` | Gestures | `sliders` | Behaviour |
 | `replay` | Practise again | `wrench` | Advanced |
+| `copy` | Copy, copied | `note` | Saved to Notes |
+| `share` | Share, sent to ‹name› | `close` | Cancel, cancelled, close |
 
 How to draw the ones that are easily mistaken, in units of the grid:
 
@@ -312,7 +314,7 @@ Position, size and shape spring. Colour and opacity fade and never bounce. The m
 | Ready, tab or Listening → pill | Pill grows inward from the Bead's spot, `spatial.fast` | Hue cut in; buttons `effects.default` |
 | Listening or pill → Working | Scallop → wavy ring, back to 56 dp, `spatial.fast` | Hue cut out |
 | Working | Waves travel once round in 1,600 ms, constant speed | — |
-| Working → Done | Waves flatten to a circle, `spatial.fast` | Check fades in, `effects.default` |
+| Working → Done | Waves flatten to a circle, `spatial.fast` | Its glyph fades in, `effects.default` |
 | Any → Needs you | → soft diamond, `spatial.fast`. No shake, no flash. | `effects.default` |
 | Strip or card opens | Grows from the Bead, `spatial.default` | `effects.default` |
 | Drag released, avoidance slide | `spatial.default`, along the edge | — |
@@ -440,7 +442,7 @@ Behaviour, placement and closing are in the bead specification.
 
 **The capture screen** is one screen for every recording that Just Talk makes in a window of its own: "Dictate a note" on Home, the tile, the widget, and the fallback when Android refuses the Bead the microphone. It rises from the bottom like any half-sheet, over a scrim. From the top:
 
-1. A 48 row: "Dictate a note", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small, with the text button "Use the Just Talk keyboard", and the sheet grows by their height.
+1. A 48 row: "Dictate a note", or "For ‹app›", in Title; at its end, where the audio goes. If the phone refused the Bead the microphone, the reason stands under it in Small. Opened for that reason, or from the tile, the screen also has the text button "Use the Just Talk keyboard" there, which opens Android's keyboard picker. The sheet grows by the height of what is added.
 2. Your words as you speak, Transcript, the last four lines: settled words Ink, words still being heard Slate. Where there is no live text the space stays empty.
 3. The timer, centred.
 4. The Bead, listening at 131 as on the keyboard, its centre 172 above the bottom edge, where the keyboard has it.

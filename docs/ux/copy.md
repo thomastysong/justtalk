@@ -398,8 +398,8 @@ If the first countdown ends, the Cancelled strip shows with Recover (§4.7); if 
 | `undo.blocked` | Can't undo: the text box has changed since the text went in. | When Undo is refused (JT-INS-06) | For Original, Try another Mode and a fix, which make the same check: "Can't change it: the text box has changed since the text went in." |
 | `undo.blocked.detail` | What you said is in History. | Second line | |
 | `undo.unconfirmed` | {app} did not confirm the Undo. Check the text before you go on. | When Undo was sent and nothing confirms it | |
-| `sent.copied`, `sent.notes`, `sent.app` | Copied · Saved to Notes · Sent to {name} | In place of Inserted, when the text was sent elsewhere by design: the Mode's destination, or the tile or a notification with the Bead off. Also in History. | **B.** `{name}` is the app, file or address. |
-| `sent.copied.no_bead`, `sent.notes.no_bead` | The Bead is off, so this was copied. · The Bead is off, so this went to Notes. | Under it, when that is because the Bead is off. The second from M2. | Buttons: "Open History" · "Open Notes". |
+| `sent.copied`, `sent.notes`, `sent.app` | Copied · Saved to Notes · Sent to {name} | In place of Inserted, when the text was sent elsewhere by design: the Mode's destination, or the tile or a notification with the Bead off. Also in History. | **B.** `{name}` is the app, file or address. The icon is `copy`, `note` or `share`, never the check, which means only Inserted. |
+| `sent.copied.no_bead`, `sent.notes.no_bead` | The Bead is off, so this was copied. · The Bead is off, so this was copied and saved to Notes. | Under it, when that is because the Bead is off. The second after a start from the tile, from M2. | Buttons: "Open History" · "Open Notes". |
 | `fix.title` | What you said | Card from Undo › More. The full card is M2; the struck-through words, Original and Copy are in M1b. | |
 | `fix.struck` | Tap a struck-through word to put it back. | Under the text | |
 | `fix.hear` | Hear this word | On a doubtful word (M2) | Plays the person's own audio. |
@@ -587,7 +587,7 @@ When Android has switched accessibility access off, no Bead code runs. The first
 | `off.why.stopped` | When an app is force-stopped, Android also switches off its accessibility access. No app can switch it back on. Only you can. | Its answer | |
 | `off.why.battery` | Some phones stop apps in the background to save battery. Step 2 tells this phone to leave Just Talk running. | Second paragraph | |
 | `off.tile.dictate` | Dictate to clipboard | Beside the fix, when a tap on the tile opened it (JT-SRF-03) | **B.** |
-| `off.not_needed` | I don't need the Bead | Text button | Stops every "off" message, the line on Home included. A tap on the tile then dictates at once. |
+| `off.not_needed` | I don't need the Bead | Text button | Stops every "off" message, the line on Home included. A tap on the tile then opens the recording screen, which records at once, or the keyboard picker (`ways.tile`, §4.23). |
 | `off.notif.title`, `off.notif.body` | Just Talk was switched off · {day} {time} · Its accessibility access was switched off. | Notification (JT-REL-07) | First: **B.** |
 | `off.notif.neutral.title`, `off.notif.neutral.body` | Just Talk is off · Hold both volume keys to turn it back on. | In its place, and silent, when Android's shortcut is set up: a deliberate press cannot be told from a revocation. | **B.** Names the shortcut that is set up (JT-REL-07). |
 | `off.notif.fix`, `off.notif.keyboard` | Fix it · Use the keyboard instead | Actions | Advanced Protection: only the second. It opens the keyboard's page in the app, not the keyboard picker. |
@@ -1098,7 +1098,8 @@ Recorded here so that the catalogue is the one list.
 | `home.body`, `home.body.bead` | Tap a text box and talk. · The Bead appears beside your keyboard. Tap it and talk. | The lesson under it, only until the first successful dictation. The second once the Bead is on. | |
 | `home.note`, `home.latest`, `home.history` | Dictate a note · Latest · Open History | Home. The first is the large button and makes a real note, kept in History until Notes ship (M2). | A Kept dictation nobody has dealt with stands above Latest, with `kept.tag` and one button, `kept.copy`; it opens its History page. |
 | `home.notes` | Notes | Row under Latest (M2) | |
-| `capture.to.history`, `capture.to.notes`, `capture.to.clipboard` | This goes to History. · This goes to Notes. · This is copied when you finish, and kept in History. | Under the timer on the one in-app recording screen: from Home, the widget, and the tile with the Bead off. The second from M2. | Its buttons are `pill.cancel` and `pill.done`. Opened because Android refused the microphone from the Bead, it shows `needs.mic_refused.body`; for another app, `auto.for`. |
+| `capture.to.history`, `capture.to.notes`, `capture.to.clipboard` | This goes to History. · This goes to Notes. · This is copied when you finish, and kept in History. | Under the timer on the one in-app recording screen: from Home, the widget, and the tile with the Bead off. The second from M2. The third is for the tile; from M2 it ends "and kept in History and Notes." | Its buttons are `pill.cancel` and `pill.done`. Opened because Android refused the microphone from the Bead, it shows `needs.mic_refused.body`; for another app, `auto.for`. |
+| `capture.keyboard` | Use the Just Talk keyboard | Text button on that screen, when the tile or a refused microphone opened it | **B.** Opens Android's keyboard picker. It closes the microphone first; what was said is finished as with Done. |
 | `home.limits` | No account. No word limits. | Settings, Pro and about | |
 | `about.official` | Official page | Pro and about (JT-SUP). Under it: "Our genuine links, package id and signing fingerprint. Compare them if you are not sure that this copy is real." | |
 | `about.package`, `about.fingerprint` | Package id: {value} · Signing fingerprint: {value} | Under it; a tap copies | |
@@ -1106,7 +1107,8 @@ Recorded here so that the catalogue is the one list.
 | `kbd.back`, `kbd.note` | Back to your keyboard · Your keyboard comes back by itself once your words are in. | Just Talk keyboard | 3 s after Inserted, so that Undo can be used, and longer if the system accessibility timeout says so. After Check it or Kept it stays until the person acts (brief §5). |
 | `kbd.stay` | Stay | Just Talk keyboard: keeps it open for a long session. On from the start in the Accessible set-up and while an assistive service runs. | **B.** |
 | `kbd.space` | Space | Key. Others are icons (§5.2). | |
-| `ways.title`, `ways.body` | More ways to start · Each one works without the Bead. If the Bead is off, your words go to the clipboard and History. | Settings › Ways in | From M2: "to Notes". |
+| `ways.title`, `ways.body` | More ways to start · Each one works without the Bead. If the Bead is off, your words go to the clipboard and History. | Settings › Ways in | From M2: "to the clipboard, History and Notes." |
+| `ways.tile`, `ways.tile.recorder`, `ways.tile.picker` | Without the Bead, the tile opens · The recorder · The keyboard picker | Settings › Ways in (M1b): a setting and its two choices | **B.** `surfaces.tile.without_bead`. The recorder is the default. |
 | `ways.recogniser` | Let other apps use Just Talk for speech | Switch in Ways in, off (JT-SRF-09, M3). Under it: "Only engines on this phone answer them." | |
 | `tile.ready`, `tile.hidden` | Ready · Hidden until {time} | Tile subtitle | |
 | `tile.starting`, `tile.listening` | Starting… · Listening | Tile subtitle after a tap, until the shade has closed and the pill shows | JT-COPY-02 applies. |
@@ -1168,7 +1170,7 @@ Recorded here so that the catalogue is the one list.
 | `lang.detect.note` | Detected: Just Talk notices by itself that you are speaking it. Any other you choose yourself. | Under the list | |
 | `lang.mixup` | With both switched on, {percent} of test dictations came out in the wrong one. | Languages table, for each pair | Measured, never estimated. |
 | `cap.keep_nothing` | No audio or text is kept once you have dealt with the result. Until then it is saved, so a crash cannot lose it. The Access log and Stats keep counts, without words. | Retention, "Keep nothing" (JT-CAP-03) | |
-| `cap.audio` | While I talk, other audio: Keep playing · Lower it · Pause it | Modes; Behaviour (JT-CAP-10) | |
+| `cap.audio` | While I talk, other audio: Keep playing · Lower it · Pause it | Modes; Behaviour (JT-CAP-10) | "Pause it" unless changed (`capture.other_audio`). |
 | `cap.finish`, `cap.finish.detail` | Finish by itself after a pause · A pause of 1–10 s can finish for you. | Behaviour. Off from the start (JT-CAP-05). | |
 | `cap.silence`, `cap.silence.detail` | Pause after a long silence · The microphone closes. Your words stay. | Behaviour. Shows the length, "2 min" unless changed, or Off. | |
 | `cap.longest`, `cap.longest.detail` | Longest dictation · A timer shows how long it has been. | Behaviour. "No limit" unless changed. | |
@@ -1553,13 +1555,13 @@ Standard localisation practice (Unicode CLDR and the bidirectional algorithm), n
 
 ## 8. Store listing draft
 
-It describes public launch (M2); §8.4 says what an earlier listing must drop. Nothing is final before D0. **Not established:** the length limits, whether a keyword field exists, and what Google Play requires a listing to say about accessibility access. No other product, no superlative, no comparison, no performance number.
+It describes public launch (M2); §8.4 says what an earlier listing must drop. Nothing is final before D0. **Length:** in every language the title has at most 30 characters, the short description 80 and the long one 4,000, counted with the links, id and fingerprint filled in. Where a translation or the paragraph for Pro would run over, the lines about features go first; a limit, the banking paragraph and the accessibility paragraph never do. That paragraph is generated from the JT-PRIV-12 table, as DISC-3 is. **Not established:** whether a keyword field exists, and what Google Play requires a listing to say about accessibility access. No other product, no superlative, no comparison, no performance number.
 
 ### 8.1 Title
 
 `Just Talk: voice typing`
 
-If D0 ends with an invented name: `‹Name›: voice typing`, and the short description opens with "Just talk."
+If D0 ends with an invented name: `‹Name›: voice typing`, which leaves 16 characters for the name, and the short description becomes `Just talk. Voice typing beside your own keyboard. Offline in listed languages.`
 
 ### 8.2 Short description
 
@@ -1568,55 +1570,48 @@ If D0 ends with an invented name: `‹Name›: voice typing`, and the short desc
 ### 8.3 Long description
 
 ```
-Just Talk is dictation for Android. Tap the floating mic button, speak, and your words are typed into the app you are using, or kept for you with a Copy button if that app does not take them. Your own keyboard stays where it is.
+Just Talk is dictation for Android. On Android 13 or later, tap the floating mic button and speak: your words are typed into the app you are using, or kept with a Copy button if that app does not take them. Your own keyboard stays.
 
-IT WORKS ON THE PHONE
-• In the languages listed below, speech is turned into text on this phone, in aeroplane mode too. No account, no word limits.
-• If you want a remote engine, you add your own key from a provider you choose. Just Talk shows you every time audio or text is sent there.
+ON YOUR PHONE
+• In the languages listed at ‹link›, speech becomes text on this phone, in aeroplane mode too. If yours does not meet our quality bar, the app says so before you start.
+• No account, no word limits.
+• A remote engine runs only with your own key, and you see every time audio or text is sent to it.
 
-YOU CAN SEE WHERE YOUR WORDS WENT
-• Every dictation that has words tells you how it ended. Inserted: the app showed your text. Check it: sent, but the app did not confirm. Kept: not typed in, so the text is saved with a Copy button.
-• What you say is saved on the phone as you say it, so a crash costs at most the last second.
+WHERE YOUR WORDS WENT
+• Every dictation with words says how it ended. Inserted: the app showed your text. Check it: sent, not confirmed. Kept: not typed in, saved with a Copy button.
+• What you say is saved on the phone as you speak, so a crash costs at most the last second.
 • Undo is one tap, as long as the text box has not changed. A cancelled dictation can be recovered for 24 hours, unless you choose to keep nothing.
-• Search your dictation history, copy from it, or run a dictation again another way.
 
-IT CHANGES ONLY WHAT YOU ALLOW
-• In six languages, Tidy adds punctuation and capitals and removes filler words. It cannot write a word you did not say.
-• Rewriting is a choice you make for each Mode and each app.
-• What you said is always there to compare, for as long as you keep it.
+WHAT IT CHANGES
+• In six languages, Tidy adds punctuation and removes filler words. It cannot write a word you did not say.
+• Rewriting is your choice, for each Mode and app.
 
-YOU CAN CHECK
-• Every dictation has a Receipt: which engine ran, where the audio went, and what was read from the text box.
-• The Access log lists every time Just Talk read a text box in the last 30 days, and why.
-• Just Talk has no analytics. Problem reports are sent only by you, and contain none of your words unless you add a dictation or a picture yourself.
-• Just Talk never uses your words to train models.
-• Our privacy policy is at ‹link› and inside the app.
-
-MAKE IT FIT
-• Modes for messages, email, notes, translation and technical writing, and as many of your own as you like.
-• App Rules choose a Mode for each app.
-• Words: a personal dictionary and snippets with no limit. Teach it your names from text you share to it.
-• Move, resize or hide the floating mic button, which Just Talk calls the Bead. Three skins are included.
+WHAT YOU CAN CHECK
+• Each Receipt says which engine ran, where the audio went and what was read. The Access log lists every time Just Talk read a text box in the last 30 days, and why.
+• No analytics. We never train models on your words. Only you send problem reports, with none of your words unless you add them.
+• Privacy policy: ‹link›, and in the app.
 
 TWO WAYS IN
-• The Bead floats beside your keyboard. It needs Android 13 or later, the microphone, and accessibility access.
-• The Just Talk keyboard is a voice keyboard you switch to when you want to talk. It needs Android 10 or later and the microphone.
-• Made for phones: tablets, foldables and Chromebooks are not tested yet.
+• Floating mic button: Android 13 or later, the microphone and accessibility access. We call it the Bead.
+• Just Talk keyboard, a voice keyboard: Android 10 or later and the microphone.
+• Tablets, foldables and Chromebooks are not tested yet.
 
-IF YOU USE A BANKING APP
-Some banking apps refuse to open while any app has accessibility access. Bank mode switches Just Talk's access off in one tap and the Just Talk keyboard keeps working, but we cannot promise that every bank accepts it. The Bead is hidden in the banking, payment and password-manager apps on our published list; you can add others.
+BANKING APPS
+Some banking apps refuse to open while any app has accessibility access. Bank mode switches ours off in one tap and the Just Talk keyboard keeps working, but we cannot promise that every bank accepts it. The Bead is hidden in the banking, payment and password-manager apps on our published list.
 
-WHY JUST TALK ASKS FOR ACCESSIBILITY ACCESS
-‹Generated from the JT-PRIV-12 table, as DISC-3 is.› Just Talk uses accessibility access to show the Bead when a text box is active, to type your words into that box and check that they arrived, to get spacing and capitals right, and to replace, edit or undo text when you ask. It sees your taps, which app is in front, where the text box is and what kind. Android can send the box's text along with that; Just Talk drops it unread. It reads up to 40 characters each side of the cursor on this phone, what it has just typed included, for spacing, to check that your words arrived and to see that nothing has changed before Undo, then discards them. Before Undo, Original, another Mode or a fix, it also reads back all it typed. It reads the whole text box once if the app gives no sign that your words arrived, before and after it fills an empty box in one step, and once for Insert again; Android hands over all of its text each time, and Just Talk keeps only those characters. Text you select and replace is held as long as Undo is offered, so Undo can put it back. Android also reports each text change in any app; Just Talk ignores these, except for up to a second after it types something in: then it notes the time, the window and how many characters were added, to see that your words arrived. It does not read your screen when no text box is active, take screenshots, or work in boxes an app marks as a password. A box that is not marked cannot be recognised. It presses no button in another app and sends nothing it reads unless you switch that on for an app or use Edit by voice, Ask or Apply a Mode. You are shown this before you grant access, and you can use the Just Talk keyboard instead.
-
-LANGUAGES
-The languages that meet our quality bar on each class of phone are listed at ‹link›. Where yours does not, the app says so before you start.
+WHY ACCESSIBILITY ACCESS
+Just Talk uses Android's accessibility API to show the Bead when a text box is active, type your words in and check that they arrived, get spacing and capitals right, and replace, edit or undo text when you ask.
+It sees your taps, which app is in front, where the text box is and what kind. Android can send the box's text along with that; Just Talk drops it unread.
+On this phone it reads up to 40 characters each side of the cursor, its own typing included, for spacing, to check that your words arrived and that nothing changed before Undo, then discards them. Before Undo, Original, another Mode or a fix, it also reads back all it typed. It reads the whole text box once if the app gives no sign that your words arrived, before and after it fills an empty box in one step, and once for Insert again; Android hands over all its text, and Just Talk keeps only those characters. Text you select and replace is held while Undo is offered.
+Android also reports text changes in every app. Just Talk ignores them, except for up to a second after it types: then it notes the time, the window and how many characters were added, to see that your words arrived.
+It does not read your screen when no text box is active, take screenshots, or work in boxes an app marks as a password. A box that is not marked cannot be recognised. It presses no button in another app and sends nothing it reads, unless you switch that on for an app or use Edit by voice, Ask or Apply a Mode.
+You are shown this before you grant access, and can use the Just Talk keyboard instead.
 
 IS THIS THE REAL ONE?
-Our official page, ‹link›, lists our genuine links, the package id ‹id› and the signing fingerprint ‹fingerprint›.
+Our official page, ‹link›, lists our links, the package id ‹id› and the signing fingerprint ‹fingerprint›.
 ```
 
-Once something is for sale (not before M3), add: "Dictation, Modes, App Rules, Words, History, Receipts and Health stay free. Pro is one purchase through Google Play, with no subscription, and adds ‹generated list›. What people who rely on voice input need is free for everyone."
+Once something is for sale (not before M3), add: "Dictation, Modes, App Rules, Words, History, Receipts and Health stay free. Pro is one purchase through Google Play, with no subscription, and adds ‹generated list›. What people who rely on voice input need is free for everyone." With it the text would pass 4,000 characters, so the section WHAT IT CHANGES and the line on Undo leave to make room.
 
 ### 8.4 Claim check for the listing
 
@@ -1627,14 +1622,14 @@ A sentence stays only while its row is true in the shipped build and a passing t
 | On this phone; no account; no word limits; aeroplane mode | JT-PRIV-01, JT-PRIV-02; test T1 | M1a |
 | Saved as you say it; at most the last second | JT-CAP-03 | M1a |
 | Tidy cannot write a word you did not say | §7.3; test T10 | M1a, English; six languages with M2 |
-| Dictation history; no analytics; never trains; privacy policy | JT-HIST, JT-PRIV-05, -07; §5.1 | M1a |
+| No analytics; no training on your words; only you send problem reports; privacy policy | JT-PRIV-05, -07; JT-SUP; §5.1 | M1a |
 | Just Talk keyboard on Android 10 | §13 | M1a |
 | Typed into the app you are using; your keyboard stays; Android 13 | JT-SRF-01; test T3 | M1b |
 | Inserted, Check it, Kept; Undo; recover for 24 hours | JT-INS-01, -06, JT-CAP-09 | M1b |
-| Receipt; Access log; move, resize, hide; banking paragraph; accessibility paragraph | JT-PRIV-03, -04, JT-BEAD-04, JT-REL-09, JT-PRIV-12 | M1b |
+| Receipt; Access log; banking paragraph; accessibility paragraph | JT-PRIV-03, -04, JT-REL-09, JT-PRIV-12 | M1b |
 | Official page, package id, signing fingerprint | JT-SUP | M1b |
-| Own key; rewriting; run again another way; Modes, App Rules, snippets, teach from text | JT-ENG, JT-TXT-01, JT-MODE, JT-DICT-05 | M2 |
-| Three skins; language table | JT-STU-01, JT-LANG-02 | M2 |
+| Own key; rewriting, by Mode and by app | JT-ENG, JT-TXT-01, JT-MODE | M2 |
+| Language table | JT-LANG-02 | M2 |
 | Tablets, foldables and Chromebooks not tested yet | §13 | M2. A kind of device leaves the sentence only when speak, land and undo pass on it. |
 | Pro is one purchase | §15 | M3 |
 
@@ -1672,6 +1667,7 @@ Each is a build check or an instrumented test.
 | 24 | Every want in modes-and-customization §14.5 shows one `imp.ask.*` string, and each arrives unticked. | §4.20 |
 | 25 | `review.count.send` shows only where press send is in force, and never in the Accessible set-up or while an assistive service runs. Everywhere else the review step shows `review.note`, and after five minutes without a touch nothing has been typed. | §4.5 |
 | 26 | On a fresh install, and after "Delete everything", every list the build ships shows its line from §4.25, and no screen is blank. | §4.25 |
+| 27 | In every language, the listing's title has at most 30 characters, its short description 80 and its long description 4,000, with every ‹…› filled in. | §8 |
 
 ---
 
@@ -1683,7 +1679,7 @@ Strings that depend on one of these wait until it is settled. Spikes are those o
 |---|---|---|---|
 | 1 | Whether a screen reader can focus the Bead; how speech is delivered; whether makers' own screen readers speak a state change | §5 | TalkBack, Switch Access and Voice Access |
 | 2 | Whether the microphone starts from the Bead everywhere; whether a Quick Settings block can be told from another app's recording | `needs.mic_*` | Microphone start |
-| 3 | What Google Play requires in the disclosure and the listing; length limits; how its reminder reads and how often it comes | DISC-3, §8, `health.play.*` | Play pre-flight |
+| 3 | What Google Play requires in the disclosure and the listing; how its reminder reads and how often it comes | DISC-3, §8, `health.play.*` | Play pre-flight |
 | 4 | Android's own consent wording, and the names and paths in accessibility settings, per maker | `disc.acc.next`, `onb.find.*`, `bank.back.*` | Force-stop, revocation and shortcut |
 | 5 | Battery setting names, paths and readable states per maker; which ones help | `awake.*` | Same |
 | 6 | Which stop reasons Android records; whether the shortcut survives a force stop; whether tile and banner still run | `off.*` | Same |

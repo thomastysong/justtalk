@@ -65,7 +65,7 @@ Strips, cards and sheets grow with the system text size, not with the Bead. So d
 | **Ready** | Soft square | Microphone | Ink · Porcelain · Porcelain |
 | **Listening** | Nine-lobed scallop, a size larger | The same microphone | Microphone hue · Ink · Ink then Porcelain |
 | **Working** | Circle with a travelling wavy edge | Centre dot | Porcelain · Ink · Ink then Porcelain |
-| **Done** | Smooth circle | Check, or question mark for *Check it* | Ink · Porcelain · Porcelain |
+| **Done** | Smooth circle | Check for *Inserted* only; question mark for *Check it*; `copy`, `note` or `share` for text sent elsewhere by design | Ink · Porcelain · Porcelain |
 | **Needs you** | Soft diamond | Exclamation mark | Ink · Porcelain · Porcelain |
 
 **Ready and Listening** share the microphone; outline, size and timer tell them apart. **Hold and hands-free** share silhouette, glyph, hue, meter and timer. In a hold the Bead itself is the scallop. Hands-free, a 48 scallop with the microphone sits in the pill, always its brightest and largest item, and the pill is the size step: 56 wide becomes 244.
@@ -222,7 +222,7 @@ The table is complete; the diagram shows the main paths. "Session" is the text b
 | B40 | Working | Sent, nothing confirms within 1 s | Done: Check it | Check it strip; never a second write | `two ticks` |
 | B41 | Working | Nothing sent, no text box has focus, an App Rule hides the Bead here (§10 row 6), the text box is proven unchanged, a piece of a long text is not confirmed or was stopped with Cancel, or a share sheet is closed without a choice (M3) | Needs you: Kept | Kept card; for a long text it says which part arrived | `problem` |
 | B42 | Working | The text box changed, or may have | Needs you: Kept | Card asks "Insert here?" | `problem` |
-| B59 | Working | Text went elsewhere by design: the clipboard or Notes (M2); an app, file or address (M3) | Done | Strip: "Copied", "Saved to Notes" or "Sent to ‹name›" | `done` |
+| B59 | Working | Text went elsewhere by design: the clipboard or Notes (M2); an app, file or address (M3) | Done, with the `copy`, `note` or `share` icon, never a check | Strip: "Copied", "Saved to Notes" or "Sent to ‹name›" | `done` |
 | B43 | Working | No engine produced text | Needs you: problem | Audio safe in History | `problem` |
 | B44 | Done, Cancelled | Next touch outside, or 10 s | Rest | Actions stay until the next dictation that ends with an outcome | — |
 | B45 | Done: Inserted | Undo, text box unchanged | Rest | Text removed; otherwise it stays and the strip says why | `tick` |
@@ -428,7 +428,7 @@ These reads are of the *Placement* class: positions and kinds. Android can hand 
 | `two ticks` | `tick` twice, 80 ms† apart | — | Keep listening; *Check it* |
 | `arm`, `disarm` | `threshold-on`, `threshold-off` | — | Hold targets, Hide… |
 | `grab` | `drag` | — | Drag begins |
-| `done` | `confirm` | Done | Inserted |
+| `done` | `confirm` | Done | Inserted; text sent elsewhere by design |
 | `problem` | `reject` | Needs you | Needs you |
 | `refuse` | `reject` | — | A press that cannot start a dictation |
 
@@ -447,7 +447,7 @@ Haptics are on by default. The four sounds are off by default and come on by the
 | Finished | Wavy circle | `close` | nothing; the result follows |
 | Slow engine offer (M2) | Wavy circle, strip | none | The offer, once |
 | Inserted | Circle, check | `done` | "Inserted, 14 words" (characters where words are not spaced), then the clipboard notice if paste was used |
-| Sent elsewhere (M2) | Circle, check | `done` | "Copied", "Saved to Notes" or "Sent to ‹name›" |
+| Sent elsewhere (M2) | Circle, with `copy`, `note` or `share` for "Copied", "Saved to Notes" and "Sent to ‹name›" | `done` | "Copied", "Saved to Notes" or "Sent to ‹name›" |
 | Check it | Circle, question mark | `two ticks` | "Sent, not confirmed. Check it." |
 | Kept, problem, blocked | Diamond, exclamation mark | `problem` | The outcome, then the reason |
 | Cancelled | Ready, Cancelled strip | `close`, or `tick` if already closed | "Cancelled. Recover is available." |
@@ -565,7 +565,7 @@ The brief's T3, T6 and T9 are also measured on this control.
 | JT-BEAD-04/A3 | At sizes 28, 56 and 96, on both sides, the Bead's box lies inside Done's touch box, and on a screen 320 wide no part of the callout is clipped or covers another. |
 | JT-BEAD-04/A4 | On the Move card, repeated presses on one spot always hit the same button. |
 | JT-BEAD-05/A1 | "Tap to talk" shows three times, "Hold for a quick one" once. |
-| JT-BEAD/A1 | In greyscale at size 28, any two looks differ in outline, and all but Ready and Listening in glyph. |
+| JT-BEAD/A1 | In greyscale at size 28, any two looks differ in outline, and all but Ready and Listening in glyph. A check shows for *Inserted* and for nothing else. |
 | JT-BEAD/A2 | The hue is on in the first display frame after the microphone opens and gone in the first after it closes. The timer, the open cue and the word "Listening" never come before the first audio frame. |
 | JT-BEAD/A3 | Every transition gives exactly its signal in §6. Twenty recordings made with a screen reader on hold no Just Talk speech. |
 | JT-BEAD/A4 | No card covers the caret line or the text it is about; no strip or card is wider than the screen minus 16, and opening one never moves the Bead. |

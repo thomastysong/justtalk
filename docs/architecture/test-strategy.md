@@ -134,7 +134,7 @@ A flagship, a mid-range Samsung and a Xiaomi with 4 GB of memory. Roadmap §3.1 
 
 | Android | What must work | Test phones | Depth |
 |---|---|---|---|
-| 10, 11, 12 | Keyboard, in-app, tile; the Bead absent and explained | One on Android 10; Pixel, Samsung and Xiaomi on 11–12 | Keyboard and in-app script |
+| 10, 11, 12 | Keyboard, in-app, tile; the Bead absent and explained | One on Android 10; Pixel, Samsung and Xiaomi on 11–12 | Keyboard and in-app script; the tile with both choices of `surfaces.tile.without_bead` (android-integration §14, criterion 18) |
 | 13 | Everything; oldest Bead version | Pixel | Full |
 | 14, 15 | Everything; from 15, a force stop also disables widgets and cancels pending intents (research 08 §7.1) **[vendor]** | Pixel | Short |
 | 16 | Everything; the version whose source the research read | Pixel, maker phones | Full |

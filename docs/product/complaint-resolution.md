@@ -590,7 +590,7 @@ These limits belong to Android, phone makers, banks, Google Play, or speech reco
 |---|---|---|
 | Some battery managers stop apps, and on some phones a swipe from Recents may count as a force stop. | A card for your phone's settings after the first success: for Samsung, Xiaomi, Oppo and OnePlus in M1b, for vivo and Honor once tested on one, and Android's own battery step for any other. A maker that defeats it is named publicly (T11). | Reported; S4 |
 | A phone may refuse to start the microphone from the Bead. | A small capture screen opens straight away, the first time too, and Health names the phone. | Inferred from source; S3 |
-| Gboard and Samsung Keyboard do not hand over to another voice keyboard. | You switch keyboards; two taps is the target. | One secondary source; S9 |
+| Gboard and Samsung Keyboard do not hand over to another voice keyboard. | You switch keyboards; two taps is the target. From the tile it is three, or two if you set the tile to open the keyboard picker. | One secondary source; S9 |
 
 ### Bank apps' own rules
 

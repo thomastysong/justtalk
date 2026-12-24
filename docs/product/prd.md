@@ -127,7 +127,7 @@ Each feature release is run against Wispr Flow, Gboard voice typing and the lead
 - **Apps left out.** Apps where a shipped rule hides the Bead are left out of the 50 in T3 and in the commit matrix (spike S2).
 - **How each test is run** (sample sizes, clocks, test phones, how the 50 apps are chosen, the stop-ship list) is in [`test-strategy.md`](../architecture/test-strategy.md). The clip set is in [`speech-pipeline.md`](../architecture/speech-pipeline.md) §10.
 - **Markets (D23).** United States, United Kingdom and India for M1b; Germany, Spain, France and Brazil join for M2. The 50 apps, the bank matrix, the clip set and the name search follow from this. For India, M1b is judged on Indian-accented English. Hindi and mixed Hindi and English are measured on the bench and reported from M1b, and become a gate once an engine on the phone is offered for them. A market joins only with a licence-cleared engine on the phone for its language, or with first run saying what that language needs.
-- **Store claims.** A claim in the store listing needs a passing test behind it and states its limit in the same sentence (brief §14).
+- **Store claims.** A claim in the store listing needs a passing test behind it and states its limit in the same sentence (brief §14). In every language the name has at most 30 characters, the short description 80 and the long one 4,000.
 - **[not established]:** the three phone models and the source of the app ranking. The spikes settle them.
 
 ## 6. Milestones, Android floors and tiers
@@ -231,11 +231,11 @@ A voice keyboard, registered with Android as one, that needs no accessibility ac
 
 1. With accessibility access off, a dictation is typed into the focused text box, and the words appear there while the user speaks.
 2. After *Inserted*, the previous keyboard returns with no action after 3 s†, and Undo can be used until then. The system accessibility timeout lengthens the 3 s. After *Check it* or *Kept* the Just Talk keyboard stays until the user acts. With "Stay" on it remains until the user switches away; "Stay" is on in the Accessible set-up and while an assistive service runs.
-3. It is reached with the system keyboard-switch key, with the microphone key of a keyboard that supports voice keyboards, or through the tile, which opens the keyboard picker through a small Just Talk window (M1b; target: two taps **[spike]**). The microphone key opens the first voice keyboard that keyboard finds. If the phone's own voice typing is on, it often opens that instead, and first run says how to switch it off. No notification opens the picker.
+3. It is reached with the system keyboard-switch key, with the microphone key of a keyboard that supports voice keyboards, or, where the Bead cannot type, through the tile (M1b). There a tap on the tile opens the capture screen, whose text button "Use the Just Talk keyboard" opens Android's keyboard picker: three taps. With "Without the Bead, the tile opens" set to The keyboard picker, the tile opens the picker through a small Just Talk window: two taps. The target is two taps by at least one way in **[spike]**. The microphone key opens the first voice keyboard that keyboard finds. If the phone's own voice typing is on, it often opens that instead, and first run says how to switch it off. No notification opens the picker.
 4. While open it offers delete, new line, cursor movement, common punctuation and Undo. After handing back, the text is in History and Undo is no longer offered.
 5. An App Rule "use the Just Talk keyboard here" (M2) hides the Bead in that app and offers the switch. Its text says that it does not by itself satisfy a banking app (JT-REL-09).
 
-Gboard and Samsung Keyboard do not hand over to a third-party voice keyboard **[reported]** (R08 §5, log 30). Android ignores a request for the picker that comes from the tile itself **[source]** (13, 14, 16 and a 17-based tree), so the tile opens a small Just Talk window that asks for it. Which keyboards hand over, whether the return works, and how many taps the window costs: **[spike]**.
+Gboard and Samsung Keyboard do not hand over to a third-party voice keyboard **[reported]** (R08 §5, log 30). Android ignores a request for the picker that comes from the tile itself **[source]** (13, 14, 16 and a 17-based tree), so the capture screen or a small Just Talk window asks for it. Which keyboards hand over, whether the return works, and how many taps each of the tile's two ways costs: **[spike]**.
 
 #### JT-SRF-03 Quick Settings tile
 
@@ -244,8 +244,8 @@ A tap on the tile starts or finishes a dictation. The tile also shows status, an
 *P5 · Free · M1b · Android 10+*
 
 1. With the Bead on and a text box focused, a dictation started from the tile ends *Inserted*, *Check it* or *Kept* for that box. Where an App Rule hides the Bead it ends *Kept* (JT-BEAD-04 AC8).
-2. On Android 10–12, after "Dictate to clipboard" (AC3), and for a user who said "I don't need the Bead", the text goes to the clipboard and History, or to Notes once Notes exists (M2), and the result says which.
-3. When Android has switched the Bead off, the subtitle reads "Off, tap to fix" and a tap opens the guided fix, with "Dictate to clipboard" beside it, where Android still runs the tile (JT-REL-04). For a user who said "I don't need the Bead", a tap dictates at once.
+2. Where the Bead cannot type (Android 10–12, the Bead never set up, or a user who said "I don't need the Bead"), a tap opens the capture screen, which records at once. The text goes to the clipboard and History, and from M2 to Notes too, and the result says so. One setting, "Without the Bead, the tile opens", offers The recorder (default) · The keyboard picker; with the second, the tap opens Android's keyboard picker and records nothing.
+3. When Android has switched the Bead off, the subtitle reads "Off, tap to fix" and a tap opens the guided fix, with "Dictate to clipboard" beside it, where Android still runs the tile (JT-REL-04); its text goes where AC2 says. For a user who said "I don't need the Bead", AC2 applies instead.
 4. While the Bead is hidden, the tile gives the reason (for example "Hidden here because: banking app"), and Bring back in its panel returns it. For a banking app it adds "If it refuses to open, use Bank mode."
 5. Each of the panel's five actions works, and none needs the Bead on screen. Whether holding the tile opens the panel on every maker's phone: **[spike]**.
 6. With the Bead on, a tap opens the microphone at once. The service then closes the shade, and the dictation is bound to the text box that takes the focus back within 500 ms†. If none does, nothing is bound and Done asks "Insert here?". The second tap also closes the shade before anything is written. Until the shade has closed the tile shows "Listening"; after that the pill shows. Whether the box takes the focus back: **[spike]**.
@@ -521,7 +521,7 @@ The Bead looks, moves and responds as brief §6.1–§6.3, §6.5 and §6.6 descr
 **(a) Five looks**
 
 1. In greyscale at the smallest size (28 dp), every pair of looks differs in silhouette. Ready and Listening share the microphone glyph, and outline, size and timer tell them apart; every other look has its own glyph.
-2. *Check it* shows the Done circle with a question mark and "Not there? Insert again · Copy". Needs you opens a card with one plain sentence and one main button; for *Kept* the card holds Insert here · Copy · Retry, with Keep talking under More.
+2. *Check it* shows the Done circle with a question mark and "Not there? Insert again · Copy". Text sent elsewhere by design shows it with the copy, note or share icon; a check means only *Inserted*. Needs you opens a card with one plain sentence and one main button; for *Kept* the card holds Insert here · Copy · Retry, with Keep talking under More.
 3. Needs you appears for each of: *Kept*; a problem with the audio safe; microphone permission removed; microphone blocked in Quick Settings; model missing; engine failing.
 
 **(b) One hue**
@@ -2380,7 +2380,7 @@ Entries that depend on a row below cannot be closed until it is settled. [`roadm
 | How does Android 17's Advanced Protection treat the service, and can Just Talk detect it? | JT-REL-06 | Vendor excerpt and press (R08 §13). A 17-based source tree, behind a flag, also removes a grant already given |
 | What can the tile, keyboard and widget show after a force stop, and what does each maker's battery manager do? | JT-REL-02, -04, -07, -08, -10, T11 | Force stop read in source; makers from a community source |
 | Do TalkBack, Switch Access and Voice Access work on the overlay? | JT-ACC, T9 | Untested. In the source of Google's TalkBack, swiping skips an overlay window unless its root presents itself as a floating action button |
-| Which keyboards hand over to the Just Talk keyboard and back, with the phone's own voice typing on and off, and how many taps does the tile's window cost? | JT-SRF-02, D17 | One secondary source (R08 §5); that the tile cannot open the picker itself is read in source |
+| Which keyboards hand over to the Just Talk keyboard and back, with the phone's own voice typing on and off, and how many taps does each of the tile's two ways cost? | JT-SRF-02, D17 | One secondary source (R08 §5); that the tile cannot open the picker itself is read in source |
 | Which banking apps refuse to run, with the service on or the keyboard enabled or selected, and does the shortcut bring the service back on each maker's phones? | JT-REL-09, JT-ONB-03 | Reports; the shortcut read in open-source Android only (R11 §5) |
 | Do surfaces marked sensitive vanish from screen shares, can the same display be recognised again, and does the Bead hide in the shade on each maker's phones? | JT-BEAD-04 | Untested. Android 15 has a call that blanks a window in captures made through its screen-capture service, read in source |
 | Does holding the tile open its panel on each maker's phones? | JT-SRF-03, JT-REL-09, JT-ACC | Untested |
