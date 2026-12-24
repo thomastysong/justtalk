@@ -1999,6 +1999,7 @@ function settleDrag(p, cancelled) {
 let sliding = '';                                          // the slider being dragged: one drag is one change
 function remember() { restore = { ...settings }; }         // the restore point "Undo last change" goes back to
 function change(key, value, live) {                        // one control changed by hand
+  if (settings[key] === value) return;                     // pressed again: nothing to change, and nothing to undo
   if (!live || sliding !== key) remember();
   sliding = live ? key : '';
   settings[key] = value;
