@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800" font-family="Arial,Helvetica,sans-serif">
+  <title>Just Talk review over a sample conversation</title>
+  <desc>Review offers cancel, original or formatted words, continue dictation and insert. The original keyboard remains visible. No message is sent.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#312815" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="360" height="800" fill="#f9f8f5"/>
+  <g fill="#242321">
+    <path d="M32 58L21 69 32 80M21 69H42" stroke="#252420" fill="none" stroke-linecap="round" stroke-width="2"/>
+    <circle cx="78" cy="69" r="19" fill="#eddfb2"/><text x="78" y="75" text-anchor="middle" font-size="16" font-weight="bold">M</text>
+    <text x="108" y="75" font-size="18" font-weight="bold">Maya</text>
+    <circle cx="334" cy="63" r="1.8"/><circle cx="334" cy="69" r="1.8"/><circle cx="334" cy="75" r="1.8"/>
+    <path d="M0 104H360" stroke="#e7e5df"/>
+    <text x="180" y="137" text-anchor="middle" font-size="12" fill="#77746d">Today · 1:18 PM</text>
+    <g font-size="15">
+      <rect x="120" y="157" width="225" height="43" rx="19" fill="#dbe8ff"/><text x="137" y="184">Are we still on for the walk?</text>
+      <rect x="15" y="210" width="256" height="43" rx="19" fill="#e9e8e3"/><text x="30" y="237">Yes! What time should we meet?</text>
+    </g>
+    <circle cx="28" cy="496" r="17" fill="#e8e7e3"/><path d="M20 496H36M28 488V504" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+    <rect x="54" y="474" width="290" height="45" rx="22" fill="#ededea"/>
+    <path d="M70 486V508" stroke="#33558d" stroke-width="2"/>
+    <text x="76" y="502" fill="#807f7a" font-size="15">Message</text>
+    <path d="M308 489L326 497 308 505 311 497Z" fill="#93928d"/>
+  </g>
+  <g transform="translate(42,279)" filter="url(#shadow)">
+    <rect width="311" height="155" rx="23" fill="#1a1917"/>
+    <text x="17" y="26" fill="#ff8a58" font-weight="600" font-size="12">Natural · Messages</text>
+    <text x="17" y="53" fill="white" font-size="16">Let’s meet at 3 pm by the</text>
+    <text x="17" y="74" fill="white" font-size="16">front desk.</text>
+    <g transform="translate(0,125)" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 -6L36 6M24 6L36 -6"/>
+      <path d="M67 -8V-3H72M67 -3A8.5 8.5 0 1 1 68 5"/>
+      <rect x="114" y="-10" width="7" height="12" rx="3.5"/><path d="M111 0A6.5 6.5 0 0 0 124 0M117.5 6.5V10M115 10H120"/>
+    </g>
+    <rect x="225" y="103" width="75" height="42" rx="21" fill="#ff6937"/>
+    <text x="262" y="129" text-anchor="middle" fill="#1a1917" font-weight="bold" font-size="14">Insert</text>
+  </g>
+  <rect x="0" y="533" width="360" height="267" fill="#e2e5ed"/>
+  <g font-size="14" text-anchor="middle" fill="#454750"><text x="60" y="560">Yes</text><text x="180" y="560">I</text><text x="300" y="560">Okay</text>
+    <path d="M120 547V561 M240 547V561" stroke="#c2c4ca"/></g>
+  <g text-anchor="middle" font-size="18" fill="#292b32">
+    <rect x="7" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="22" y="602">Q</text>
+    <rect x="42" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="57" y="602">W</text>
+    <rect x="77" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="92" y="602">E</text>
+    <rect x="112" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="127" y="602">R</text>
+    <rect x="147" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="162" y="602">T</text>
+    <rect x="182" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="197" y="602">Y</text>
+    <rect x="217" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="232" y="602">U</text>
+    <rect x="252" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="267" y="602">I</text>
+    <rect x="287" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="302" y="602">O</text>
+    <rect x="322" y="576" width="30" height="39" rx="7" fill="#fff"/><text x="337" y="602">P</text>
+    <rect x="24" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="39" y="647">A</text>
+    <rect x="59" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="74" y="647">S</text>
+    <rect x="94" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="109" y="647">D</text>
+    <rect x="129" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="144" y="647">F</text>
+    <rect x="164" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="179" y="647">G</text>
+    <rect x="199" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="214" y="647">H</text>
+    <rect x="234" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="249" y="647">J</text>
+    <rect x="269" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="284" y="647">K</text>
+    <rect x="304" y="621" width="30" height="39" rx="7" fill="#fff"/><text x="319" y="647">L</text>
+    <rect x="59" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="74" y="692">Z</text>
+    <rect x="94" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="109" y="692">X</text>
+    <rect x="129" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="144" y="692">C</text>
+    <rect x="164" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="179" y="692">V</text>
+    <rect x="199" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="214" y="692">B</text>
+    <rect x="234" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="249" y="692">N</text>
+    <rect x="269" y="666" width="30" height="39" rx="7" fill="#fff"/><text x="284" y="692">M</text>
+    <rect x="7" y="666" width="46" height="39" rx="9" fill="#c0c8db"/>
+    <path d="M30 677L20 688H26V695H34V688H40Z" fill="#323b50"/>
+    <rect x="303" y="666" width="50" height="39" rx="9" fill="#c0c8db"/>
+    <path d="M315 686L322 678H339V694H322Z M326 682L334 690M326 690L334 682" fill="none" stroke="#323b50" stroke-width="1.7"/>
+    <rect x="7" y="711" width="52" height="39" rx="9" fill="#c0c8db"/><text x="33" y="736" font-size="14">?123</text>
+    <rect x="64" y="711" width="36" height="39" rx="8" fill="white"/><text x="82" y="735">,</text>
+    <rect x="105" y="711" width="146" height="39" rx="8" fill="white"/><text x="178" y="735" font-size="12" fill="#686963">English</text>
+    <rect x="256" y="711" width="34" height="39" rx="8" fill="white"/><text x="273" y="735">.</text>
+    <rect x="295" y="711" width="58" height="39" rx="17" fill="#a9c8ff"/>
+    <path d="M335 723V733H314M319 728L314 733 319 738" fill="none" stroke="#233044" stroke-width="2"/>
+  </g>
+  <rect x="124" y="786" width="112" height="4" rx="2" fill="#181818"/>
+</svg>
