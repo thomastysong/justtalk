@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** Pure policy so critical insertion behavior can be tested without an emulator. */
 public final class Guard {
-    private Guard() {}
+    public Guard() {}
     public static boolean restricted(String id) {
         if (id == null || id.isBlank()) return true;
         String p = id.toLowerCase(Locale.ROOT);
