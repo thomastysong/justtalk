@@ -165,7 +165,7 @@ Six switches shape Tidy. The two `output.*` switches, which the brief also lists
 | `output.final_full_stop` | on | Kept. | One trailing full stop goes. Question marks, exclamation marks and ellipses stay †. | — |
 | `output.casual_lower_case` | off | Sentence-initial capitals are lowered. "I", names, acronyms and Words entries keep theirs †. | As produced. | — |
 
-**The Tidy contract.** It can delete, punctuate, break lines, format numbers, and put a corrected word in the place of the one it corrects. It cannot write a word you did not say. Test: every word leaving Tidy is a word that entered, ignoring case, and in the same order, except that a corrected item takes the place of the one it corrects (T10). In the one published evaluation, delete-only rules fixed 95.5% of filler cases and 91.7% of stutters, changed no clean sentence and resolved no free-form correction (research 15 §3.1: one developer's English set, on a desktop). A keep-or-drop tagging model is an optional spike; nothing depends on it.
+**The Tidy contract.** It can delete, punctuate, break lines, format numbers, and put a corrected word in the place of the one it corrects. It cannot write a word you did not say. Test: every word leaving Tidy is a word that entered, ignoring case, and in the same order, except that a corrected item takes the place of the one it corrects (T10). If the text stages leave nothing (only "um", or everything taken back), nothing is typed, and one line says "Nothing left to insert · Use original". In the one published evaluation, delete-only rules fixed 95.5% of filler cases and 91.7% of stutters, changed no clean sentence and resolved no free-form correction (research 15 §3.1: one developer's English set, on a desktop). A keep-or-drop tagging model is an optional spike; nothing depends on it.
 
 **Languages.** Commands, Tidy and the Formatter cover English from M1a, and German, Spanish, French, Brazilian Portuguese and Hindi with M2 (brief §9). The Mode editor names the rules a language lacks. In any other language a Tidy Mode works as Exact.
 
@@ -324,7 +324,7 @@ At **Off**, only G1 and G10 run. Known limits:
 - **G2 is the weakest check.** Nothing deterministic reliably tells an answer from a transcription. At Faithful G4 and G5 carry the weight; at Transform nothing does, and the Mode editor says so.
 - **G9** needs a language identifier for text **[not established]**. Until then it is a script test, and the Receipt says so.
 - Resolving a spoken correction drops words on purpose; text pipeline §10.1 defines the window in which that is allowed.
-- In a language without word lists (§3.1) the Guard checks numbers, names and script only: G7 on digits, G8, and G9 as a script test. G1 and G10 still run. The languages table says so, and Rewrite is still offered there with your key.
+- In a language without word lists (§3.1) the Guard checks length, numbers, names and script only: G3, G7 on digits, G8, and G9 as a script test. G1 and G10 still run; the checks that need word lists do not. The languages table says so, and Rewrite is still offered there with your key.
 
 ### 5.3 What happens on a failure
 
@@ -399,7 +399,7 @@ Two rules with the same match and origin cannot both be saved.
 
 **Above the cascade** sit the fixed rules F1–F3 and, from M3, values pinned by managed configuration. No rule overrides either.
 
-**Hiding.** `bead.presentation` = `hidden` in an app is a *hidden-app rule* and a red switch (§10). It cascades like any other value: an app-level hide beats "search → tab", and a rule for that app plus a kind of field can show the Bead again there.
+**Hiding.** `bead.presentation` = `hidden` in an app is a *hidden-app rule* and a red switch (§10). It cascades like any other value: an app-level hide beats "search → tab", and a rule for that app plus a kind of field can show the Bead again there. Where a rule, shipped or yours, hides the Bead in an app, a dictation can still be started from the tile, a key or automation. The accessibility service then reads and types nothing in any text box there, marked sensitive or not: the dictation ends *Kept*, with Copy, and says why. The Just Talk keyboard works there as anywhere.
 
 ### 6.4 Shipped defaults
 
@@ -418,7 +418,7 @@ The F and D rows and S1 ship with the Bead in M1b and are on from the start. "Pr
 | D6 | Kind of app: camera | Hidden, as D5 | Yes |
 | D7 | Full screen + kind of app: video | Hidden, as D5 | Yes |
 | D8 | Kind of app: meeting ("Presenting") | Hidden. Screen sharing cannot be detected (brief §6.4). | Yes |
-| D9 | Another display is connected, and you have not said it is your own (also "Presenting") | Hidden, and a running dictation pauses. "Is this your own screen?" opens by itself. Yes: the Bead shows there and the dictation carries on. No, or no answer: it stays hidden there. The answer is remembered for that display if Android lets Just Talk recognise it again **[spike]**; if not, it asks each time. Desktop modes and monitors count as another display; a tablet's own screen does not. | Yes |
+| D9 | Another display is connected, and you have not said it is your own (also "Presenting") | Hidden, and a running dictation pauses. "Is this your own screen?" opens by itself on the phone's own display. Yes: the Bead shows and the paused dictation carries on. No, or no answer: it stays hidden while that display is connected. A new start while the question is open asks it first. After No, a start of your own from the tile or a key works and shows the pill; a start by automation is refused, with the reason. The answer is remembered for that display if Android lets Just Talk recognise it again **[spike]**; if not, it asks each time. Desktop modes and monitors count as another display; a tablet's own screen does not. | Yes |
 | D10 | Terminals and other key-driven screens | `insert.line_breaks` hold back, because a line break can run a command (JT-INS-10) | Yes, per app |
 | S1 | Kind of app: banking, payment, password manager | Hidden, for privacy: the accessibility service reads nothing there, and `privacy.history.save` is off. The Just Talk keyboard, if you choose it there, works as in any app. For banking and payment apps the rule says "This does not stop a bank from refusing. Use Bank mode.", and its card offers *Open ‹app› without Just Talk* (JT-REL-09). | Yes, per app |
 | S2 | Kind of app: messaging | **Offered**, off: Mode Message | Yes |
@@ -448,6 +448,7 @@ All five forms come from the same record (§7.4), so they cannot disagree.
 - JT-MODE-06/A1: in a masked password field no Bead, tab, panel or Live text appears, no audio is captured and no History item is written, whatever the rules and settings say.
 - JT-MODE-06/A2: with a user rule "app X → Mode Email" and D2, the search box of app X resolves to Mode Email, level Exact, no final full stop, tab; the Receipt names both rules.
 - JT-MODE-06/A3: a website rule cannot be created until the user has ticked a browser, and each address read appears in the Access log.
+- JT-MODE-06/A4: in one app hidden by a shipped rule and one hidden by a user rule, a dictation started from the tile, from a key and by automation ends *Kept* with Copy and the reason. The Access log shows no read of a text box there, and nothing is typed.
 - JT-MODE-02/A1: for any app and field, the "wins here" marks match the next Receipt.
 
 ## 7. How settings resolve (JT-MODE-07)
@@ -494,14 +495,14 @@ The brief names four: reading context, pressing send, remote engines, the clipbo
 |---|---|---|---|---|
 | `privacy.context.on_phone` (*Names on this phone*) | Off until answered at first run (from M2) | Allows unless it denies | Allows unless it denies | May deny |
 | `privacy.context.remote` (*Shared with a remote engine*) | May be enabled per app, unless offline only or a pin denies | Allows unless it denies. Imported Modes arrive denying until ticked. | **Must opt in.** Unset = deny. | May deny |
-| `insert.press_send` | No block † | **Must opt in** | **Must opt in.** Unset = deny. | May deny (Cancel in the review window). Refused when another app started the dictation or a hook changed the text. |
+| `insert.press_send` | No block † | **Must opt in** | **Must opt in.** Unset = deny. | May deny (Cancel in the review step). Refused when another app started the dictation or a hook changed the text. |
 | `text.command.send_it` | No block † | Allowed while its spoken commands are on | **Must opt in** (brief §7.3) | Fires only from the user's own words in it |
 | Remote engines (`engines.speech_chain`, `engines.language_model`, `engines.per_language`) | Allowed unless offline only. Nothing remote exists until a key is set up. | Names a remote role. Imported Modes arrive with remote roles off. | Allows unless it denies | May deny ("Use the on-device result now") |
 | `insert.clipboard_rung` | Allowed unless "Never touch my clipboard" is on (JT-INS-05) | Allows unless it denies | Allows unless it denies | — |
 
 **A selection you hand over.** Choosing Edit, Ask or Apply a Mode on a selection is consent to send that selection, so sharing need not be on for that app. "Offline only", an App Rule that denies or managed configuration still wins (JT-EDIT-04).
 
-Where press send is in force, the review window ("Ready to insert") switches on by itself (JT-QUIET), and send is pressed only after *Inserted*.
+Where press send is in force, the review step ("Ready to insert") switches on by itself (JT-QUIET). There it may insert by itself after a visible countdown; elsewhere it waits for Insert. Send is pressed only after *Inserted*.
 
 ### 7.4 The "why these settings" record
 
@@ -534,7 +535,7 @@ Stored with each History item. It holds ids, values and sources; never text.
 
 | App | Global | Mode | App Rule | Result |
 |---|---|---|---|---|
-| A | no block | opted in | opted in | The review window runs; text is inserted; send is pressed once the text is *Inserted*. |
+| A | no block | opted in | opted in | The review step runs; text is inserted; send is pressed once the text is *Inserted*. |
 | B | no block | opted in | unset | Text is inserted. The Receipt says "Press send: not allowed in this app". |
 
 **3. A remote language model in an app that must stay on the phone.** Clear uses the user's key; a rule for a health app denies remote engines. Clear runs as Tidy, the Receipt says "Rewrite not used: remote engines are off in this app", and no sending pip appears.
@@ -691,8 +692,8 @@ Screens, search, "changed from default", reset, export files and the automation 
 |---|---|---|---|---|---|---|---|---|
 | 1 | `bead.skin` | ref | installed skins | `builtin.beacon` | P | G R | no |  |
 | 2 | `bead.size_dp` | size | 28–96 dp | 56, or the skin's | P | G R | no |  |
-| 3 | `bead.idle_opacity_pct` | percent | 20–100 | 100, or the skin's | P | G R | no |  |
-| 4 | `bead.idle` (*When idle*) | enum | stay · shrink (smallest size, same touch target) · tab. Shrink and tab wait 4 s † without a touch. | stay | P | G R | no |  |
+| 3 | `bead.idle_opacity_pct` | percent | 20–100, after the idle delay (row 4) | 100, or the skin's | P | G R | no |  |
+| 4 | `bead.idle` (*When idle*) | enum | stay · shrink (smallest size, same touch target) · tab. One idle delay, 4 s † without a touch, serves shrink, tab and the idle opacity. | stay | P | G R | no |  |
 | 5 | `bead.label.show` | enum | first three appearances · always · never | first three | P | G | no |  |
 | 6 | `bead.readouts` | enum | off · basic · full † | off | P | G | no |  |
 | 7 | `bead.outline.strong` | bool | — | off † | P | G | no |  |
@@ -805,12 +806,12 @@ Screens, search, "changed from default", reset, export files and the automation 
 | 99 | `insert.new_line_after` | bool | — | off | S | M R | no |  |
 | 100 | `insert.line_breaks` | enum | keep · hold back | keep; hold back in key-driven screens (D10) | A | R | no |  |
 | 101 | `insert.press_send` | bool | — | off | S | G M R | yes | request |
-| 102 | `insert.review_window` | enum or duration | off · 0.5–5 s · manual † | off; at least 2 s † where press send is in force | S | G M R | no |  |
+| 102 | `insert.review_window` | enum or duration | off · wait for Insert · a visible countdown of 2–5 s †, only where press send is in force | off; a 2 s † countdown where press send is in force | S | G M R | no |  |
 | 103 | `insert.clipboard_rung` | bool | — | allowed | S | G M R | yes | no export |
 | 104 | `insert.live_typing` | bool | the Bead only; the Just Talk keyboard's own live text is on from M1a (JT-INS-07) | off | S | G M R | yes | request |
 | 105 | `insert.surface` | enum | Bead · Just Talk keyboard | Bead | S | R | no |  |
 | 106 | `insert.rung_override` | enum | auto · commit · paste · set_text · keep | auto | A | R | when `paste` | request when `paste` |
-| 107 | `keyboard.after_insert` | enum | return (to your keyboard, 3 s † after *Inserted*; stays while an assistive service runs) · stay | return | P | G R | no |  |
+| 107 | `keyboard.after_insert` | enum | return (to your keyboard, 3 s † after *Inserted*, or longer if the system accessibility timeout says so; stays while an assistive service runs) · stay | return | P | G R | no |  |
 
 #### App, privacy, data and automation
 
@@ -972,7 +973,7 @@ One table maps a trigger to an action with an optional argument, globally or per
 | `bead.flick.up`, `.down`, `.inward` | Flicks | `none` | `gesture.flicks.enabled` | M2 |
 | `pill.slot.1`, `.2` | Pill buttons, the optional ones | `none`, `none`. `pause` takes a slot when the user enables it. | Hands-free pill | M1b |
 | `tile.tap` | Quick Settings tile | `start`. If Android has switched the Bead off, a tap opens the fix instead, with "Dictate to clipboard" beside it (JT-SRF-03), unless you said you do not need the Bead. In Bank mode it leads back to switching Just Talk on. | — | M1b |
-| `notification.action.1`–`.3` | Notification actions | In a session: `stop`, `cancel`. Otherwise: `insert_last`, `copy_last`, `show`. No standing notification starts a dictation. | Notifications | M1b |
+| `notification.action.1`–`.3` | Notification actions | In a session: `stop`, `cancel`. Otherwise: `insert_last`, `copy_last`, `show`. No standing notification starts a dictation or opens the keyboard picker (B11). | Notifications | M1b |
 | `keyboard.key.1`–`.3` | Up to three keys or switches on an external keyboard | `none` until recorded; then `start` (a short press goes hands-free or finishes, a longer one is hold to talk), `cancel`, `undo_last` | Key filtering (red) | M1b |
 | `keyboard.chord.1`–`.8` | External-keyboard chord | `none` until recorded | Key filtering (red) | M3 |
 | `widget.button.1`–`.4` | Widget buttons | `start`, `open_notes`, `copy_last`, `open_history` † | Widget | M3 |
@@ -984,8 +985,8 @@ One table maps a trigger to an action with an optional argument, globally or per
 | `key.volume_hold` | Volume-key hold (experimental) | `none` | Key filtering (red) | M3 |
 | `motion.shake_hidden` | Shake while hidden | `show` | Opt-in; the sensor | M2 |
 | `jtk.key.main`, `jtk.key.1`–`.3` | Just Talk keyboard keys | `start`; `switch_keyboard`, `undo_last`, `none` † | That keyboard | M1a |
-| `phrase.finish` | The spoken phrase that finishes, "stop listening"; can be changed for each language | `stop` | You are dictating; only your own words count. It needs live text; where a language has none, auto-finish or a key ends the dictation. | M1b |
-| `phrase.own` | Any other spoken phrase you set | `none` until set | You are dictating; only your own words count. A phrase for stop, cancel, pause or keep listening needs live text too. | M2 † |
+| `phrase.finish` | The spoken phrase that finishes, "stop listening"; can be changed for each language | `stop` | You are dictating; only your own words count. It needs an engine on the phone that gives live text for the language, whether or not that text is shown. Elsewhere auto-finish, a key or the Bead ends the dictation. | M1b |
+| `phrase.own` | Any other spoken phrase you set | `none` until set | You are dictating; only your own words count. A phrase for stop, cancel, pause or keep listening needs live text in the same way. | M2 † |
 | `automation.intent` | Automation intent | The action the caller names (brief §11.5) | Control grant | M3 |
 
 - **Android's accessibility shortcut is not a trigger.** It turns Just Talk on and off (D20). The accessibility button is never requested (JT-PRIV-10).
@@ -1011,13 +1012,15 @@ One table maps a trigger to an action with an optional argument, globally or per
 | `open_notes` | — | Opens the Notes card. |
 | `open_history` | — | Opens History. |
 | `hide` | `for` (1 min–24 h · in this app · until I turn it back on · ask, the default) | Hides the Bead. "In this app" lasts until you bring the Bead back there. It writes no App Rule, so it does not confirm. |
-| `show` | — | Brings the Bead back. |
+| `show` | — | Brings the Bead back. Called by another app, it cannot end an "In this app" hide or override an App Rule. |
 | `bank_mode` | An app, optional | Switches the service off in one tap, then opens the app if named (JT-REL-09). |
 | `switch_keyboard` | `to` (Just Talk keyboard · previous) | Returning to the previous keyboard is a platform call **[source]** (research 08 §5). |
 | `press_send` | — | Presses the field's send or enter action. Restricted (B8). |
 | `toggle_live_text` | — | For this dictation. |
 | `open_health` | — | Opens Health. |
 | `none` | — | Nothing. |
+
+*Last* means the last dictation that had an outcome. A session without one ("No words found", "Nothing left to insert", or nobody spoke) does not take its place.
 
 Adding an action raises the schema version. An older build treats an unknown action as `none` and says so on import.
 
@@ -1056,6 +1059,7 @@ Adding an action raises the schema version. An older build treats an unknown act
 | JT-STU-04/B8 | **`press_send`** binds only to a deliberate touch or key on the phone: Bead gestures, pill slots, Just Talk keyboard keys, external keys and chords; or to a phrase of your own, under the switch for "send it" (`text.command.send_it`). Never to the tile, widget, notification, app shortcut, a headset, mouse or stylus button, volume-key hold, shake or automation. It acts only where `insert.press_send` is allowed. | Refuse |
 | JT-STU-04/B9 | An argument naming a missing Mode or language acts as `none` and shows "missing Mode". | Warn |
 | JT-STU-04/B10 | **Clashes.** Double-tap adds 0.3 s to every tap. Flicks make a short drag in their direction act instead of move. `hide` on `bead.tap`. | Warn |
+| JT-STU-04/B11 | **Notifications.** `start`, `start_in_mode` and `switch_keyboard` never bind to a notification action. | Refuse |
 
 ### 12.6 Acceptance
 
@@ -1400,7 +1404,7 @@ A pack is a zip with `manifest.json` and item files under `items/`. The hashes b
 | `language_model.hosted` | The hosted relay, for Rewrite only, and only if D4 builds it |
 | `language_model.auto`, `none` | As §1.2 |
 
-A role that is not set up does not block the import. The item shows "needs ‹role›" and behaves as §2.2 says without that engine.
+A role that is not set up does not block the import. The item shows "needs ‹role›" and behaves as §2.2 says without that engine. Where a provider is set up but its key is absent (a new phone, a restored backup), the message is "Add your ‹provider› key", with the button "Add key".
 
 ### 14.5 Import review sheet
 
@@ -1424,7 +1428,7 @@ flowchart TD
 |---|---|
 | JT-STU-09/I1 | **Checklist.** Every item is listed with kind, name and size. Ordinary items arrive ticked; wants do not. |
 | JT-STU-09/I2 | **Wants are computed** from the content. A `wants` key in a file is ignored. |
-| JT-STU-09/I3 | **All wants arrive unticked.** Each tick is the red-switch confirmation and states its consequence (§10.1). |
+| JT-STU-09/I3 | **All wants arrive unticked.** Each tick is the red-switch confirmation and states its consequence (§10.1). For press send it says whether the review step counts down or waits for Insert. |
 | JT-STU-09/I4 | **Read before you run.** Templates, instructions, chips and expansions open in full from the sheet. |
 | JT-STU-09/I5 | **Clashes**, by id or name: keep mine · take theirs · keep both (the default †; the import becomes "‹name› 2"). |
 | JT-STU-09/I6 | **Restore point** before anything is applied. |
@@ -1435,7 +1439,7 @@ flowchart TD
 | JT-STU-09/I11 | **Unknown content** is listed as "not understood by this version" and skipped. |
 | JT-STU-09/I12 | **Validators apply:** skins §13.4, Modes §1.3, bindings §12.5 merged with the user's global set. |
 
-**Wants.** The first six are the brief's. The seventh is from [`data-privacy-security.md`](../architecture/data-privacy-security.md) §9; the rest follow from the red-switch list.
+**Wants.** They cover the red list of brief §11.4: every red switch, a network address or automation, and an entry that replaces a common word, a number or a negation or inserts a web address.
 
 | Want shown | Computed from | If left unticked |
 |---|---|---|
@@ -1445,11 +1449,13 @@ flowchart TD
 | Runs automation | `insert.target` = automation; a transform hook | The target is `field`; the hook is off. Even when ticked, the user picks the target here. |
 | Weaker checks | `text.guard.profile` = transform or off | The Mode can be opened and read but not selected until ticked †: a translating Mode cannot run at Faithful (M4). |
 | Replaces a common word, a number or a negation | A *replacement* or *pattern* in a word list that would change one | That entry is left out; the rest of the list arrives. |
-| Inserts a web address † | A *replacement*, *pattern* or snippet whose result holds one | As above. |
+| Inserts a web address | A *replacement*, *pattern* or snippet whose result holds one | As above. |
 | Uses hardware keys | A binding that needs key filtering; `trigger.keys.enabled` | Off. The binding stays unbound (B6). |
 | Types while you speak | `insert.live_typing` | Off. |
 | Pastes in an app | `insert.rung_override` = paste | That override is dropped. |
 | Hides the Bead in an app | `bead.presentation` = hidden | That override is dropped; the rest of the rule applies. |
+
+The other red switches, such as the clipboard rung and retention, are never exported (§14.4). A file that names one anyway shows it as a want too, unticked.
 
 ### 14.6 Transports and size caps
 
@@ -1478,7 +1484,7 @@ A team pack is a pack of words, Modes and rules that its publisher signs and can
 
 - JT-STU-09/A3: exporting every item, wiping the app and importing restores each Mode, rule, skin, bindings set, snippet set, word list, template and settings item byte for byte, with every red switch off until ticked.
 - JT-STU-09/A4: a search of every exported file for the user's keys, engine addresses, History text and output-target addresses finds nothing.
-- JT-STU-09/A5: a crafted pack for each of K1–K3 is refused before any item is read. An item that declares `"wants": []` but presses send still shows "Presses send".
+- JT-STU-09/A5: a crafted pack for each of K1–K3 is refused before any item is read. An item that declares `"wants": []` but presses send still shows "Presses send". A snippet whose expansion holds a web address shows "Inserts a web address" and arrives unticked.
 - JT-STU-09/A6: with every want unticked, an imported pack causes no network request, press of send, Context read or hidden Bead, by network capture and the Access log.
 - JT-TEAM/A1: an update signed with another key, and a team pack changed after signing, are refused with the reason, and nothing on the phone changes.
 
@@ -1508,6 +1514,7 @@ Published limits only go up, and a change to one is shown in the app and the cha
 | Caret text per side in a template | 0–2,000 characters | 500 | † |
 | Words terms in a template | 100 | — | † |
 | Request to a language model | 24,000 characters | — | † |
+| Teach from text: read at a time | 20,000 words; it says when it left the rest out | — | † |
 | Model temperature | 0.0–1.0 | 0.0 | † |
 | Model output | 64–4,096 tokens | derived (§4.4) | † |
 | Rewrite time limit: on the phone; with your key | 500–10,000 ms; 1,000–15,000 ms | 1,500 ms; 3,000 ms | Brief (defaults); † (ranges) |
@@ -1528,7 +1535,7 @@ Published limits only go up, and a change to one is shown in the app and the cha
 | Size | 28–96 dp; touch target always ≥ 48 dp | 56 dp | Brief |
 | Idle opacity | 20–100% | 100% | Brief |
 | Hide | 1 min–24 h, or until turned back on | 1 h | Brief |
-| *When idle*: wait before Shrink or Tab | 4 s † without a touch | — | Brief |
+| Idle delay, one for *When idle* and the idle opacity | 4 s † without a touch | — | Brief |
 | Label | first three appearances | — | Brief |
 | Removal after a session ends | within 150 ms | — | Brief |
 | Panels | Strip: at most two rows. Any panel: screen width − 16 dp. | — | bead-spec |
@@ -1555,7 +1562,8 @@ Published limits only go up, and a change to one is shown in the app and the cha
 | History audio | nothing · 1–365 days · until deleted | 7 days | Brief (default); † (range) |
 | History text | nothing · 1–3,650 days · until deleted | until deleted | Brief (default); † (range) |
 | Cancelled sessions | nothing · 1–168 h | 24 h | Brief (default); † (range) |
-| Recently deleted; audio behind "No words found" | 24 h; 24 h † | — | Brief |
+| Recently deleted | 24 h | — | Brief |
+| Audio of a finished session with no result ("No words found", "Nothing left to insert", or nobody spoke) | 24 h †; not kept with "keep nothing" on | — | Brief |
 | History audio budget | 100–20,000 MB | 1,000 MB | † |
 | Access log | 7–90 days | 30 days | Brief (default); † (range) |
 | Restore points | 10 | — | Brief |
@@ -1588,7 +1596,7 @@ Published limits only go up, and a change to one is shown in the app and the cha
 | 6 | The phone's recogniser fed with our recording | Yes | Whether `speech.phone_recogniser` exists |
 | 7 | Website match per browser | No † | Whether the address can be read reliably, and how often |
 | 8 | Kind-of-app list and the game category | No † | The list's source and upkeep; the platform call |
-| 9 | Hardware triggers | Partly | The external keys (M1b); a volume-key hold inside 500 ms; headset, mouse and stylus buttons; the refused keys; the shake threshold (M2) |
+| 9 | Hardware triggers | Partly | The external keys (M1b); a volume-key hold inside 500 ms; headset, mouse and stylus buttons; the refused keys; the shake threshold (M2), and what shake costs at idle |
 | 10 | Skin validator on real displays | No † | The colour thresholds; the double ring at 28 dp; the reduced-motion check |
 | 11 | Link and QR size | No † | The 1,200-byte cap and scan reliability |
 | 12 | Final-full-stop detection | No † | Whether one Learning-window read shows it was removed |

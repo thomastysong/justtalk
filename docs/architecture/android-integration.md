@@ -71,7 +71,7 @@ From R14 §7 and R11 §5, which replace the values in R08 §9. The one departure
 | Screenshot, gesture-dispatch, touch-exploration capabilities | not declared | No feature needs them |
 | `isAccessibilityTool` | false | D3 |
 | `notificationTimeout` | 0 | A delay would hold back landing evidence; the service debounces for itself |
-| Package filter | none | Dictation works in any app. Events from hidden apps are dropped on the handler's first line, and nothing else is read there. By default these are banking, payment and password-manager apps (brief §6.4); from M2 the user can change that per app |
+| Package filter | none | Dictation works in any app. Events from hidden apps are dropped on the handler's first line, and nothing else is read or typed there. By default these are banking, payment and password-manager apps (brief §6.4); from M2 the user can change that per app |
 | `description`, `summary` | plain language | Android shows them before the user agrees |
 
 - **Still less?** The preview types with no events and no window content at all, but cannot confirm what it typed. Whatever S2 shows to be unnecessary is dropped.
@@ -201,7 +201,7 @@ On AOSP 16 the accessibility overlay is layer 31; the keyboard is 13, the status
 | Masked box | Editor type or node password flag | Remove the Bead (§5); pause a running session |
 | Shade open, no reply focused | Window list | Hide, best effort **[spike S2]** |
 | Full-screen video, camera, games | Window bounds; no input session | Hide, best effort **[spike S2]** |
-| Another display is connected | Display list. Whether anything tells presenting from the user's own monitor or a desktop mode is **[not established]** (S12), so Just Talk asks | Hide, by the "Presenting" rule (M1b), and pause a running session. Desktop modes and monitors count as another display; a tablet's own screen does not. The card "Is this your own screen?" opens by itself, the one exception in brief §6.5. Yes: the Bead returns and the session carries on. No, or no answer: the Bead stays hidden. While the question is open, a new start from the tile, a key or automation asks it first. The answer is remembered for that display if S12 shows that Android lets us recognise it again. If not, the question is asked each time |
+| Another display is connected | Display list. Whether anything tells presenting from the user's own monitor or a desktop mode is **[not established]** (S12), so Just Talk asks | Hide, by the "Presenting" rule (M1b), and pause a running session. Desktop modes and monitors count as another display; a tablet's own screen does not. The card "Is this your own screen?" opens by itself on the phone's own display, the one exception in brief §6.5. Yes: the Bead returns and the session carries on. No, or no answer: the Bead stays hidden while that display is connected. While the question is open, a new start from the tile, a key or automation asks it first. After No, a start of the user's own from the tile or a key works and shows the pill; a start by automation is refused with the reason. The answer is remembered for that display if S12 shows that Android lets us recognise it again. If not, the question is asked each time |
 | Screen share | None: Just Talk cannot detect one | The same rule hides the Bead in a shipped list of meeting apps |
 | Picture-in-picture | Window flag **[vendor]** | Slide along own edge |
 
@@ -259,7 +259,7 @@ flowchart TD
 - Never search a window for "some editable box". A project that did wrote into the browser's address bar (R14 §3.1).
 - A reply typed in a notification belongs to System UI's package, not the messaging app's. App Rules therefore treat notification replies as a place of their own (brief §8).
 - In floating chats (conversation bubbles, chat heads) the Bead is expected wherever the text box reports focus **[spike S2]**.
-- From Android 14, boxes an app marks accessibility-sensitive send no events and show no node to services like ours; the input connection is not filtered **[source]** (R08 log 10, R14 §2). To us such a box may look like a self-drawn one with no nodes **[spike S2]**. Only the editor type can then show that it is masked. In banking, payment and password-manager apps it gets no write; elsewhere it gets one, which ends *Check it* (JT-INS-01). This holds on the Bead path only: the Just Talk keyboard cannot see the mark.
+- From Android 14, boxes an app marks accessibility-sensitive send no events and show no node to services like ours; the input connection is not filtered **[source]** (R08 log 10, R14 §2). To us such a box may look like a self-drawn one with no nodes **[spike S2]**. Only the editor type can then show that it is masked. In banking, payment and password-manager apps it gets no write, even where the user has brought the Bead back; elsewhere it gets one, which ends *Check it* (JT-INS-01). This holds on the Bead path only: the Just Talk keyboard cannot see the mark.
 - How to recognise a one-time-code box, or a request not to learn, is **[not established]** (S2; insertion engine §10).
 - Session ended: windows gone within 150 ms (JT-BEAD-03), unless a dictation is running; then the pill stays (JT-BEAD-02).
 
@@ -311,7 +311,7 @@ sequenceDiagram
 | Start refused | Exception on promotion | A small capture screen opens straight away, the first time too (brief §13; that the service may open one from there is **[spike S3]**). Where S3 cleared path F, that opens instead. The screen says plainly that the phone did not let the microphone start. The Just Talk keyboard and, where notifications are allowed, path B are the other ways in | Path E or F. Both take focus, so the box is found again or the user is asked "Insert here?". Health names the phone, version and path |
 | Refused before on this phone | Stored result | The same, without trying path A first | Path A is tried again after a system or app update |
 | Microphone permission missing | Check at press | Needs you: opens the permission | No session |
-| Microphone switched off phone-wide, held by another app, or giving no signal at all | `isClientSilenced()` **[vendor]** covers the first two; telling them apart is **[spike S3]**. No signal: every sample is zero (bead spec §12) | "No sound from the microphone", with the cause if known | Session stays; recovers if it clears |
+| Microphone switched off phone-wide, held by another app, or giving no signal at all | `isClientSilenced()` **[vendor]** covers the first two; telling them apart is **[spike S3]**. No signal: every sample is zero (bead spec §12) | "No sound from the microphone", with the cause if known. A screen reader says it once the microphone is closed | Session stays; recovers if it clears |
 | No first frame | Timer, 3 s † (bead spec) | "Starting…", then the plain reason | Offer the phone's microphone if a headset was chosen |
 | The microphone in use disappears | Audio device change (background knowledge **[spike S3]**) | The pill says that recording has moved to the phone's microphone | Session goes on; nothing already said is lost. A newly connected device changes nothing (JT-CAP-06) |
 
@@ -327,7 +327,7 @@ An `InputMethodService` on every supported version. It needs no accessibility ac
 | Hand-back | `switchToPreviousInputMethod()` 3 s † after *Inserted*, with Undo showing until then; the system accessibility timeout lengthens the 3 s. After *Check it* or *Kept* the keyboard stays until the user acts. "Stay" keeps it open, and is on in the Accessible set-up and while an assistive service runs (brief §5, insertion engine §3.1) | **[source]**. API level not stated in the research; result with no previous keyboard unknown **[spike S9]** |
 | Registration | As a voice keyboard (JT-SRF-02): one subtype, mode `voice`, language-neutral; languages are a Just Talk setting | The microphone key of a keyboard that supports voice keyboards opens it directly. Gboard and Samsung Keyboard are reported not to **[spike S9]** |
 | In, by hand | System keyboard-switch key, then pick | Paths per maker **[spike S9]** |
-| In, from tile or notification | Opens the system keyboard picker over the current app. Target: two taps, the pick included | **[not established]**, S9. Fallback: a small window with **Switch keyboard**, one tap more |
+| In, from the tile | Opens the system keyboard picker over the current app. Target: two taps, the pick included | **[not established]**, S9. Fallback: a small window with **Switch keyboard**, one tap more |
 | In, by the service (13+) | The service switches the keyboard | Named only in the red-team review **[spike S9]**. Upside only |
 | Capture | `CaptureService`, path C | **[spike S9]** |
 | Masked box | No microphone key; nothing recorded or saved | Password types come with the editor info; one-time codes, see §5 |
@@ -340,13 +340,15 @@ Any app can see which keyboard is selected **[source]**, and one bank group refu
 
 All but hardware keys work in some form without accessibility access. Where each one's text goes is in brief §5; without the Bead, nothing here types into another app's box, except the selection action where the app allows it.
 
+In an app where an App Rule, shipped or the user's own, hides the Bead, a dictation started from the tile, a key or automation still runs. The service reads and types nothing there, in any box, and the dictation ends *Kept*, with Copy, and says why (brief §6.4; insertion engine §10). The Just Talk keyboard works there as anywhere.
+
 | ID | Entry | From | API | Limits |
 |---|---|---|---|---|
 | JT-SRF-03 | Quick Settings tile | M1b | all; prompt to add it, 33 | A tap does not make the app visible **[spike S3]**. Service running: path A. Bead switched off by Android: the tap opens the fix, with **Dictate to clipboard** beside it. In Bank mode: the tap leads back to switching Just Talk on (§3.4). Bead never set up, or "I don't need the Bead" chosen: a capture screen at once, path E. From target 34, opening a screen needs a `PendingIntent` (background knowledge). Holding the tile opens its panel (Bank mode, Pause, Hide, Bring back, Reset the Bead): Android's long-press opens the app's activity for `ACTION_QS_TILE_PREFERENCES` (background knowledge **[spike S3]**). The tile cannot switch the service on **[source]** |
 | JT-SRF-04 | App shortcuts: bring the Bead back, Bank mode, reset. Widget and the other shortcuts | M1b. M3 | all | Path D for the widget. Widgets are disabled after a force stop on 15+ **[vendor]** |
 | JT-SRF-05 | Notification actions | M1b | all; permission, 33 | Insert last, Copy last, Stop, Cancel, Bring back; none starts a dictation. The user can dismiss the notification |
 | JT-SRF-06 | Up to three external-keyboard keys (start and finish, Cancel, Undo); the other triggers | M1b (§3.1); M3 | 33 (product rule) | The service must answer each key within 500 ms and handle down and up as a pair. Other key-filtering services see the same keys. Nothing arrives while the phone is asleep **[source]** (R08 §5) |
-| JT-SRF-07 | Share target: text; audio | M2; M3 | all | None found |
+| JT-SRF-07 | Share target: text; audio | M2; M3 | all | None found. "Learn words from this" (M2) takes text, plain-text and Markdown files, chat exports and contact cards; Word and PDF files wait for a reader that has passed the licence check (JT-DICT-05) |
 | JT-SRF-08 | Selection action, `ACTION_PROCESS_TEXT` | M2 | 23 | Often under More; returns text only if the selection is editable **[spike S2]** |
 | JT-SRF-09 | `RecognitionService` | M3 | all | Callers must name Just Talk; the system default is tied to the assistant. One session at a time, recorded under the caller's identity **[source]** (L2) |
 | JT-SRF-10 | Live update | M3 | 36 | Only while a session runs away from the Bead; Google's guidance excludes standing shortcuts. Needs its own permission, a standard style and an ongoing notification **[vendor]** (L2) |
@@ -484,7 +486,7 @@ Sources: R08 §11 for 13–17; R08 §1–8 for 10–12.
 | PC-16 | A microphone service has no time limit | Vendor documentation (excerpt) | R08 log 27 | S3 |
 | PC-17 | A blocked microphone can be told from silence, and a phone-wide block from another app's recording | First: vendor documentation. Second: to prove | R08 §4.3 | S3 |
 | PC-18 | The keyboard can hand back by itself | Verified at source | R08 §5 | S9 |
-| PC-19 | Tile and notification can open the keyboard picker over another app | Not established | none | S9 |
+| PC-19 | The tile can open the keyboard picker over another app | Not established | none | S9 |
 | PC-20 | Keyboards with a voice key find our `voice` subtype | To prove | R08 log 30 | S9 |
 | PC-21 | The service can switch itself off, and the accessibility shortcut can switch it on without a dialog | Verified at source; makers to prove | R11 §5 | S4, S10 |
 | PC-22 | With the service off, banks that refused will run | To prove; by report one payment app needs a restart and one bank objects to the app being installed | R11 | S10 |
@@ -536,6 +538,8 @@ Run on the roadmap's version ladder and maker set. Counts are †.
 12. With accessibility declined, on Android 10 and 17, keyboard dictation lands in the box and every shipped entry in §8 except hardware keys works.
 13. Switching the service on causes no measurable typing slow-down (T12), as [test strategy](test-strategy.md) §7.2 defines it. S15 judges this.
 14. A script confirms that disclosure, listing, declaration and service description name the same uses as JT-PRIV-12.
+15. In 50 dictations started from the tile or a key in apps where an App Rule hides the Bead, with a shipped rule and, from M2, with one of the tester's own, the service makes no read and no write there, and each ends *Kept*, with Copy and the reason.
+16. While "Is this your own screen?" is open, no start from the tile, a key or (M3) automation opens the microphone before it is answered. After No, the tile and a key start a dictation with the pill shown, and automation is refused.
 
 ## 15. Open questions for the brief
 

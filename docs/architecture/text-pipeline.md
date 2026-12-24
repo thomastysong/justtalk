@@ -25,9 +25,12 @@ flowchart TD
     G -- "fail, Faithful: Tidy text" --> O
     G -- "hard fail, Transform" --> K
     O --> J["7 Joiner"] --> I["Inserter"]
+    O -- "nothing left" --> N["Nothing typed;<br/>Use original"]
 ```
 
 M1a ships stages 1 (without "send it" and user phrases), 2 (terms and replacements) and 3, Exact, Tidy and the Joiner, in English (other languages: §3.1). M1b adds Original and restoring a removed word (§2.2). M2 adds five more languages and the rest, except the transform hook ([`automation-api.md`](automation-api.md) §7), which is M3. Stages run once, on the final text. Only commands that control the session are matched on live text (§3.4).
+
+**Nothing left.** If the stages leave nothing (only "um", or everything taken back), no model is asked and nothing is typed. One line says "Nothing left to insert · Use original". The original stays in History, and the session has no outcome (brief §6.3).
 
 ## 2. The stage contract
 
@@ -69,7 +72,7 @@ The diff shows the original against the result, drawn from `edits`. Only text fr
 | Word replaced, snippet | Old or cue struck through, new marked | Swaps back |
 | Mark, break or capital | Lightly marked; more than 10 † are hidden behind "show punctuation" | Removes it |
 
-**Revert is replay.** The edit's group is pinned off and the later rule stages run again, so spacing and capitals come out right with no model call. Reverting a model edit splices the Tidy words back. If a model ran, restoring a word Tidy removed leaves the model's text as it is and puts the word beside its nearest surviving neighbour. The text box is updated by the inserter's replace operation ([`insertion-engine.md`](insertion-engine.md) §8.2).
+**Revert is replay.** The edit's group is pinned off and the later rule stages run again, so spacing and capitals come out right with no model call. Reverting a model edit splices the Tidy words back. If a model ran, restoring a word Tidy removed leaves the model's text as it is and puts the word beside its nearest surviving neighbour. The text box is updated by the inserter's replace operation ([`insertion-engine.md`](insertion-engine.md) §8.2). In an editor that ignores text selection, it may remove the insertion as Undo does and type the new text, with the same checks and as one step that can be undone.
 
 **The original** is the recogniser's final text before stage 1 (JT-TXT-02), so Undo › Original and "You said" in History both give "new line" as words. Clean-up done inside an engine is already in the original, and the Receipt says so; Exact switches it off where the engine allows.
 
@@ -77,7 +80,7 @@ The diff shows the original against the result, drawn from `edits`. Only text fr
 
 ### 3.1 Language packs
 
-A language has commands, the Formatter and Tidy only if it has a pack: phrases, effects, exceptions, word lists, Formatter tables and tests, written by a fluent speaker, not translated. English has one from M1a. German, Spanish, French, Brazilian Portuguese and Hindi get theirs with M2. In any other language whose engine has passed the benchmark (roadmap S5), a take works at Exact, from M1a, and in Rewrite with your key, from M2 (§8, §10.1). Words, snippets and the Joiner need no pack. The packs that exist decide the text-stage columns of the languages table (JT-LANG-02). Packs are never borrowed: "um" is an ordinary word in German and Portuguese. In a mixed-language take each word uses its own language's pack; if the engine gives no language per word, a word is deleted only when every active pack agrees.
+A language has commands, the Formatter and Tidy only if it has a pack: phrases, effects, exceptions, word lists, Formatter tables and tests, written by a fluent speaker, not translated. We write the packs ourselves, and they have their own row in the licence register (LR-76). English has one from M1a. German, Spanish, French, Brazilian Portuguese and Hindi get theirs with M2. In any other language whose engine has passed the benchmark (roadmap S5), a take works at Exact, from M1a, and in Rewrite with your key, from M2 (§8, §10.1). Words, snippets and the Joiner need no pack. The packs that exist decide the text-stage columns of the languages table (JT-LANG-02). Packs are never borrowed: "um" is an ordinary word in German and Portuguese. In a mixed-language take each word uses its own language's pack; if the engine gives no language per word, a word is deleted only when every active pack agrees.
 
 ### 3.2 English pack
 
@@ -109,12 +112,13 @@ A command never fires inside a sentence that needs the word. This holds for ever
 | "we start Monday period" at the end | we start Monday. |
 | "Monday works. Scratch that. Tuesday works." | Tuesday works. |
 | "See you at six. Send it." in an app where it is not allowed | The words |
+| "Monday works. Scratch that." as the whole take | Nothing is typed: "Nothing left to insert · Use original" (§1) |
 
 **When in doubt, write the words.** A missed command leaves a visible word; a wrong one deletes or acts. A fired text command is an `Edit`, so a tap turns it back.
 
 ### 3.4 Commands that act
 
-- **Session commands** are "stop listening" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done, auto-finish or a key ends the dictation.
+- **Session commands** are "stop listening" and your own phrases for stop, cancel, pause and keep listening. They are matched on live text, shown or not: the phrase is the last stable text and 700 ms † of silence follow. It is then cut from the final text by its time window, or by phrase without word times. If neither matches, the words stay, marked doubtful. Where no engine on the phone covers the language, as with Hindi today, there is no live text (JT-ENG-02): these phrases then do nothing and stay as words, and Done, auto-finish or a key ends the dictation.
 - **"send it"** is written as words until allowed for an app (red switch; every settings level must allow it, JT-MODE-07). It fires only from SPOKEN tokens of a live take: never from a snippet, replacement, model, automation, shared text, re-run or recovered session. It is refused in a dictation another app started and after a hook changed the text (brief §11.5). The inserter presses send only after *Inserted*.
 - **User phrases** are bindings (brief §11.2): one phrase, one action from the closed list. They work only while you are dictating and only from SPOKEN tokens. Those that are not session commands run once the take has ended; press send stays under the same red switch and waits for *Inserted*.
 - Actions run once. Re-running a take repeats text commands, never actions.
@@ -152,7 +156,7 @@ All patterns in a take share 10 ms †. When that runs out the rest are skipped,
 
 ### 4.4 Learning and teaching
 
-A correction seen in the learning window (JT-DICT-03) becomes a proposal only if one phrase of at most four words was replaced, at most 40% † of its letters changed, and the new form is not a common word. **Teach from text** (JT-DICT-05) lists uncommon, mixed-case and mid-sentence capitalised words.
+A correction seen in the learning window (JT-DICT-03) becomes a proposal only if one phrase of at most four words was replaced, at most 40% † of its letters changed, and the new form is not a common word. **Teach from text** (JT-DICT-05, M2) lists uncommon, mixed-case and mid-sentence capitalised words. It reads shared text, a chat export or a contact card included, and plain-text and Markdown files, up to 20,000 words † at a time, and says when it left the rest out. Word and PDF files wait until a reader for them has a signed row in the licence register.
 
 ## 5. Stage 3: Formatter
 
@@ -246,7 +250,7 @@ For an English engine without marks, a 7.1 MB punctuation and capitals model exi
 
 **Flagged** sets `unresolved_correction`: a cue with a boundary before it, and a word that is not itself a cue before that in the sentence, was not resolved. The words stay as spoken. From M2 the take offers *Try another Mode › Clear* in More and History; with no language model set up, that opens the choices (as JT-EDIT-04). A false flag costs an unneeded offer or model call, never a word.
 
-### 7.3 Why Tidy cannot add a word
+### 7.3 Why Tidy cannot write a word you did not say
 
 Tidy can delete, punctuate, break lines, format numbers, and put a corrected word in the place of the one it corrects. It cannot write a word you did not say.
 
@@ -369,7 +373,7 @@ Whether small models respect the fence is **[spike]**, so the Guard always follo
 | Time limit, adjustable | Rewrite 1.5 s (JT-ENG-02). Custom 8 s † plus an allowance from the speed test (Modes §4.4) | Rewrite 3 s in all (JT-ENG-02). Custom 3 s to connect, 15 s to answer. After 2 s Working offers "Use the on-device result now", which is the Tidy text whatever the Mode. |
 | Model settings (Modes §4.4) | Temperature 0 †, reasoning off, output capped | The same, where the engine accepts them. One hosted model rejects sampling settings and reasons unless told not to **[vendor]** (research 09 §4.2). |
 
-**Late is not lost.** When the limit passes, G10 applies: in Rewrite the Tidy text goes in. A result that arrives later waits in History and is never swapped in by itself. The hosted relay, if D4 builds it, serves Rewrite only and follows the *Your key* column; a Rewrite that arrives after your limit is not charged, and with no credit left the Tidy text goes in.
+**Late is not lost.** When the limit passes, G10 applies: in Rewrite the Tidy text goes in. A result that arrives later waits in History and is never swapped in by itself. The hosted relay, if D4 builds it, serves Rewrite only and follows the *Your key* column, time limit included. A Rewrite that arrives after that limit is not charged, and with no credit left the Tidy text goes in.
 
 The beta's model is not chosen. A tuned 0.6B model is reported at about 0.45–0.93 s on one flagship and estimated at 2–3 s on mid-range phones (research 15 §3.3), over the 1.5 s limit. The self-test says if this phone usually misses that limit, and suggests your key or Tidy. The phone's built-in language model is not part of the plan (brief §7.2): it is reported to refuse work from a keyboard (research 15 §3.7) and is expected to refuse it from the Bead. An error or refusal is G10 in both places; nothing is retried silently.
 
@@ -398,7 +402,7 @@ The beta's model is not chosen. A tuned 0.6B model is reported at about 0.45–0
 
 **Known weak points.** G2 cannot reliably spot an answer: at Faithful G4 and G5 carry the weight, at Transform nothing does. G9 needs a language identifier the research does not name; until then it is a script test. G8's capitals test is off where all nouns are capitalised. G12 also rejects harmless rewrites that drop a repeated "I". One published guard rejected about 70–78% of model outputs **[source]** (research 15 §3.1), so false rejections are counted (§16.2).
 
-**A language without a pack** has no word lists, so there the Guard checks numbers, names and script only: G7 on digits, G8, and G9 as a script test. G1 and G10 still run, because they ask whether there is an answer at all. The languages table says so (JT-LANG-02), and Rewrite is still offered there with your key.
+**A language without a pack** has no word lists, so there the Guard checks length, numbers, names and script only: G3, G7 on digits, G8, and G9 as a script test. The checks that need word lists do not run. G1 and G10 still do, because they ask whether there is an answer at all. The languages table says so (JT-LANG-02), and Rewrite is still offered there with your key.
 
 ### 10.2 Profiles and fallback
 

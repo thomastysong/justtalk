@@ -219,8 +219,11 @@ sealed interface SessionState {
     data class Ended(val s: Session, val outcome: Outcome) : SessionState
     data class Empty(val s: Session, val kind: EmptyKind) : SessionState   // no outcome, in no count
 }
-enum class EmptyKind { NO_WORDS, NOBODY_SPOKE }    // JT-BEAD-01. NO_WORDS: sound was heard but
-                                               // no words were found; `no_words` in automation
+enum class EmptyKind {                         // JT-BEAD-01; all three are `no_words` in automation
+    NO_WORDS,                                  // sound was heard but no words were found
+    NOBODY_SPOKE,                              // finished, and nobody had spoken
+    NOTHING_LEFT                               // the text stages left nothing to insert
+}
 sealed interface Outcome {
     data class Attempted(val report: InsertionReport) : Outcome  // Inserted, Check it or Kept
     data class Delivered(val to: Destination) : Outcome          // sent elsewhere by design: "Copied",
@@ -321,7 +324,7 @@ Notes that the sketches cannot show:
 - **A start names no gesture.** At the press nobody knows yet whether it is a tap or a hold. `KeepListening` makes the session hands-free: on a tap, on that target, or when Android interrupts the press (JT-BEAD-01).
 - **The language model is not a stage.** In Rewrite and Custom the session calls it between clean-up and the Guard, so every stage stays pure and testable.
 - **The Joiner is a text stage that the inserter calls.** It needs to know what surrounds the caret at the moment of writing, first from where our own last insertion ended, then from a read. So it runs inside `insert`, once per attempt.
-- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done or Needs you. `Empty` goes straight back to Ready; for `NO_WORDS`, one line says "No words found · Try again". In `Idle` the Bead itself decides between Ready, the tab and Hidden.
+- **Mapping to the looks.** `Starting` and `Listening` differ because the timer, the open cue and the word "Listening" wait for the first audio frame (JT-CAP-02). The hue and the size step do not wait: they follow the recorder, on when it opens and off when it closes (brief §6.1). `Ended` maps to Done or Needs you. `Empty` goes straight back to Ready: for `NO_WORDS` one line says "No words found · Try again", for `NOTHING_LEFT` "Nothing left to insert · Use original", and for `NOBODY_SPOKE` there is only a quiet row in History. It is not "the next dictation": Undo and More keep serving the last one that had an outcome. A hands-free session that ends through "Still there?" is `Cancelled`. In `Idle` the Bead itself decides between Ready, the tab and Hidden.
 - **A binding is an identity, not a handle.** `TargetBinding` holds display, window, box and an input-session count. The connection itself is fetched again for every write (brief §7.4).
 
 ## 5. The life of a dictation
@@ -376,7 +379,7 @@ sequenceDiagram
     S->>D: History entry and Receipt, then the journal file becomes its audio
 ```
 
-If the box is not the one bound at the press, nothing is read or written and the user is asked "Insert here?" (JT-INS-02); if no box has focus, the text is *Kept*. An empty transcript ends as `Empty`, and nothing is inserted.
+If the box is not the one bound at the press, nothing is read or written and the user is asked "Insert here?" (JT-INS-02); if no box has focus, the text is *Kept*. It is *Kept* too, with Copy and the reason, where an App Rule hides the Bead; the accessibility service reads and types nothing there, however the dictation was started (brief §6.4). An empty transcript, or one of which the text stages leave nothing, ends as `Empty`, and nothing is inserted.
 
 ### 5.1 Threads
 
@@ -432,7 +435,7 @@ Budgets are allocations † of the brief's targets, to be replaced by S2, S3 and
 | **Just Talk keyboard** | `CaptureService` holds the microphone; partial text is true composing text; rung 1 only, proven by the editor's cursor report, so M1a has *Inserted* and Undo. Hands back by itself 3 s † after *Inserted*, or later if the system accessibility timeout says so, unless "Stay" is on; after *Check it* or *Kept* it stays until the user acts (brief §5). |
 | **Home's microphone, or the tile with the Bead off** | No target. Home makes a note, kept in History until Notes ship (M2). If Android has switched the Bead off, a tap on the tile opens the fix first, with "Dictate to clipboard" beside it, unless the user said "I don't need the Bead". In Bank mode it leads back to switching Just Talk on. The tile's result goes to the clipboard and History, or Notes from M2 (brief §5). Ends as `Delivered`. |
 | **Remote engine in the chain** | Its connection opens at the press (JT-ENG-07). Where an on-device engine covers the language, it runs in parallel for live text and fallback (JT-ENG-02). |
-| **Try another Mode; Try again after "No words found"** | A job, not a session: starts from History audio or the original, never opens the microphone, waits while a session is live. Try again recognises the kept audio once more; that audio is kept for 24 hours † (JT-BEAD-01). |
+| **Try another Mode; Try again after "No words found"** | A job, not a session: starts from History audio or the original, never opens the microphone, waits while a session is live. Try again does not repeat the same pass: it skips no quiet part, uses the next engine in the chain if there is one, and lets the user pick another of their languages. The audio is kept for 24 hours †; with "keep nothing" on it is not, and Try again is not offered (JT-BEAD-01). |
 | **Edit by voice, Ask** (M2) | The spoken request is recorded and recognised like a dictation, but has its own type, which cannot be inserted. The model's answer goes to a card; only Apply or Insert writes, through the same inserter ([`text-pipeline.md`](text-pipeline.md) §13). |
 | **Recovery** | Starts from an unfinished journal record. Recognised and tidied on the phone; nothing goes to a remote engine or language model until the user taps. Never inserts by itself (JT-CAP-03). |
 
@@ -485,14 +488,14 @@ After a reboot nothing runs before the first unlock, when the app's storage open
 
 - The first load of the large model took 4–7 s on one mid-range phone (research 09 §2.2) **[spike S5]**. T4 is measured with the model loaded, so the first dictation in an app the user rarely uses is reported apart (brief §2.1); [`speech-pipeline.md`](speech-pipeline.md) §4.5 says when the starter model answers instead.
 - Where a phone cannot hold a live engine beside the large model **[spike S5]**, one engine does both jobs.
-- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and with nothing of ours on screen no timer except two one-shot ones: the engine unload above and the end of a timed Hide. What is on screen has its own short ones, such as the 4 s † after which "When idle" shrinks the Bead or folds it to the tab, if the user chose that (brief §6.2).
+- **Idle cost (JT-REL-11).** With no field focused, the app process does nothing but receive the few event types in JT-PRIV-10. Between sessions there is no polling, wake lock or foreground service (JT-REL-03), and with nothing of ours on screen no timer except two one-shot ones: the engine unload above and the end of a timed Hide. What is on screen has its own short ones, such as the one idle delay, 4 s †, after which the Bead takes its idle opacity and "When idle" shrinks it or folds it to the tab, if the user chose that (brief §6.2).
 
 ## 8. State: who owns it and where it lives
 
 | State | Owner | Where | Survives a kill | In Android backup |
 |---|---|---|---|---|
 | Session state, target binding, frozen settings | `:core:session` | Memory; each change also appended to the journal | Through the journal | No |
-| Text around the caret, selected text that was replaced | `:core:insert` | Memory, held for Undo until the next dictation at the latest | No, by design | No |
+| Text around the caret, selected text that was replaced | `:core:insert` | Memory, held for Undo until the next dictation with an outcome at the latest | No, by design | No |
 | Journal: audio, segments, original, final text, "send issued" | `:core:journal` | One encrypted append-only file per session | Yes, to within the last second | No |
 | History audio | `:core:data` | Encrypted files. The journal file is moved, not copied | Yes | Opt-in |
 | History text, Receipts, Notes | `:core:data` | Encrypted database | Yes | Opt-in |
@@ -509,7 +512,7 @@ Rules:
 - **One writer.** Only the app process opens the database, DataStore and journal.
 - **The journal is a file, not a table,** so the press never waits for a database to open. At the end the History row is committed first, then the file is moved; the session id makes a repeat harmless.
 - **The "send issued" mark is written before the commit.** After a kill, a record with the mark becomes *Check it* and one without becomes *Kept*, so recovery never writes twice.
-- **"Keep nothing"** deletes the journal file when its result is dismissed or the next dictation starts, or at once on Cancel, and writes no History row. Words recovered after a kill are offered once first (JT-CAP-03, JT-CAP-09).
+- **"Keep nothing"** deletes the journal file when its result is dismissed or the next dictation starts, or at once on Cancel and when nobody spoke or no words were found, and writes no History row. Words recovered after a kill are offered once first (JT-CAP-03, JT-CAP-09).
 - **Backup carries an export, not the database file,** because a database sealed with a key from the old phone's Keystore is not expected to open on a new one **[not established]**.
 
 ## 9. Errors and typed results
@@ -530,10 +533,12 @@ Rules:
 | No engine that may run covers the language | Registry | Needs you, opens Engines; audio kept, with Retry. A below-bar model on the phone runs only if the user allows it, and its text is marked (JT-ENG-02) | Problem |
 | Engine process lost or hung | Engine client | One replay, then stop (§6) | Normal, or Problem |
 | Provider refuses the key, no connection in 3 s, no answer in 15 s (adjustable) | `:engine:remote` | Next engine in the chain, at last the on-device result; Receipt says so (JT-ENG-02) | Normal, or Problem with Retry where no engine on the phone covers the language |
+| A provider key is absent (new phone, restored backup) | `:core:secrets` | As above, but the message is its own: "Add your {provider} key", with **Add key** | Normal, or Problem with Retry where no engine on the phone covers the language |
 | Rewrite not back in 1.5 s on the phone, or 3 s with a key (adjustable) | Session | The Tidy text goes in. A late Rewrite waits in History and is never swapped in by itself (JT-ENG-02) | Normal |
 | Model output rejected | Guard | Faithful: Tidy text, Receipt marked. Transform: never falls back silently (brief §7.3); [`text-pipeline.md`](text-pipeline.md) §10.2 | Normal, or Kept with the reason |
 | A text stage fails | Stage runner | Skip that stage, mark the Receipt. A broken Guard counts as a rejection | Normal |
 | Field gone, or known not to accept text | Inserter | Text kept | Kept |
+| An App Rule hides the Bead in the app in front | Session, before the inserter | Nothing read or typed there; Copy, with the reason (brief §6.4) | Kept |
 | Sent, no proof within 1 s | Judge | No second write | Check it |
 | Database unavailable | `:core:data` | Dictation still works from the journal; History catches up later | Normal |
 
@@ -619,7 +624,7 @@ The records are in [`adr/`](adr/). "To write" means no record exists yet; it tak
 
 ## 14. Assumptions to prove
 
-The design leans on these. Each has an owner; *(added)* marks a step the roadmap's spike does not list yet.
+The design leans on these. Each has an owner.
 
 | Assumption | If false | Owner |
 |---|---|---|
@@ -628,8 +633,8 @@ The design leans on these. Each has an owner; *(added)* marks a step the roadmap
 | Tail-only decoding meets T4 on the mid-range phone | T4 is reset, or the smaller model becomes the default there | S5 |
 | Killing the engine process leaves the app process and the overlay untouched on every maker | ADR 0006 is reopened | S5, with S4's phones |
 | Android 17's memory limiter counts the two processes apart **[not established]** | The split does not protect the Bead; ADR 0006 is reopened | S5 |
-| Android does not kill the bound engine process first during a session | Give it foreground state for the session | S5 *(added)* |
-| The frame size and window of §6 suit Binder | Change two constants, or move audio to shared memory | S5 *(added)* |
+| Android does not kill the bound engine process first during a session | Give it foreground state for the session | S5 |
+| The frame size and window of §6 suit Binder | Change two constants, or move audio to shared memory | S5 |
 | Both processes can use the same Keystore key | Keys are unwrapped in the app process and passed for one call | Build task ([`data-privacy-security.md`](data-privacy-security.md) §14) |
 | The version-qualified resource hides the service on Android 10–12 | It stays listed and explains itself | S1 |
 | A database key does not transfer to a new phone | Backup could be simpler; the export still works | Data document |

@@ -28,13 +28,13 @@ Limits:
 - The verdict normally comes within 0.3 s and never later than 1 s. The text never waits for it.
 - "Send issued" is journalled before each write, so recovery never writes twice.
 
-Text sent elsewhere by design has its own words, such as "Copied" (brief §3). "No words found" is not an outcome and counts in no figure.
+Text sent elsewhere by design has its own words, such as "Copied" (brief §3). A session in which no words were found, nobody spoke or nothing was left to insert has no outcome and counts in no figure (brief §6.3).
 
 ## Consequences
 
 - "It lands" becomes three counts the user can see (JT-QA-03).
 - The service always receives text-changed events, keeping only time, window and count (JT-PRIV-10).
-- Undo reads back the text Just Talk typed, and nothing else beyond 40 characters each side of the caret (brief §9).
+- Undo, Original, Try another Mode and a fix first read back the text Just Talk typed, and nothing else beyond 40 characters each side of the caret (brief §9).
 - Blind spots need rules per kind of box: Chrome's address bar sends no such event, and one project's screen read ran 0.3 s behind (research 14 §4, §6) **[spike S2]**.
 
 ## Revisit when

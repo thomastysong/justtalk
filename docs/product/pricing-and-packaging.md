@@ -43,7 +43,7 @@ Each rule is a requirement, enforced without accounts.
 | JT-PKG-12 | **One-time stays one-time.** A buyer keeps everything they bought. A later major version may sell new tools, never the old ones again. A feature sold inside the one-time purchase never moves to a recurring charge or to credit. | §15 | Check C1 |
 | JT-PKG-14 | **Thirty days' notice.** A change to a price or a published limit is shown in the app, on the Pro page (`pro.notice`), and in the changelog at least 30 days before it takes effect. | §2 | Check C2 for limits; AC-PKG-23 |
 
-**Reading rule.** A feature is Pro only if brief §15 names it in the Pro column. Hosted relay credit (D4) sits outside the rule. The 15-minute limit on a shared audio file bounds one input; it is not an allowance that runs down.
+**Reading rule.** A feature is Pro only if brief §15 names it in the Pro column. Hosted relay credit (D4) sits outside the rule. The 15-minute limit on a shared audio file and the 20,000-word limit on a text shared to *Learn words from this* each bound one input; neither is an allowance that runs down.
 
 ### 2.1 The tier map and its checks (JT-PKG-13)
 
@@ -84,9 +84,9 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | JT-SRF-02 | Just Talk keyboard | Unlimited, with true Live text. | — | M1a |
 | JT-SRF-03 | Quick Settings tile | Start, finish and status. A panel with Bank mode, Pause, Hide, Bring back and Reset the Bead. | — | M1b |
 | JT-SRF-04 | Home-screen widget, app shortcuts | All. | — | Three shortcuts M1b; rest M3 |
-| JT-SRF-05 | Notification actions | All five: insert last, copy last, stop, cancel, bring back. | — | M1b |
+| JT-SRF-05 | Notification actions | All five: insert last, copy last, stop, cancel, bring back. No standing notification starts a dictation. | — | M1b |
 | JT-SRF-06 | Hardware triggers | All, including the experimental ones (JT-PKG-05). | — | Up to three keys or switches M1b; rest M3 |
-| JT-SRF-07 | Share target | *Learn words from this* and *Clean up text*: unlimited. *Transcribe audio*: any number of files, each up to **15 minutes**. | Longer audio files. Subtitles export. | Text M2; audio M3 |
+| JT-SRF-07 | Share target | *Learn words from this*: any number of times, each up to **20,000 words** (starting value). *Clean up text*: unlimited. *Transcribe audio*: any number of files, each up to **15 minutes**. | Longer audio files. Subtitles export. | Text M2; audio M3 |
 | JT-SRF-08 | Text-selection action "Edit with Just Talk" | Yes (LM). | — | M2 |
 | JT-SRF-09 | System speech recogniser | Yes. | — | M3 |
 | JT-SRF-10 | Live update (Android 16+) | Yes. | — | M3 |
@@ -128,7 +128,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 
 | ID | Feature | Free | Pro adds |
 |---|---|---|---|
-| JT-DICT-01 to -05 | Dictionary | No ceiling on entries. All kinds, layers and scopes, proposals from corrections, import, export, Teach from text. | — |
+| JT-DICT-01 to -05 | Dictionary | No ceiling on entries. All kinds, layers and scopes, proposals from corrections, import, export. Teach from text, up to 20,000 words at a time. | — |
 | JT-SNIP | Snippets | No limit on count. Up to 20,000 characters each. | — |
 | JT-LANG-01 to -06 | Languages | "My languages" of any length; up to 3 active for detection; variants, scripts, mixed-language pairs; every interface language. Translate Mode (LM) needs the user's key unless on-device translation passes its M3 spike. | — |
 | JT-CTX | What may be read | Every control. | — |
@@ -161,7 +161,7 @@ The **tier ledger** is its append-only history: one snapshot for every distribut
 | JT-STU-04 | Bindings | The whole table: every trigger, every action, global or per App Rule. | — |
 | JT-STU-01 | Skins | Beacon, Tally Light, Blend. Importing a skin file (the validator applies). | Skin editor. |
 | JT-STU-09 | Sharing | Importing any item or pack through the review sheet. Exporting single items as a file, a link or a QR code. | Authoring packs: bundling items with a manifest, and signing them for a team. |
-| JT-AUTO | Grants | **Control**: start, stop, cancel, toggle, pause, resume, show, hide, set Mode or language. Events without text. | **Read text** (try last as Mode, clean this text, transcribe this file, return the result to the caller), only for dictations that app started. **Change settings** (the "set" action). |
+| JT-AUTO | Grants | **Control**: start, stop, cancel, toggle, pause, resume, show, hide, set Mode or language. Events without text. | **Read text** (try last in another Mode or language, clean this text, transcribe this file, return the result to the caller), only for dictations that app started. **Change settings** (the "set" action). |
 | JT-AUTO | Transform hook | — | Yes. |
 | JT-AUTO | Multi-step actions | — | Up to 3 automation steps in one Mode (`architecture/automation-api.md` §8.1). |
 | JT-AUTO | Where the result goes | Text box, clipboard, Notes or the share sheet, per Mode. | Output targets per Mode that send by themselves to a named app, file or address: intent, append to file, webhook. |
@@ -212,7 +212,7 @@ Two things for the owner.
 
 | Brief wording (§15) | Features | ID |
 |---|---|---|
-| Hands-free start and stop | Start: the Bead through TalkBack, Switch Access or Voice Access ("tap Just Talk"), or one key or switch on an external keyboard. Finish: "stop listening" or auto-finish after a pause. Voice start when it ships | JT-ACC, JT-SRF-06, §7.3 stage 1, JT-CAP-05, D15 |
+| Hands-free start and stop | Start: the Bead through TalkBack, Switch Access or Voice Access ("tap Just Talk"), or one key or switch on an external keyboard. Finish: "stop listening" where an engine on the phone gives live text for the language, auto-finish after a pause, or the same key. Voice start when it ships | JT-ACC, JT-SRF-06, §7.3 stage 1, JT-CAP-05, D15 |
 | Hardware and switch triggers | Up to three external-keyboard keys or switches: start and finish, Cancel, Undo (M1b); wired headset button, volume-key hold, Bluetooth headset button, mouse and stylus buttons (M3); every accessibility action on the Bead | JT-SRF-06, JT-ACC |
 | The automation that assistive technology needs | The Control grant; the whole bindings table | JT-AUTO, JT-STU-04 |
 | Also free, and relevant | The Accessible set-up (M1b); High-visibility and Left-handed presets (M2); no session cap; Edit by voice; the reset that needs no Bead | §10.3, §11, JT-CAP-04, JT-EDIT |

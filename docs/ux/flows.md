@@ -63,7 +63,7 @@ stateDiagram-v2
     Working --> Cancelled: Cancel, or a tap on the Bead
     Working --> Done: text sent
     Working --> NeedsYou: Kept, Problem or Insert here
-    Working --> Ready: no words were found
+    Working --> Ready: no words, or nothing left to insert
     Cancelled --> Working: Recover
     Done --> Ready: next touch, or 10 s
     Cancelled --> Ready: next touch, or 10 s
@@ -87,18 +87,18 @@ A flow never restates these. A branch that breaks one is a defect in the flow.
 | # | Rule | Brief |
 |---|---|---|
 | R1 | Audio and session state are in the journal before anything else happens to them. | JT-CAP-03 |
-| R2 | Every dictation ends in exactly one outcome and appears in History, from M1b with a Receipt. Exceptions: "keep nothing", apps and text boxes kept out of History, and a session in which no words were found, of which at most the audio is kept (F-03 step 8). | P2, JT-PRIV-03 |
+| R2 | Every dictation ends in exactly one outcome and appears in History, from M1b with a Receipt. Exceptions: "keep nothing", apps and text boxes kept out of History, and a session with no words, or with nothing left to insert, which has no outcome and keeps its audio for a day at most (F-03 step 8). | P2, JT-PRIV-03 |
 | R3 | At most one unconfirmed write per dictation. After it, only the user can insert again. | JT-INS-09 |
 | R4 | The microphone hue and the size step appear the moment the microphone opens and leave the moment it closes. The timer, the open cue and the word "Listening" wait until audio is really coming in; until then the label is "Starting…". In a hold the timer joins when the hold is confirmed. | §6.1 |
 | R5 | While the microphone is open Just Talk never speaks. Open and close are a haptic, plus an earcon where sounds are on (off by default; on when a screen reader is running). A refused start plays the reject haptic. | §6.6 |
 | R6 | At most one passing element after a dictation. Word proposals and changed-meaning notes wait in History behind a dot. | §10.4 |
 | R7 | A Needs you card has one plain sentence and one main button. Other actions are secondary. | §6.2 |
 | R8 | An error names who is responsible: the phone, the app you were typing in, your provider or key, Google Play, or Just Talk. | §10.5 |
-| R9 | No control exists only for a limited time. What a strip offered stays in More and in the accessibility actions until the next dictation, and in History after that. | §6.5, §10.3 |
+| R9 | No control exists only for a limited time. What a strip offered stays in More and in the accessibility actions until the next dictation that ends with an outcome (a session without one does not count), and in History after that. One exception: on the Just Talk keyboard Undo ends when it hands back, unless "Stay" is on (F-11). | §6.5, §10.3 |
 | R10 | Red switches never change as a side effect. Switching one on is confirmed by itself; switching one off needs no confirmation. | §11.1 |
 | R11 | A strip is at most two rows. A card never covers the caret line or the text it is about. Anything you type into, scroll, browse or choose from a longer list (Mode and language, Hide…) is a half-sheet. A sheet you only tap or scroll never takes focus from the text box, and closes with its Close button or a tap outside, not with Back. One you type in takes focus and closes with Back too; the dictation stays bound to the box it started in. | §6.5 |
 | R12 | Masked password and one-time-code text boxes: no Bead, no dictation, nothing saved. Not configurable. | JT-MODE-06 |
-| R13 | Banking, payment and password-manager apps: the Bead is hidden by default, the accessibility service reads nothing there and History keeps nothing from there (M1b). The Just Talk keyboard, if the user chooses it there, works as in any app. From M2 the user can change this for each app. | §6.4 |
+| R13 | Banking, payment and password-manager apps: the Bead is hidden by default, the accessibility service reads nothing there and History keeps nothing from there (M1b). The Just Talk keyboard, if the user chooses it there, works as in any app. From M2 the user can change this for each app. In any app where an App Rule hides the Bead, shipped or the user's own, a dictation can still be started from the tile, a key or automation; nothing is read or typed there, and it ends *Kept* (F-05.X18). | §6.4 |
 
 ### 2.3 Platform facts that decide a branch
 
@@ -172,7 +172,7 @@ flowchart TD
 | 2 | TryFirst | A practice box with a Bead drawn inside the app, and one plain line on what the microphone records and when (JT-PRIV-09). The first tap raises Android's microphone dialog. On Allow the recorder starts by itself. | 2 |
 | 3 | TryFirst | The starter model inside the app recognises on the phone: no download, no network. (Candidate: 78 MB, eight languages, research 09 §2.2 and §6.5; spike S5 decides.) Done finishes; the sentence appears with its original one tap away. | 1 |
 | 4 | TryFirst | One card: "A better model for ‹language› is ‹size›. It needs ‹memory›. Download on Wi-Fi · Use mobile data · Later." It is resumable and never blocks dictation. In M1a a phone too small for the main engine stays on the starter model and does not see this card. | 1 |
-| 5 | WaysIn | Two cards, in this order, each useful alone. Steps are named, never counted. **Just Talk keyboard:** "Types into any app. Needs no accessibility access." Its card also says what the keyboard reads: up to 40 characters each side of the cursor, on this phone (JT-PRIV-09). **Bead:** "A floating mic button beside your own keyboard. Needs accessibility access." If a finance app on the bundled, published list is installed, the Bead card names it here, before any permission (X17). | 1 |
+| 5 | WaysIn | Two cards, in this order, each useful alone. Steps are named, never counted. **Just Talk keyboard:** "Types into any app. Needs no accessibility access." Its card also says what the keyboard reads: up to 40 characters each side of the cursor and, before Undo, the text it typed itself, all on this phone (JT-PRIV-09). **Bead:** "A floating mic button beside your own keyboard. Needs accessibility access." If a finance app on the bundled, published list is installed, the Bead card names it here, before any permission (X17). | 1 |
 | 6 | System | Keyboard stage, if chosen: Android's keyboard list; switch Just Talk keyboard on and confirm. Whether the app can return by itself after this grant is **[not established]**. | 2–3 |
 | 7 | Disclosure | Bead stage, before any system screen: the four read classes and their defaults (brief §9); "No screenshots, ever"; "Outside text boxes Just Talk is dormant"; a link to the table of every use of the accessibility API, inside the app (JT-PRIV-12). **Agree** · Not now. Google Play requires a prominent disclosure and consent **[vendor]** (research 08 §6.1). | 1 |
 | 8 | FindSwitch | A picture of the system screen: where Just Talk is, which switch is the main one, and which is the shortcut to leave for later. One button opens accessibility settings. A direct link to our own page is not guaranteed **[source]** (research 11 §5). | 1 |
@@ -290,8 +290,11 @@ flowchart TD
     Q -- "No" --> W
     W --> EMP{"Were any words found?"}
     EMP -- "No, but there was sound" --> NW["No words found, Try again"]
-    EMP -- "No, nobody spoke" --> RDY["Ready. Nothing shown"]
-    EMP -- "Yes" --> INS["Text stages, then insertion: F-05"]
+    EMP -- "No, nobody spoke" --> RDY["Ready. Nothing shown, a quiet row in History"]
+    EMP -- "Yes" --> TX{"Do the text stages leave anything?"}
+    TX -- "Yes" --> INS["Insertion: F-05"]
+    TX -- "No" --> NL["Nothing left to insert, Use original"]
+    NL -- "Use original" --> INS
 ```
 
 **Steps**
@@ -303,7 +306,9 @@ flowchart TD
 5. **Hold confirmed** at 250 ms, or at the phone's "touch and hold delay" if the user has changed it. The timer joins, and the callout opens beside the thumb with **Keep listening** and **Cancel** (positions in bead-spec §7). A target acts only when the finger is released on it, and both stay visible for the whole hold.
 6. **Release** off both targets closes the microphone (R4) and the look becomes Working. Voice-activity detection never discards audio from a hold.
 7. **Forgiving press.** A hold released on the Bead within about 600 ms with no speech continues as hands-free. A second press within 500 ms is ignored, unless double-tap is switched on.
-8. **Result.** An empty transcript inserts nothing. If sound was heard, one line says "No words found · Try again"; the audio stays in History for 24 hours †, and Try again recognises it once more, because a whisper can be missed (`speech-pipeline.md` §3). Such a session has no outcome and counts in no figure. If nobody spoke, the session ends silently; with a screen reader running it says "Stopped. Nothing was heard." Otherwise the text stages run and F-05 takes over.
+8. **Result.** An empty transcript inserts nothing. If sound was heard, one line says "No words found · Try again". Try again does not repeat the same pass: it skips no quiet part, because a whisper can be missed (`speech-pipeline.md` §3), uses the next engine in the chain if there is one, and lets the user pick another of their languages. If nobody spoke, the session ends silently, with a quiet row in History; with a screen reader running it says "Stopped. Nothing was heard." Otherwise the text stages run. If they leave nothing (only "um", or all of it taken back), nothing is typed and one line says "Nothing left to insert · Use original"; the original stays in History. If they leave text, F-05 takes over.
+
+   In all three cases without text the audio is kept for 24 hours †, and the session has no outcome and counts in no figure. With "keep nothing" on, nothing is kept and Try again is not offered.
 
 **Success criteria**
 
@@ -314,7 +319,7 @@ flowchart TD
 - **S5** T4 holds on the mid-range reference phone with the model loaded. The first dictation in an app rarely used is reported apart.
 - **S6** A hold released on the Bead after 400 ms of silence leaves the hands-free pill on screen and inserts nothing.
 - **S7** In aeroplane mode the whole flow completes on the default engine (T1).
-- **S8** Speech too faint to recognise inserts nothing. If sound was heard, "No words found · Try again" shows; a take in which nobody spoke returns to Ready with nothing shown. Clips of music, with and without singing, are run and reported, but are not a gate.
+- **S8** Speech too faint to recognise inserts nothing. If sound was heard, "No words found · Try again" shows; a take in which nobody spoke returns to Ready with nothing shown and a quiet row in History. A take of "um" alone, in Tidy, inserts nothing and shows "Nothing left to insert · Use original". Clips of music, with and without singing, are run and reported, but are not a gate.
 
 **Failure branches**
 
@@ -322,7 +327,7 @@ flowchart TD
 |---|---|---|---|
 | X1 | Microphone permission removed | "Just Talk no longer has the microphone permission." **Turn on** | Opens the permission. Nothing was recorded |
 | X2 | Microphone switched off phone-wide | "The microphone is switched off for the whole phone in Quick Settings." **Show me** | Told apart from a quiet speaker at the signal level. Telling it from another app's recording is **[spike]** (PC-17) |
-| X3 | The microphone gives no signal at all, for example because another app holds it | "No sound from the microphone", with the cause if it is known. **Try again** | Audio already journaled is kept. Never shown for a pause |
+| X3 | The microphone gives no signal at all, for example because another app holds it | "No sound from the microphone", with the cause if it is known. **Try again** | Audio already journaled is kept. Never shown for a pause. A screen reader says it once the microphone is closed |
 | X4 | Android refuses the microphone start | The Bead opens a small capture screen straight away, the first time too, and Health names the phone (brief §13). If that fails too: "Android did not let Just Talk open the microphone from here." **Use the notification** (where allowed) · Use the Just Talk keyboard | The capture screen takes focus from the text box, so the dictation may end in "Insert here?" (F-05). Where spike S3 clears it, a transparent start is used instead. Start paths: `android-integration.md` §6 |
 | X5 | A chosen headset is still connecting | "Starting…", with no timer until the first audio | After 3 s † without audio, Needs you with the cause and **Use the phone's microphone** |
 | X6 | The speech model is missing or unreadable | The starter model serves the languages it covers. Otherwise: "The speech model for ‹language› is missing." **Fix** | Audio is journaled; Problem; Try again once a model exists |
@@ -373,7 +378,7 @@ flowchart TD
 4. **Live text** (M2), on by default in hands-free: drawn over the keyboard's top row, inside its bounds, only while the microphone is open; attached to the Bead when there is no on-screen keyboard. It takes and ignores touches. It comes from the engine on this phone (without one: F-14.X13). Typing live into the text box is a separate red switch, off (JT-INS-07).
 5. **No speech in the first 8 s:** "Still there?" for 3 s † (bead-spec), then the session cancels. It can be recovered, because a whisper can be missed.
 6. **Long silence after speech** (30 s, adjustable, can be off): paused with the microphone closed. Left alone for ten minutes, a paused session is filed in History as Kept and never inserted.
-7. **Finish:** Done; "stop listening" (a phrase that can be changed per language; it works in any language with live text, and elsewhere auto-finish or a key ends the dictation); or auto-finish after a pause (off, or 1–10 s; 2 s where enabled). Then as F-03 step 8.
+7. **Finish:** Done; "stop listening" (a phrase that can be changed per language; it acts where an engine on this phone gives live text for the language, shown or not, and elsewhere auto-finish, a key or the Bead ends the dictation); or auto-finish after a pause (off, or 1–10 s; 2 s where enabled). Then as F-03 step 8.
 
 **With a screen reader.** The Bead is one node, "Just Talk, dictate", with its state; activating it starts and stops. Nothing is spoken while the microphone is open (R5). Afterwards the outcome is spoken: "Inserted, 14 words", or the reason. Just Talk waits for the screen reader's own speech to end before it records (JT-CAP-10), so T6 is reported separately for that case.
 
@@ -414,7 +419,7 @@ flowchart TD
     B -- "Changed, or cannot tell" --> ASK["Insert here?"]
     ASK -- "Insert here" --> P
     ASK -- "Copy, or closed" --> KEPT
-    B -- "None has focus, or it is now masked" --> KEPT["Kept: Insert here, Copy, Retry"]
+    B -- "None has focus, it is now masked, or a rule hides the Bead here" --> KEPT["Kept: Insert here, Copy, Retry"]
     B -- "Yes" --> P["Next rung the profile allows. Write once"]
     P --> R{"Was anything sent?"}
     R -- "No" --> N{"Is another rung allowed?"}
@@ -439,7 +444,7 @@ flowchart TD
 | 1 | Just Talk keyboard's own connection | It is the current keyboard (F-11) | Rungs 2–4 never run behind it |
 | 2 | Commit through the accessibility connection | Android 13+, Bead on. The default | The connection is fetched again for every write. The call returns nothing (PC-04) |
 | 3 | Paste, with a sensitive clip that clears itself | Rung 2 sent nothing or is proven not to have arrived, and every level allows the clipboard | What the user had copied is gone, and this is always announced. Removed by "Never touch my clipboard" (JT-INS-05) |
-| 4 | Set-text | Rungs 2 and 3 sent nothing or are proven not to have arrived, and the text box is **proven empty** | Never used to splice into a draft |
+| 4 | Set-text | Rungs 2 and 3 sent nothing or are proven not to have arrived, and the text box is **proven empty** | Never used to splice into a draft. One look at the box before it, to prove it empty, and always one after it |
 | 5 | **Kept** | Nothing above could write | — |
 
 Key events are not in the ladder; only a compatibility-pack entry can name them.
@@ -450,18 +455,20 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 2. **Check the binding** (JT-INS-02). Same text box: go on. Changed, or not sure: "Insert here?" None has focus: Kept.
 3. **Choose the rung** from the profile for this app and kind of text box (JT-INS-04). With none, the Bead starts at rung 2. The user can override it per app.
 4. **Write once.** Another rung is tried only if nothing was sent, or after proof that the first write did not arrive.
-5. **Verify.** *Inserted* needs the app's own signal: a text-changed event whose added-character count matches while the binding holds, or a separate read of the screen that finds the new text. In the Just Talk keyboard, the editor's report that the cursor moved by the expected length, with a matching read, counts too. Reading back through the connection that wrote is never proof by itself. The reads are of the *Landing check* class and go in the Access log (from M1b): up to 40 characters each side of the caret, which includes the text Just Talk has just typed, and, if the app sends no sign, one look at the text box for that write, from which everything else is dropped at once. The same read proves a text box unchanged before *Kept*.
+5. **Verify.** *Inserted* needs the app's own signal: a text-changed event whose added-character count matches while the binding holds, or a separate read of the screen that finds the new text. In the Just Talk keyboard, the editor's report that the cursor moved by the expected length, with a matching read, counts too. Reading back through the connection that wrote is never proof by itself. The reads are of the *Landing check* class and go in the Access log (from M1b): up to 40 characters each side of the caret, which includes the text Just Talk has just typed. The same read proves a text box unchanged before Undo and before *Kept*. A look at the whole text box happens only once for a write if the app sends no sign, once before and always once after rung 4, and once for Insert again; everything but those characters is dropped at once.
 6. **Show the outcome** (R6).
    - **Inserted:** Undo, which acts at once, and More. After a Rewrite or Custom Mode the strip also holds **Original**, one tap; after Tidy or Exact it is under More. One caption line under them says where the speech was handled ("On this phone") or, in its place, makes one offer (F-09). Readouts such as word count and time are separate and off by default. More also holds Copy and the text with removed words struck through (tap one to restore it). From M2 it is the full Fix card, with Try another Mode and doubtful words (F-06).
    - **Check it:** "Not there?" **Insert again** · Copy, and "Sent to ‹app›. It did not confirm."
    - **Kept:** "Kept for you", one reason, the text, **Insert here** · Copy · Retry, "Also in History".
 
-   A strip folds on the next touch in the app or after 10 s (longer if the system accessibility timeout says so). Its actions stay in More and the accessibility actions until the next dictation (R9).
+   A strip folds on the next touch in the app or after 10 s (longer if the system accessibility timeout says so). Its actions stay in More and the accessibility actions until the next dictation that ends with an outcome (R9).
 
-   **Ready to insert** (M2) is an optional review step before any of this, off by default: it names the app, shows the text and offers **Insert** · Keep talking · Original or tidied · Cancel. *Kept* offers Keep talking under More.
+   **Ready to insert** (M2) is an optional review step before any of this, off by default: it names the app, shows the text and offers **Insert** · Keep talking · Original or tidied · Cancel. It waits for Insert, except where a Mode or rule presses send: there a visible countdown may finish it. *Kept* offers Keep talking under More.
 7. **Record.** History gets the outcome and the Receipt; the profile and Health's three counts are updated.
 
-**Undo** (JT-INS-06) follows an Inserted outcome. A fresh read goes back over all the text Just Talk typed, and nothing else beyond the 40 characters each side. If that text is unchanged at the caret, Undo deletes exactly that, whether or not it can be selected first, and restores any selection it replaced, which is held on the phone until the next dictation. Otherwise it changes nothing and says why.
+**Undo** (JT-INS-06) follows an Inserted outcome. A fresh read goes back over all the text Just Talk typed, and nothing else beyond the 40 characters each side. If that text is unchanged at the caret, Undo deletes exactly that, whether or not it can be selected first, and restores any selection it replaced, which is held on the phone until the next dictation that ends with an outcome. Otherwise it changes nothing and says why.
+
+**Original, Try another Mode and a fix** (F-06, F-08) make the same read first, with the same refusals. In an editor that ignores text selection they remove the insertion the way Undo does and type the new text, as one step that Undo can take back.
 
 **The Kept card.** **Insert here** binds to the text box focused now and runs the ladder from the top. **Retry** repeats in the original text box and once ignores the profile. **Copy** works even with "Never touch my clipboard" on.
 
@@ -477,6 +484,9 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 - **S8** Health's three counts equal those in History.
 - **S9** Where the profile says keep-only, the badge is on screen before the first audio frame.
 - **S10** No verdict comes later than 1 s, and the text is never held back to wait for one.
+- **S11** After a dictation that ends Inserted, a session without an outcome (opened and dropped, no words, nothing left to insert) leaves Undo and More working on the inserted text.
+- **S12** Without press send, *Ready to insert* stays on screen until the user answers.
+- **S13** In an app where an App Rule hides the Bead, a dictation started from the tile ends Kept with Copy, and the Access log holds no read there.
 
 **Failure branches**
 
@@ -492,13 +502,14 @@ Key events are not in the ladder; only a compatibility-pack entry can name them.
 | X8 | The text box changed before Undo | "Can't undo: the text was changed after it was inserted." Copy and Original remain | Unchanged |
 | X9 | Keep-only profile, and the user dictates anyway | Kept: "‹App› doesn't let Just Talk type here." | History. Retry runs the ladder once |
 | X10 | Insert again, though the text had arrived | The read is repeated first. If the text is there, nothing is written and the outcome becomes Inserted. If nothing can tell, the user is believed and the text goes in once more | Text box; History |
-| X11 | *Landing check* is switched off | Spacing and capitals are not adjusted. A text-changed event can still confirm Inserted, but more dictations end Check it, and there is no Undo, which needs a read. Settings says so at the switch | Text box; History |
-| X12 | The Mode or rule presses send | *Ready to insert* is on by itself (§10.4). Send is pressed only after Inserted, never after Check it or Kept, in a dictation another app started, or after a hook changed the text | Text box |
+| X11 | *Landing check* is switched off | Spacing and capitals are not adjusted. A text-changed event can still confirm Inserted, but more dictations end Check it, and Undo, Original, Try another Mode and a fix cannot change the text box, because each needs a read. Settings says so at the switch | Text box; History |
+| X12 | The Mode or rule presses send | *Ready to insert* is on by itself (§10.4), and a visible countdown may finish it. Send is pressed only after Inserted, never after Check it or Kept, in a dictation another app started, or after a hook changed the text | Text box |
 | X13 | The user's keyboard was composing a word | That word is finished and the dictation follows it; the Joiner sets the space | Text box |
-| X14 | A new dictation starts while a strip shows | The strip goes; its actions move to History | — |
+| X14 | A new dictation starts while a strip shows | The strip goes. Its actions stay in More and the accessibility actions until a dictation ends with an outcome; one that ends without an outcome leaves them as they were | After that, History |
 | X15 | Line breaks in a terminal or other key-driven screen | They are held back unless a rule allows them, because a line break can run a command (JT-INS-10) | Text box, on one line |
 | X16 | Very long text goes in as several writes, and one is not confirmed | The rest is Kept, and the card says which part arrived | Part in the text box; all in History |
 | X17 | The app has marked the text box as sensitive to accessibility tools (Bead only: the keyboard cannot see the mark) | In banking, payment and password-manager apps nothing is written: Kept. Elsewhere there is one write, which ends Check it | In those apps the card, and History only if the user allows it there (R13). Elsewhere History, and probably the text box |
+| X18 | The dictation was started from the tile, a key or automation (M3) in an app where an App Rule hides the Bead (R13) | The accessibility service reads and types nothing there, in any box, marked or not. Kept, with the reason, for example "Your rule hides Just Talk in ‹app›, so the text was not typed there." **Copy**. Insert here and Retry are not offered while that app is in front | The card, and History if it is kept for that app |
 
 ### F-06 Fix a word and make it stick
 
@@ -530,7 +541,7 @@ flowchart TD
 1. **Mark.** Doubtful words are underlined on the Fix card, in Live text and in History. Doubt comes from disagreement between the live and final engines, and from engine confidence where there is one. Any word can be tapped; the underline only says where to look first.
 2. **Hear.** The card plays that word's slice. Without word timing it plays the phrase around it and says so (`speech-pipeline.md` §8).
 3. **Choose:** the other engine's version; a near match from Words; hold to say just that word again; or spell it. Spelling needs a keyboard, so it opens a half-sheet that takes focus (R11).
-4. **Apply.** If the text box is unchanged, the word is replaced through the same verified insertion, with the same three outcomes. It is found by its recorded position, never by searching. If the text box changed, only History is corrected.
+4. **Apply.** If the text box is unchanged, the word is replaced through the same verified insertion, with the same three outcomes. Just Talk first reads back what it typed (F-05, Undo). The word is found by its recorded position, never by searching. If the text box changed, only History is corrected.
 5. **Make it stick.** "Always write it this way" saves a *replacement* (heard → written) when the heard form is known, otherwise a *term*. Scope defaults to everywhere. It then works in three layers: recogniser biasing, deterministic replacement, clean-up hints.
 6. **Count.** Stats records fixes beside Undo and Original, per engine.
 
@@ -550,7 +561,7 @@ flowchart TD
 | X1 | No word is doubtful | No underlines; words can still be tapped | — |
 | X2 | Only one engine ran | No "other version"; the other choices remain | Doubt then comes from engine confidence alone, and Engines says so (`speech-pipeline.md` §8) |
 | X3 | No audio was kept ("keep nothing", or it has expired) | "No recording was kept for this one." Say again and spell remain | — |
-| X4 | The strip has folded | More on the pill until the next dictation, then History | R9 |
+| X4 | The strip has folded | More until the next dictation that ends with an outcome, then History | R9 |
 | X5 | The text box changed since insertion | "The text has changed, so this was fixed in History only." **Copy** | — |
 | X6 | "Say it again" hears nothing | The card stays as it was. No error | — |
 | X7 | The fix is sent but not confirmed | Check it (F-05.X4) | — |
@@ -587,7 +598,7 @@ flowchart TD
 1. **Six routes to Cancel:** releasing a hold on the Cancel target; Cancel on the pill; a tap on the Bead while it is Working; Cancel on the recording notification; the Cancel accessibility action; an external key set to Cancel. Cancel is offered while listening and working, never after text was sent.
 2. **What it does.** The microphone closes (R4). Nothing is inserted. The journal keeps the audio and state.
 3. **Over a minute** it asks for a confirming tap: **Cancel it** · **Keep going**. The microphone is already closed.
-4. **Cancelled · Recover** shows for as long as Undo would (F-05 step 6). After that Recover is in More and the accessibility actions until the next dictation, and in History.
+4. **Cancelled · Recover** shows for as long as Undo would (F-05 step 6). After that Recover is in More and the accessibility actions until the next dictation that ends with an outcome, and in History.
 5. **Recover** goes on as if the session had been finished: Working, text stages, then F-05 with its binding check.
 6. **Retention.** After 24 hours (default) audio and text are deleted. With "keep nothing" they are deleted at once and the strip says "Cancelled and deleted".
 
@@ -643,7 +654,7 @@ flowchart TD
 2. **The list** is a half-sheet that never takes focus from the text box (R11), with up to five pinned Modes and up to three active languages. A Mode that would send audio or text off the phone carries the sending pip.
 3. **How long:** This once (so picking a Mode and doing nothing else changes one dictation) · While I'm here · Always here.
 4. **Always here** writes an App Rule. One line confirms it, "‹Mode› is now the rule in ‹app› · Undo", and AppRules lists it with its reason ("You chose this on ‹date›").
-5. **After speaking,** Try another Mode, which also offers another language, re-runs the dictation from its stored original or audio, and always with the Mode's language model if it has one, however short the take (JT-TXT-04). In the text box it replaces the earlier result only if nothing changed. History has the same action for any dictation.
+5. **After speaking,** Try another Mode, which also offers another language, re-runs the dictation from its stored original or audio, and always with the Mode's language model if it has one, however short the take (JT-TXT-04). In the text box it replaces the earlier result only if nothing changed, after the same read as Undo (F-05). History has the same action for any dictation.
 6. **How settings resolve** is JT-MODE-07; the Receipt can show "why these settings".
 
 **Success criteria**
@@ -799,7 +810,7 @@ sequenceDiagram
 
 ### F-11 The Just Talk keyboard loop
 
-**Brief:** §5, JT-SRF-02, -03, -05, JT-REL-06, §7.4 rung 1, D17. **Ships:** M1a; tile and notification entries M1b; the App Rule M2.
+**Brief:** §5, JT-SRF-02, -03, -05, JT-REL-06, §7.4 rung 1, D17. **Ships:** M1a; the tile entry M1b; the App Rule M2.
 **Who walks it:** anyone without the Bead: Android 10–12, Advanced Protection, a work profile, a strict finance app, Bank mode, or accessibility access declined. It is a fallback, not an equal.
 **Must not repeat** (§2.12, §2.13, §2.19): a dead overlay that means no dictation.
 **Artboards:** Keyboard; SystemSurfaces; WaysIn; AppRules; Notes.
@@ -810,7 +821,7 @@ flowchart TD
     A["A text box is focused. The user's own keyboard shows"] --> B{"How does the user get in?"}
     B -- "A key on their keyboard that jumps to a voice keyboard: one tap" --> J["Just Talk keyboard opens"]
     B -- "System keyboard-switch key" --> P["System keyboard picker"]
-    B -- "Tile, or the notification action" --> P
+    B -- "Tile" --> P
     P -- "Pick Just Talk keyboard" --> J
     J --> M{"Masked password or one-time-code text box?"}
     M -- "Yes" --> M2["No microphone control. One key: back to your keyboard"]
@@ -826,7 +837,7 @@ flowchart TD
 
 **Steps**
 
-1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile or the notification action that opens the keyboard picker, then pick; opening it that way is **[not established]** (PC-19). (c) A key on the user's own keyboard that jumps to a voice keyboard: one tap. Just Talk registers as a voice keyboard so that such a key opens it. Gboard and Samsung Keyboard are reported not to offer one (research 08 log 30, from another project's README; spike S9).
+1. **Get in.** (a) The system keyboard-switch key, then pick Just Talk keyboard. (b) The tile, which opens the keyboard picker, then pick; opening it that way is **[not established]** (PC-19). (c) A key on the user's own keyboard that jumps to a voice keyboard: one tap. Just Talk registers as a voice keyboard so that such a key opens it. Gboard and Samsung Keyboard are reported not to offer one (research 08 log 30, from another project's README; spike S9).
 2. **On it:** the microphone control with level and timer; Cancel and Done; a key back to your keyboard, always visible; delete, new line, cursor movement, common punctuation and Undo; the Mode chip (M2); and, where the Bead was set up and is now off, the banner of F-12.
 3. **Speak.** One tap starts. Live text is true live text: words are composed in the text box itself and corrected in place.
 4. **Finish** with Done, "stop listening" or auto-finish. The final text replaces the live text through the keyboard's own connection. The editor's report that the cursor moved by the expected length, with a matching read, makes it Inserted without accessibility access; otherwise Check it.
@@ -849,7 +860,7 @@ flowchart TD
 
 | # | Trigger | What the user sees | Then |
 |---|---|---|---|
-| X1 | The phone shows no keyboard-switch key | Practice and WaysIn show the tile or notification route | Spike S9 |
+| X1 | The phone shows no keyboard-switch key | Practice and WaysIn show the tile route | Spike S9 |
 | X2 | The tile cannot open the picker | A small Just Talk window with one button, **Switch keyboard** | Three taps, one over the target |
 | X3 | The Just Talk keyboard is not switched on | WaysIn, at the keyboard stage | F-01 step 6 |
 | X4 | The microphone permission is missing | "Just Talk needs the microphone." **Turn on** | — |
@@ -906,7 +917,7 @@ Every cause, how it is detected and what Android does is in `reliability-health.
 | State | Tile says | Way back |
 |---|---|---|
 | Hidden by a rule | "Hidden here because: banking app" | From M2, "Settings for this app": the app's own page, which offers shown, tab or never |
-| Hidden with "In this app" | "Hidden here because: your rule for ‹app›" | Until the user brings it back: the tile's panel or Health; from M2 also the app's page |
+| Hidden with "In this app" | "Hidden here because: your rule for ‹app›" | Until the user brings it back: the tile's panel or Health; from M2 also the app's page. `SHOW` from another app (M3) cannot end it |
 | Hidden for a while | "Hidden until 15:20" | The tile's panel; the silent "Hidden until 15:20 · Bring back" notification; Health; an app shortcut; from M2 a shake, if switched on in Bead › Gestures (off by default) |
 | Only when I call it, or only in chosen apps | "Tap to dictate" | Tile |
 | Paused (JT-PRIV-08) | "Paused" | Resume, on the tile's panel, Privacy or Home |
@@ -1072,7 +1083,7 @@ sequenceDiagram
 | X2 | The connection drops mid-dictation | "Done on this phone: ‹provider› stopped answering." The pip stays. The next step gets the whole recording from the journal | As F-05 | Your provider |
 | X3 | The remote engine is slow after release | "‹Provider› is slow" · **Use the on-device result now**. It inserts the phone's own text at Tidy, whatever the Mode | As F-05 | Your provider |
 | X4 | The provider refuses the key, or reports no credit or a limit | The local result goes in with its line. Then, once: "‹Provider› did not accept your key." **Check the key** (F-16) | As F-05 | Your provider key |
-| X5 | Clean-up fails, or the Guard rejects it, in a *Transform* Mode (Translate, Custom) | Kept card: "‹Mode› couldn't be applied: ‹reason›." **Insert here** puts in the Tidy text, labelled as not transformed · Copy · Retry | Kept | Your provider, or Just Talk |
+| X5 | Clean-up fails, or the Guard rejects it, in a *Transform* Mode (Translate, Custom) | Kept card: "‹Mode› couldn't be applied: ‹reason›." **Insert here** puts in the Tidy text, labelled as not transformed · Copy · Retry. A changed number or name does not lead here: the text goes in with that word marked doubtful | Kept | Your provider, or Just Talk |
 | X6 | The same in a *Faithful* Mode (Tidy, Rewrite) | The Tidy text is inserted; the Receipt is marked with the reason; nothing pops up | As F-05 | Your provider, or Just Talk |
 | X7 | The engine process crashes | Working goes on; Cancel responds. It restarts once and re-runs from the journal. After a second crash: "Just Talk's speech engine stopped. What you said is safe." **Try again** · Open in History | Problem | Just Talk |
 | X8 | The model file is missing or fails its check | The starter model serves the languages it covers, and a download is offered. Otherwise: "The speech model for ‹language› is missing." **Fix** | Problem, or as F-05 | Just Talk |
@@ -1153,7 +1164,7 @@ What recovery does from each state the journal can hold is the table in `reliabi
 | X8 | Only the engine process died | The Bead never left: F-14.X7 | — |
 | X9 | The user has moved to another app | Insert here binds to the text box focused now | F-05 |
 | X10 | Recovery itself fails twice † | Problem: the audio can be played, with **Try again** by hand | Prevents a crash loop |
-| X11 | No words were found | No card. If sound was heard, History says "No words found · Try again" | The audio is kept as in F-03 step 8 |
+| X11 | No words were found | No card. If sound was heard, History says "No words found · Try again"; if nobody spoke, it has a quiet row | The audio is kept as in F-03 step 8 |
 
 ### F-16 Adding your own key
 
@@ -1220,7 +1231,7 @@ sequenceDiagram
 | X7 | "Offline only" is on | "Offline only is switched on. Turn it off to use ‹provider›." | A separate confirmation |
 | X8 | Managed configuration allows on-device engines only (M3) | "Your organisation allows speech on this phone only." | §10.6 |
 | X9 | The offline edition (M3) | "Your keys" is absent: that edition has no internet permission (D9) | — |
-| X10 | The key is gone later (new phone, restore) | Engines shows **Check the key** beside the provider, and "Dictation is running on this phone." | F-18 |
+| X10 | The key is gone later (new phone, restore) | Engines shows "Add your ‹provider› key" with the button **Add key**, and "Dictation is running on this phone." It never says that the provider refused the key | F-18 |
 | X11 | The key is still on the clipboard after saving | "Your key is still on the clipboard. **Clear it**" | Clearing it is background knowledge (research 08 §13) **[spike]** |
 | X12 | The user leaves to fetch a key and returns | The screen is as they left it | — |
 | X13 | The address is not https and is not on the local network | "Just Talk only sends audio over a secure connection. Use an https address." | Not saved |
@@ -1258,7 +1269,7 @@ flowchart TD
 2. **Check.** Each item is parsed and run through the validator for its kind: skin, bindings, Mode, safe patterns, published limits.
 3. **The review sheet** has four parts and one main button.
    - **Items,** with kind and a tick. Ordinary items arrive ticked. Templates and expansions open in full.
-   - **What each item wants,** in plain words, unticked: reads context · sends to a network · presses send · runs automation · weaker guard · replaces a common word, a number or a negation, and the rest of the list in §14.5 there. Ticking one is that red switch's confirmation (R10). An item without its want still works, without that ability, and says so where it is used.
+   - **What each item wants,** in plain words, unticked: reads context · sends to a network · presses send · runs automation · weaker guard · replaces a common word, a number or a negation · inserts a web address, and the rest of the red switches, listed in §14.5 there. Ticking one is that red switch's confirmation (R10). An item without its want still works, without that ability, and says so where it is used.
    - **Clashes:** keep mine · take theirs · keep both.
    - **Engines** are named by role: "This Mode uses ‹my speech engine›. On this phone that is ‹engine›."
 
@@ -1286,7 +1297,7 @@ flowchart TD
 | X4 | It carries a key, an address, History or audio | "This pack tried to include ‹thing›. Ignored." | — |
 | X5 | A link or QR code is cut short | "This link is incomplete." | A file is the way that always works |
 | X6 | No engine fills a role | Imported and marked "Needs an engine" | F-16 |
-| X7 | "Presses send" is ticked | Its confirmation; the review window then switches on for that Mode | F-05.X12 |
+| X7 | "Presses send" is ticked | Its confirmation, which says that each text is shown first with a short countdown. *Ready to insert* then switches on for that Mode | F-05.X12 |
 | X8 | A rule names an app that is not installed | Imported, inactive: "App not installed" | — |
 | X9 | A rule would hide the Bead in an app | A want like the others: off until ticked | — |
 | X10 | Managed configuration pins or forbids packs (M3) | "Your organisation manages packs on this phone." | §10.6 |
@@ -1334,7 +1345,7 @@ flowchart TD
 1. **Before the move.** Privacy › Backup says it in a sentence: "Your settings, words, Modes and rules are backed up by Android. History is not. **Include History**". The opt-out is on the same screen. "Offline only" does not stop Android's own backup, and says so. In the offline edition (M3) backup starts off.
 2. **Transfer route.** The user sets up the new phone with Android's own transfer. On first opening Just Talk finds its settings present.
 3. **File route.** Old phone: Export everything; History text and audio are separate choices, and a passphrase is offered. New phone: Welcome › "I have a setup file", then the review sheet of F-17.
-4. **Home on the new phone** opens with what is still to do, each one tap to start: the microphone; the Bead or the Just Talk keyboard; each provider whose key is missing, with **Check the key**; "Better model for ‹language›: download (‹size›)"; "3 switches were on, on your old phone: review".
+4. **Home on the new phone** opens with what is still to do, each one tap to start: the microphone; the Bead or the Just Talk keyboard; each provider whose key is missing: "Add your ‹provider› key", with **Add key**; "Better model for ‹language›: download (‹size›)"; "3 switches were on, on your old phone: review".
 5. **Dictation works at once** in the app, once the microphone is allowed.
 
 **Success criteria**
@@ -1388,7 +1399,7 @@ flowchart TD
 
 **Steps**
 
-1. **Arrive** by one of the three routes above, with any text, document, chat export or contact card. No contacts permission is requested.
+1. **Arrive** by one of the three routes above, with shared or pasted text, a plain-text or Markdown file, a chat export or a contact card. Word and PDF files wait until a reader for them has passed the [licence register](../architecture/licence-register.md). No contacts permission is requested.
 2. **Read on the phone.** No address inside the document is fetched.
 3. **The list.** Each row: the word, how often it appears, a few words of where, and an empty tick. Words already in Words are left out. Phone numbers, email addresses and street addresses are never offered; a contact card yields its name only.
 4. **Scope and room.** Everywhere by default; this Mode or this app is one tap away. One line says how many words this engine can be biased with and how many are in use; the limit depends on the engine (`speech-pipeline.md` §4.6), and pinned terms go first.
@@ -1405,14 +1416,15 @@ flowchart TD
 - **S5** After the flow the shared text is absent from storage, History and the backup set.
 - **S6** Each entry appears in Words with its scope, and "Undo" removes exactly those.
 - **S7** With a test document holding phone numbers, email addresses and street addresses, none appears in the list.
+- **S8** From a text file of 25,000 words, exactly 20,000 † are read, and the list says that the rest was left out.
 
 **Failure branches**
 
 | # | Trigger | What the user sees | Then |
 |---|---|---|---|
 | X1 | Nothing unusual is found | "No unusual names or terms found." | — |
-| X2 | A kind of file Just Talk cannot read | "Just Talk can't read this kind of file. Copy the text and paste it in Words › Teach from text." | The list of formats is not set (§5) |
-| X3 | The document is very long | It is read up to a limit, and the list says so | Not set (§5) |
+| X2 | A kind of file Just Talk cannot read | "Just Talk can't read this kind of file. Copy the text and paste it in Words › Teach from text." | Word and PDF files are among these for now (step 1) |
+| X3 | The document is very long | Up to 20,000 words † are read at a time, and the list says that the rest was left out | The user can share the rest separately |
 | X4 | There are very many candidates | Sorted by how often they appear, with search | — |
 | X5 | More words are ticked than the engine can be biased with | All are saved; step 4's line says how many this engine uses | Words has no ceiling |
 | X6 | The document's language is not an active one | The words are added; one line says so | F-08 |
@@ -1430,8 +1442,8 @@ Every flow must be walkable with TalkBack, Switch Access or Voice Access (§10.3
 | Tap the Bead (F-04) | Activate "Just Talk, dictate"; "tap Just Talk" in Voice Access; an external key or switch |
 | Hold (F-03) | Not needed: activating starts a hands-free session |
 | Release on Cancel or Keep listening (F-03, F-07) | The accessibility actions of the same names |
-| Tap Done (F-04) | Activate the node again; say "stop listening"; auto-finish |
-| Undo, Recover, Insert again (F-05, F-07) | The actions Undo last, Recover and Insert last, until the next dictation; then History |
+| Tap Done (F-04) | Activate the node again; press the key again; say "stop listening" where it acts (F-04 step 7); auto-finish |
+| Undo, Recover, Insert again (F-05, F-07) | The actions Undo last, Recover and Insert last, until the next dictation that ends with an outcome; then History |
 | Drag to move, or onto Hide… (F-09, F-12) | The actions Move and Hide; Move… and Hide… in More |
 | Hold to start the next dictation while one is Working (F-03.X14, M2) | **Start the next one** among the actions, and under More in the Accessible set-up |
 | Mode chip, More (F-08, F-10) | The actions Switch Mode and More; in the Accessible set-up, a More button beside the Ready Bead |
@@ -1445,9 +1457,9 @@ Artboard: **Tablet**. The layouts ship in M3. Up to three keys or switches on an
 
 - The full Bead shows when a hardware keyboard is in use and there is no on-screen one (JT-BEAD-03). Whether input sessions start and survive in that case is PC-03 **[spike]**.
 - The Bead has one position per orientation and display, and from M3 per posture (JT-BEAD-04). From M1b it stays on screen after a fold or unfold. Rotating or unfolding mid-dictation moves it; the session goes on (F-03.X9).
-- When another display is connected, the Bead hides and a running session pauses with its words kept (M1b). A desktop mode or a monitor counts as another display; a tablet's own screen does not. The card "Is this your own screen?" then opens by itself, an exception (brief §6.5) because it protects the user. Yes: the Bead returns and the session carries on. No, or no answer: the Bead stays hidden there. While the question is open, a new start from the tile, a key or automation asks it first. The answer is remembered for that display if Android lets Just Talk recognise it again; if not, the question comes each time (spike S12).
+- When another display is connected, the Bead hides and a running session pauses with its words kept (M1b). A desktop mode or a monitor counts as another display; a tablet's own screen does not. The card "Is this your own screen?" then opens by itself on the phone's own display, an exception (brief §6.5) because it protects the user. Yes: the Bead returns and the session carries on. No, or no answer: the Bead stays hidden while that display is connected. While the question is open, a new start asks it first. After No, the user's own start from the tile or a key works and shows the pill; a start by automation (M3) is refused, with the reason. The answer is remembered for that display if Android lets Just Talk recognise it again; if not, the question comes each time (spike S12).
 - The app's own screens use two columns when wide (brief §5.1).
-- ChromeOS and Samsung DeX are tested in M3 (spike L3). Support for them or for foldables is claimed only after speak, land and undo pass there (brief §13).
+- ChromeOS and Samsung DeX are tested in M3 (spike L3). Support for them, for tablets or for foldables is claimed only after speak, land and undo pass there (brief §13).
 
 ### 4.3 Without a network
 
@@ -1477,8 +1489,6 @@ Described in [`roadmap.md`](../product/roadmap.md). Here: which flows each decid
 
 **Not in any spike yet:** whether the app can come forward by itself after each grant, per maker (F-01 steps 6 and 10); telling the shortcut switch from the main one (F-01.X10); what Android's backup and transfer carry (F-18); whether access returns when Advanced Protection is switched off (F-12.X6); whether a text box takes up input again after a Just Talk sheet had focus (F-06 step 3, and the search of §6.1 below); whether picking a file needs a permission (F-19.X8).
 
-**Values not set anywhere yet:** which document formats teach from text reads, and how much of a long one (F-19.X2, X3).
-
 ## 6. History, Notes, Stats and support screens
 
 First run is F-01 and F-02. This section specifies the app screens that no other document owns. Acceptance criteria are in [`prd.md`](../product/prd.md) §7.15–7.17 and §7.23, what is stored in [`data-privacy-security.md`](../architecture/data-privacy-security.md) §2.
@@ -1489,10 +1499,10 @@ First run is F-01 and F-02. This section specifies the app screens that no other
 
 | ID | Rule | Ships |
 |---|---|---|
-| JT-HIST/1 | **The list.** One row for each dictation, newest first: its text, app, time and outcome, or where it was sent by design ([§2.1](#21-the-core-loop)). Every row has Copy; a cancelled one has Recover, and one with sound but no words has Try again. Filters: All, Kept, Cancelled, Problems. | M1a; search M2 |
+| JT-HIST/1 | **The list.** One row for each dictation, newest first: its text, app, time and outcome, or where it was sent by design ([§2.1](#21-the-core-loop)). Every row has Copy; a cancelled one has Recover, one with sound but no words has Try again, and one with nothing left to insert has Use original. A finished session in which nobody spoke has a quiet row. Filters: All, Kept, Cancelled, Problems. | M1a; search M2 |
 | JT-HIST/2 | **One dictation.** The audio, the original, the result and what changed between them, the Mode, the engines, the app, the outcome and the Receipt (from M1b). Actions: play, edit, Insert, Copy, Try another Mode, Share, Save to Notes, Report a problem, Delete. Insert runs the ladder of F-05 into the text box that has focus. | Play, Insert, Copy, Report a problem and Delete M1a; the rest M2 |
 | JT-HIST/3 | **What waits here.** Word proposals and changed-meaning notes, behind a dot, with a daily cap and never as a pop-up. A recovered dictation (F-15) and a late Rewrite (F-14.X14) wait on their own row. | With each feature |
-| JT-HIST/4 | **How long.** Audio 7 days, text until deleted, cancelled dictations 24 hours, all inside a storage budget and all adjustable in Privacy and data. "Keep nothing" keeps no row. The finished journal file is the audio kept here. Each app's page in App Rules has "Do not keep History here". | M1a; the app page M2 |
+| JT-HIST/4 | **How long.** Audio 7 days, text until deleted, cancelled dictations 24 hours, the audio of a session with no words or nothing left to insert 24 hours †, all inside a storage budget and all adjustable in Privacy and data. "Keep nothing" keeps no row. The finished journal file is the audio kept here. Each app's page in App Rules has "Do not keep History here". | M1a; the app page M2 |
 | JT-HIST/5 | **Delete** one, by date, by app or many at once. Deleted items wait 24 hours in **Recently deleted**, where each can be restored, or removed at once with **Delete now**. "Keep nothing" and "Delete everything" skip it. "Free up space" also deletes at once, and says so first. "Delete everything" asks first. One item, or all of History, goes in at most three taps from the History screen. | One, and "Delete everything", M1a; by date, by app and many M2 |
 | JT-HIST/6 | **Lock,** optional: fingerprint, face or PIN on History, Notes and the Access log. It never blocks a dictation. While locked, Insert last and Copy last still work for the latest dictation on an unlocked phone. | M2 |
 | JT-HIST/7 | **Over another app,** from More, History opens as a half-sheet. Typing in its search takes focus; the dictation stays bound to its text box (R11). | M1b; search M2 |

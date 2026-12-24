@@ -16,7 +16,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 
 | # | Complaint | Just Talk's answer | Verdict | Milestone |
 |---|---|---|---|---|
-| [C-01](#c-01--the-words-are-lost-or-do-not-land) | The words are lost, or do not land | Speech is saved before anything else happens. Every dictation with words in it ends *Inserted*, *Check it* or *Kept* | **Reduced** | M1a keyboard, M1b Bead |
+| [C-01](#c-01--the-words-are-lost-or-do-not-land) | The words are lost, or do not land | Speech is saved before anything else happens. Every dictation with words to insert ends *Inserted*, *Check it* or *Kept* | **Reduced** | M1a keyboard, M1b Bead |
 | [C-02](#c-02--setup-cannot-be-finished) | Setup cannot be finished | First dictation inside the app with one permission. Every later step can be skipped | **Reduced** | M1a, M1b for the Bead |
 | [C-03](#c-03--sign-in-fails-and-an-account-is-compulsory) | Sign-in fails, and an account is compulsory | There is no account and no sign-in | **Solved by design** | M1a |
 | [C-04](#c-04--wrong-missing-or-invented-words-and-quality-that-drifts) | Wrong, missing or invented words, and quality that drifts | A published scorecard, pinned versions and, from M2, doubtful words marked where the phone can, to fix once | **Reduced** | M1a, M2 for fixing |
@@ -71,7 +71,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | You speak, it finishes, and the text is not in the text box, or a long dictation is gone. |
 |---|---|
 | **Evidence** | **Strong on size, weaker on cause.** 512 Android reviews by label (that label was right only half the time), 134 found by hand to say that nothing came back or it was not pasted; 2.39★. The stale-connection cause is an inference. |
-| **What you experience** | Your words are on the phone from the first moment. A check means the app itself showed the text. *Check it* means it was sent and the app gave no sign. *Kept* holds the text on screen with Insert here, Copy and Retry. In an app known to refuse text, a badge says so before you speak. If sound was heard but no words were found, one line says “No words found · Try again”, and the audio is kept for 24 hours † so that it can be recognised once more. |
+| **What you experience** | Your words are on the phone from the first moment. A check means the app itself showed the text. *Check it* means it was sent and the app gave no sign. *Kept* holds the text on screen with Insert here, Copy and Retry. In an app known to refuse text, a badge says so before you speak. If sound was heard but no words were found, one line says “No words found · Try again”. The audio is kept for 24 hours †, and Try again listens to all of it, with another engine or language if you have one. If clean-up leaves nothing (only “um”), the line is “Nothing left to insert · Use original”. |
 | **Screens** | BeadDone · BeadCheckIt · BeadKept · BeadWillKeep · History |
 | **Proof** | T2, T3, T5 |
 | **Milestone** | M1a keyboard, M1b Bead |
@@ -80,7 +80,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
 | C-01.R1 | At most the last second is lost; the dictation is in History | JT-CAP-03 AC1 · JT-REL-05 AC1 · T2 | M1a | Covered |
-| C-01.R2 | One visible outcome every time, never silence | JT-INS-01 AC1 · JT-BEAD-01 AC5 (only a session in which nobody spoke ends silently, and a screen reader is told even then) · T3 | M1a, M1b | Covered |
+| C-01.R2 | One visible outcome every time, never silence | JT-INS-01 AC1 · JT-BEAD-01 AC5, AC8 (only a session in which nobody spoke ends silently; History shows it, and a screen reader is told even then) · T3 | M1a, M1b | Covered |
 | C-01.R3 | “Landed” only when the app shows it; no false ones | JT-INS-01 AC2, AC7 · insertion engine §13.2, gate 2 | M1b | Covered |
 | C-01.R4 | Never writes twice | JT-INS-09 AC1, AC2, AC5 · T3 | M1a, M1b | Covered |
 | C-01.R5 | The 2nd, 10th and 50th message in one chat land like the first | JT-INS-01 (connection fetched again for every write, brief §7.4) · T3, 50 messages in one open chat, in each of the six chat apps the ledger names | M1b | Covered |
@@ -179,7 +179,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | Complaint | Accessibility access asks for more trust than some will give, audio goes to a cloud, and history is hard to clear. |
 |---|---|
 | **Evidence** | **Strong on feeling; no misuse found.** 147 Android reviews by label; 1.86★; 29 refused or removed the app before using it. |
-| **What you experience** | The Just Talk keyboard needs no accessibility access. Your words stay on the phone unless you choose an engine that sends them, and then a small mark shows on the Bead. Each dictation has a Receipt. The Access log lists every read of a text box. In banking, payment and password-manager apps the Bead hides and the accessibility service reads nothing. The Just Talk keyboard, if you choose it there, works as in any app. History keeps nothing from there. From M2 you can change this per app. Deleted dictations wait 24 hours in Recently deleted; “Delete now”, “Delete everything” and “keep nothing” skip the wait. |
+| **What you experience** | The Just Talk keyboard needs no accessibility access. Your words stay on the phone unless you choose an engine that sends them, and then a small mark shows on the Bead. Each dictation has a Receipt. The Access log lists every read of a text box. In banking, payment and password-manager apps the Bead hides and the accessibility service reads and types nothing. The Just Talk keyboard, if you choose it there, works as in any app. History keeps nothing from there. From M2 you can change this per app. Deleted dictations wait 24 hours in Recently deleted; “Delete now”, “Delete everything” and “keep nothing” skip the wait. |
 | **Screens** | Disclosure · Privacy · AccessLog · HistoryDetail · Keyboard |
 | **Proof** | T1 |
 | **Milestone** | M1a, M1b for proof on screen |
@@ -394,7 +394,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 
 | Requirement | The ledger asks | Answered and proven by | When | Status |
 |---|---|---|---|---|
-| C-16.R1 | An exact level | JT-TXT-01 AC3. Numbers follow the habit of the language (“three coffees”, “24 people”); Word for word leaves them as spoken (brief §7.3) | M1a, M2 | Covered |
+| C-16.R1 | An exact level | JT-TXT-01 AC3. Numbers follow the habit of the language (“three coffees”, “24 people”) unless “numbers as digits” is on; Word for word leaves them as spoken (brief §7.3) | M1a, M2 | Covered |
 | C-16.R2 | By default it cannot write a word you did not say | JT-TXT (d) AC1 · T10 | M1a | Covered |
 | C-16.R3 | Rejects a rewrite that changes a number, name, negation or pronoun | JT-TXT (f) AC1 | M2 | **Accepted** |
 | C-16.R4 | Original always kept, one tap away, changes shown | JT-TXT-02 AC1, AC2, AC3 · JT-BEAD (e) AC5 | M1a, M1b, M2 | **Accepted** |
@@ -492,7 +492,7 @@ The complaints are what reviewers wrote about Wispr Flow. A review is one person
 | C-21.R2 | One labelled, clickable control with its state | JT-ACC (b) AC1 | M1b | Covered |
 | C-21.R3 | Works beside another screen reader or braille keyboard; keeps their speech out | JT-CAP-10 AC3 · accessibility §13 | M1b | **Waits on S8** |
 | C-21.R4 | Never leads into TalkBack, and shows the way out | JT-ONB-05 AC1, AC6 · accessibility §10 | M1b | Covered |
-| C-21.R5 | No control exists only for a limited time | JT-ACC (c) AC1 · JT-SRF-02 AC2 | M1b | Covered |
+| C-21.R5 | No control exists only for a limited time | JT-ACC (c) AC1 · JT-SRF-02 AC2 (Undo on the Just Talk keyboard ends when it hands back, which it does not do by itself while an assistive service runs) | M1b | Covered |
 | C-21.R6 | Hands-free, switch and key control are free | JT-PKG-05 (brief §15) | M1b | Covered |
 
 ### C-22 · Look-alike apps
@@ -530,7 +530,7 @@ The ledger's wording stays as it is. The design misses these targets on purpose.
 | C-10.R3 | M1b offers “In this app” on the Hide sheet, which lasts until you bring the Bead back there. From M2 the app's own page offers shown, tab or never. | The full choice needs App Rules. “Always” is not offered, because the Bead shows only beside a text box. |
 | C-10.R7 | A drag never records if the finger moves within about 100 ms. A finger that rests first opens the microphone. If nothing is said, the session cancels itself after 8 s and a 3 s † countdown. | Waiting longer would cost first words. The M1b test counts unwanted starts. |
 | C-11.R3 | The tile and a key start a dictation. No notification does. | It would have to stand in the status bar all day, which C-15.R2 forbids. |
-| C-16.R3 | Met in the six languages with word lists. In any other the Guard checks numbers, names and script only, and the language table says so. | Negations and pronouns need a word list for each language. Rewrite is still offered there with your key, and Original stays one tap away. |
+| C-16.R3 | Met for Rewrite in the six languages with word lists. In any other the Guard checks length, numbers, names and script only, and the language table says so. In Translate and in Modes made to rewrite on purpose, a changed number or name is typed and marked doubtful, and pronouns are not checked. | Negations and pronouns need a word list for each language. Rewrite is still offered there with your key, and Original stays one tap away. A translation changes words by design. |
 | C-16.R4 | One tap after a Rewrite or Custom Mode. After Tidy or Exact, two: More, then Original. Once the Just Talk keyboard has handed back, it is in History. | The strip stays small, and Tidy and Exact cannot write a word you did not say. |
 
 ### Partly covered

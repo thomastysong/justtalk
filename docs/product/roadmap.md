@@ -133,7 +133,7 @@ A spike answers one question with a measurement and ends in a short written resu
 **Method.**
 
 1. Read in full, and archive with the date, the pages on the accessibility API, the October announcement, sensitive permissions, foreground-service types, data safety (how on-device processing, your-key traffic and backup are declared) and battery optimisation (a permission Just Talk does not request).
-2. Draft the JT-PRIV-11 and JT-PRIV-12 tables. Check M1b–M3 against the text clause by clause, naming: the Landing check with its one look at the whole text box, Undo reading back the text Just Talk typed (JT-INS-06), the Learning window (JT-DICT-03), "send it" and press send, Context sent to a remote engine (JT-CTX), the automation interface (JT-AUTO), and the key capability, which M1b's hardware keys need in the first public manifest (JT-SRF-06).
+2. Draft the JT-PRIV-11 and JT-PRIV-12 tables. Check M1b–M3 against the text clause by clause, naming: the Landing check with its looks at the whole text box (for a write with no sign, before and after set-text, for Insert again), the text Just Talk typed read back for Undo, Original, Try another Mode and a fix (JT-INS-06), the Learning window (JT-DICT-03), "send it" and press send, Context sent to a remote engine (JT-CTX), the automation interface (JT-AUTO), and the key capability, which M1b's hardware keys need in the first public manifest (JT-SRF-06).
 3. Submit the skeleton to closed testing with both declarations and both videos, declaring every capability the design uses up to M3.
 4. **Billing pre-flight:** buy, restore and refund a placeholder product; record what the billing library sends (JT-PRIV-11). Try the purchase without the internet permission: if it fails, the Pro tools are left out of the offline edition, which is free (D9).
 5. On the installed build, record: Android's consent text with the key capability declared, on every phone of the maker set; the size limits of Google Play's asset delivery for model files (JT-ENG-03); whether a Play install avoids restricted settings (PC-29); whether a version-specific resource hides the service on Android 10–12 (PC-39); whether declaring a new capability in an update makes users grant access again; and when Play's periodic accessibility reminder appears (JT-QUIET).
@@ -149,7 +149,7 @@ A spike answers one question with a measurement and ends in a short written resu
 
 **Question.** In each app and each kind of text box, does a commit through the accessibility input connection (rung 2) arrive; does the app itself then show it (JT-INS-01); and where it does not, which rung works and can be confirmed?
 
-The matrix, cases, fixture app and gates are in [`insertion-engine.md`](../architecture/insertion-engine.md) §13, the nine unknowns in its §15, and the rules for choosing and freezing the 50 apps in test-strategy §4.1. The research has no ranking of apps; S2's first output is that list. Difficult apps outside it are tested and reported apart.
+The matrix, cases, fixture app and gates are in [`insertion-engine.md`](../architecture/insertion-engine.md) §13, the nine unknowns in its §15, and the rules for choosing and freezing the 50 apps in test-strategy §4.1. The research has no ranking of apps; S2's first output is that list. Difficult apps outside it are tested and reported apart. Apps where a shipped rule hides the Bead are left out of the 50 here as in T3.
 
 **Known.**
 
@@ -334,9 +334,9 @@ Android's accessibility shortcut is not a way to start (D20); its on-and-off beh
 
 ### 4.9 S9: Keyboard hand-off matrix
 
-**Question.** From each common keyboard, how many taps does it take to reach the Just Talk keyboard, and does it hand back by itself? Does registering it as a voice keyboard make the microphone key of keyboards that support one open it directly? Can a tile or notification open Android's keyboard picker? The brief's target of two taps in and none out (§5) stands until this spike confirms it.
+**Question.** From each common keyboard, how many taps does it take to reach the Just Talk keyboard, and does it hand back by itself? Does registering it as a voice keyboard make the microphone key of keyboards that support one open it directly? Can the tile open Android's keyboard picker? The brief's target of two taps in and none out (§5) stands until this spike confirms it.
 
-**Known.** Gboard and Samsung Keyboard do not hand their microphone key to other apps; several open-source keyboards do; SwiftKey does with one setting switched off. These are other keyboard developers' statements (research 06 §B.1) **[spike]**. A keyboard can switch back to the previous one **[source]** (research 08 §5). The current keyboard may start a foreground service **[vendor]** (§4.1); whether that includes the microphone is not stated (PC-15). Whether a tile or notification may open the keyboard picker over another app is not established (PC-19). The red-team review names a call by which an accessibility service switches keyboards from Android 11; the research does not cover it **[spike]**.
+**Known.** Gboard and Samsung Keyboard do not hand their microphone key to other apps; several open-source keyboards do; SwiftKey does with one setting switched off. These are other keyboard developers' statements (research 06 §B.1) **[spike]**. A keyboard can switch back to the previous one **[source]** (research 08 §5). The current keyboard may start a foreground service **[vendor]** (§4.1); whether that includes the microphone is not stated (PC-15). Whether the tile may open the keyboard picker over another app is not established (PC-19). The red-team review names a call by which an accessibility service switches keyboards from Android 11; the research does not cover it **[spike]**.
 
 **Method.** Fix six † keyboards, including Gboard, Samsung Keyboard, SwiftKey and one that hands over its microphone key. With the stub keyboard, 50 † trials per keyboard, phone and route:
 
@@ -345,7 +345,6 @@ Android's accessibility shortcut is not a way to start (D20); its on-and-off beh
 | The keyboard's own microphone key (PC-20) | Works or not; taps |
 | The system keyboard-switch key | Shown under gesture and three-button navigation or not; taps |
 | The tile, opening the picker | Opens over the app or not; taps |
-| A notification action, opening the picker | Same |
 | The Bead switching the keyboard (Android 13+) | Works or not; any prompt |
 
 Route out: time until the previous keyboard is back, whether it is the right one, and whether the box kept focus, text and caret. Also: T4, T6 and T7 by the keyboard, true live text, and how often the editor's own report that the cursor moved, with a matching read, is right as proof of *Inserted* (JT-INS-01).
@@ -413,7 +412,7 @@ All builds come from a Play track; two † apps are repeated with a sideloaded b
 1. From Android's documentation, identify the marking mechanisms and whether an overlay window can use them.
 2. Show a panel of fixed text in four builds: unmarked; secure-window flag; Android 15+ marking; both.
 3. Capture each with the screen recorder (whole screen and one app), a share in two meeting apps, a cast, a mirrored external display, a screenshot and the Recents thumbnail. Note whether the text shows, whether anything else is blanked, and whether the panel still looks right on the phone.
-4. Confirm that the service has no signal that a capture is running. Record whether anything tells casting from the user's own monitor or a desktop mode (PC-47). The "Presenting" rule does not rely on it: it hides the Bead on any other display until the user answers yes to "Is this your own screen?".
+4. Confirm that the service has no signal that a capture is running. Record whether anything tells casting from the user's own monitor or a desktop mode (PC-47). The "Presenting" rule does not rely on it: it hides the Bead on any other display until the user answers yes to "Is this your own screen?", asked on the phone's own display.
 5. Connect the same display twice, and a second one, and record whether Just Talk can tell which is which (PC-48).
 
 **Devices.** The version ladder, the mid-range Samsung and the Xiaomi.
@@ -433,7 +432,7 @@ No engineering, and each can stop a release on its own.
 | **Question** | Can the product be listed and sold as "Just Talk" in each launch market? | Is there a verified organisation account that can publish to a testing track and sell in-app? | Does everything M1a ships or downloads have a signed row? |
 | **Known** | Not cleared. No search has been done | Developer verification is enforced from 30 September 2026 in four countries and worldwide in 2027 **[vendor, excerpt]**; sideloaded builds meet extra walls before accessibility access (research 08 §6.2). Lead times are not established | The components, what was read and what was not are in [`licence-register.md`](../architecture/licence-register.md) |
 | **Method** | A clearance search and written opinion for the relevant classes and markets; a search of Google Play for confusingly similar titles and look-alike icons | Open the account now. Set up billing, a support address, the public tracker and the reply target (JT-SUP; proposed: a person within three working days). Record every requirement and lead time | The ten steps of licence-register §8, starting with the exact Parakeet file; the default engine is provisional until the publisher's own model card, at a fixed revision, is read and archived. Record speaker consent for the S5 clips |
-| **Pass** | A written opinion that the name can be used, or a decided alternative | A build installs from a closed track under that account | Every M1a row signed by a named person, and the "Licences and credits" screen generated from the register |
+| **Pass** | A written opinion that the name can be used, or a decided alternative | A build installs from a closed track under that account | Every M1a row signed by a named person, the language packs we write ourselves included, and the "Licences and credits" screen generated from the register |
 | **If it fails** | Rename; every string that carries the name changes, including the Bead's spoken label. After M2 it also costs the listing's history and reviews | S1 cannot start, so M1b cannot be released. This is the earliest item on the critical path | The component is replaced or dropped. If it is the default model, S5's ranking is read again without it |
 
 Until (a) passes, the application id, code namespace and test listings use a placeholder, and no logo, listing or domain work starts. (c) repeats at each milestone for what it adds. D1 changes which licences are compatible, so it is decided before the first public build; until then components under GPL, AGPL, LGPL or MPL stay out.
@@ -456,11 +455,11 @@ Until (a) passes, the application id, code namespace and test listings use a pla
 
 ### 4.15 S15: Idle cost
 
-**Question.** With the service on and nobody dictating, how much does typing slow down and how much battery goes? What limit should T12 carry, and which models may load when a text box gains focus (JT-CAP-01)?
+**Question.** With the service on and nobody dictating, how much does typing slow down and how much battery goes, and how much more with shake to bring back switched on? What limit should T12 carry, and which models may load when a text box gains focus (JT-CAP-01)?
 
 **Known.** Of 4,119 Android reviews of one rival, about 26 mention battery drain and about 16 a slower keyboard or phone (research 12 §13). One project measured visible typing lag from "window content changed" events and dropped them (research 14 §7); JT-PRIV-10 never subscribes to them. No figure for either cost is established.
 
-**Method.** The paired runs of test-strategy §7.2, on the skeleton first and on M1b's own service as soon as it exists. The battery run is repeated three ways: no model loaded; the starter model loaded at focus; the default model as well, in apps where the tester dictated recently.
+**Method.** The paired runs of test-strategy §7.2, on the skeleton first and on M1b's own service as soon as it exists. The battery run is repeated four ways: no model loaded; the starter model loaded at focus; the default model as well, in apps where the tester dictated recently; and no model loaded, with shake on.
 
 **Devices.** The three reference phones, two units of each for the battery run.
 
@@ -468,7 +467,7 @@ Until (a) passes, the application id, code namespace and test listings use a pla
 
 **If it fails.** *Line 1:* event types are removed until it holds; S2 shows which proof of landing can do without them. *Line 2, only with models loading at focus:* models load at the press, and JT-CAP-01 changes in the brief. *Line 2 with no model loaded:* M1b is not released, because T12 is a release gate (JT-REL-11).
 
-**Output.** T12's battery limit, the rule for loading at focus, and the first idle figures to publish.
+**Output.** T12's battery limit, the rule for loading at focus, what shake adds, and the first idle figures to publish.
 
 ### 4.16 S16: The Bead keeping clear
 
@@ -494,7 +493,7 @@ Each gates one item and gets a full write-up before it starts. L6 and the early 
 |---|---|---|---|---|
 | **L1** | JT-SRF-06, the rest (M3) | Do key chords, a wired headset button and, as experiments, volume-key hold, a Bluetooth headset button and mouse or stylus buttons start a dictation without swallowing keys? | Every filtering service gets each key and has 500 ms to answer **[source]**; Samsung's and Xiaomi's consent screens are unchecked (research 08 §5, §13) | That trigger stays experimental or is cut |
 | **L2** | JT-SRF-09, JT-SRF-10 (M3) | Which apps call a third-party recogniser? Does a live update meet Google's rules? | Gboard and Samsung Keyboard do not ask (brief §5); live updates are for ongoing, user-started activity **[vendor, excerpt]** (research 08 §5) | JT-SRF-09 ships with a list of callers that work; JT-SRF-10 is cut |
-| **L3** | Target version 37 (early part); tablets, foldables, ChromeOS and Samsung DeX (M3) | Early part: at target 37, do our own screens resize freely on large displays? The rest: does the Bead keep its place and its window across fold, split screen, desktop windows and external displays? | Target 37 removes an app's right to refuse resizing on large displays **[vendor, excerpt]** (research 08 §3.4). Untested (§13) | The target stays at 36. Only the postures that passed ship, and support for foldables, ChromeOS or DeX is claimed only after speak, land and undo pass there (brief §13) |
+| **L3** | Target version 37 (early part); tablets, foldables, ChromeOS and Samsung DeX (M3) | Early part: at target 37, do our own screens resize freely on large displays? The rest: does the Bead keep its place and its window across fold, split screen, desktop windows and external displays? | Target 37 removes an app's right to refuse resizing on large displays **[vendor, excerpt]** (research 08 §3.4). Untested (§13) | The target stays at 36. Only the postures that passed ship, and support for tablets, foldables, ChromeOS or DeX is claimed only after speak, land and undo pass there (brief §13) |
 | **L4** | Offline edition (M3, D9) | Will Play accept a second listing with no internet permission, models by asset pack and file, and its own declarations? | One open-source app ships a 486 MB model this way (research 06 §B.2). Size limits and review are not established | The starter model plus file import, or D9 is reopened |
 | **L5** | JT-NOTE-04 (M3, D16) | Does capture run for an hour with the screen off on each maker, with a clear indicator, and what must people be told per region? | The service's own binding helps only while the phone is awake **[source]**; the microphone type has no time limit **[vendor, excerpt]** (research 08 §4.3) | Screen-on only, or Later |
 | **L6** | Phone's recogniser as an engine (M2) | Fed our own recording from the engine process, does the phone's recogniser accept it, on each maker, and can the Receipt say who handled it? | Unverified (research 08 §13). One benchmark: 9.72% English word errors clean, 27.09% noisy (research 09 §2.2) | Offered only on phones that passed, or dropped |
@@ -523,7 +522,7 @@ A build with no accessibility service in it. It proves capture, the journal, the
 
 - [ ] JT-CAP-01 (short capture service), JT-CAP-02 (nothing lost; leading silence), JT-CAP-03 and JT-REL-05 (record first; survive process death), JT-CAP-04 (no session length; low storage; pause).
 - [ ] JT-CAP-05 (the detector never discards hold-to-talk audio), JT-CAP-06 (phone microphone by default), JT-CAP-08 (plain reason), JT-CAP-09 (reversible Cancel, kept 24 hours).
-- [ ] Sound heard but no words found: one line, "No words found · Try again". The audio is kept 24 hours †, and Try again recognises it once more. The session has no outcome and counts in no figure. A session in which nobody spoke ends silently (brief §6.3).
+- [ ] Sound heard but no words found: one line, "No words found · Try again". Try again skips no quiet part, uses the next engine if there is one, and lets the user pick another of their languages. If the text stages leave nothing: "Nothing left to insert · Use original". A session in which nobody spoke ends silently, with a quiet row in History. In all three cases the audio is kept 24 hours † (not with "keep nothing" on), and the session has no outcome and counts in no figure (brief §6.3).
 
 *Engine*
 
@@ -533,7 +532,7 @@ A build with no accessibility service in it. It proves capture, the journal, the
 *Text*
 
 - [ ] English Exact and Tidy as one setting, backed by the built-in Modes Word for word and Everyday; no Mode editor. Any other language whose engine has passed S5 works in Exact.
-- [ ] English spoken commands (new line, new paragraph, spoken punctuation, "scratch that", "stop listening"), number, unit, date, currency and symbol formatting, and the Joiner. Numbers follow the habit of the language ("three coffees", "24 people"); Word for word leaves them as spoken.
+- [ ] English spoken commands (new line, new paragraph, spoken punctuation, "scratch that", "stop listening"), number, unit, date, currency and symbol formatting, and the Joiner. Numbers follow the habit of the language ("three coffees", "24 people") unless "numbers as digits" is on, at Exact as at Tidy; Word for word leaves them as spoken.
 - [ ] JT-TXT-02 the original is always kept, shown beside the result.
 - [ ] On the keyboard path: JT-INS-01 (three outcomes; the editor's own report that the cursor moved, with a matching read, is the app's signal), JT-INS-06 (Undo, until the keyboard hands back), JT-INS-02 (bound to its text box), JT-INS-03 (never overwrites), JT-INS-09 (never twice), JT-INS-10 (line breaks held back), and *Kept* with Insert here · Copy · Retry.
 
@@ -547,7 +546,7 @@ A build with no accessibility service in it. It proves capture, the journal, the
 
 - [ ] JT-PRIV-01 (no account), JT-PRIV-05 (no analytics), JT-PRIV-06 (encrypted; retention you set; delete everything; export comes in M2), JT-PRIV-07 (no training), JT-PRIV-11 (the published table of what can leave the phone). JT-REL-03 (no permanent service or notification).
 - [ ] Billing boundary (brief §15): the line between Free and Pro in the code, tried with test purchases. Nothing is on sale; the purchase flow is M3. A Pro feature is labelled Pro from its first build.
-- [ ] "Report a problem" with none of the user's words, unless they add one dictation or a picture by hand (JT-SUP). Offline "Licences and credits" screen (brief §14).
+- [ ] "Report a problem" with none of the user's words, unless they add one dictation or a picture by hand (JT-SUP). Offline "Licences and credits" screen (brief §14), with a change note for every model and our own language packs listed as our own work.
 
 **Out.** Any accessibility service, so no Bead, tile, notification actions beyond the recording notice, Health, Receipt or Access log. Mode and App Rule screens. Remote engines, Rewrite, Custom. The Live text panel. Backup, Stats. Any language that has not passed S5.
 
@@ -579,11 +578,11 @@ Built alongside M1a. **Not released until S1 has passed.** It starts as a closed
 *The Bead*
 
 - [ ] JT-SRF-01 on Android 13+. JT-BEAD-01 touch reading and the three gestures: tap, hold (Cancel, Keep listening), drag (Hide…).
-- [ ] The five looks, the tab, the *will be kept* badge. Strips (pill, Undo, *Check it*, *Cancelled*) and cards (*Kept*, *Needs you*, and More with Original, Copy and the removed words).
-- [ ] JT-BEAD-02 session manners; a new start while the last dictation is Working is refused with "Still writing the last one". JT-BEAD-03 when it shows, with Everywhere · Only in apps I choose (a plain list; App Rules take it over in M2) · Only when I call it. JT-BEAD-04 one position per orientation and display, clear of the back gesture as S16 found and still on screen after a fold or unfold; size, side, opacity; "When idle": Stay (default) · Shrink · Tab, after 4 s † without a touch; **Move** in More, so no move needs a drag. JT-BEAD-05 learning labels.
+- [ ] The five looks, the tab, the *will be kept* badge. Strips (pill, Undo, *Check it*, *Cancelled*, "No words found") and cards (*Kept*, *Needs you*, and More with Original, Copy and the removed words).
+- [ ] JT-BEAD-02 session manners; a new start while the last dictation is Working is refused with "Still writing the last one". JT-BEAD-03 when it shows, with Everywhere · Only in apps I choose (a plain list; App Rules take it over in M2) · Only when I call it. JT-BEAD-04 one position per orientation and display, clear of the back gesture as S16 found and still on screen after a fold or unfold; size, side, idle opacity; "When idle": Stay (default) · Shrink · Tab; both act after 4 s † without a touch; **Move** in More, so no move needs a drag. JT-BEAD-05 learning labels.
 - [ ] JT-MODE-06, the shipped defaults by kind of text box, visible but not editable; never in masked or one-time-code boxes.
-- [ ] Hidden on the lock screen, and elsewhere as S2 found per maker; panels marked as S12 chose. Hidden by default in banking, payment and password-manager apps, for privacy: the service reads nothing there and types nothing into a box marked as sensitive to accessibility tools, and History keeps nothing from there. The Just Talk keyboard works there as in any app. JT-STU-01, Beacon only.
-- [ ] The "Presenting" rule (brief §6.4): one switch with a shipped list of meeting apps. It hides the Bead in those apps and when another display is connected, desktop modes and monitors included; a running dictation pauses. The card "Is this your own screen?" then opens by itself. Yes: the Bead returns and the dictation carries on. No, or no answer: the Bead stays hidden there, and while the question is open a start from the tile or a key asks it first. The answer is remembered for that display, if S12 shows that it can be recognised again.
+- [ ] Hidden on the lock screen, and elsewhere as S2 found per maker; panels marked as S12 chose. Hidden by default in banking, payment and password-manager apps, for privacy: the service reads and types nothing there, and History keeps nothing from there. A dictation started from the tile or a key in any app where a rule hides the Bead ends *Kept*, with Copy, and says why. The Just Talk keyboard works there as in any app. JT-STU-01, Beacon only.
+- [ ] The "Presenting" rule (brief §6.4): one switch with a shipped list of meeting apps. It hides the Bead in those apps and when another display is connected, desktop modes and monitors included, a tablet's own screen not; a running dictation pauses. The card "Is this your own screen?" then opens by itself on the phone's own display. Yes: the Bead returns and the dictation carries on. No, or no answer: the Bead stays hidden while that display is connected. While the question is open a start from the tile or a key asks it first; after No, it works and shows the pill. The answer is remembered for that display, if S12 shows that it can be recognised again.
 
 *Insertion*
 
@@ -605,7 +604,7 @@ Built alongside M1a. **Not released until S1 has passed.** It starts as a closed
 *Accessibility (JT-ACC)*
 
 - [ ] 48 dp target, 3:1 edge, one labelled node with state and actions; TalkBack, Switch Access and Voice Access as S8 established.
-- [ ] Start without touch from those three or an external key; finish by "stop listening" (a phrase the user can change per language; it needs live text) or by auto-finish (JT-CAP-05). The Accessible set-up, with More beside the Ready Bead and "Stay" on for the keyboard, offered when an assistive service is detected.
+- [ ] Start without touch from those three or an external key; finish by "stop listening" (a phrase the user can change per language; it acts where an engine on the phone gives live text, although Live text is not shown before M2), by auto-finish (JT-CAP-05) or by the same key. The Accessible set-up, with More beside the Ready Bead and "Stay" on for the keyboard, offered when an assistive service is detected.
 
 *First run and trust*
 
@@ -654,19 +653,19 @@ The first public release. Every feature Wispr Flow had on Android on 2026-12-23 
 *Modes and rules*
 
 - [ ] JT-MODE-01 (unlimited Modes), JT-MODE-02 (switch by rule and by hand), JT-MODE-03 (Try another Mode or language, also from More under Undo), JT-MODE-05 (no set-up needed), JT-MODE-07 (how settings resolve); the nine built-in Modes, read-only, with "Duplicate to edit"; the Mode chip. App Rules, with one page per app that includes "Do not keep History here". The shipped Mode rules by kind of app are offered once each and stay off until accepted. JT-MODE-06, the "Presenting" rule and the kinds of app hidden for privacy become editable; JT-MODE-08 (learned rules).
-- [ ] After-insert behaviour, with press send and "send it" as red switches and the optional review step, "Ready to insert" (JT-QUIET).
+- [ ] After-insert behaviour, with press send and "send it" as red switches and the optional review step, "Ready to insert" (JT-QUIET): where press send is in force it may insert after a visible countdown, elsewhere it waits for Insert.
 - [ ] JT-MODE-04 and JT-STU-09, sharing files with the review sheet.
 
 *Engines and clean-up*
 
-- [ ] JT-ENG-02 in full, with Rewrite's own limits (1.5 s on the phone, 3 s with a key; then the Tidy text goes in), JT-ENG-06 (your keys, with guided setup), JT-ENG-07 (connect at the press), JT-ENG-08 (engine chains); the sending pip; "Use the on-device result now"; JT-ENG-05 rollback; the "offline only" switch (JT-PRIV-02). A hold while the last dictation is Working starts the next one, and so does "Start the next one" in the accessibility actions and, in the Accessible set-up, under More (brief §6.2).
+- [ ] JT-ENG-02 in full, with Rewrite's own limits (1.5 s on the phone, 3 s with a key; then the Tidy text goes in), JT-ENG-06 (your keys, with guided setup and "Add your ‹provider› key" where one is absent), JT-ENG-07 (connect at the press), JT-ENG-08 (engine chains); the sending pip; "Use the on-device result now"; JT-ENG-05 rollback; the "offline only" switch (JT-PRIV-02). A hold while the last dictation is Working starts the next one, and so does "Start the next one" in the accessibility actions and, in the Accessible set-up, under More (brief §6.2).
 - [ ] Rewrite and Custom with rule chips; the Guard's three profiles; Original on the Undo strip after either; JT-TXT-01 (level belongs to the Mode, and no update changes it), JT-TXT-03 (dictation never obeys speech), JT-TXT-04 (short takes skip the model in Faithful Modes, never in Transform or Custom ones). On-device Rewrite as an opt-in beta: English, phones that pass the self-test (about 8 GB and up).
 - [ ] JT-ONB-07 "How tidy?", "Teach it your names" and "Names on this phone". The phone's recogniser where L6 passed, in JT-ONB-02 too.
 
 *Hearing you right*
 
 - [ ] JT-QA-02 now decides the default engine for each language and phone class.
-- [ ] JT-FIX-01 to JT-FIX-03 and the Fix card, with doubtful words marked where S14 passed. JT-DICT-01 to JT-DICT-05 (words, up to learning, import and teach from text) and JT-SNIP (snippets) in full. JT-SRF-07, text: clean up text and "Learn words from this".
+- [ ] JT-FIX-01 to JT-FIX-03 and the Fix card, with doubtful words marked where S14 passed. JT-DICT-01 to JT-DICT-05 (words, up to learning, import and teach from text) and JT-SNIP (snippets) in full. JT-SRF-07, text: clean up text and "Learn words from this", which also takes plain-text and Markdown files, up to 20,000 words † at a time; Word and PDF files wait for a reader that has passed the licence register.
 - [ ] JT-LANG-01 (My languages), JT-LANG-02 (languages table, with the languages that can be detected and how often a pair is mixed up; spoken commands, Tidy and Formatter in German, Spanish, French, Brazilian Portuguese and Hindi as well as English), JT-LANG-03 (variants and scripts), JT-LANG-04 (mixed pairs), JT-LANG-05 (Translate, which says it needs a key), JT-LANG-06 (the app in German, Spanish, French and Brazilian Portuguese); JT-CAP-06 microphone picker, with hearing aids where Android lists them; JT-CAP-10 other audio per Mode. Recognising Hindi, mixed Hindi and English, or Cantonese needs the user's key or the phone's recogniser until an engine on the phone meets the bar.
 
 *Editing and reading*
@@ -692,7 +691,7 @@ The first public release. Every feature Wispr Flow had on Android on 2026-12-23 
 | T3 | *Inserted* at or above M1b's rate on the updated list | M1b |
 | T13 | 5 of 5 † within a minute | Brief |
 | Network cut mid-dictation | 100 of 100 † end with on-device text inserted or *Kept*, and the Receipt says so | JT-ENG-02 |
-| Faithful guard | 0 answers inserted; 0 outputs accepted with a dropped or swapped negation, number, name or pronoun (numbers, names and script only, in a language without word lists); false rejections under S6's figure | S6 |
+| Faithful guard | 0 answers inserted; 0 outputs accepted with a dropped or swapped negation, number, name or pronoun (length, numbers, names and script only, in a language without word lists); false rejections under S6's figure | S6 |
 | Release to text with Rewrite | p50 and p95 per engine tier published; on the phone, at most 1 s added at p90 on the mid-range Samsung before it leaves beta (text-pipeline §16.3); share that hit the time limit published | S6 |
 | Names | S7's four lines hold | S7 |
 | Doubtful-word marks | S14's limits hold wherever marks are shown | S14 |
@@ -717,7 +716,7 @@ Nothing here may lower an M2 measure.
 - [ ] Tablets and foldables: JT-BEAD-04, a place per fold posture; layouts for our own screens. ChromeOS and Samsung DeX, tested with L3.
 - [ ] JT-NOTE-04 long capture (D16). JT-TEAM: managed configuration, and signed team packs whose publisher can export the signing key behind a passphrase to change phones. The offline edition, free (JT-PRIV-02, D9).
 - [ ] JT-CAP-07, Quiet voice and Noisy place. JT-ENG-09, bring a model file (Free, Advanced). JT-LANG-05 on the phone, if L9 passed.
-- [ ] Pro tools, each as it is ready and each opening on a sample before purchase: skin editor, template editor with test bench, pack authoring (signing a team pack included), JT-SYNC-04 scheduled backup, JT-STAT trends and CSV export.
+- [ ] Pro tools, each as it is ready and each opening on a sample before purchase (one with nothing to show opens the Pro page): skin editor, template editor with test bench, pack authoring (signing a team pack included), JT-SYNC-04 scheduled backup, JT-STAT trends and CSV export.
 - [ ] The purchase flow, with the first Pro tool: buy, restore, refund (JT-SUP), with an unfinished purchase checked each time the app opens until it is complete, and "I rely on voice input" (D12). If the launch must earn, it comes into M2 with the template editor and scheduled backup (D18).
 
 **Out.** Later. A full typing keyboard, unless D17 moved it up.
@@ -736,7 +735,7 @@ Nothing here may lower an M2 measure.
 | Automation grants | A caller with only Control receives no text in any event; every call is in the Access log | JT-AUTO |
 | Live update | Only while a session runs away from the Bead | JT-SRF-10 |
 | Fold, unfold, rotate | Position kept and caret line clear in 100 of 100 † transitions | L3 |
-| Foldables, ChromeOS and DeX | Speak, land and undo pass there, or support is not claimed | L3 |
+| Tablets, foldables, ChromeOS and DeX | Speak, land and undo pass there, or support is not claimed | L3 |
 | Long capture | A screen-off capture of L5's length completes with the indicator showing; 0 lost under T2's kills | L5 |
 | Offline edition | No internet permission in the package; T1–T5 and T8 as the main edition; models install from an asset pack and from a file | L4 |
 | Purchase | Buy, restore and refund pass, an unfinished purchase included; every Pro feature labelled | Brief §15 |

@@ -70,12 +70,12 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 | `STOP` | — | Control | Finishes, as Done does. |
 | `CANCEL` | — | Control | Cancels, reversibly (JT-CAP-09). A session longer than a minute is paused, the phone asks for the confirming tap, and the reply is `needs_confirmation`. |
 | `TOGGLE` | As `START` | Control | Starts if idle; stops if listening or paused. While Working it returns `busy`: unlike a tap on the Bead, it never cancels. |
-| `PAUSE`, `RESUME` | — | Control | Closes and reopens the microphone within the session. `RESUME` is refused as a start is (§3.1) on a locked phone, in a call, while a masked box is focused or while the question about another display is unanswered. |
+| `PAUSE`, `RESUME` | — | Control | Closes and reopens the microphone within the session. `RESUME` is refused as a start is (§3.1) on a locked phone, in a call, while a masked box is focused, or while another display is connected that the user has not said is their own. |
 | `SET_MODE` | `MODE`; `LASTS`: `once` · `app` (`once`) | Control | As picking it on the Mode chip "this once" or "while I am in this app". The lasting default is `SET` on `mode.default`. |
 | `SET_LANGUAGE` | `LANGUAGE`, from *My languages*; `LASTS` | Control | As above. |
 | `HIDE` | `MINUTES`: int, 1–1,440 (until shown again) | Control | Hides the Bead. "In this app" is not offered: only the user can choose it. |
 | `SHOW` | — | Control | Ends a hide. It does not override an App Rule or the user's own "In this app". |
-| `TRY_LAST` | `MODE` (the dictation's); `LANGUAGE` (the dictation's); at least one of the two is required | Read text (**Pro**) | Re-runs the last dictation this app started in another Mode or language and returns the text. History gains a version; nothing is inserted. |
+| `TRY_LAST` | `MODE` (the dictation's); `LANGUAGE` (the dictation's); at least one of the two is required | Read text (**Pro**) | Re-runs the last dictation this app started, in another Mode or language, and returns the text. A session without an outcome (`no_words`, §4) does not count as the last one. History gains a version; nothing is inserted. |
 | `CLEAN_TEXT` | `TEXT`: up to 20,000 characters †; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Runs the text stages from clean-up onward and returns the text. Nothing is inserted or saved in History. |
 | `TRANSCRIBE_FILE` | `FILE`: a content address, with read permission given in the call; `MODE` (`mode.default`); `LANGUAGE` | Read text (**Pro**) | Recognises and cleans an audio file, returns the text and saves a History item. |
 | `SET` | `SETTING`: id; `VALUE`: in the type the registry declares; `SCOPE`: `global` · `mode` · `app_rule` (`global`); `SCOPE_ID`: the Mode or rule | Change settings (**Pro**) | Changes one declared setting (§3.3). |
@@ -92,10 +92,11 @@ Extras are strings unless a type is given. A Mode is named by id or exact name; 
 |---|---|
 | Bead on, unlocked, nothing running | Starts through the running service, bound to the focused text box **[spike S3]** (path A in [`android-integration.md`](android-integration.md) §6.2). If the phone refuses the microphone there, the capture screen opens straight away (brief §13). |
 | No text box focused | Starts, with `WARNING=no_text_box`. A `field` result is *Kept*, with Insert here. |
-| An App Rule or "In this app" hides the Bead here. By default a rule does so in banking, payment and password-manager apps. | The same, with `WARNING=hidden_by_rule`: Just Talk does not look at text boxes there. |
+| An App Rule or "In this app" hides the Bead here. By default a rule does so in banking, payment and password-manager apps. | Starts, with `WARNING=hidden_by_rule`. Just Talk reads and types nothing there, in any text box. A `field` result is *Kept*, with Copy but no Insert here, and says why. |
 | A masked box is focused | `not_available_here`, for every target. The reply does not say why, because Control does not cover the kind of box. |
 | The box asks keyboards not to learn, and the user has not answered for this app | Shows "Dictate here?" (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. |
-| Another display is connected, and nobody has said yet whether it is the user's own | Asks "Is this your own screen?" (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. After a No the question is no longer open: the start goes ahead with `WARNING=hidden_by_rule`, and the Bead stays hidden there. |
+| Another display is connected, and nobody has said yet whether it is the user's own | Asks "Is this your own screen?" on the phone's own display (brief §6.4) and replies `needs_confirmation`. The microphone stays closed. |
+| Another display is connected, and the user has said that it is not their own | `other_display`. The user can still start from the tile or a key. |
 | **Bead off, or Android 10–12** | Sent to the screen entry, the start opens the capture screen. The command entry may not open the microphone from the background **[vendor]** (research 08 §4.1) and, we assume, cannot open a screen (AP-3). So it replies `needs_screen` and, where notifications are allowed, posts a "Tap to dictate" notification for that one request, naming the app; a tap on a notification is one of Android's exemptions **[vendor]** (same). `field` then means the clipboard and History, or History alone under "Never touch my clipboard"; `TARGET_USED` says which. |
 | Locked, or screen off | `locked` |
 | A phone call is in progress (JT-BEAD-02) | `in_call` |
@@ -131,15 +132,15 @@ Every identified call gets a reply within 1 s †, unless §10 drops it. Actions
 | `rate_limited`, `too_large` | §10 |
 | `unknown_action`, `unsupported_version`, `bad_argument` | Refused; `MESSAGE` names the extra |
 | `unknown_mode`, `language_not_ready` | No such Mode, or an ambiguous name; language not set up |
-| `needs_screen`, `locked`, `in_call`, `paused`, `busy`, `not_available_here` | §3.1. `busy` also means a full job queue (§10). |
+| `needs_screen`, `locked`, `in_call`, `paused`, `busy`, `other_display`, `not_available_here` | §3.1. `busy` also means a full job queue (§10). |
 | `no_microphone` | Permission missing, or Android refused the start and no capture screen could open |
-| `nothing_running`, `nothing_to_retry` | Nothing to stop, cancel, pause or resume; no earlier dictation by this app in History, not counting deleted ones and the boxes §4 withholds, or its audio is gone and `LANGUAGE` asks for another language |
+| `nothing_running`, `nothing_to_retry` | Nothing to stop, cancel, pause or resume; no earlier dictation by this app in History, not counting deleted ones, sessions without an outcome and the boxes §4 withholds, or its audio is gone and `LANGUAGE` asks for another language |
 | `bead_off`, `hidden_by_rule` | Answers to `SHOW` and `HIDE`: there is no Bead to show; an App Rule or "In this app" hides it here |
 | `needs_confirmation` | Waiting for a tap on the phone; nothing has changed yet |
 | `setting_not_allowed` | Unknown setting, wrong scope, or one automation may not touch |
 | `file_unreadable` | Refused before any work |
 | `remote_not_allowed` | The Mode needs an engine off the phone and this app may not use one (§5.1) |
-| `no_words` | Final reply: sound was heard but no words were found, as in `FINISHED` (§4) |
+| `no_words` | Final reply: nobody spoke, no words were found, or the text stages left nothing, as in `FINISHED` (§4) |
 | `failed` | Final reply: recognition or a Transform Mode failed. Any audio is in History. |
 
 A caller must treat a code it does not know as a failure.
@@ -164,15 +165,15 @@ Event strings start with `com.example.justtalk.event.`. Each is a separate broad
 | `INSERTED` | The insertion is verified (JT-INS-01) | `SESSION_ID`, `AT` | `TEXT`, `ORIGINAL` |
 | `KEPT` | The outcome is *Kept* | `SESSION_ID`, `AT` | `TEXT`, `ORIGINAL` |
 | `FAILED` | The outcome is *Problem* | `SESSION_ID`, `AT`, `CODE`: `no_microphone` · `failed` | — |
-| `FINISHED` | The session ends, whatever the outcome | `SESSION_ID`, `AT`, `RECOVERED`, `OUTCOME`: `inserted` · `check_it` · `kept` · `no_words` · `cancelled` · `problem` · `delivered` | `TEXT`, `ORIGINAL`, unless there were no words, or it was cancelled or a problem |
+| `FINISHED` | The session ends, whatever the outcome | `SESSION_ID`, `AT`, `RECOVERED`, `OUTCOME`: `inserted` · `check_it` · `kept` · `no_words` · `cancelled` · `problem` · `delivered` | `TEXT`, `ORIGINAL`, unless `OUTCOME` is `no_words`, `cancelled` or `problem` |
 | `HEALTH_CHANGED` | A Health check starts or stops working | `CHECK`: a fixed id per check in [`reliability-health.md`](reliability-health.md) §6.1; `WORKING` | — |
 
 `AT` is an ISO 8601 time in UTC. `RECOVERED` and `WORKING` are booleans. `MODE` is the Mode's id. `ORIGINAL` is the recogniser's text before any stage (JT-TXT-02).
 
-- Each `STARTED` is followed by exactly one `FINISHED`. If the process died between them, it comes after recovery with `RECOVERED=true`. A session that never got audio sends `FAILED` and `FINISHED` only. One in which nothing was said finishes as `cancelled`. If sound was heard but no words were found, the session has no outcome: it finishes as `no_words`, and the audio is kept for 24 hours † (JT-BEAD-01). One left paused for ten minutes finishes as `kept` (JT-BEAD-02).
+- Each `STARTED` is followed by exactly one `FINISHED`. If the process died between them, it comes after recovery with `RECOVERED=true`. A session that never got audio sends `FAILED` and `FINISHED` only. `no_words` stands for a session without an outcome (JT-BEAD-01): it was finished and nobody spoke, sound was heard but no words were found, or the text stages left nothing ("Nothing left to insert"). Its audio is kept for 24 hours †, unless "keep nothing" is on. A hands-free session that ends through "Still there?" finishes as `cancelled`; so does one dropped because the user opened More before saying anything, of which nothing is kept. One left paused for ten minutes finishes as `kept` (JT-BEAD-02).
 - *Check it* has no event of its own: read `OUTCOME`, and never treat it as success.
 - `delivered` means the result went somewhere other than a text box by design: the clipboard, Notes, the caller or an output target. It is not a failure. People see "Copied", "Saved to Notes" or "Sent to ‹name›", the name of the app, file or address (brief §3).
-- Text inserted later, from *Kept* or after Try again on `no_words`, produces an `INSERTED` with the old `SESSION_ID`.
+- Text inserted later, from *Kept* or, after `no_words`, through Try again or Use original, produces an `INSERTED` with the old `SESSION_ID`.
 - **Whose dictations.** By default an app hears only about those it started. "Tell it about every dictation, without the words" is a tick inside Control, off by default, because timing alone says something about a person.
 - **Text covers only dictations the app started** (brief §11.5). To pass on every dictation of a kind, give a Mode an output target (§8).
 - No event names the app being typed into; the consent screen promises text and nothing else.
@@ -475,6 +476,7 @@ reply 2    RESULT = ok, CALL_ID = "42", JOB_ID = "j_19c4",
 | JT-AUTO-05/A1 | Identified calls equal logged calls, counting grouped refusals. No row holds dictated words. |
 | JT-AUTO-06/A1 | An app with no grant that listens for every string here receives nothing. |
 | JT-AUTO-07/A1 | With the process killed at a random moment in 100 sessions, each `STARTED` has exactly one `FINISHED` after recovery. |
+| JT-AUTO-07/A2 | A finished session in which nobody spoke, one with sound but no words, and one of which the text stages leave nothing each send `FINISHED` with `no_words`, and no `INSERTED`, `KEPT` or `FAILED`. One that ends through "Still there?" sends `cancelled`. |
 | JT-AUTO-08/A1 | The plugin offers every action of §3 and every event of §4, built from the same definition. |
 | JT-AUTO-09/A1 | With a hook that never answers, text is inserted, unchanged, within the timeout plus the normal insertion time, with the Receipt line. |
 | JT-AUTO-09/A2 | A hook that returns "send it" never sends. One that returns a line break in a terminal with no rule allowing it runs nothing. |

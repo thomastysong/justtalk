@@ -28,9 +28,9 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 /* ── Page: the header sits on the same two columns as what is under it ── */
 .page { max-width: 1134px; margin: 0 auto; padding: 28px 48px 64px; }
 .head, .cols { display: grid; grid-template-columns: 390px minmax(0, 1fr); column-gap: 48px; }
-.head { align-items: center; padding-bottom: 24px; }
+.head { align-items: start; padding-bottom: 24px; }
 .cols { align-items: start; }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { padding-top: 2px; display: flex; align-items: center; gap: 10px; }
 .brand svg { width: 28px; height: 28px; display: block; }
 .wordmark { font: 700 22px/28px var(--f-display); letter-spacing: -.3px; }
 .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
@@ -158,12 +158,11 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   --kc-bg: #F7F7F5; --kc-fg: #101728; --kc-dim: #5A6275; --kc-line: #DDE0E6; --kc-tonal: #ECEEF2; --kc-sel: #FFFFFF;
 }
 .stage[data-skin=tally] {
-  --ov-bg: #15171A; --ov-fg: #E6E8EB; --ov-line: #2C3038; --ov-raised: #2C3038; --ov-r: 14px; --ov-r2: 12px; --ov-r3: 12px;
-  --r-chip: 8px; --r-ring: 12px; --r-hide: 18px; --r-live: 12px; --r-card: 14px; --r-btn: 10px; --r-tag: 6px; --r-badge: 5px;   /* nothing on this skin is round */
+  --ov-bg: #15171A; --ov-fg: #E6E8EB; --ov-line: #2C3038; --ov-raised: #2C3038;
   --tg-bg: #E6E8EB; --tg-fg: #15171A; --kc-bg: #15171A; --kc-fg: #E6E8EB; --kc-dim: #9AA3B8; --kc-line: #2C3038; --kc-tonal: #2C3038; --kc-sel: #15171A;
 }
 .stage[data-skin=blend] {
-  --ov-bg: #F4F5F7; --ov-fg: #121417; --ov-dim: #5A6275; --ov-line: #C9D6CF; --ov-raised: #C9D6CF; --ov-edge: #121417; --nub: #121417;
+  --ov-bg: #C9D6CF; --ov-fg: #121417; --ov-dim: #434A54; --ov-line: #93A59B; --ov-raised: #F4F5F7; --ov-edge: #121417; --nub: #121417;
   --tg-bg: #F4F5F7; --tg-fg: #121417; --lb-bg: #F4F5F7; --kc-bg: #F4F5F7; --kc-fg: #121417; --kc-line: #121417; --kc-tonal: #C9D6CF; --kc-sel: #F4F5F7;
 }
 .stage::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 28px; pointer-events: none; z-index: 30; }
@@ -700,7 +699,7 @@ const OUTCOME_NOTES = {
 
 const VOICE_NOTES = {
   words: 'Speaks a sample sentence.',
-  sounds: 'Coughs and hums, so there is sound but nothing to type in.',
+  sounds: 'Coughs and hums: sound, but no words.',
   silence: 'Says nothing at all.'
 };
 
@@ -935,37 +934,39 @@ const SKINS = {
   },
   tally: {
     name: 'Tally Light', note: 'Studio meter', dark: '#15171A', light: '#E6E8EB', rim: '#E6E8EB', mic: '#3DDC84',
-    meter: { kind: 'lamps', core: 28, inset: 6.6, width: 5.6, off: '#454A52' },              // twelve lamps, one in each lobe, lit from the foot
+    // a green core, and twelve lamps round it, one in each lobe, that light from the foot
+    meter: { core: 28, r: 37.4, width: 5.2, lamp: 4.93, off: '#4A4F57', on: '#3DDC84', mini: { core: 27, r: 37.6, width: 6.4, lamp: 4.4 } },
     looks: {
-      ready: { fill: '#15171A', glyph: '#E6E8EB' },
+      ready: { fill: '#15171A', glyph: '#E6E8EB', dy: 2 },
       listening: { fill: '#15171A', glyph: '#15171A' },
       working: { fill: '#E6E8EB', glyph: '#15171A' },
       done: { fill: '#15171A', glyph: '#E6E8EB' },
-      needs: { fill: '#15171A', glyph: '#E6E8EB' }
+      needs: { fill: '#15171A', glyph: '#E6E8EB', dy: -5 }
     },
     shapes: {
       ready: cut([-41, -44, 41], [41, -44, 41], [41, 43, 9], [-41, 43, 9]),                  // an arch: round top, flat foot
-      tab: TAB, working: WAVY, done: CIRCLE,
-      listening: th => lobes(th, 42, 3.4, 12),
-      needs: cut([-27, -43, 6], [27, -43, 6], [44, -15, 7], [11, 45, 6], [-11, 45, 6], [-44, -15, 7])   // a cut gem
+      listening: th => 37.8 + 9.8 * Math.pow(Math.max(0, (Math.sqrt(Math.pow(Math.cos(6 * (th + Math.PI / 2)), 2) + 0.01) - 0.1) / 0.905), 0.75),   // a dial with twelve round lobes
+      needs: cut([-20, -44, 5], [20, -44, 5], [46, -14, 5], [46, -4, 5], [9, 46, 5], [-9, 46, 5], [-46, -4, 5], [-46, -14, 5]),   // a cut gem
+      tab: TAB, working: WAVY, done: CIRCLE
     }
   },
   blend: {
     name: 'Blend', note: 'Wallpaper tint', dark: '#121417', light: '#F4F5F7', rim: '#121417', mic: '#F2B134',
-    meter: { kind: 'ring', core: 0, coreInset: 11, inset: 5, width: 4.4, off: '#4B4E54' },   // a ring that closes round the edge from the foot
+    meter: { r: 33, width: 4, off: 'rgba(18,20,23,.2)', on: '#121417', mini: { r: 26, width: 7.5 } },   // a ring inside the edge that closes from the foot
     looks: {
       ready: { fill: '#C9D6CF', glyph: '#121417' },
-      listening: { fill: '#121417', glyph: '#121417' },
-      working: { fill: '#F4F5F7', glyph: '#121417' },
-      done: { fill: '#F4F5F7', glyph: '#121417' },
-      needs: { fill: '#F4F5F7', glyph: '#121417' }
+      listening: { fill: '#F2B134', glyph: '#121417' },
+      working: { fill: '#121417', glyph: '#C9D6CF' },
+      done: { fill: '#C9D6CF', glyph: '#121417' },
+      needs: { fill: '#C9D6CF', glyph: '#121417' }
     },
     shapes: { ready: SOFT, tab: TAB, listening: th => lobes(th, 42, 3.4, 9), working: WAVY, done: CIRCLE, needs: DIAMOND }
   }
 };
 const shapeOf = (skin, key) => skin.shapes[key] || skin.shapes.listening;
-// With reduced motion the edge keeps still, and every skin shows the level as a ring in five steps.
-const meterOf = skin => skin.meter || (reduce ? { kind: 'ring', inset: 7, width: 4, off: 'rgba(16,23,40,.25)', on: INK } : null);
+// With reduced motion the edge keeps still, and the level is a ring in five steps in every skin.
+const RING = { r: 33, width: 4, off: 'rgba(16,23,40,.2)', on: INK, mini: { r: 26, width: 7.5 } };
+const meterOf = (skin, mini) => { const m = skin.meter || (reduce ? RING : null); return m && mini ? { ...m, ...m.mini } : m; };
 
 /* ── Drawing one Bead: the real one, its miniatures, and the three skin previews ──── */
 let views = 0;
@@ -980,7 +981,7 @@ function makeView(svg) {
     <mask id="${cutId}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="160" height="160"><rect x="-30" y="-30" width="160" height="160" fill="#fff"></rect><path class="b-line" fill="#000"></path></mask>
     <g class="b-edge" fill="none" stroke-linejoin="round"><path class="b-line b-outer"></path><path class="b-line b-inner"></path></g>
     <path class="b-line b-body"></path>
-    <g class="b-meter"><path class="b-core"></path><path class="b-track" fill="none"></path><path class="b-level" fill="none" stroke-linecap="round"></path></g>
+    <g class="b-meter"><circle class="b-core" cx="50" cy="50"></circle><path class="b-track" fill="none"></path><path class="b-level" fill="none"></path></g>
     <g class="g g-mic" transform="translate(29 29) scale(1.75)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="b-halo">${mic}</g><g stroke="currentColor" stroke-width="2.4">${mic}</g></g>
     <g class="g g-check"><path pathLength="1" d="M32 51l12 12 24-26" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path></g>
     <g class="g g-ask"><path d="M39 40a11 11 0 1 1 17 9.2c-3.5 2.3-6 4.3-6 8.800" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="71" r="4.6" fill="currentColor"></circle></g>
@@ -1004,16 +1005,21 @@ function styleView(v, skin, look, o) {
   if (o.mini && o.open) { inner = 1.25 * dp; outer = 0; dark = o.rim; }
   else if (o.mini) { fill = 'transparent'; inner = 1.9 * dp; outer = 0; dark = o.hollow; }     // the microphone is closed: a hollow outline, and no hue
   const show = o.mini ? '' : o.tab ? 'bar' : look === 'working' ? 'dot' : look === 'done' ? (o.ask ? 'ask' : 'check') : look === 'needs' ? 'bang' : 'mic';
-  const meter = o.open ? meterOf(skin) : null;
+  const meter = o.open ? meterOf(skin, o.mini) : null;
   const apply = () => {
     Object.assign(v.body.style, { fill, fillOpacity: fo });
     Object.assign(v.inner.style, { stroke: inner ? dark : 'none', strokeWidth: 2 * inner });
     Object.assign(v.outer.style, { stroke: outer ? light : 'none', strokeWidth: 2 * (inner + outer) });
     v.edge.setAttribute('mask', fo < 1 || o.mini && !o.open ? v.mask : 'none');           // under a see-through fill the rings must not show inside
     v.meter.style.display = meter ? '' : 'none';
-    v.core.style.fill = o.open && skin.meter ? skin.mic : 'none';
-    Object.assign(v.track.style, { stroke: meter ? meter.off : 'none', strokeWidth: meter ? meter.width : 0 });
-    Object.assign(v.level.style, { stroke: meter ? meter.on || skin.mic : 'none', strokeWidth: meter ? meter.width : 0 });
+    v.core.setAttribute('r', meter && meter.core || 0);
+    v.core.style.fill = meter && meter.core ? skin.mic : 'none';
+    for (const [p, tone] of [[v.track, 'off'], [v.level, 'on']]) {
+      Object.assign(p.style, { stroke: meter ? meter[tone] : 'none', strokeWidth: meter ? meter.width : 0 });
+      if (meter) p.setAttribute('d', `M50 ${50 + meter.r}a${meter.r} ${meter.r} 0 1 1 .01 0`);   // both start at the foot
+    }
+    v.g.mic.setAttribute('transform', `translate(29 ${29 + (spec.dy || 0)}) scale(1.75)`);
+    v.g.bang.setAttribute('transform', `translate(0 ${spec.dy || 0})`);
     for (const k in v.g) { v.g[k].classList.toggle('on', k === show); v.g[k].style.color = spec.glyph; }
     // idle opacity fades the fill only: the glyph stays whole, and takes a thin line of the other tone round it
     for (const h of v.halos) Object.assign(h.style, { fill: h.localName === 'rect' && fo < 1 ? skin.dark : 'none', stroke: fo < 1 ? (spec.glyph === skin.dark ? skin.light : skin.dark) : 'none', strokeWidth: h.localName === 'rect' ? 2 * dp : 2.4 + 2 * dp / 1.75 });
@@ -1025,31 +1031,25 @@ function styleView(v, skin, look, o) {
   } else apply();
   v.open = o.open;
 }
-// The outline itself, and the level meter some skins carry along it.
-const inside = new Float32Array(N);
-const inset = (r, by) => { for (let i = 0; i < N; i++) inside[i] = r[i] - by; return pathFrom(inside); };
+// The outline itself, and the level meter some skins carry inside it.
 function shapeView(v, r, lv) {
   const d = pathFrom(r), m = v.how;
-  if (d !== v.d) { v.d = d; v.moved = true; for (const p of v.lines) p.setAttribute('d', d); }
+  if (d !== v.d) { v.d = d; for (const p of v.lines) p.setAttribute('d', d); }
   if (!m) return;
-  if (v.moved || !v.lit) {
-    v.moved = false;
-    v.core.setAttribute('d', m.core ? `M50 ${50 - m.core}a${m.core} ${m.core} 0 1 0 .01 0Z` : m.coreInset ? inset(r, m.coreInset) : '');
-    const line = inset(r, m.inset);
-    for (const p of [v.track, v.level]) p.setAttribute('d', line);
-  }
-  // both kinds fill from the foot: lamps one by one, the ring up both sides at once
-  let dash, from, track = '';
-  if (m.kind === 'lamps') {
-    const lit = Math.round(lv * 12);
-    dash = lit ? '5 5 '.repeat(lit - 1) + `5 ${125 - 10 * lit}` : '0 120'; from = -27.5; track = '5 5';
-  } else { const p = Math.round(6 + 94 * lv); dash = `${p} ${100 - p}`; from = p / 2 - 25; }
-  if (dash === v.lit) return;
-  v.lit = dash;
-  v.level.style.display = dash === '0 120' ? 'none' : '';
-  for (const p of [v.track, v.level]) { p.setAttribute('pathLength', m.kind === 'lamps' ? 120 : 100); p.setAttribute('stroke-dashoffset', from); p.setAttribute('stroke-linecap', m.kind === 'lamps' || p === v.level ? 'round' : 'butt'); }
+  // both kinds fill from the foot: the lamps one by one, the ring up both sides at once
+  let dash, back, all = 100, track = '';
+  if (m.lamp) {
+    const lit = Math.round(lv * 12), gap = 10 - m.lamp;
+    all = 120; back = m.lamp / 2; track = `${m.lamp} ${gap}`;
+    dash = lit ? (track + ' ').repeat(lit - 1) + `${m.lamp} ${120 - 10 * lit + gap}` : '';
+  } else { const p = Math.round(6 + 94 * lv); back = p / 2; dash = `${p} ${100 - p}`; }
+  const lit = m.r + ':' + dash;
+  if (lit === v.lit) return;
+  v.lit = lit;
+  v.level.style.display = dash ? '' : 'none';
+  for (const p of [v.track, v.level]) { p.setAttribute('pathLength', all); p.setAttribute('stroke-dashoffset', back); p.setAttribute('stroke-linecap', 'round'); }
   if (track) v.track.setAttribute('stroke-dasharray', track); else v.track.removeAttribute('stroke-dasharray');
-  v.level.setAttribute('stroke-dasharray', dash);
+  if (dash) v.level.setAttribute('stroke-dasharray', dash);
 }
 
 /* ── Springs and the frame loop ──────────────────────────────────────

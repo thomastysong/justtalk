@@ -102,7 +102,7 @@ Just Talk takes no screenshots, so the Bead cannot know what is behind it. Its o
 - The two tones are 16.66:1 apart, so against any flat background one of them has at least 4.08:1 (√16.66) **[computed]**; DL-02 tests it. Whether the edge is easy to see over a photograph is **[spike]**.
 - Rings are drawn outward from the silhouette and are not counted in any size here. Each is 3% of the size (the Bead's size, or another control's height) and at least 1.5 dp. "Stronger outline" doubles that to 6% and 3 dp. It is off by default, because the rule never depends on it, and on in the Accessible set-up. The Ink ring on Working is always 6%.
 - Leave 10% of the size, and at least 6 dp, clear on every side, so that nothing clips the rings.
-- Idle opacity fades the fill only. Rings and glyph stay at 100%, and below 100% the glyph gains a 1 dp halo in the opposite tone.
+- Idle opacity fades the fill only, after the same 4 s † without a touch as *When idle* (§5.1). Rings and glyph stay at 100%, and below 100% the glyph gains a 1 dp halo in the opposite tone.
 - Badges are Porcelain with one Ink ring; their fill is the second tone.
 - Beacon inside an Ink surface (the pill, the hold readout) takes one Porcelain ring, 1.25 dp wide.
 - Shadows never count towards contrast. Cards, sheets and Live text are containers, not controls: they take a 1 dp hairline and a shadow.
@@ -135,7 +135,7 @@ Mint marks a passed check. Raspberry marks a failed check or a destructive actio
 | Copied, Saved to Notes, Sent to ‹name› | Mist / Ink | Ink / Porcelain | `copy`, `note`, `share` |
 | Problem | Raspberry Tint / Raspberry Shade | Raspberry Deep / Raspberry | `alert` |
 
-*Kept*, *Check it* and text sent elsewhere by design are not failures and are not coloured. Nor is "No words found", which has no outcome and so takes no tag (brief §6.3). Raspberry Deep (Raspberry on dark) also marks validation messages and, with the `trash` icon and a verb, destructive text buttons. A diff is neither pass nor fail, so it is neutral (§10.3).
+*Kept*, *Check it* and text sent elsewhere by design are not failures and are not coloured. Nor are "No words found", "Nothing left to insert" and a take in which nobody spoke: they have no outcome and so take no tag (brief §6.3). Raspberry Deep (Raspberry on dark) also marks validation messages and, with the `trash` icon and a verb, destructive text buttons. A diff is neither pass nor fail, so it is neutral (§10.3).
 
 ## 4. Typography
 
@@ -406,7 +406,7 @@ Behaviour, placement and closing are in the bead specification.
 | Hold readout | 40 high | Ink pill: 24 scallop, timer, "Let go to insert" in Slate Light |
 | Hold targets | 48, labelled | **Keep listening:** Ink. **Cancel:** Porcelain, 2 dp Ink edge. |
 | Hands-free pill | 56 high, padding 6, gap 4 | Ink: Cancel 44, scallop 32, timer, More 44, Done 44 in Porcelain. Done is centred on the Bead's old centre. Pause and the Mode chip join when enabled. |
-| Strip: Undo, Check it, Cancelled, No words found, a refused start, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). No words found is one line with one action, Try again. |
+| Strip: Undo, Check it, Cancelled, No words found, Nothing left to insert, a refused start, slow engine, an offer after a drag | 48 high per row, at most two rows | Ink, Action in Porcelain, Ink Line dividers. On the Undo strip, Undo comes first and More last; after a Rewrite or Custom Mode, Original sits between them (brief §6.5). No words found is one line with one action, Try again; Nothing left to insert is one line with one action, Use original. |
 | Caption under a strip | 28 high, padding 10 | Porcelain in both themes, 1 dp Line, Small. One line: where the speech was handled, in Ink 600, or one offer in its place (brief §6.5). Readouts such as word count and time are Slate, and off by default. |
 | Card: Kept, Ready to insert, Needs you, "Is this your own screen?", Fix, Edit, Ask, More | At most screen width − 16, and 420; padding 16 | Porcelain, 1 dp Line, buttons 44 high |
 | Live text | 8 from each side, padding 12 × 14 | Ink, 1 dp Ink Line. Settled words Porcelain, words still being heard Slate Light. Footer: where audio goes, Mode or timer. |
@@ -414,7 +414,7 @@ Behaviour, placement and closing are in the bead specification.
 | Just Talk keyboard | 320 high, keys 56, padding 12 | Porcelain; keys Mist, new line Ink. The Bead rests at 96 in the centre and grows to 131 (1.36 ×) while listening; the timer takes the caption line above it. |
 | Half-sheet: Mode and language, Hide…, History, Notes, a long answer | Full width, radius 28 at the top, padding 20 | Porcelain, 36 × 4 handle, `close` icon button, scrim behind |
 
-Strips and cards sit 8 dp from the Bead. "Is this your own screen?" is the exception: it opens by itself while the Bead is hidden, so it stands alone (brief §6.4, §6.5).
+Strips and cards sit 8 dp from the Bead. "Is this your own screen?" is the exception: it opens by itself on the phone's own display while the Bead is hidden, so it stands alone (brief §6.4, §6.5).
 
 ## 11. Drawing other people's apps
 
@@ -522,7 +522,7 @@ Those marked **[spike]** above, plus three: the drawing cost of the morph with t
 2. Every look needs both edge tones on every host. The canvas mostly draws one, by host.
 3. Text and search fields need a Slate edge; destructive buttons need the `trash` icon.
 4. Tally Light needs redrawing: its Ready, Done and Needs you share one rounded rectangle, and its meter is a ladder beside the Bead. Blend rightly keeps Beacon's silhouettes, but needs the amber of §13 and a ring for its meter: it draws a darker amber and says the edge is the meter.
-5. Not drawn: the "Starting…" label, the shrunk Bead, the Accessible set-up's More button, the No words found strip, the "Is this your own screen?" card, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, the Just Talk keyboard while listening, and every dark screen but Home.
+5. Not drawn: the "Starting…" label, the shrunk Bead, the Accessible set-up's More button, the No words found and Nothing left to insert strips, the "Is this your own screen?" card, Original on the Undo strip, the learning mark, the waiting-word dot, the reduced-motion ring, the Just Talk keyboard while listening, and every dark screen but Home.
 
 ## 16. Open questions for the brief
 

@@ -12,7 +12,7 @@ Phones can run dictation-grade recognition offline: the leading candidate covers
 
 1. The default engine runs on the phone, free, with no account or server. A starter model ships with the app; a better one downloads later.
 2. Users may add their own provider key (M2). Audio or text goes only where they chose.
-3. A Mode may chain up to three speech engines. The last is on the phone wherever one covers the language, and finishes if a remote one fails: key refused, no connection within 3 s, or no answer within 15 s (adjustable). The Receipt says so.
+3. A Mode may chain up to three speech engines. The last is on the phone wherever one covers the language, and finishes if a remote one fails: key missing or refused, no connection within 3 s, or no answer within 15 s (adjustable). The Receipt says so.
 4. From M2, an engine on the phone is the default for a language and phone class only if it meets the quality bar (JT-QA-02). Where it falls short, first run says so and offers the best option. Where no engine covers a language well, the fallback is the kept audio with Retry; a below-bar model runs only with permission, its text marked.
 5. A Rewrite slower than 1.5 s on the phone, or 3 s with a key (adjustable), gives way to the Tidy text.
 

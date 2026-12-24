@@ -4,7 +4,7 @@
 **Owner document:** [`../00-design-brief.md`](../00-design-brief.md), revision 4, mainly §14. If this file and the brief disagree, the brief wins.
 **Read this if you are** adding a library, model, font or data file to Just Talk; building the model manager, the release build or the "Licences and credits" screen; or signing off spike S13(c) in [`../product/roadmap.md`](../product/roadmap.md).
 
-**Where it stands today.** No row is signed and no file is pinned, so nothing can ship yet. For the first closed test (M1a), the research read a permissive licence file for three things: sherpa-onnx's own code, the Moonshine streaming models and Silero VAD. Everything else M1a needs is still to verify: the libraries inside sherpa-onnx, the four fonts, the database encryption, every Android and Google library, the clips, number tables and artwork, and Parakeet. Until Parakeet is signed, the default engine is provisional (brief §14). [§8](#8-before-m1a) is the work list.
+**Where it stands today.** No row is signed and no file is pinned, so nothing can ship yet. For the first closed test (M1a), the research read a permissive licence file for three things: sherpa-onnx's own code, the Moonshine streaming models and Silero VAD. Everything else M1a needs is still to verify: the libraries inside sherpa-onnx, the four fonts, the database encryption, every Android and Google library, the clips, number tables, our own language pack and artwork, and Parakeet. Until Parakeet is signed, the default engine is provisional (brief §14). [§8](#8-before-m1a) is the work list.
 
 This is engineering triage from public files, not legal advice.
 
@@ -149,7 +149,7 @@ The research states no licence for any of these, so every row is **to verify**. 
 | LR-64 | **HTTP client** in `:core:net` | Model downloads from the mirror; remote engines | None chosen. Provider kits are not used: remote engines are plain HTTPS calls | M1a |
 | LR-65 | **Linear-time pattern matcher** | *Pattern* entries in Words | None chosen ([`text-pipeline.md`](text-pipeline.md) §16.4) | M2 |
 | LR-66 | **Passphrase key derivation** for encrypted exports | Full export (JT-SYNC-02); a team pack publisher's signing key (JT-TEAM) | None chosen ([`data-privacy-security.md`](data-privacy-security.md) §14) | M2; signing key M3 |
-| LR-67 | **Glance** (1.2.0 stable), QR code library, Tasker plug-in library | Widget; sharing; automation | One sub-row each. Only Glance is named in the research | Widget and automation M3; QR M2 |
+| LR-67 | **Glance** (1.2.0 stable), QR code library, Tasker plug-in library, readers for Word and PDF files | Widget; sharing; automation; Teach from text (JT-DICT-05) | One sub-row each. Only Glance is named in the research. Until a reader's sub-row is signed, Teach from text leaves Word and PDF files out; plain text and Markdown need no library | Widget and automation M3; QR M2; a reader once one is cleared |
 | LR-68 | **Google Play asset delivery** client | Model delivery (JT-ENG-03, D9) | Named exception (below). Whether delivery needs a client library, and its terms, are not established | M1a, only if needed |
 | LR-69 | **Ed25519 signature** library | Signed team packs (JT-TEAM) | None chosen. Whether Android's own cryptography is enough is not established ([`data-privacy-security.md`](data-privacy-security.md) §14) | M3, only if needed |
 
@@ -174,6 +174,7 @@ Android's own interfaces need no row, because we do not distribute them. The sam
 | LR-73 | **Number grammars**: WeTextProcessing, NeMo-text-processing | Optional, for Formatter languages after English | Both reported Apache-2.0: repository statement (research 15 §3.8) | **To verify** | None planned |
 | LR-74 | **Icons, silhouettes, sounds, haptic patterns** | Look and feel | Author, and assignment of rights to the publisher. Anything taken from a library gets its own row | **To verify** | M1a |
 | LR-75 | **Our own lists**: compatibility pack; kinds of app, among them banking, payment and password-manager apps; meeting apps; finance apps known to refuse accessibility services | Insertion, hiding the Bead, App Rules, first run | Author and rights as LR-74, and where each fact came from. No list is copied from another project | **To verify** | M1b |
+| LR-76 | **Our own language packs**: spoken commands, exception lists, word lists | Commands, Tidy, the Guard | Our own work: author and rights as LR-74, for each language. Nothing is translated or copied from another project | **To verify** | M1a (English); five more languages M2 |
 
 ## 4. Excluded
 
@@ -250,7 +251,7 @@ Pull requests report failures. **Any build uploaded to a Play track stops on the
 | LR-C8 | A name or hash on the excluded list appears anywhere in the package or manifest | Add a TEN VAD file |
 | LR-C9 | The rows on the generated screen are not exactly the rows used by this edition | Hide one row |
 
-**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the main edition and the offline edition; `own-work` for our own recordings, lists and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
+**Allowed licence ids:** `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`; `CC-BY-4.0` for models only; `OFL-1.1` for fonts only; `google-client` for LR-63 and LR-68 only, in the main edition and the offline edition; `own-work` for our own recordings, lists, language packs and artwork, with the consent or assignment as proof. Adding an id is a reviewed change to this document.
 
 The two editions differ: the offline edition has no rows for components it does not contain. It contains the Billing client only if a purchase works without the internet permission (D9).
 
@@ -291,7 +292,7 @@ This is the work of S13(c). Each step ends in signed rows. Model cards must be o
 | 5 | LR-60 | Choose the encryption approach with the owner of `data-privacy-security.md`; read its licence and those of what it links to. The fallback named there, encrypting the text columns ourselves, needs no row if it uses only Android's own cryptography | Signed, or no component needed |
 | 6 | LR-50 to LR-53 | Read each family's licence file; record its version, copyright lines and reserved names; decide whether to subset | Four signed rows |
 | 7 | LR-61 to LR-64, LR-68 | Generate the dependency list from the release build, including indirect ones. Read the Billing terms first, because S1 uploads that library. Establish whether asset delivery needs a client library | LR-C1 passes; the exceptions meet the four conditions in §3.6 |
-| 8 | LR-70, LR-72, LR-74 | Consent forms for shipped clips; a source for the English number and unit tables; authorship records for icons and sounds | Signed |
+| 8 | LR-70, LR-72, LR-74, LR-76 | Consent forms for shipped clips; a source for the English number and unit tables; authorship records for icons, sounds and the English language pack | Signed |
 | 9 | LR-34 | Only if S5 chooses an engine that writes no punctuation | Signed or dropped |
 | 10 | All | Build the nine checks and the generated screen | Each planted fault fails the build |
 

@@ -33,7 +33,7 @@ This file owns JT-REL and the Health side of JT-QA-03. Owned elsewhere: processe
 | RF-5 | App process keeps crashing, or access is on but the service never starts | Yes, in short runs | Crash count; enabled but not connected for 10 s † | Home, Tile, Banner: "On, but not running" | Safe start (§9); switch off and on again |
 | RF-6 | Battery restriction or app sleeping | Until it acts | Check C4 | Health. Never a Notice in advance | Maker card (§7) |
 | RF-7 | Microphone permission removed, blocked phone-wide, or held by another app | Yes | Permission check; silenced callback **[vendor]**; no signal at all during a session | *Needs you* on the Bead or keyboard; during a session, "No sound from the microphone" | The permission, Quick Settings, or another way in (JT-CAP-08) |
-| RF-8 | Phone refuses to start the microphone from the Bead | Yes | Exception at start | A small capture screen opens at once, the first time too; Health names the phone (brief §13) | The capture screen, or the keyboard; tried again after an update |
+| RF-8 | Phone refuses to start the microphone from the Bead | Yes | Exception at start | A small capture screen opens at once, the first time too, or a transparent start where S3 clears one; Health names the phone (brief §13) | The capture screen, or the keyboard; tried again after an update |
 | RF-9 | Model missing or corrupt | Yes | File check; hash after a failed load | *Needs you*; Health | Starter model at once where it covers the language, else audio kept; download again |
 | RF-10 | Engine crash or hang | Yes: separate process | Supervisor (§9) | Longer Working; after a second loss, *Problem* with the audio safe | Automatic once; then *Try again* |
 | RF-11 | No network | Yes | Engine chain (JT-ENG-02) | On the result and the Receipt. Never an alarm | On-device result; for a language no on-device engine covers well, audio kept with *Retry* |
@@ -128,7 +128,7 @@ In DataStore, no user content, readable without opening the database:
 | Hidden | "Hidden until 15:20", or "Hidden here because: banking app" (the row of [bead-spec](../ux/bead-spec.md) §10 that won) | None | The same, with **Bring back** | Silent, timed hides only |
 
 - **Home always reports,** except after "I don't need the Bead". Tile and banner report where Android still runs them after a stop **[spike S4]**. A surface that fails on a maker's phone is removed from that phone's promise, in Health's text too. If both are silent, that maker is named as a published exception to T11, and the app says so when it is opened. The widget joins in M3; Android 15+ disables it after a force stop.
-- **Tapping the tile when it says "tap to fix"** opens the guided fix (§4.3), with **Dictate to clipboard** beside it: the text goes to the clipboard and History, or Notes from M2 (JT-SRF-03). After "I don't need the Bead" a tap dictates at once. For Bank mode see §8. Holding the tile opens its panel in every state **[spike S3]**.
+- **Tapping the tile when it says "tap to fix"** opens the guided fix (§4.3), with **Dictate to clipboard** beside it: the text goes to the clipboard and History, or Notes from M2 (JT-SRF-03). After "I don't need the Bead" a tap dictates at once. In an app where an App Rule hides the Bead, a tap still dictates, but that dictation ends *Kept*, with Copy, and says why (brief §6.4). For Bank mode see §8. Holding the tile opens its panel in every state **[spike S3]**.
 - **Android 10–12:** the Bead was never offered, so Home shows no Bead line at all.
 - If a dictation was cut short, Home shows the recovered words above the status.
 - **Pause always links to Bank mode:** "Banks still see Just Talk. Use Bank mode." Hidden shows the same line where an app from the bundled finance list is installed.
@@ -179,13 +179,13 @@ The file format, encryption and one-second bound are in [`speech-pipeline.md`](s
 ```mermaid
 stateDiagram-v2
   [*] --> Open: press
-  Open --> Closed: outcome or no words found, then History row
+  Open --> Closed: outcome, or the reason there is none, then History row
   Open --> Orphan: neither of them at a process start, or after unbind
   Orphan --> Closed: no audio, or text and outcome already known
   Orphan --> Queued: audio or text still to work on
   Queued --> Decoding: engine free, no live session
   Decoding --> Queued: a live session starts, or the first attempt died
-  Decoding --> Closed: text made, or no words found
+  Decoding --> Closed: text made, or the reason there is none
   Decoding --> SetAside: second attempt died, or no engine for the language
   SetAside --> Queued: user taps Try again
   SetAside --> Closed: user deletes it, or retention ends
@@ -199,8 +199,8 @@ stateDiagram-v2
 | Final text, no "send issued" | Nothing to compute | Kept |
 | "Send issued", no outcome | **Never sends again** | Check it |
 | Cancelled | Nothing; the 24 hours go on | Cancelled |
-| Outcome or "no words found", no History row | Writes the row | As recorded |
-| Decodes to nothing | Keeps the audio 24 hours †; no card | No outcome. If sound was heard, History shows "No words found · Try again"; *Try again* recognises the kept audio once more. If nobody spoke, nothing is shown |
+| Outcome, or the reason there is none, but no History row | Writes the row | As recorded |
+| Decodes to nothing, or the text stages leave nothing | Keeps the audio 24 hours †, but not with "keep nothing" on; no card | No outcome. History shows "No words found · Try again" if sound was heard, a quiet row if nobody spoke, or "Nothing left to insert · Use original" (brief §6.3). What *Try again* does is in [`speech-pipeline.md`](speech-pipeline.md) §2.3 |
 | Damaged | Uses every record that passes its check | Kept, or *Problem* if none does |
 
 **Rules**
@@ -232,7 +232,7 @@ Health has at least these checks. Each returns Working, Broken, Not applicable o
 | C9 | **Last recorded stop** | `stops` (§3.3) | "Why did this happen?" | §6.3 |
 | C10 | **Way back by shortcut** (recommended once Bank mode has been used or access was lost) | Whether Android's shortcut settings name Just Talk | Set up and practise | **[source]** (research 11 §2) |
 | C11 | **Another way in** (recommended) | Just Talk keyboard enabled | Enable | **[source]** (research 11 §2) |
-| C12 | **Your engine** (M2, only with a key set up) | Last answer per provider | Key page, naming the provider | Own data |
+| C12 | **Your engine** (M2, only with a provider set up) | Key present; last answer per provider | Key page, naming the provider; **Add key** if the key is missing | Own data |
 
 - **When they run:** when Health or Home opens, on return from a fix, after a failed dictation, after an app or system update. Never on a timer.
 - Home's status line is the worst result. "Everything works" needs every applicable check to be Working; a step the user marked as done counts.
@@ -382,7 +382,7 @@ Health's own daily totals, kept 90 days †, shown for 30. They are separate fro
 
 | Number | Definition |
 |---|---|
-| **Outcomes** (JT-QA-03) | *Inserted*, *Check it*, *Kept*, *Problem*: count and share. *Cancelled* is counted apart. A session with no words has no outcome and is not counted |
+| **Outcomes** (JT-QA-03) | *Inserted*, *Check it*, *Kept*, *Problem*: count and share. *Cancelled* is counted apart. A session in which no words were found, nobody spoke or nothing was left to insert has no outcome and is not counted |
 | **Presence rate** | Text boxes where the Bead was shown within 200 ms †, out of those where [`bead-spec.md`](../ux/bead-spec.md) §10 says Ready or tab |
 | **Time off** | From the recorded stop (or `last_seen_at`, marked "about") to the next connect. Bank mode is excluded |
 | **Losses** | Times access was lost, by class of §6.3. Practice runs and Bank mode are excluded |

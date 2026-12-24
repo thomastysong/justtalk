@@ -57,7 +57,7 @@ A tap on **Insert again**, **Insert here**, **Insert last** or **Retry** authori
 
 ```mermaid
 flowchart TD
-    A["Text ready and in the journal"] --> B{"Masked box, locked phone,<br/>or no text box?"}
+    A["Text ready and in the journal"] --> B{"Masked box, locked phone, no text box,<br/>or, on the Bead path, an App Rule<br/>that hides the Bead here?"}
     B -- yes --> K["Kept, with its cause"]
     B -- no --> C{"Same text box as at the start?"}
     C -- "no, or cannot tell" --> Q["Insert here?"]
@@ -76,7 +76,7 @@ flowchart TD
     K -. "Insert here, or Retry" .-> B
 ```
 
-"Nothing was sent" means no connection, an action the app refused, or a failed precondition. That a refused node action is reported back to Just Talk is **[spike]**; where it is not, the action counts as sent. Once something was sent, only §4.3 opens the next rung. Very long text goes through in parts (§7.2), each with its own verdict. The optional *Ready to insert* step (brief §6.5) runs before this diagram starts.
+"Nothing was sent" means no connection, an action the app refused, or a failed precondition. That a refused node action is reported back to Just Talk is **[spike]**; where it is not, the action counts as sent. Once something was sent, only §4.3 opens the next rung. Very long text goes through in parts (§7.2), each with its own verdict. The optional *Ready to insert* step (brief §6.5) runs before this diagram starts. It waits for **Insert**; only where press send is in force may it insert by itself, after a visible countdown.
 
 ### 3.1 Rung 1: Just Talk keyboard
 
@@ -215,12 +215,13 @@ A focus change never stops the listening, except into a password box, which paus
 | Any other change, or not enough to tell | **Changed.** Ask "Insert here?". |
 | No text box has focus | *Kept*. **Insert here** becomes active when one has. |
 | The box is now masked | *Kept*, with no offer to insert. |
+| On the Bead path, an App Rule hides the Bead in the app in front | *Kept*, with Copy and the reason. Nothing is read, and there is no offer to insert (§10). |
 
 \* Only if no window-state event came from that window since the press. An app may show another conversation in the same box, so such an event means *changed*. An app that sends no event either cannot be caught; test this in every messaging app.
 
 Asking costs less than words sent to the wrong person. Needless questions should stay under 2% of dictations in the matrix.
 
-A dictation started with no box focused (the tile, a notification) has no binding. If a box is focused at the end, ask; if none is, *Kept*. With the Bead off there is no insertion, and brief §5 says where the text goes. On a phone where the Bead must open the small capture screen (brief §13), focus leaves the box, so that dictation may end in "Insert here?".
+A dictation started with no box focused (from the tile or a key, for example) has no binding. If a box is focused at the end, ask; if none is, *Kept*. With the Bead off there is no insertion, and brief §5 says where the text goes. On a phone where the Bead must open the small capture screen (brief §13), focus leaves the box, so that dictation may end in "Insert here?".
 
 **Two dictations (M2).** The next dictation can start while this one is Working, and one at most waits (brief §6.2). Each has its own binding. They are inserted in order: the second is not written before the first has its verdict.
 
@@ -261,7 +262,7 @@ Only results of the ladder teach. A moved focus, masked box, locked phone, Cance
 
 A data file inside every release, never downloaded (JT-PRIV-11).
 
-1. **Measure.** The rig runs the frozen list of 50 apps and the hard cases in §13.2 on the reference phones. Ground truth is a screenshot, or a fixture's own report, never the service under test ([`test-strategy.md`](test-strategy.md) §4).
+1. **Measure.** The rig runs the frozen list of 50 apps and the hard cases in §13.2 on the reference phones. Apps where a shipped rule hides the Bead are left out of the 50 (brief §2.1). Ground truth is a screenshot, or a fixture's own report, never the service under test ([`test-strategy.md`](test-strategy.md) §4).
 2. **Write.** A script makes one entry per tested combination, with app version, phone, Android version, date, runs and results. No entry without a run of ours behind it.
 3. **Gate.** A second person reviews the difference from the last pack. An entry that drops from *Inserted* blocks the release until it is explained.
 4. **Publish.** The public compatibility page is generated from the same file.
@@ -278,11 +279,11 @@ Dictating anyway is allowed. Only a rung on probation is tried; otherwise the re
 
 ### 7.1 What is read
 
-Every request but one is for up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too. The exception is the check before Undo (§8.1), which a replacement (§8.2) also runs: it reads back all of the text Just Talk itself typed, and nothing else beyond the 40 characters.
+Every request but one is for up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too. The exception is the check before Undo (§8.1), which Original, Try another Mode and a fix also run (§8.2): it reads back all of the text Just Talk itself typed, and nothing else beyond the 40 characters.
 
-If text is selected, the connection hands it over with the same request. A selection that the dictation replaces is held, up to 10,000 characters, until the next dictation, so that Undo can restore it. Just Talk's own text, read back or selected in §8, is compared and dropped. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion, Undo or replacement, with the number of reads.
+If text is selected, the connection hands it over with the same request. A selection that the dictation replaces is held, up to 10,000 characters, for as long as the Undo record (§8.1), so that Undo can restore it. Just Talk's own text, read back or selected in §8, is compared and dropped. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion, Undo or replacement, with the number of reads.
 
-Before a write, only the connection is asked; a null answer means no read. A node is read only for a look: one per write (§4.2), and at most one more each to prove a box empty (§3.4) and for **Insert again** (§4.4). It hands over the **whole** text of the box, and the connection the whole selection; the engine compares, keeps the amounts above and drops the rest at once.
+Before a write, only the connection is asked; a null answer means no read. A node is read only for a look: one for a write that the app gives no sign of (§4.2); always one after set-text, and at most one before it, to prove the box empty (§3.4); and one for **Insert again** (§4.4). It hands over the **whole** text of the box, and the connection the whole selection; the engine compares, keeps the amounts above and drops the rest at once.
 
 A placeholder is never text. If the connection says the box is empty, it is empty. A node's text is ignored when the node says it is showing its hint or the text equals the hint; the surroundings then count as unknown, not as empty.
 
@@ -317,7 +318,7 @@ What stands before the caret is known first from Just Talk's own last insertion,
 
 ### 8.1 Undo (JT-INS-06)
 
-**Recorded** after *Inserted*, in memory only: the binding, the text sent, the 40 characters on each side of the caret as the app shows them (one read through the connection after the verdict), where the text begins and ends if the editor reports positions, and the selection it replaced. The record is dropped when the next dictation ends with an outcome, because Undo acts on the latest one that finished (brief §6.2); a session in which nothing was said, such as one that only opened More, does not count. It is also dropped when the box is masked, when the service stops, or when the Just Talk keyboard hands back.
+**Recorded** after *Inserted*, in memory only: the binding, the text sent, the 40 characters on each side of the caret as the app shows them (one read through the connection after the verdict), where the text begins and ends if the editor reports positions, and the selection it replaced. The record is dropped when the next dictation ends with an outcome, because Undo acts on the latest one that finished (brief §6.2). A session without an outcome does not count, and Undo and More keep serving the one before it: nobody spoke, no words were found, nothing was left to insert, or More was opened before anything was said. It is also dropped when the box is masked, when the service stops, or when the Just Talk keyboard hands back.
 
 **Offered** only after *Inserted*, and only if that read succeeded and any replaced selection was within the 10,000 characters; otherwise More says why not. Brief §6.5 sets how long the button stays; on the Just Talk keyboard it is until the hand-back (§3.1).
 
@@ -336,9 +337,11 @@ Original, Try another Mode, restoring a struck-through word, Fix it once (JT-FIX
 
 1. The Undo conditions hold. For Edit by voice, the span is the user's own selection.
 2. Find a word by its recorded offset in the inserted text, **never by searching**: the same word may appear twice.
-3. `setSelection` on the span, then read. The selected text must equal the old text. If not, put the caret back and stop.
+3. `setSelection` on the span, then read. The selected text must equal the old text. If something else is selected, put the caret back and stop. If nothing is, the editor ignores text selection: Edit by voice stops, and the others go on without it, as below.
 4. Commit the new text, verify, and put the caret back, shifted by the difference in length.
 5. Update the Undo record, so that Undo still removes the whole dictation. After Edit by voice, Undo restores the old selection (JT-EDIT-01).
+
+**Where the editor ignores text selection,** Original, Try another Mode and a fix of a word, restoring one included, may take out the whole insertion the way Undo does and type the new text. The checks are those of §8.1. Nothing is typed until the removal is confirmed, so the old and the new text never stand side by side. A selection that the dictation had replaced is not put back in between. The new text is judged like any write (§4), and if it does not arrive, its card holds it. The whole exchange is one step: a later Undo still removes the dictation and restores that selection.
 
 If step 1 or 3 fails, History and the dictionary are still updated, and the card says why and offers Copy. How many editors honour `setSelection` is **[spike]**; Gmail ignored the matching node action **[reported]** (research 14 §3.4).
 
@@ -362,7 +365,9 @@ In the Just Talk keyboard, live text is native (§3.1) and on from M1a. The rest
 | Masked password | A password variation of the input type **or** the node's password flag. Web pages mislabel, so either is enough (research 08 §1.4). | Never: no Bead, read, write or saved text. If it turns masked before insertion: *Kept*. |
 | One-time code | **Not established [spike].** Until then, numeric password variations. | Same |
 | Asks keyboards not to learn, including "visible password", which is not masked | Input type; the "do not learn" flag is **not established [spike]** | Ask once per app. Out of History by default, so *Kept* text lives in the journal until it is dismissed or the next dictation starts, and the card says so. |
-| Marked sensitive for accessibility (Android 14+) | Node and events are withheld from a service not declared as an accessibility tool **[source]** (research 14 §2.3) | This rule is for the Bead path only; the Just Talk keyboard cannot see the mark. The box looks like a canvas editor, and only the editor's input type can show that it is masked. In banking, payment and password-manager apps, no box with hidden nodes is written to: *Kept*. Elsewhere one commit, which ends *Check it*. |
+| Marked sensitive for accessibility (Android 14+) | Node and events are withheld from a service not declared as an accessibility tool **[source]** (research 14 §2.3) | This rule is for the Bead path only; the Just Talk keyboard cannot see the mark. The box looks like a canvas editor, and only the editor's input type can show that it is masked. In banking, payment and password-manager apps, no box with hidden nodes is written to, even where the user has brought the Bead back: *Kept*. Elsewhere one commit, which ends *Check it*. |
+
+**Where an App Rule hides the Bead** (brief §6.4), shipped or the user's own, a dictation can still be started from the tile, a key or automation. The accessibility service then reads and types nothing there, in any box, marked or not. The dictation ends *Kept* (`RULE`), with Copy, and says why; **Insert here** and **Retry** are not offered while that app is in front. The Just Talk keyboard works there as anywhere. A No to "Is this your own screen?" is not such a rule: a dictation the user then starts from the tile or a key works as usual.
 
 **Banking, payment and password-manager apps** (brief §6.4). By default, from M1b, the Bead is hidden there and the accessibility service reads nothing; from M2 the user can change that per app. The Just Talk keyboard, if chosen there, works as in any app. History keeps nothing from these apps, so *Kept* text from them follows the same journal rule.
 
@@ -419,9 +424,11 @@ enum class KeptCause {
 }
 ```
 
-*Kept* is valid only if `attempts` is empty or every attempt was proven unchanged; the one exception is `PARTIAL`, where it speaks for the parts never sent. `INTERRUPTED` is *Kept* if no attempt was logged and *Check it* if one was. `HIDDEN_BOX` is a marked box in a banking, payment or password-manager app (§10), `GUARD` is text-pipeline §10.2, and `PAUSE_EXPIRED` is a paused dictation left alone (JT-BEAD-02). *Cancelled* and *Problem* are outcomes of a dictation, not of an insertion.
+*Kept* is valid only if `attempts` is empty or every attempt was proven unchanged; the one exception is `PARTIAL`, where it speaks for the parts never sent. `INTERRUPTED` is *Kept* if no attempt was logged and *Check it* if one was. `RULE` is an App Rule, shipped or the user's own, that hides the Bead there (§10). `HIDDEN_BOX` is a marked box in a banking, payment or password-manager app where the user has brought the Bead back (§10), `GUARD` is text-pipeline §10.2, and `PAUSE_EXPIRED` is a paused dictation left alone (JT-BEAD-02). *Cancelled* and *Problem* are outcomes of a dictation, not of an insertion.
 
 Text sent elsewhere by design, such as to the clipboard with the Bead off, never reaches this engine. Its outcome is `delivered`, people see "Copied", "Saved to Notes" or "Sent to ‹name›", and it is not a failure. A share sheet closed without a choice ends *Kept* (brief §3), and so does a Mode that sends to Notes while a managed setting has Notes off (brief §10.6); neither reason is one of the causes above.
+
+Nor does a session with nothing to insert reach it: nobody spoke, no words were found, or the text stages left nothing ("Nothing left to insert · Use original"). Such a session has no outcome (JT-BEAD-01). **Use original** is then its first insertion, and starts the ladder at the top.
 
 Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to one in §4.9.
 
@@ -455,7 +462,7 @@ Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to
 | Masked, one-time code | A web login, a code form | Nothing offered | Mislabelled web boxes | F | F |
 | Drawn by the keyboard | Gboard translate | No Bead | No session is possible **[source]** (research 14 §2.3) | S | S |
 
-**Cases.** Empty box † · caret in the middle † · write within 100 ms of focus † · focus moved before the write † · second dictation after Send † · selection active · keyboard mid-word · emoji and other surrogate pairs · 500 words · line breaks · Undo, and Undo after an edit · process killed between write and verdict · clipboard allowed and denied · hardware keyboard · Landing check off.
+**Cases.** Empty box † · caret in the middle † · write within 100 ms of focus † · focus moved before the write † · second dictation after Send † · selection active · keyboard mid-word · emoji and other surrogate pairs · 500 words · line breaks · Undo, and Undo after an edit · process killed between write and verdict · clipboard allowed and denied · hardware keyboard · Landing check off · Original, and one word fixed, where the editor ignores `setSelection`: the new text stands there once, and one Undo removes it · started from the tile in an app where an App Rule hides the Bead: *Kept*, with no read and no write.
 
 **Long runs,** part of T3 and counted apart from the cases, once per app on each reference phone:
 
@@ -497,7 +504,7 @@ Ordered by how much of this document falls if the answer is no:
 4. Android 17's double reconnect on the accessibility route, whether 60 ms of quiet is enough, what a *restarting* input start means, and whether the input channel can be closed and reopened (§2).
 5. Google Docs, Sheets, Samsung Internet pages, games, and replies in each maker's shade.
 6. Whether clearing the clip at 1 s works from the service, and whether it breaks pastes in slow apps.
-7. Reading back the whole of a long insertion, and events for deletions, across editors (§8.1); `setSelection` and reported positions, which moving the caret back and replacing part of an insertion need (§8.2).
+7. Reading back the whole of a long insertion, and events for deletions, across editors (§8.1); `setSelection` and reported positions, which moving the caret back and replacing a span in place need, and removing and typing again where selection is ignored (§8.2).
 8. Recognising web editors, one-time-code and "do not learn" boxes; hint and maximum-length values on nodes; seeing other apps' versions.
 9. The largest single commit.
 
