@@ -484,7 +484,7 @@ The Bead starts on the trailing edge of the interface language, stays where the 
 4. A "Presenting" rule, one switch with a shipped list of meeting apps (M1b; editable from M2), hides it in those apps and when any other display is connected. The first time, Just Talk asks "Is this your own screen?" and remembers the answer for that display. If Android does not let it recognise the display again, it asks each time **[spike]**.
 5. Just Talk says it cannot detect screen sharing. Surfaces that show the user's words are also marked sensitive; whether Android then blanks them in a share is a spike, not a promise **[spike]**.
 6. Where no height is free (landscape) it waits as a tab. If even that would cover the text box, it hides and Health gives the reason.
-7. By default it is hidden in banking, payment and password-manager apps, for privacy, and in games. In the first three nothing is read, and History keeps nothing from there. The rule for banks says "This does not stop a bank from refusing. Use Bank mode." From M2 each can be changed on the app's own page.
+7. By default it is hidden in banking, payment and password-manager apps, for privacy: nothing is read there, and History keeps nothing from there. The rule for banks says "This does not stop a bank from refusing. Use Bank mode." From M2 these rules, and the one that hides it in games, can be changed on the app's own page.
 
 An accessibility overlay sits above the shade and the lock screen **[source]** (R08 §3.1, log 5), so the Bead must hide itself. Makers' layer rules: **[spike]**.
 
@@ -1610,7 +1610,7 @@ Dictation is on-device by default, and the user can rule the network out.
 
 1. On a fresh install a dictation makes no network request (T1).
 2. With "offline only" on, Just Talk makes no network request, and features that need one show as unavailable with the reason.
-3. A separate offline edition (D9) declares no internet permission, gets models through store asset packs and file import, is a store listing, and has no webhook target. It is free. If a purchase cannot work without that permission, the Pro tools are left out of it.
+3. A separate offline edition (D9) declares no internet permission, gets models through store asset packs and file import, is a store listing, and has no webhook target. The edition is free. If a purchase cannot work without that permission, the Pro tools are left out of it.
 
 #### JT-PRIV-03 Receipt
 
@@ -1807,7 +1807,7 @@ A card for this phone's maker helps the user stop the phone switching Just Talk 
 *P5 · Free · M1b · Android 13+*
 
 1. It appears only after the first *Inserted* dictation and lists only settings that exist on that maker's phones: unrestricted battery, never-sleeping apps, autostart, lock in Recents. There are cards for Samsung, Xiaomi, Oppo, OnePlus, vivo and Honor; any other maker gets Android's own battery step.
-2. Each item shows one of four states: Detected, where Android offers that; You marked this done, where it does not; To do; Check again after the update.
+2. Each item shows one of four states: "Detected", where Android offers that; "You marked this done", where it does not; "To do"; "Check again after the update".
 3. After a system update the items are checked again. If any has changed, one notice says "A system update changed a battery setting", with Open Health.
 
 Maker settings come from a community source, parts of it years old **[reported]** (R08 log 23).

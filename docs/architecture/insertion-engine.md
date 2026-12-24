@@ -150,7 +150,7 @@ The text stays on the *Kept* card and in History (§10 has the exceptions). **In
 
 **When the count matches.** *N* is the length sent and *S* the length of the selection it replaced, in UTF-16 units. The added counts since the write must total at least *N − S − 2*, and at least 1. *S* is subtracted because some toolkits, Compose among them, count by comparing the old text with the new **[source]** (research 14 §4); the 2 allows for trimmed spaces. When that threshold is under 4, E3 or E4 must agree as well, because the user could have typed that much. A smaller event is not proof, but it rules out "unchanged". Counts from Chromium and Flutter may not follow this rule **[spike]**; the pack can relax it per entry.
 
-**Compare loosely.** Apps capitalise, trim and reflow. For E2 and E3, ignore case, fold runs of white space, and match the end of the text sent, as far as the 40 characters of §7.1 reach. If the text is there but altered, the result is *Inserted* and the Undo record holds what the app kept.
+**Compare loosely.** Apps capitalise, trim and reflow. For E2 and E3, ignore case, fold runs of white space, and match the end of the text sent, as far as the 40 characters of §7.1 reach. If the text is there but altered, the result is *Inserted* and the Undo record holds the characters as the app shows them.
 
 ### 4.2 Timeline
 
@@ -278,9 +278,9 @@ Dictating anyway is allowed. Only a rung on probation is tried; otherwise the re
 
 ### 7.1 What is read
 
-Up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too. Undo and replacing (§8) compare all of that text, so for them the 40 are counted from its two ends.
+Every request is for up to **40 characters before and 40 after** the caret (JT-CTX), for spacing, capitals, confirming that text arrived, and proving a box unchanged before Undo and before *Kept*. After a write, what stands before the caret is the text Just Talk has just typed, so these reads see it too.
 
-If the dictation replaces selected text, that selection is read too and held, up to 10,000 characters, until the next dictation, so that Undo can restore it. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion with the number of reads.
+If text is selected, the connection hands it over with the same request. A selection that the dictation replaces is held, up to 10,000 characters, until the next dictation, so that Undo can restore it. Just Talk's own text, selected before Undo or a replacement (§8), is compared and dropped. Everything read is held in memory only. All of it is class *Landing check*; from M1b the Access log gets one line per insertion with the number of reads.
 
 Before a write, only the connection is asked; a null answer means no read. A node is read only for a look: one per write (§4.2), and at most one more each to prove a box empty (§3.4) and for **Insert again** (§4.4). It hands over the **whole** text of the box, and the connection the whole selection; the engine compares, keeps the amounts above and drops the rest at once.
 
@@ -317,17 +317,18 @@ What stands before the caret is known first from Just Talk's own last insertion,
 
 ### 8.1 Undo (JT-INS-06)
 
-**Recorded** after *Inserted*, in memory only: the binding, the inserted text exactly as the app kept it (one read through the connection after the verdict), the 40 characters on each side, the selection it replaced, and the caret. The record is dropped when the next dictation starts, when the box is masked, when the service stops, or when the Just Talk keyboard hands back. If the next dictation had already started (§5), the record is dropped when that one finishes, because Undo acts on the latest one that finished (brief §6.2).
+**Recorded** after *Inserted*, in memory only: the binding, the text sent, where it begins and ends, the 40 characters on each side of the caret as the app shows them (one read through the connection after the verdict), and the selection it replaced. The record is dropped when the next dictation starts, when the box is masked, when the service stops, or when the Just Talk keyboard hands back. If the next dictation had already started (§5), the record is dropped when that one finishes, because Undo acts on the latest one that finished (brief §6.2).
 
-**Offered** only after *Inserted*, and only if that read succeeded and any replaced selection was within the 10,000 characters; otherwise More says why not. Brief §6.5 sets how long the button stays; on the Just Talk keyboard it is until the hand-back (§3.1).
+**Offered** only after *Inserted*, and only if that read succeeded, any replaced selection was within the 10,000 characters, and, for text of more than 40 characters, the editor reports positions, so that it can be selected; otherwise More says why not. Brief §6.5 sets how long the button stays; on the Just Talk keyboard it is until the hand-back (§3.1).
 
 **Applied**
 
-1. The binding holds, and a fresh read shows the recorded text, character for character, directly before the caret, with the recorded characters on each side unchanged; changes further away cannot be seen. If only the caret has moved, put it back with `setSelection` and read again.
-2. `deleteSurroundingText(length, 0)`, in UTF-16 units, never splitting a pair. If a selection was replaced, commit it back straight after, with the connection fetched again and the generation unchanged.
-3. Verify. A deletion is confirmed by a read through the connection that no longer finds the text, together with a text-changed event that added nothing or, on rung 1, a caret report at the start of the removed text; whether either can be relied on is **[spike]**. An unconfirmed deletion is never repeated, and the strip says it could not be confirmed.
+1. The binding holds, and a fresh read shows the recorded characters on each side of the caret, character for character. If only the caret has moved, put it back with `setSelection` and read again.
+2. Text of more than 40 characters reaches past that read. Select all of it with `setSelection` and read again (§7.1). The selected text must match all that was sent, with case and white space ignored as in §4.1. Changes outside the inserted text and further away than 40 characters cannot be seen.
+3. Remove it: an empty commit over the selection or, if nothing is selected, `deleteSurroundingText(length, 0)`, in UTF-16 units, never splitting a pair. If a selection was replaced, commit it back straight after, with the connection fetched again and the generation unchanged.
+4. Verify. A deletion is confirmed by a read through the connection that no longer finds the text, together with a text-changed event that added nothing or, on rung 1, a caret report at the start of the removed text; whether either can be relied on is **[spike]**. An unconfirmed deletion is never repeated, and the strip says it could not be confirmed.
 
-**Refused,** changing nothing, with the caret back where it was, and saying why: the text or its surroundings differ, the box is gone or changed, or the read fails. If the deletion is seen but the restored selection is not, a *Kept* card holds the user's own text.
+**Refused,** changing nothing, with the caret back where it was, and saying why: the text or its surroundings differ, the box is gone or changed, the editor does not take the selection, or the read fails. If the deletion is seen but the restored selection is not, a *Kept* card holds the user's own text.
 
 ### 8.2 Replacing part or all of an insertion
 
@@ -347,7 +348,7 @@ In the Just Talk keyboard, live text is native (§3.1) and on from M1a. The rest
 
 - **Where.** Message, multi-line and single-line boxes whose profile confirms with E1, so that the box is not looked at again and again, with the Landing check on. Elsewhere Live text is shown instead, and the setting says so.
 - **What is typed.** Only words unchanged across two updates and for 600 ms, at most one write every 500 ms.
-- **Correction.** Read the tail. If it equals what was typed, delete back to the first changed word, then commit the new words. If not, freeze.
+- **Correction.** Read the tail. If it equals what was typed, delete back to the first changed word, then commit the new words. If not, freeze. A change further back than the 40 characters is made as in §8.2.
 - **One write at a time.** Every write, a deletion included, waits for proof of the last. No proof within 1 s: freeze.
 - **Done.** The final text replaces the live text from the first difference onwards, as one verified edit. In Rewrite and Custom Modes that may be all of it.
 - **Frozen.** Nothing more is written. The outcome is *Check it*, and Copy gives the full text. **Insert again** first removes the typed part if a read shows it intact; if not, it warns that part may be there already.
@@ -496,7 +497,7 @@ Ordered by how much of this document falls if the answer is no:
 4. Android 17's double reconnect on the accessibility route, whether 60 ms of quiet is enough, what a *restarting* input start means, and whether the input channel can be closed and reopened (§2).
 5. Google Docs, Sheets, Samsung Internet pages, games, and replies in each maker's shade.
 6. Whether clearing the clip at 1 s works from the service, and whether it breaks pastes in slow apps.
-7. `setSelection`, and events for deletions, across editors (§8).
+7. `setSelection`, reported positions, and events for deletions, across editors (§8).
 8. Recognising web editors, one-time-code and "do not learn" boxes; hint and maximum-length values on nodes; seeing other apps' versions.
 9. The largest single commit.
 
