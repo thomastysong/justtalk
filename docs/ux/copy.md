@@ -1097,7 +1097,7 @@ Recorded here so that the catalogue is the one list.
 | `teach.count` | {count} of {total} chosen. You can change them later in Words. | Same | Plural forms. |
 | `teach.add`, `teach.other` | Add {count} words · Choose another file | Buttons | Plural forms. |
 | `teach.limit` | Just Talk read the first {count} words and left out the rest. | Above the list, when the text is longer than the limit (20,000 words at a time) | |
-| `teach.refused` | Just Talk cannot read this kind of file yet. Share the text itself, or a plain-text or Markdown file. | In place of the list, for Word, PDF and other files | |
+| `teach.refused` | Just Talk can't read this kind of file. Copy the text and paste it in Words › Teach from text. | In place of the list, for Word, PDF and other files | |
 | `mode.rewrite.note` | May change your wording. What you said is always kept. | Mode editor, Rewrite | |
 | `mode.translate.note` | Translate needs a language model. Add your own key to use it. | Translate, while no model is set up (JT-LANG-05) | |
 | `mode.builtin`, `mode.duplicate` | These stay as they are. Duplicate one to change it. · Duplicate to edit | Modes; a built-in Mode | The button is **B.** |

@@ -318,7 +318,7 @@ What stands before the caret is known first from Just Talk's own last insertion,
 
 ### 8.1 Undo (JT-INS-06)
 
-**Recorded** after *Inserted*, in memory only: the binding, the text sent, the 40 characters on each side of the caret as the app shows them (one read through the connection after the verdict), where the text begins and ends if the editor reports positions, and the selection it replaced. The record is dropped when the next dictation ends with an outcome, because Undo acts on the latest one that finished (brief §6.2). A session without an outcome does not count, and Undo and More keep serving the one before it: nobody spoke, no words were found, nothing was left to insert, or More was opened before anything was said. It is also dropped when the box is masked, when the service stops, or when the Just Talk keyboard hands back.
+**Recorded** after *Inserted*, in memory only: the binding, the text sent, the 40 characters on each side of the caret as the app shows them (one read through the connection after the verdict), where the text begins and ends if the editor reports positions, and the selection it replaced. The record is dropped when the next dictation ends with an outcome, because Undo acts on the latest one that finished (brief §6.2). A session without an outcome does not count (nobody spoke, no words were found, nothing was left to insert, or More was opened before anything was said): Undo and More keep serving the dictation before it. The record is also dropped when the box is masked, when the service stops, or when the Just Talk keyboard hands back.
 
 **Offered** only after *Inserted*, and only if that read succeeded and any replaced selection was within the 10,000 characters; otherwise More says why not. Brief §6.5 sets how long the button stays; on the Just Talk keyboard it is until the hand-back (§3.1).
 
@@ -428,7 +428,7 @@ enum class KeptCause {
 
 Text sent elsewhere by design, such as to the clipboard with the Bead off, never reaches this engine. Its outcome is `delivered`, people see "Copied", "Saved to Notes" or "Sent to ‹name›", and it is not a failure. A share sheet closed without a choice ends *Kept* (brief §3), and so does a Mode that sends to Notes while a managed setting has Notes off (brief §10.6); neither reason is one of the causes above.
 
-Nor does a session with nothing to insert reach it: nobody spoke, no words were found, or the text stages left nothing ("Nothing left to insert · Use original"). Such a session has no outcome (JT-BEAD-01). **Use original** is then its first insertion, and starts the ladder at the top.
+A session with nothing to insert does not reach this engine either: nobody spoke, no words were found, or the text stages left nothing ("Nothing left to insert · Use original"). Such a session has no outcome (JT-BEAD-01). **Use original** is then its first insertion, and starts the ladder at the top.
 
 Each `CheckCause` maps to one string in `copy.md` §4.6, and each `KeptCause` to one in §4.9.
 
